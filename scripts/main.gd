@@ -498,27 +498,27 @@ func _limb_defs(kind: String) -> Array:
 	d = [
 		{"id": "kepala", "label": "Kepala", "icon": "head", "anchor": Vector2(0.0, -0.88), "hp": 18.0, "eva": 0.55},
 		{"id": "torso", "label": "Torso", "icon": "torso", "anchor": Vector2(0.0, -0.54), "hp": 46.0, "eva": 0.95},
-		{"id": "tangan_kanan", "label": "Tangan kanan", "icon": "arm", "anchor": Vector2(-0.33, -0.44), "hp": 13.0, "eva": 0.78},
-		{"id": "tangan_kiri", "label": "Tangan kiri", "icon": "arm", "anchor": Vector2(0.33, -0.44), "hp": 13.0, "eva": 0.78},
-		{"id": "kaki_kanan", "label": "Kaki kanan", "icon": "leg", "anchor": Vector2(-0.16, -0.15), "hp": 12.0, "eva": 0.74},
-		{"id": "kaki_kiri", "label": "Kaki kiri", "icon": "leg", "anchor": Vector2(0.16, -0.15), "hp": 12.0, "eva": 0.74},
+		{"id": "tangan_kanan", "label": "Tangan kanan", "icon": "arm", "anchor": Vector2(-0.25, -0.44), "hp": 13.0, "eva": 0.78},
+		{"id": "tangan_kiri", "label": "Tangan kiri", "icon": "arm", "anchor": Vector2(0.25, -0.44), "hp": 13.0, "eva": 0.78},
+		{"id": "kaki_kanan", "label": "Kaki kanan", "icon": "leg", "anchor": Vector2(-0.11, -0.15), "hp": 12.0, "eva": 0.74},
+		{"id": "kaki_kiri", "label": "Kaki kiri", "icon": "leg", "anchor": Vector2(0.11, -0.15), "hp": 12.0, "eva": 0.74},
 	]
 	match kind:
 		"guard":
-			d.append({"id": "gelang_kunci", "label": "Gelang kunci", "icon": "key", "anchor": Vector2(-0.34, -0.34), "hp": 11.0, "eva": 0.66, "special": true})
+			d.append({"id": "gelang_kunci", "label": "Gelang kunci", "icon": "key", "anchor": Vector2(-0.26, -0.34), "hp": 11.0, "eva": 0.66, "special": true})
 		"cultist":
-			d.append({"id": "lentera_lilin", "label": "Lentera lilin", "icon": "candle", "anchor": Vector2(0.36, -0.40), "hp": 10.0, "eva": 0.68, "special": true})
+			d.append({"id": "lentera_lilin", "label": "Lentera lilin", "icon": "candle", "anchor": Vector2(0.27, -0.40), "hp": 10.0, "eva": 0.68, "special": true})
 		"boss":
 			d[0]["anchor"] = Vector2(-0.13, -0.87)
 			d.append({"id": "topeng", "label": "Topeng Kepala Penjara", "icon": "boss", "anchor": Vector2(0.15, -0.90), "hp": 16.0, "eva": 0.60, "special": true})
 		"sipir":
-			d.append({"id": "perisai", "label": "Perisai besi", "icon": "armor", "anchor": Vector2(-0.38, -0.45), "hp": 18.0, "eva": 0.82, "special": true})
-			d.append({"id": "rantai_borgol", "label": "Rantai borgol", "icon": "trap", "anchor": Vector2(0.36, -0.34), "hp": 11.0, "eva": 0.66, "special": true})
+			d.append({"id": "perisai", "label": "Perisai besi", "icon": "armor", "anchor": Vector2(-0.28, -0.45), "hp": 18.0, "eva": 0.82, "special": true})
+			d.append({"id": "rantai_borgol", "label": "Rantai borgol", "icon": "trap", "anchor": Vector2(0.27, -0.34), "hp": 11.0, "eva": 0.66, "special": true})
 		"wraith":
-			d.append({"id": "sayap_kabut", "label": "Sayap kabut", "icon": "madness", "anchor": Vector2(-0.45, -0.72), "hp": 14.0, "eva": 0.58, "special": true})
-			d.append({"id": "panji", "label": "Panji di punggung", "icon": "banner", "anchor": Vector2(0.40, -0.45), "hp": 14.0, "eva": 0.64, "special": true})
+			d.append({"id": "sayap_kabut", "label": "Sayap kabut", "icon": "madness", "anchor": Vector2(-0.40, -0.72), "hp": 14.0, "eva": 0.58, "special": true})
+			d.append({"id": "panji", "label": "Panji di punggung", "icon": "banner", "anchor": Vector2(0.30, -0.45), "hp": 14.0, "eva": 0.64, "special": true})
 		"sela_wraith":
-			d.append({"id": "rantai", "label": "Rantai Sela", "icon": "trap", "anchor": Vector2(-0.36, -0.36), "hp": 11.0, "eva": 0.66, "special": true})
+			d.append({"id": "rantai", "label": "Rantai Sela", "icon": "trap", "anchor": Vector2(-0.27, -0.36), "hp": 11.0, "eva": 0.66, "special": true})
 			d[0]["anchor"] = Vector2(-0.10, -0.88)
 			d.append({"id": "kerudung", "label": "Kerudung wajah", "icon": "eye", "anchor": Vector2(0.14, -0.90), "hp": 12.0, "eva": 0.60, "special": true})
 	return d
@@ -4020,7 +4020,7 @@ func _setup_shot(mode: String) -> void:
 func _capture_shot() -> void:
 	await get_tree().create_timer(1.2).timeout
 	var img := get_viewport().get_texture().get_image()
-	img.save_png("res://build/shot-v14-" + shot_mode + ".png")
+	img.save_png("res://build/shot-v15-" + shot_mode + ".png")
 	print("SHOT SAVED ", shot_mode)
 	get_tree().quit()
 
@@ -4564,9 +4564,9 @@ func _run_autotest() -> void:
 	# portrait + model item termuat
 	for k in ["guard_portrait", "boss_portrait", "cultist_portrait", "dog_portrait", "sipir_portrait", "wraith_portrait", "sela_portrait", "item_roti", "item_penenang", "item_kain", "item_minyak", "item_daging", "item_peluru", "item_perak", "item_kunci", "item_characteristic", "item_senapan", "item_perangkap", "item_panji", "item_artefak"]:
 		_check(tex.has(k), "model/portrait v13 " + k)
-	# ===== v14: pixel dari nol + frame by frame =====
+	# ===== v15: pixel identitas ramping + frame by frame =====
 	for actor in ["hero", "sela", "guard", "prisoner", "cultist", "boss", "sipir", "wraith", "sela_wraith", "dog"]:
-		_check(tex.has(actor + "_explore_sheet") and tex.has(actor + "_battle_sheet"), "sheet v14 " + actor)
+		_check(tex.has(actor + "_explore_sheet") and tex.has(actor + "_battle_sheet"), "sheet v15 " + actor)
 		var es: Texture2D = tex[actor + "_explore_sheet"]
 		var bs: Texture2D = tex[actor + "_battle_sheet"]
 		_check(es.get_height() % 7 == 0 and bs.get_height() % 5 == 0, "baris sheet 7/5 " + actor)

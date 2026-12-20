@@ -3,3 +3,4 @@ build/web/
 build/windows/
 build/linux/
 *.import
+__pycache__/
