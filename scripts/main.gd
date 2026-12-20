@@ -1,5 +1,5 @@
 extends Node2D
-# PENJARA TUDOR v11 — patch visual LDtk+Piskel: level assets/level/penjara_tudor.ldtk dibaca runtime (dekor autotile lantai/tembok), sprite terlemah dirapikan (proyek assets/piskel/), efek pixel prosedural orisinal. v10 Conspirer Seq.6; save tetap format v10.
+# PENJARA TUDOR v12 — pixel dibuat ulang jelas (tools/redraw_pixels_v12.py, proyek assets/piskel/): lantai/tembok/props digambar baru, karakter outline+detail ditegaskan, skala aktor diperbesar. LDtk level v11, save tetap format v10.
 # LOTM fan non-komersial: Hunter Seq.9 -> Provoker Seq.8 -> Pyromaniac Seq.7 (api hanya Seq.7) -> Conspirer Seq.6. Ritual formal baru wajib Seq.5 (Reaper).
 # Bahasa visual/komposisi mengikuti riset genre dungeon-horror; semua aset/teks/audio orisinal.
 
@@ -183,6 +183,11 @@ var ldtk_ok := false
 var ldtk_decor := {}
 var ldtk_entities := 0
 var ldtk_walls_match := false
+# v12: efek pixelfx (MIT, Patch + Hugo Duprez) dirender jadi strip PNG di
+# assets/fx/; lisensi di assets/fx/LICENSE-pixelfx.txt + kredit Pengaturan.
+var fx_tex := {}
+var fx_meta := {}
+var fx_events: Array = []
 
 func _ready() -> void:
 	rng.randomize()
@@ -194,6 +199,10 @@ func _ready() -> void:
 		if a.begins_with("--shot="): shot_mode = a.trim_prefix("--shot=")
 	_load_meta()
 	_load_ldtk()
+	if FileAccess.file_exists("res://assets/fx/fx.json"):
+		var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://assets/fx/fx.json"))
+		if parsed is Dictionary:
+			fx_meta = parsed
 	_reset_run()
 	_build_load_queue()
 	if autotest or shot_mode != "":
@@ -216,6 +225,8 @@ func _build_load_queue() -> void:
 	var names := ["title_bg","hero_portrait","floor_stone","wall_stone","hero_explore","hero_battle","guard_battle","prisoner_battle","cultist_battle","boss_battle","guard_explore","prisoner_explore","cultist_explore","dog_explore","dog_battle","sipir_explore","sipir_battle","wraith_explore","wraith_battle","sela_explore","sela_battle","sela_wraith_explore","sela_wraith_battle","barrel","crate","bones","chains","bed","altar","torch"]
 	for n in names:
 		load_queue.append(["tex", n, "res://assets/art/" + n + ".png", "Menyiapkan penjara"])
+	for n in ["torch","candle","flame_pillar","hit_spark","bleeding","collect_burst","magic_circle","curse","dark_explosion"]:
+		load_queue.append(["fx", n, "res://assets/fx/" + n + ".png", "Menyalakan obor"])
 	for n in ["ambient_title","ambient_dungeon","battle_loop"]:
 		load_queue.append(["ogg", n, "res://assets/audio/" + n + ".ogg", "Menyalakan lentera"])
 	for n in ["sting_detect","step_stone","hit_flesh","hit_metal","guard","coin_flip","coin_land","ui_move","ui_confirm","door_creak","eat","death","fire","provoke","trap"]:
@@ -240,6 +251,8 @@ func _load_step() -> void:
 	if ResourceLoader.exists(path):
 		if job[0] == "tex":
 			tex[job[1]] = load(path)
+		elif job[0] == "fx":
+			fx_tex[job[1]] = load(path)
 		elif job[0] == "ogg":
 			var stream: AudioStreamOggVorbis = load(path)
 			stream.loop = true
@@ -1150,6 +1163,9 @@ func _attack_limb(limb: String, mult := 1.0, sure := false) -> void:
 		fl["hp"] = maxf(0.0, float(fl["hp"]) - dmg)
 		foe_flash = 1.0
 		shake = 5.0
+		_spawn_fx("hit_spark", Vector2(0.67, 0.52), 0.34)
+		if pending_skill == "fire":
+			_spawn_fx("flame_pillar", Vector2(0.67, 0.74), 0.78)
 		var vp := _vp()
 		_float_dmg(str(int(dmg)), Vector2(vp.x * 0.67, vp.y * 0.30), CREAM)
 		if limb == "torso" and rng.randf() < 0.4:
@@ -1162,6 +1178,7 @@ func _attack_limb(limb: String, mult := 1.0, sure := false) -> void:
 			var frac: float = (foe["limbs"]["kepala"]["hp"] + foe["limbs"]["torso"]["hp"]) / (foe["limbs"]["kepala"]["max"] + foe["limbs"]["torso"]["max"])
 			if frac < 0.5:
 				boss_phase = 1
+				_spawn_fx("dark_explosion", Vector2(0.67, 0.72), 0.85)
 				foe["dmg"] = float(foe["dmg"]) * 1.35
 				battle_msg = "Kepala Penjara melepas topengnya. \"Kalau begitu, kau tidak keluar sebagai apa pun.\""
 	pending_skill = ""
@@ -1222,6 +1239,7 @@ func _hurt_player(limb: String, dmg: float) -> void:
 	body = maxf(0.0, body - dmg * 0.55)
 	hero_flash = 1.0
 	shake = 7.0
+	_spawn_fx("hit_spark", Vector2(0.17, 0.58), 0.26)
 	var vp := _vp()
 	_float_dmg("-" + str(int(dmg)), Vector2(vp.x * 0.18, vp.y * 0.42), BLOOD_LT)
 	if rng.randf() < 0.22 and not guarding:
@@ -2028,6 +2046,7 @@ func _draw() -> void:
 		"choice": _draw_explore(vp, true); _draw_choice(vp)
 		"ritual": _draw_explore(vp, true); _draw_ritual(vp)
 		"dead", "win": _draw_end(vp)
+	_draw_fx_events(vp)
 	_draw_buttons()
 
 func _draw_emblem(c: Vector2, s: float) -> void:
@@ -2089,7 +2108,7 @@ func _draw_title(vp: Vector2) -> void:
 	_btn(Rect2(mx, my, 420, 58), "primary:lantern|MULAI", "new")
 	_btn(Rect2(mx, my + 70, 420, 58), "menu:save|LANJUT", "continue")
 	_btn(Rect2(mx, my + 140, 420, 58), "menu:gear|PENGATURAN", "open_settings")
-	_txt("v11", Vector2(vp.x - 64, vp.y * 0.965), 17, Color(0.42, 0.40, 0.36), HORIZONTAL_ALIGNMENT_RIGHT, 44)
+	_txt("v12", Vector2(vp.x - 64, vp.y * 0.965), 17, Color(0.42, 0.40, 0.36), HORIZONTAL_ALIGNMENT_RIGHT, 44)
 	_txt("ikuti bukti · 9 akhir", Vector2(0, vp.y * 0.965), 18, Color(0.42, 0.40, 0.36), HORIZONTAL_ALIGNMENT_CENTER, vp.x)
 	if int(meta["deaths"]) > 0 or int(meta["escapes"]) > 0:
 		_txt("mati " + str(meta["deaths"]) + " · keluar " + str(meta["escapes"]) + " · akhir " + str(meta["endings"].size()) + "/9", Vector2(0, vp.y * 0.925), 17, Color(0.38, 0.36, 0.32), HORIZONTAL_ALIGNMENT_CENTER, vp.x)
@@ -2206,7 +2225,7 @@ func _draw_wall_tile(sp: Vector2, c: int, r: int) -> void:
 	# variasi bata, sudut, lumut/retak/rantai/panji tiap tile tembok.
 	var mask := _wall_mask(c, r)
 	var hv := _hash2(c, r)
-	var tone := 0.48 + 0.05 * float(hv % 3)
+	var tone := 0.62 + 0.06 * float(hv % 3)
 	if tex.has("wall_stone"):
 		# Offset tekstur per tile agar pola bata tidak berulang seragam.
 		var src := Rect2(float((hv % 3) * 64), float(((hv / 3) % 3) * 64), 192, 192)
@@ -2293,6 +2312,44 @@ func _draw_floor_decor(sp: Vector2, c: int, r: int) -> void:
 # Efek pixel prosedural orisinal (terinspirasi umum pack efek pixel):
 # bara obor, debu lentera, percik bukti. Deterministik dari time+hash,
 # tanpa aset luar, digambar di atas kegelapan agar tetap terbaca.
+func _draw_fx(nama: String, base: Vector2, h: float, alpha := 1.0, phase := 0.0, cycle := false) -> void:
+	# Gambar satu frame strip pixelfx; base = titik pivot di layar.
+	if not fx_tex.has(nama) or not fx_meta.has(nama):
+		return
+	var m: Dictionary = fx_meta[nama]
+	var frames := int(m["frames"])
+	var idx := 0
+	if bool(m["loop"]) or cycle:
+		idx = int(floor((time + phase) * float(m["fps"]))) % frames
+	else:
+		idx = mini(frames - 1, int(floor(phase * float(m["fps"]))))
+	var fw := float(m["fw"])
+	var fh := float(m["fh"])
+	var w := h * fw / fh
+	var piv: Array = m["pivot"]
+	var dst := Rect2(base - Vector2(w * float(piv[0]), h * float(piv[1])), Vector2(w, h))
+	draw_texture_rect_region(fx_tex[nama], dst, Rect2(idx * fw, 0, fw, fh), Color(1, 1, 1, alpha))
+
+func _spawn_fx(nama: String, frac: Vector2, h_frac: float) -> void:
+	# Efek sekali main di posisi layar (battle/ritual/boss).
+	if fx_events.size() > 6:
+		fx_events.pop_front()
+	fx_events.append({"name": nama, "frac": frac, "h": h_frac, "t0": time})
+
+func _draw_fx_events(vp: Vector2) -> void:
+	var keep: Array = []
+	for e in fx_events:
+		var m: Dictionary = fx_meta.get(e["name"], {})
+		if m.is_empty():
+			continue
+		var age: float = time - float(e["t0"])
+		if age * float(m["fps"]) >= float(m["frames"]):
+			continue
+		keep.append(e)
+		var fr: Vector2 = e["frac"]
+		_draw_fx(e["name"], Vector2(vp.x * fr.x, vp.y * fr.y), vp.y * float(e["h"]), 1.0, age)
+	fx_events = keep
+
 func _draw_pixel_fx(vp: Vector2, cam: Vector2) -> void:
 	for r in MAP.size():
 		var row: String = MAP[r]
@@ -2302,6 +2359,7 @@ func _draw_pixel_fx(vp: Vector2, cam: Vector2) -> void:
 			var tp := Vector2(c * TILE + 40, r * TILE + 22) - cam
 			if tp.x < -60 or tp.y < -80 or tp.x > vp.x + 60 or tp.y > vp.y + 60:
 				continue
+			_draw_fx("torch", tp + Vector2(0, 34), 150.0, 0.95, float(_hash2(c, r) % 10) * 0.13)
 			for i in 9:
 				var ph := fmod(time * (0.35 + 0.06 * float(i % 3)) + float(_hash2(c * 9 + i, r) % 100) / 100.0, 1.0)
 				var ex := tp.x + sin(ph * 9.0 + float(i)) * 10.0
@@ -2320,6 +2378,7 @@ func _draw_pixel_fx(vp: Vector2, cam: Vector2) -> void:
 			var ep: Vector2 = p["pos"] - cam
 			if ep.x < -60 or ep.y < -60 or ep.x > vp.x + 60 or ep.y > vp.y + 60:
 				continue
+			_draw_fx("collect_burst", ep + Vector2(0, 26), 120.0, 0.9, 0.0, true)
 			for i in 8:
 				var a := time * 1.8 + float(i) * TAU / 8.0
 				var rad := 30.0 + sin(time * 3.0 + float(i)) * 6.0
@@ -2343,7 +2402,7 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 				continue
 			var sp := Vector2(c * TILE, r * TILE) - cam
 			if tex.has("floor_stone"):
-				var tint := 0.20 + 0.035 * float((c * 7 + r * 13) % 3)
+				var tint := 0.34 + 0.05 * float((c * 7 + r * 13) % 3)
 				draw_texture_rect(tex["floor_stone"], Rect2(sp, Vector2(TILE, TILE)), false, Color(tint, tint * 0.96, tint * 0.90))
 			else:
 				draw_rect(Rect2(sp, Vector2(TILE, TILE)), Color(0.075, 0.07, 0.065))
@@ -2390,14 +2449,15 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 				match d["ch"]:
 					"T":
 						if tex.has("torch"):
-							draw_texture_rect(tex["torch"], Rect2(sp + Vector2(18, 6), Vector2(44, 66)), false, Color(0.9, 0.86, 0.8))
+							draw_texture_rect(tex["torch"], Rect2(sp + Vector2(14, 0), Vector2(52, 78)), false, Color(0.9, 0.86, 0.8))
 					"o":
 						if tex.has("bones"):
-							draw_texture_rect(tex["bones"], Rect2(sp + Vector2(8, 34), Vector2(64, 38)), false, Color(0.62, 0.60, 0.55))
+							draw_texture_rect(tex["bones"], Rect2(sp + Vector2(4, 22), Vector2(72, 56)), false, Color(0.62, 0.60, 0.55))
 					"a":
 						_draw_actor_shadow(sp + Vector2(40, 72), 34)
 						if tex.has("altar"):
-							draw_texture_rect(tex["altar"], Rect2(sp + Vector2(2, 14), Vector2(76, 58)), false, Color(0.82, 0.8, 0.76))
+							draw_texture_rect(tex["altar"], Rect2(sp + Vector2(-2, 4), Vector2(84, 72)), false, Color(0.82, 0.8, 0.76))
+						_draw_fx("candle", sp + Vector2(40, 30), 84.0, 0.9, 0.31)
 					"U":
 						_draw_actor_shadow(sp + Vector2(40, 76), 36)
 						draw_line(sp + Vector2(40, -70), sp + Vector2(40, 76), Color(0.30, 0.24, 0.18), 6.0)
@@ -2422,17 +2482,17 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 				match p["kind"]:
 					"tong":
 						_draw_actor_shadow(sp + Vector2(0, 8), 30)
-						if tex.has("barrel"): draw_texture_rect(tex["barrel"], Rect2(sp - Vector2(30, 44), Vector2(60, 54)), false, Color(0.85, 0.82, 0.78))
+						if tex.has("barrel"): draw_texture_rect(tex["barrel"], Rect2(sp - Vector2(34, 62), Vector2(68, 70)), false, Color(0.85, 0.82, 0.78))
 					"peti":
 						_draw_actor_shadow(sp + Vector2(0, 8), 32)
-						if tex.has("crate"): draw_texture_rect(tex["crate"], Rect2(sp - Vector2(32, 38), Vector2(64, 48)), false, Color(0.85, 0.82, 0.78))
+						if tex.has("crate"): draw_texture_rect(tex["crate"], Rect2(sp - Vector2(36, 56), Vector2(72, 64)), false, Color(0.85, 0.82, 0.78))
 					"kasur":
-						if tex.has("bed"): draw_texture_rect(tex["bed"], Rect2(sp - Vector2(42, 28), Vector2(84, 40)), false, Color(0.78, 0.76, 0.72))
+						if tex.has("bed"): draw_texture_rect(tex["bed"], Rect2(sp - Vector2(46, 44), Vector2(92, 56)), false, Color(0.78, 0.76, 0.72))
 						_icon_chip("save", sp + Vector2(0, -52), 19, MIND_COL)
 						_txt("tidur", sp + Vector2(-60, -20), 17, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 120)
 					"tahanan":
 						_draw_actor_shadow(sp, 26)
-						if tex.has("sela_explore"): draw_texture_rect(tex["sela_explore"], Rect2(sp - Vector2(34, 104), Vector2(68, 104)), false, Color(0.94, 0.92, 0.88))
+						if tex.has("sela_explore"): draw_texture_rect(tex["sela_explore"], Rect2(sp - Vector2(40, 122), Vector2(80, 122)), false, Color(0.94, 0.92, 0.88))
 						_icon_chip("speech", sp + Vector2(0, -112), 19, AMBER if evidence_stage == 2 else CREAM_DIM)
 						_txt("tahanan", sp + Vector2(-50, -78), 17, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 100)
 					"evidence":
@@ -2455,12 +2515,12 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 						_txt("artefak", sp + Vector2(-70, -44), 16, BLOOD_LT, HORIZONTAL_ALIGNMENT_CENTER, 140)
 					"npc_bram":
 						_draw_actor_shadow(sp, 27)
-						if tex.has("guard_explore"): _sprite_outlined("guard_explore", Rect2(sp - Vector2(37, 110), Vector2(74, 110)), Color(0.82, 0.80, 0.74))
+						if tex.has("guard_explore"): _sprite_outlined("guard_explore", Rect2(sp - Vector2(43, 128), Vector2(86, 128)), Color(0.82, 0.80, 0.74))
 						_icon_chip("speech", sp + Vector2(0, -132), 18, AMBER)
 						_txt("Bram", sp + Vector2(-50, -100), 17, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 100)
 					"npc_pemuja":
 						_draw_actor_shadow(sp, 27)
-						if tex.has("cultist_explore"): _sprite_outlined("cultist_explore", Rect2(sp - Vector2(37, 104), Vector2(74, 104)), Color(0.80, 0.74, 0.70))
+						if tex.has("cultist_explore"): _sprite_outlined("cultist_explore", Rect2(sp - Vector2(43, 122), Vector2(86, 122)), Color(0.80, 0.74, 0.70))
 						_icon_chip("candle", sp + Vector2(0, -126), 18, AMBER)
 						_txt("pemuja", sp + Vector2(-50, -94), 17, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 100)
 					"dokumen":
@@ -2482,14 +2542,14 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 					continue
 				_draw_actor_shadow(sp, 32 if e["boss"] else 27)
 				var key := "guard_explore"
-				var h := 132.0 if e["boss"] else 110.0
+				var h := 146.0 if e["boss"] else 124.0
 				var wr := 0.68
 				match e["kind"]:
 					"cultist": key = "cultist_explore"
-					"dog": key = "dog_explore"; h = 78.0; wr = 1.33
-					"sipir": key = "sipir_explore"; h = 126.0; wr = 0.79
-					"wraith": key = "wraith_explore"; h = 150.0; wr = 0.74
-					"sela_wraith": key = "sela_wraith_explore"; h = 124.0; wr = 0.76
+					"dog": key = "dog_explore"; h = 88.0; wr = 1.33
+					"sipir": key = "sipir_explore"; h = 140.0; wr = 0.79
+					"wraith": key = "wraith_explore"; h = 162.0; wr = 0.74
+					"sela_wraith": key = "sela_wraith_explore"; h = 136.0; wr = 0.76
 				if tex.has(key):
 					# Bawah sprite persis di telapak kaki (sp.y); wraith melayang sedikit.
 					var wdt := h * wr
@@ -2508,7 +2568,7 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 				_draw_actor_shadow(cp, 26)
 				if tex.has("sela_explore"):
 					var bob2 := sin(time * 8.0) * 2.0 if moving else 0.0
-					_sprite_outlined("sela_explore", Rect2(cp - Vector2(40, 122 + bob2), Vector2(80, 122 + bob2)), Color(0.97, 0.95, 0.91))
+					_sprite_outlined("sela_explore", Rect2(cp - Vector2(44, 134 + bob2), Vector2(88, 134 + bob2)), Color(0.97, 0.95, 0.91))
 				_icon_chip("companion", cp + Vector2(0, -146), 16, AMBER)
 				_txt("Sela", cp + Vector2(-40, -124), 16, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 80)
 			"hero":
@@ -2517,12 +2577,12 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 				_draw_actor_shadow(hp, 30)
 				if tex.has("hero_explore"):
 					# Bob hanya menggerakkan badan ke atas; telapak tetap di hp.y.
-					var rect := Rect2(hp - Vector2(39, 122 + bob), Vector2(78, 122 + bob))
+					var rect := Rect2(hp - Vector2(43, 134 + bob), Vector2(86, 134 + bob))
 					if face < 0:
 						draw_set_transform(hp, 0, Vector2(-1, 1))
 						for off in [Vector2(-3, 0), Vector2(3, 0), Vector2(0, -3), Vector2(0, 3)]:
-							draw_texture_rect(tex["hero_explore"], Rect2(Vector2(-39, -122 - bob) + off, Vector2(78, 122 + bob)), false, Color(0.02, 0.015, 0.01, 0.95))
-						draw_texture_rect(tex["hero_explore"], Rect2(-39, -122 - bob, 78, 122 + bob), false, Color(0.98, 0.95, 0.90))
+							draw_texture_rect(tex["hero_explore"], Rect2(Vector2(-43, -134 - bob) + off, Vector2(86, 134 + bob)), false, Color(0.02, 0.015, 0.01, 0.95))
+						draw_texture_rect(tex["hero_explore"], Rect2(-43, -134 - bob, 86, 134 + bob), false, Color(0.98, 0.95, 0.90))
 						draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 					else:
 						_sprite_outlined("hero_explore", rect, Color(0.98, 0.95, 0.90))
@@ -2692,10 +2752,10 @@ func _draw_battle(vp: Vector2) -> void:
 	# latar ruangan gelap: dinding atas, lantai bawah
 	if tex.has("wall_stone"):
 		for x in range(0, int(vp.x), 256):
-			draw_texture_rect(tex["wall_stone"], Rect2(x, 0, 256, vp.y * 0.62), false, Color(0.46, 0.43, 0.40))
+			draw_texture_rect(tex["wall_stone"], Rect2(x, 0, 256, vp.y * 0.62), false, Color(0.58, 0.55, 0.50))
 	if tex.has("floor_stone"):
 		for x in range(0, int(vp.x), 256):
-			draw_texture_rect(tex["floor_stone"], Rect2(x, vp.y * 0.60, 256, vp.y * 0.40), false, Color(0.34, 0.32, 0.29))
+			draw_texture_rect(tex["floor_stone"], Rect2(x, vp.y * 0.60, 256, vp.y * 0.40), false, Color(0.46, 0.44, 0.40))
 	draw_rect(Rect2(0, 0, vp.x, vp.y * 0.30), Color(0, 0, 0, 0.55))
 	# v11: lengkung, rantai, panji, puing — ruangan battle sama bahasanya
 	# dengan dekor LDtk di eksplorasi.
@@ -2795,6 +2855,12 @@ func _draw_battle(vp: Vector2) -> void:
 			var ph3 := fmod(time * 0.8 + float(i) / 10.0, 1.0)
 			var fp2 := hero_c + Vector2(sin(ph3 * 8.0 + float(i)) * 26.0, -ph3 * hero_h * 0.9)
 			draw_rect(Rect2(fp2, Vector2(5, 5)), Color(1.0, 0.58, 0.22, 0.75 * (1.0 - ph3)))
+	if foe.get("bleeding", false):
+		_draw_fx("bleeding", foe_c + Vector2(0, -foe_h * 0.35), 110.0, 0.95)
+	if bleeding:
+		_draw_fx("bleeding", hero_c + Vector2(0, -hero_h * 0.4), 80.0, 0.95, 0.47)
+	if madness >= 60.0:
+		_draw_fx("curse", hero_c + Vector2(0, -hero_h * 0.15), 400.0, 0.75 + 0.20 * sin(time * 2.2), 0.0, true)
 	# pesan atas
 	var mr := Rect2(vp.x * 0.08, vp.y * 0.035, vp.x * 0.84, 58)
 	_panel_rect(mr, 0.86)
@@ -2992,7 +3058,8 @@ func _draw_settings(vp: Vector2) -> void:
 	_txt("Analog kiri: gerak · Tombol kanan: aksi", r.position + Vector2(0, 286), 22, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
 	_icon("hand", r.position + Vector2(r.size.x * 0.5 - 168, 314), 28, CREAM_DIM)
 	_txt("Ketuk lantai tidak menggerakkan.", r.position + Vector2(0, 322), 20, Color(0.5, 0.47, 0.42), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
-	_btn(Rect2(r.position.x + 190, r.position.y + 362, 300, 60), "menu:footprints|KEMBALI", "close_settings")
+	_txt("Efek pixel: pixelfx © Patch & Hugo Duprez (MIT)", r.position + Vector2(0, 350), 17, Color(0.55, 0.50, 0.42), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+	_btn(Rect2(r.position.x + 190, r.position.y + 378, 300, 60), "menu:footprints|KEMBALI", "close_settings")
 
 func _pathway_name() -> String:
 	if not beyonder: return "Manusia"
@@ -3168,6 +3235,7 @@ func _draw_ritual(vp: Vector2) -> void:
 	draw_rect(Rect2(Vector2.ZERO, vp), Color(0, 0, 0, 0.84))
 	var r := Rect2(vp.x * 0.5 - 380, vp.y * 0.14, 760, vp.y * 0.72)
 	_panel_rect(r, 0.95)
+	_draw_fx("magic_circle", Vector2(vp.x * 0.5, vp.y * 0.94), vp.y * 0.98, 0.38, 0.0, true)
 	_txt("RITUAL POTION HUNTER" if ritual_mode == "potion" else "RITUAL NAIK SEQUENCE " + str(sequence - 1), r.position + Vector2(0, 62), 36, CREAM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
 	var checks := [["evidence", "6/6 bukti"], ["leaf", "bahan"], ["diamond", "characteristic"]]
 	for i in checks.size():
@@ -3215,7 +3283,7 @@ func _draw_end(vp: Vector2) -> void:
 func _setup_shot(mode: String) -> void:
 	match mode:
 		"loading":
-			state = "loading"; shot_hold = true; load_done = 30; load_total = 48; load_label = "Menyiapkan penjara"
+			state = "loading"; shot_hold = true; load_done = 36; load_total = 57; load_label = "Menyiapkan penjara"
 		"title": state = "title"
 		"explore":
 			state = "explore"
@@ -3230,6 +3298,14 @@ func _setup_shot(mode: String) -> void:
 			state = "explore"
 			pos = Vector2(4.5 * TILE, 1.0 * TILE + 20.0)
 			face = 1.0
+		"fxbattle":
+			state = "explore"; beyonder = true; sequence = 7; madness = 72.0; bleeding = true
+			_start_battle(enemies[0])
+			foe["bleeding"] = true; foe_flash = 0.8
+			_spawn_fx("flame_pillar", Vector2(0.67, 0.74), 0.78)
+			_spawn_fx("hit_spark", Vector2(0.67, 0.52), 0.34)
+			for e in fx_events: e["t0"] = time + 0.75
+			battle_msg = "Gagak api menghantam. Madness berbisik di telingamu."
 		"battle":
 			state = "explore"
 			_start_battle(enemies[0])
@@ -3256,7 +3332,7 @@ func _setup_shot(mode: String) -> void:
 		"journal":
 			state = "menu"; menu_tab = "bukti"; evidence_stage = 2
 		"ritual":
-			state = "ritual"; evidence_stage = 6; has_bahan = true; characteristic = 1
+			state = "ritual"; evidence_stage = 6; has_bahan = true; characteristic = 1; time = 0.65
 		"prolog":
 			state = "prolog"; prolog_page = 1
 		"dialog":
@@ -3315,7 +3391,7 @@ func _setup_shot(mode: String) -> void:
 func _capture_shot() -> void:
 	await get_tree().create_timer(1.2).timeout
 	var img := get_viewport().get_texture().get_image()
-	img.save_png("res://build/shot-v11-" + shot_mode + ".png")
+	img.save_png("res://build/shot-v12-" + shot_mode + ".png")
 	print("SHOT SAVED ", shot_mode)
 	get_tree().quit()
 
@@ -3484,7 +3560,7 @@ func _run_autotest() -> void:
 	_check(_lantern_radius(Vector2(1280, 720)) < 1280.0 * 0.15, "radius padam sangat sempit")
 	lantern = 100.0
 	# v7: loading bertahap, ikon, border, save lama aman
-	_check(load_total == 48 and load_done == load_total, "preload 48 aset selesai " + str(load_done) + "/" + str(load_total))
+	_check(load_total == 57 and load_done == load_total, "preload 57 aset selesai " + str(load_done) + "/" + str(load_total))
 	_check(absf(_load_fraction() - 1.0) < 0.001, "progres loading jujur 100%")
 	_check(ICON_KINDS.size() >= 40, "ikon sistem " + str(ICON_KINDS.size()))
 	for k in ["evidence", "hunger", "mind", "madness", "head", "arm", "leg", "torso", "key", "boss", "save", "objective", "fire", "lock", "ritual", "journal", "profile"]:
@@ -3784,8 +3860,13 @@ func _run_autotest() -> void:
 	labels = buttons.map(func(b): return b["label"])
 	_check(labels.any(func(l): return str(l).contains("lock|Hasut")), "UI Hasutan terkunci Seq9")
 	_end_battle()
-	# ===== v11: LDtk level, dekor autotile, sprite Piskel =====
+	# ===== v11 LDtk + v12 pixel ulang: level, dekor, proyek Piskel =====
 	_check(ldtk_ok, "LDtk termuat + tembok cocok MAP")
+	_check(fx_tex.size() == 9 and fx_meta.size() == 9, "pixelfx 9 efek termuat: " + str(fx_tex.size()))
+	_check(FileAccess.file_exists("res://assets/fx/LICENSE-pixelfx.txt"), "lisensi pixelfx MIT disertakan")
+	_spawn_fx("hit_spark", Vector2(0.5, 0.5), 0.3)
+	_check(fx_events.size() >= 1, "event fx battle terdaftar")
+	fx_events.clear()
 	_check(ldtk_walls_match, "layer Collisions LDtk == MAP")
 	_check(ldtk_decor.size() > 150, "dekor LDtk >150 tile: " + str(ldtk_decor.size()))
 	_check(ldtk_entities >= 20, "entities LDtk >=20: " + str(ldtk_entities))
@@ -3795,7 +3876,7 @@ func _run_autotest() -> void:
 	_check(decor_kinds.size() >= 8, "jenis dekor LDtk >=8: " + str(decor_kinds.size()))
 	_check(_wall_mask(0, 0) == 15 or _wall_mask(0, 0) >= 6, "autotile mask sudut tembok")
 	_check(_decor_at(0, 0) >= 0 and _hash2(3, 4) == _hash2(3, 4), "dekor/hash deterministik")
-	for pn in ["hero_explore", "guard_explore", "cultist_explore", "chains", "bones", "bed", "torch"]:
+	for pn in ["hero_explore", "hero_battle", "hero_portrait", "guard_explore", "guard_battle", "boss_battle", "cultist_explore", "cultist_battle", "prisoner_explore", "sela_explore", "sipir_explore", "wraith_explore", "dog_explore", "floor_stone", "wall_stone", "altar", "barrel", "crate", "chains", "bones", "bed", "torch"]:
 		_check(FileAccess.file_exists("res://assets/piskel/" + pn + ".piskel"), "proyek Piskel " + pn)
 		_check(tex.has(pn), "sprite hasil Piskel termuat " + pn)
 	# performa headless: 90 frame explore
