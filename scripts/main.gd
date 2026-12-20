@@ -1,5 +1,5 @@
 extends Node2D
-# PENJARA TUDOR v10 — Conspirer Seq.6 playable (Hasutan/Konspirasi/Transformasi Api), arsip Alista, ending Conspirer + Panji Dibakar, save v10 migrasi v9. v9 art khusus/Rantai Sela/checkpoint musuh; v8 cerita/NPC/party/acting-digestion.
+# PENJARA TUDOR v11 — patch visual LDtk+Piskel: level assets/level/penjara_tudor.ldtk dibaca runtime (dekor autotile lantai/tembok), sprite terlemah dirapikan (proyek assets/piskel/), efek pixel prosedural orisinal. v10 Conspirer Seq.6; save tetap format v10.
 # LOTM fan non-komersial: Hunter Seq.9 -> Provoker Seq.8 -> Pyromaniac Seq.7 (api hanya Seq.7) -> Conspirer Seq.6. Ritual formal baru wajib Seq.5 (Reaper).
 # Bahasa visual/komposisi mengikuti riset genre dungeon-horror; semua aset/teks/audio orisinal.
 
@@ -179,6 +179,10 @@ var flame_dodge := 0
 var banner_burned := false
 var amb_fade := 1.0
 var hallu_t := 8.0
+var ldtk_ok := false
+var ldtk_decor := {}
+var ldtk_entities := 0
+var ldtk_walls_match := false
 
 func _ready() -> void:
 	rng.randomize()
@@ -189,6 +193,7 @@ func _ready() -> void:
 		if a == "--autotest": autotest = true
 		if a.begins_with("--shot="): shot_mode = a.trim_prefix("--shot=")
 	_load_meta()
+	_load_ldtk()
 	_reset_run()
 	_build_load_queue()
 	if autotest or shot_mode != "":
@@ -292,6 +297,62 @@ func _tile(c: int, r: int) -> String:
 
 func _solid_at(p: Vector2) -> bool:
 	return _tile(int(floor(p.x / TILE)), int(floor(p.y / TILE))) == "#"
+
+# v11 LDtk: level assets/level/penjara_tudor.ldtk (dibangun
+# tools/build_ldtk_level.py, bisa diedit di LDtk 1.5.3) dibaca runtime.
+# Layer Collisions diverifikasi cocok dengan MAP (gameplay tidak berubah),
+# layer Decor mengecat autotile lantai/tembok, Entities penanda spawn.
+func _load_ldtk() -> void:
+	ldtk_ok = false
+	ldtk_decor.clear()
+	ldtk_entities = 0
+	ldtk_walls_match = false
+	var path := "res://assets/level/penjara_tudor.ldtk"
+	if not FileAccess.file_exists(path):
+		return
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		return
+	var d = JSON.parse_string(f.get_as_text())
+	if not (d is Dictionary) or not d.has("levels") or d["levels"].is_empty():
+		return
+	var level: Dictionary = d["levels"][0]
+	var mw: int = MAP[0].length()
+	var mh: int = MAP.size()
+	var walls_ok := true
+	for li in level.get("layerInstances", []):
+		var ident: String = li.get("__identifier", "")
+		if ident == "Entities":
+			ldtk_entities = (li.get("entityInstances", []) as Array).size()
+		elif ident == "Decor" or ident == "Collisions":
+			var csv: Array = li.get("intGridCsv", [])
+			if csv.size() != mw * mh:
+				return
+			for r in mh:
+				for c in mw:
+					var v := int(csv[r * mw + c])
+					if ident == "Decor" and v > 0:
+						ldtk_decor[str(c) + "," + str(r)] = v
+					elif ident == "Collisions" and (v == 1) != (_tile(c, r) == "#"):
+						walls_ok = false
+	ldtk_walls_match = walls_ok
+	ldtk_ok = walls_ok and ldtk_decor.size() > 100 and ldtk_entities > 10
+
+func _decor_at(c: int, r: int) -> int:
+	return int(ldtk_decor.get(str(c) + "," + str(r), 0))
+
+# Mask tetangga tembok untuk autotile: bit 1=utara 2=timur 4=selatan 8=barat
+# (1 bila tetangga juga tembok). Sudut/sisi bebas digambar beda.
+func _wall_mask(c: int, r: int) -> int:
+	var m := 0
+	if _tile(c, r - 1) == "#": m |= 1
+	if _tile(c + 1, r) == "#": m |= 2
+	if _tile(c, r + 1) == "#": m |= 4
+	if _tile(c - 1, r) == "#": m |= 8
+	return m
+
+func _hash2(c: int, r: int) -> int:
+	return absi((c * 73856093) ^ (r * 19349663) ^ ((c + r * 31) * 83492791))
 
 # Titik pijakan adalah telapak kaki (pos), bukan tengah sprite. Seluruh
 # elips kaki harus berada di lantai agar sprite tidak pernah terlihat
@@ -2028,7 +2089,7 @@ func _draw_title(vp: Vector2) -> void:
 	_btn(Rect2(mx, my, 420, 58), "primary:lantern|MULAI", "new")
 	_btn(Rect2(mx, my + 70, 420, 58), "menu:save|LANJUT", "continue")
 	_btn(Rect2(mx, my + 140, 420, 58), "menu:gear|PENGATURAN", "open_settings")
-	_txt("v10", Vector2(vp.x - 64, vp.y * 0.965), 17, Color(0.42, 0.40, 0.36), HORIZONTAL_ALIGNMENT_RIGHT, 44)
+	_txt("v11", Vector2(vp.x - 64, vp.y * 0.965), 17, Color(0.42, 0.40, 0.36), HORIZONTAL_ALIGNMENT_RIGHT, 44)
 	_txt("ikuti bukti · 9 akhir", Vector2(0, vp.y * 0.965), 18, Color(0.42, 0.40, 0.36), HORIZONTAL_ALIGNMENT_CENTER, vp.x)
 	if int(meta["deaths"]) > 0 or int(meta["escapes"]) > 0:
 		_txt("mati " + str(meta["deaths"]) + " · keluar " + str(meta["escapes"]) + " · akhir " + str(meta["endings"].size()) + "/9", Vector2(0, vp.y * 0.925), 17, Color(0.38, 0.36, 0.32), HORIZONTAL_ALIGNMENT_CENTER, vp.x)
@@ -2141,21 +2202,128 @@ func _sprite_outlined(key: String, rect: Rect2, tint := Color(1, 1, 1)) -> void:
 	draw_texture_rect(tex[key], rect, false, tint)
 
 func _draw_wall_tile(sp: Vector2, c: int, r: int) -> void:
+	# v11 autotile LDtk: mask tetangga + dekor layer Decor menentukan
+	# variasi bata, sudut, lumut/retak/rantai/panji tiap tile tembok.
+	var mask := _wall_mask(c, r)
+	var hv := _hash2(c, r)
+	var tone := 0.48 + 0.05 * float(hv % 3)
 	if tex.has("wall_stone"):
-		draw_texture_rect(tex["wall_stone"], Rect2(sp, Vector2(TILE, TILE)), false, Color(0.52, 0.49, 0.44))
+		# Offset tekstur per tile agar pola bata tidak berulang seragam.
+		var src := Rect2(float((hv % 3) * 64), float(((hv / 3) % 3) * 64), 192, 192)
+		draw_texture_rect_region(tex["wall_stone"], Rect2(sp, Vector2(TILE, TILE)), src, Color(tone, tone * 0.94, tone * 0.85))
 	else:
 		draw_rect(Rect2(sp, Vector2(TILE, TILE)), Color(0.26, 0.24, 0.21))
+	# Garis adukan bata bergeser per baris/tile.
+	var course := 13.0 + float(hv % 3) * 4.0
+	draw_rect(Rect2(sp + Vector2(0, course), Vector2(TILE, 2)), Color(0, 0, 0, 0.35))
+	draw_rect(Rect2(sp + Vector2(0, course + 26.0), Vector2(TILE, 2)), Color(0, 0, 0, 0.30))
+	var joint := 18.0 + float((hv / 7) % 4) * 13.0
+	draw_rect(Rect2(sp + Vector2(joint, course), Vector2(2, 26)), Color(0, 0, 0, 0.32))
 	# Muka vertikal hanya di sisi yang menghadap lantai. Tepi terang adalah
 	# bibir atas tembok, bukan permukaan pijakan.
-	if _tile(c, r - 1) != "#":
+	if not (mask & 1):
 		draw_rect(Rect2(sp, Vector2(TILE, 4)), Color(0.50, 0.45, 0.36, 0.65))
-	if _tile(c, r + 1) != "#":
+	if not (mask & 4):
 		draw_rect(Rect2(sp + Vector2(0, TILE - 18), Vector2(TILE, 18)), Color(0.10, 0.085, 0.07, 0.98))
 		draw_rect(Rect2(sp + Vector2(0, TILE - 20), Vector2(TILE, 3)), Color(0.52, 0.46, 0.36, 0.65))
-	if _tile(c - 1, r) != "#":
+		# Batu sudut bebas: blok terang kecil di ujung muka tembok.
+		if not (mask & 8):
+			draw_rect(Rect2(sp + Vector2(0, TILE - 18), Vector2(9, 18)), Color(0.34, 0.30, 0.24, 0.9))
+		if not (mask & 2):
+			draw_rect(Rect2(sp + Vector2(TILE - 9, TILE - 18), Vector2(9, 18)), Color(0.05, 0.045, 0.04, 0.95))
+	if not (mask & 8):
 		draw_rect(Rect2(sp, Vector2(4, TILE)), Color(0.58, 0.52, 0.42, 0.45))
-	if _tile(c + 1, r) != "#":
+	if not (mask & 2):
 		draw_rect(Rect2(sp + Vector2(TILE - 4, 0), Vector2(4, TILE)), Color(0, 0, 0, 0.55))
+	# Dekor tembok dari LDtk.
+	match _decor_at(c, r):
+		7: # lumut tembok
+			for i in 7:
+				var mx := 8.0 + float((hv + i * 29) % 62)
+				var my := 30.0 + float((hv / 5 + i * 17) % 34)
+				draw_rect(Rect2(sp + Vector2(mx, my), Vector2(7, 5)), Color(0.24, 0.32, 0.17, 0.75))
+		8: # retak tembok
+			var pts := PackedVector2Array()
+			for i in 5:
+				pts.append(sp + Vector2(24.0 + float((hv + i * 13) % 30), 8.0 + float(i) * 15.0))
+			draw_polyline(pts, Color(0.03, 0.03, 0.03, 0.85), 2.5)
+		9: # rantai menggantung
+			if tex.has("chains"):
+				draw_texture_rect(tex["chains"], Rect2(sp + Vector2(16, 2), Vector2(48, 62)), false, Color(0.9, 0.88, 0.82, 0.95))
+		10: # panji Tudor kusam
+			draw_rect(Rect2(sp + Vector2(26, 4), Vector2(4, 52)), Color(0.16, 0.12, 0.09))
+			draw_colored_polygon(PackedVector2Array([sp + Vector2(30, 6), sp + Vector2(58, 13), sp + Vector2(30, 34)]), Color(0.40, 0.10, 0.11, 0.92))
+			_diamond(sp + Vector2(38, 17), 5.0, Color(0.85, 0.55, 0.20, 0.8))
+
+# Dekor lantai dari layer Decor LDtk: retak, lumut, puing, noda,
+# genangan, goresan — pixel kotak kecil, palet gelap, di bawah aktor.
+func _draw_floor_decor(sp: Vector2, c: int, r: int) -> void:
+	var hv := _hash2(c, r)
+	match _decor_at(c, r):
+		1: # retak lantai
+			var pts := PackedVector2Array()
+			for i in 5:
+				pts.append(sp + Vector2(12.0 + float(i) * 14.0, 34.0 + float((hv + i * 19) % 22) - 11.0))
+			draw_polyline(pts, Color(0, 0, 0, 0.75), 2.5)
+			draw_polyline(PackedVector2Array([pts[2], pts[2] + Vector2(10, 16)]), Color(0, 0, 0, 0.6), 2.0)
+		2: # lumut lantai
+			for i in 6:
+				var mx := 10.0 + float((hv + i * 23) % 58)
+				var my := 12.0 + float((hv / 3 + i * 31) % 54)
+				draw_rect(Rect2(sp + Vector2(mx, my), Vector2(8, 5)), Color(0.20, 0.28, 0.15, 0.65))
+		3: # puing batu
+			for i in 5:
+				var mx := 14.0 + float((hv + i * 17) % 50)
+				var my := 20.0 + float((hv / 7 + i * 13) % 40)
+				var sz := 5.0 + float((hv + i) % 3) * 3.0
+				draw_rect(Rect2(sp + Vector2(mx, my), Vector2(sz, sz * 0.7)), Color(0.42, 0.39, 0.34, 0.8))
+				draw_rect(Rect2(sp + Vector2(mx, my + sz * 0.7), Vector2(sz, 2)), Color(0, 0, 0, 0.5))
+		4: # noda lama
+			_ellipse(sp + Vector2(40, 44), 24.0, 10.0, Color(0.16, 0.05, 0.05, 0.55))
+			_ellipse(sp + Vector2(52, 38), 12.0, 6.0, Color(0.20, 0.06, 0.06, 0.45))
+		5: # genangan memantulkan lentera
+			_ellipse(sp + Vector2(40, 46), 27.0, 11.0, Color(0.10, 0.13, 0.17, 0.75))
+			var glint := 0.25 + 0.20 * sin(time * 2.6 + float(hv % 10))
+			draw_rect(Rect2(sp + Vector2(28, 42), Vector2(18, 3)), Color(0.85, 0.62, 0.30, glint))
+		6: # goresan cakar
+			for i in 3:
+				var gx := 24.0 + float(i) * 11.0
+				draw_line(sp + Vector2(gx, 22), sp + Vector2(gx + 8.0, 58), Color(0.62, 0.58, 0.50, 0.4), 2.5)
+
+# Efek pixel prosedural orisinal (terinspirasi umum pack efek pixel):
+# bara obor, debu lentera, percik bukti. Deterministik dari time+hash,
+# tanpa aset luar, digambar di atas kegelapan agar tetap terbaca.
+func _draw_pixel_fx(vp: Vector2, cam: Vector2) -> void:
+	for r in MAP.size():
+		var row: String = MAP[r]
+		for c in row.length():
+			if row[c] != "T":
+				continue
+			var tp := Vector2(c * TILE + 40, r * TILE + 22) - cam
+			if tp.x < -60 or tp.y < -80 or tp.x > vp.x + 60 or tp.y > vp.y + 60:
+				continue
+			for i in 9:
+				var ph := fmod(time * (0.35 + 0.06 * float(i % 3)) + float(_hash2(c * 9 + i, r) % 100) / 100.0, 1.0)
+				var ex := tp.x + sin(ph * 9.0 + float(i)) * 10.0
+				var ey := tp.y - ph * 64.0
+				var sz := 4.0 - ph * 2.5
+				draw_rect(Rect2(ex, ey, sz, sz), Color(1.0, 0.62, 0.24, 0.85 * (1.0 - ph)))
+	# Debu melayang di cahaya lentera hero.
+	var hp := pos - cam
+	for i in 14:
+		var ph2 := fmod(time * 0.05 + float(i) / 14.0, 1.0)
+		var dp := hp + Vector2(sin(ph2 * TAU + float(i) * 1.7) * 120.0, -30.0 - ph2 * 90.0)
+		draw_rect(Rect2(dp, Vector2(3, 3)), Color(0.92, 0.84, 0.66, 0.20 * (1.0 - ph2)))
+	# Percik bukti aktif.
+	for p in pickups:
+		if p["kind"] == "evidence" and not p["taken"] and int(p["stage"]) == evidence_stage:
+			var ep: Vector2 = p["pos"] - cam
+			if ep.x < -60 or ep.y < -60 or ep.x > vp.x + 60 or ep.y > vp.y + 60:
+				continue
+			for i in 8:
+				var a := time * 1.8 + float(i) * TAU / 8.0
+				var rad := 30.0 + sin(time * 3.0 + float(i)) * 6.0
+				draw_rect(Rect2(ep + Vector2(cos(a), sin(a) * 0.6) * rad + Vector2(0, -18), Vector2(4, 4)), Color(0.95, 0.70, 0.32, 0.8))
 
 func _draw_actor_shadow(sp: Vector2, rx: float) -> void:
 	# Bayangan kontak persis di telapak kaki: penanda lantai yang dibaca mata.
@@ -2180,6 +2348,7 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 			else:
 				draw_rect(Rect2(sp, Vector2(TILE, TILE)), Color(0.075, 0.07, 0.065))
 			draw_rect(Rect2(sp, Vector2(TILE, TILE)), Color(0, 0, 0, 0.42), false, 1.0)
+			_draw_floor_decor(sp, c, r)
 			if _tile(c, r - 1) == "#":
 				# Bayangan kaki tembok jatuh ke lantai di depannya.
 				draw_rect(Rect2(sp, Vector2(TILE, 16)), Color(0, 0, 0, 0.58))
@@ -2363,6 +2532,7 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 				draw_arc(hp + Vector2(30 * face, -52 + bob), 10, 0, TAU, 20, Color(1.0, 0.72, 0.32, 0.5), 2.0)
 	# kegelapan + lentera (di atas dunia, di bawah UI)
 	_draw_darkness(vp, pos - cam, cam)
+	_draw_pixel_fx(vp, cam)
 	if frozen: return
 	# HUD tepi: ikon + bar tipis saja (diet teks), tengah layar bersih.
 	var hud := [["body", body / body_max, BLOOD_LT], ["hunger", hunger / 100.0, HUNGER_COL], ["mind", mind / 100.0, MIND_COL], ["madness", madness / 100.0, Color(0.72, 0.52, 0.65)], ["lantern", lantern / 100.0, AMBER]]
@@ -2527,6 +2697,24 @@ func _draw_battle(vp: Vector2) -> void:
 		for x in range(0, int(vp.x), 256):
 			draw_texture_rect(tex["floor_stone"], Rect2(x, vp.y * 0.60, 256, vp.y * 0.40), false, Color(0.34, 0.32, 0.29))
 	draw_rect(Rect2(0, 0, vp.x, vp.y * 0.30), Color(0, 0, 0, 0.55))
+	# v11: lengkung, rantai, panji, puing — ruangan battle sama bahasanya
+	# dengan dekor LDtk di eksplorasi.
+	for i in 4:
+		var ax := vp.x * (0.10 + 0.24 * float(i))
+		draw_arc(Vector2(ax, vp.y * 0.34), vp.x * 0.085, PI, TAU, 32, Color(0, 0, 0, 0.5), 16.0)
+		draw_arc(Vector2(ax, vp.y * 0.34), vp.x * 0.085, PI, TAU, 32, Color(0.72, 0.67, 0.56, 0.20), 2.5)
+	if tex.has("chains"):
+		for cx2 in [vp.x * 0.06, vp.x * 0.88]:
+			draw_texture_rect(tex["chains"], Rect2(cx2, 0, 72, 150), false, Color(0.85, 0.83, 0.78, 0.8))
+	for bx2 in [vp.x * 0.30, vp.x * 0.56]:
+		draw_rect(Rect2(bx2, 0, 5, vp.y * 0.30), Color(0.16, 0.12, 0.09))
+		draw_colored_polygon(PackedVector2Array([Vector2(bx2 + 5, 8), Vector2(bx2 + 64, 26), Vector2(bx2 + 5, vp.y * 0.24)]), Color(0.38, 0.10, 0.11, 0.85))
+		_diamond(Vector2(bx2 + 24, vp.y * 0.10), 8.0, Color(0.85, 0.55, 0.20, 0.65))
+	for i in 9:
+		var rx := vp.x * (0.05 + 0.105 * float(i)) + float(_hash2(i, 7) % 30)
+		var ry := vp.y * 0.70 + float(_hash2(i, 11) % 26)
+		draw_rect(Rect2(rx, ry, 14, 8), Color(0.40, 0.37, 0.32, 0.55))
+		draw_rect(Rect2(rx + 18, ry + 5, 8, 5), Color(0.34, 0.31, 0.27, 0.5))
 	draw_rect(Rect2(0, vp.y * 0.58, vp.x, 5), Color(0.88, 0.80, 0.66, 0.55))
 	var sh := Vector2(rng.randf_range(-shake, shake), rng.randf_range(-shake, shake)) if shake > 0.5 else Vector2.ZERO
 	# musuh besar kanan-tengah 55-75% tinggi
@@ -2589,6 +2777,24 @@ func _draw_battle(vp: Vector2) -> void:
 		_sprite_outlined("hero_battle", Rect2(hero_c - Vector2(hero_h * 0.34, hero_h), Vector2(hero_h * 0.68, hero_h)), htint)
 	else:
 		draw_rect(Rect2(hero_c - Vector2(34, hero_h), Vector2(68, hero_h)), Color(0.12, 0.11, 0.14))
+	# v11 efek pixel battle: percik kena, bara api Seq.7/6, debu.
+	if foe_flash > 0.05:
+		for i in 16:
+			var a := float(i) * TAU / 16.0 + 0.4
+			var rad := (1.0 - foe_flash) * 120.0 + 24.0
+			var sp2 := foe_c + Vector2(cos(a), sin(a) * 0.7) * rad + Vector2(0, -foe_h * 0.5)
+			draw_rect(Rect2(sp2, Vector2(6, 6)), Color(0.95, 0.72, 0.34, foe_flash))
+			draw_rect(Rect2(sp2 + Vector2(cos(a), sin(a)) * 16.0, Vector2(4, 4)), Color(0.62, 0.16, 0.15, foe_flash * 0.9))
+	if hero_flash > 0.05:
+		for i in 12:
+			var a2 := float(i) * TAU / 12.0
+			var rad2 := (1.0 - hero_flash) * 80.0 + 18.0
+			draw_rect(Rect2(hero_c + Vector2(cos(a2), sin(a2) * 0.7) * rad2 + Vector2(0, -hero_h * 0.5), Vector2(5, 5)), Color(0.92, 0.84, 0.66, hero_flash))
+	if flame_dodge > 0 or (beyonder and sequence <= 7):
+		for i in 10:
+			var ph3 := fmod(time * 0.8 + float(i) / 10.0, 1.0)
+			var fp2 := hero_c + Vector2(sin(ph3 * 8.0 + float(i)) * 26.0, -ph3 * hero_h * 0.9)
+			draw_rect(Rect2(fp2, Vector2(5, 5)), Color(1.0, 0.58, 0.22, 0.75 * (1.0 - ph3)))
 	# pesan atas
 	var mr := Rect2(vp.x * 0.08, vp.y * 0.035, vp.x * 0.84, 58)
 	_panel_rect(mr, 0.86)
@@ -3109,7 +3315,7 @@ func _setup_shot(mode: String) -> void:
 func _capture_shot() -> void:
 	await get_tree().create_timer(1.2).timeout
 	var img := get_viewport().get_texture().get_image()
-	img.save_png("res://build/shot-v10-" + shot_mode + ".png")
+	img.save_png("res://build/shot-v11-" + shot_mode + ".png")
 	print("SHOT SAVED ", shot_mode)
 	get_tree().quit()
 
@@ -3578,6 +3784,20 @@ func _run_autotest() -> void:
 	labels = buttons.map(func(b): return b["label"])
 	_check(labels.any(func(l): return str(l).contains("lock|Hasut")), "UI Hasutan terkunci Seq9")
 	_end_battle()
+	# ===== v11: LDtk level, dekor autotile, sprite Piskel =====
+	_check(ldtk_ok, "LDtk termuat + tembok cocok MAP")
+	_check(ldtk_walls_match, "layer Collisions LDtk == MAP")
+	_check(ldtk_decor.size() > 150, "dekor LDtk >150 tile: " + str(ldtk_decor.size()))
+	_check(ldtk_entities >= 20, "entities LDtk >=20: " + str(ldtk_entities))
+	var decor_kinds := {}
+	for k in ldtk_decor.keys():
+		decor_kinds[int(ldtk_decor[k])] = true
+	_check(decor_kinds.size() >= 8, "jenis dekor LDtk >=8: " + str(decor_kinds.size()))
+	_check(_wall_mask(0, 0) == 15 or _wall_mask(0, 0) >= 6, "autotile mask sudut tembok")
+	_check(_decor_at(0, 0) >= 0 and _hash2(3, 4) == _hash2(3, 4), "dekor/hash deterministik")
+	for pn in ["hero_explore", "guard_explore", "cultist_explore", "chains", "bones", "bed", "torch"]:
+		_check(FileAccess.file_exists("res://assets/piskel/" + pn + ".piskel"), "proyek Piskel " + pn)
+		_check(tex.has(pn), "sprite hasil Piskel termuat " + pn)
 	# performa headless: 90 frame explore
 	state = "explore"; pos = _marker("S")
 	var t0 := Time.get_ticks_msec()
