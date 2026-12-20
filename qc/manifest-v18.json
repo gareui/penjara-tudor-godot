@@ -1,0 +1,867 @@
+{
+ "version": 18,
+ "note": "ID warna per indeks; anchor dari main.gd _limb_defs; tangan/kaki kanan musuh di kiri layar",
+ "kinds": {
+  "guard": {
+   "sheet": "guard_battle_sheet.png",
+   "mask": "guard_battle_mask.png",
+   "cell": [
+    240,
+    320
+   ],
+   "rows": [
+    "idle",
+    "attack",
+    "skill",
+    "hurt",
+    "death"
+   ],
+   "limbs": [
+    {
+     "id": "kepala",
+     "index": 0,
+     "color": [
+      24,
+      40,
+      90
+     ],
+     "anchor": [
+      0.0,
+      -0.88
+     ],
+     "idle_px": 1852
+    },
+    {
+     "id": "torso",
+     "index": 1,
+     "color": [
+      48,
+      107,
+      221
+     ],
+     "anchor": [
+      0.0,
+      -0.54
+     ],
+     "idle_px": 7166
+    },
+    {
+     "id": "tangan_kanan",
+     "index": 2,
+     "color": [
+      72,
+      174,
+      96
+     ],
+     "anchor": [
+      -0.25,
+      -0.44
+     ],
+     "idle_px": 3019
+    },
+    {
+     "id": "tangan_kiri",
+     "index": 3,
+     "color": [
+      96,
+      241,
+      227
+     ],
+     "anchor": [
+      0.25,
+      -0.44
+     ],
+     "idle_px": 5146
+    },
+    {
+     "id": "kaki_kanan",
+     "index": 4,
+     "color": [
+      120,
+      52,
+      102
+     ],
+     "anchor": [
+      -0.11,
+      -0.15
+     ],
+     "idle_px": 2877
+    },
+    {
+     "id": "kaki_kiri",
+     "index": 5,
+     "color": [
+      144,
+      119,
+      233
+     ],
+     "anchor": [
+      0.11,
+      -0.15
+     ],
+     "idle_px": 3920
+    },
+    {
+     "id": "gelang_kunci",
+     "index": 6,
+     "color": [
+      168,
+      186,
+      108
+     ],
+     "anchor": [
+      -0.23,
+      -0.35
+     ],
+     "idle_px": 3824
+    }
+   ]
+  },
+  "cultist": {
+   "sheet": "cultist_battle_sheet.png",
+   "mask": "cultist_battle_mask.png",
+   "cell": [
+    240,
+    320
+   ],
+   "rows": [
+    "idle",
+    "attack",
+    "skill",
+    "hurt",
+    "death"
+   ],
+   "limbs": [
+    {
+     "id": "kepala",
+     "index": 0,
+     "color": [
+      24,
+      40,
+      90
+     ],
+     "anchor": [
+      0.0,
+      -0.88
+     ],
+     "idle_px": 5450
+    },
+    {
+     "id": "torso",
+     "index": 1,
+     "color": [
+      48,
+      107,
+      221
+     ],
+     "anchor": [
+      0.0,
+      -0.54
+     ],
+     "idle_px": 4474
+    },
+    {
+     "id": "tangan_kanan",
+     "index": 2,
+     "color": [
+      72,
+      174,
+      96
+     ],
+     "anchor": [
+      -0.19,
+      -0.47
+     ],
+     "idle_px": 2295
+    },
+    {
+     "id": "tangan_kiri",
+     "index": 3,
+     "color": [
+      96,
+      241,
+      227
+     ],
+     "anchor": [
+      0.22,
+      -0.52
+     ],
+     "idle_px": 1626
+    },
+    {
+     "id": "kaki_kanan",
+     "index": 4,
+     "color": [
+      120,
+      52,
+      102
+     ],
+     "anchor": [
+      -0.11,
+      -0.15
+     ],
+     "idle_px": 3339
+    },
+    {
+     "id": "kaki_kiri",
+     "index": 5,
+     "color": [
+      144,
+      119,
+      233
+     ],
+     "anchor": [
+      0.11,
+      -0.15
+     ],
+     "idle_px": 2903
+    },
+    {
+     "id": "lentera_lilin",
+     "index": 6,
+     "color": [
+      168,
+      186,
+      108
+     ],
+     "anchor": [
+      0.2,
+      -0.44
+     ],
+     "idle_px": 1321
+    }
+   ]
+  },
+  "boss": {
+   "sheet": "boss_battle_sheet.png",
+   "mask": "boss_battle_mask.png",
+   "cell": [
+    240,
+    320
+   ],
+   "rows": [
+    "idle",
+    "attack",
+    "skill",
+    "hurt",
+    "death"
+   ],
+   "limbs": [
+    {
+     "id": "kepala",
+     "index": 0,
+     "color": [
+      24,
+      40,
+      90
+     ],
+     "anchor": [
+      -0.11,
+      -0.84
+     ],
+     "idle_px": 3637
+    },
+    {
+     "id": "torso",
+     "index": 1,
+     "color": [
+      48,
+      107,
+      221
+     ],
+     "anchor": [
+      0.0,
+      -0.54
+     ],
+     "idle_px": 6380
+    },
+    {
+     "id": "tangan_kanan",
+     "index": 2,
+     "color": [
+      72,
+      174,
+      96
+     ],
+     "anchor": [
+      -0.25,
+      -0.44
+     ],
+     "idle_px": 6930
+    },
+    {
+     "id": "tangan_kiri",
+     "index": 3,
+     "color": [
+      96,
+      241,
+      227
+     ],
+     "anchor": [
+      0.25,
+      -0.44
+     ],
+     "idle_px": 6618
+    },
+    {
+     "id": "kaki_kanan",
+     "index": 4,
+     "color": [
+      120,
+      52,
+      102
+     ],
+     "anchor": [
+      -0.11,
+      -0.15
+     ],
+     "idle_px": 5976
+    },
+    {
+     "id": "kaki_kiri",
+     "index": 5,
+     "color": [
+      144,
+      119,
+      233
+     ],
+     "anchor": [
+      0.11,
+      -0.15
+     ],
+     "idle_px": 5812
+    },
+    {
+     "id": "topeng",
+     "index": 6,
+     "color": [
+      168,
+      186,
+      108
+     ],
+     "anchor": [
+      0.11,
+      -0.84
+     ],
+     "idle_px": 5539
+    }
+   ]
+  },
+  "sipir": {
+   "sheet": "sipir_battle_sheet.png",
+   "mask": "sipir_battle_mask.png",
+   "cell": [
+    240,
+    320
+   ],
+   "rows": [
+    "idle",
+    "attack",
+    "skill",
+    "hurt",
+    "death"
+   ],
+   "limbs": [
+    {
+     "id": "kepala",
+     "index": 0,
+     "color": [
+      24,
+      40,
+      90
+     ],
+     "anchor": [
+      0.0,
+      -0.88
+     ],
+     "idle_px": 7878
+    },
+    {
+     "id": "torso",
+     "index": 1,
+     "color": [
+      48,
+      107,
+      221
+     ],
+     "anchor": [
+      0.0,
+      -0.54
+     ],
+     "idle_px": 5092
+    },
+    {
+     "id": "tangan_kanan",
+     "index": 2,
+     "color": [
+      72,
+      174,
+      96
+     ],
+     "anchor": [
+      -0.22,
+      -0.44
+     ],
+     "idle_px": 230
+    },
+    {
+     "id": "tangan_kiri",
+     "index": 3,
+     "color": [
+      96,
+      241,
+      227
+     ],
+     "anchor": [
+      0.25,
+      -0.44
+     ],
+     "idle_px": 1188
+    },
+    {
+     "id": "kaki_kanan",
+     "index": 4,
+     "color": [
+      120,
+      52,
+      102
+     ],
+     "anchor": [
+      -0.11,
+      -0.15
+     ],
+     "idle_px": 2928
+    },
+    {
+     "id": "kaki_kiri",
+     "index": 5,
+     "color": [
+      144,
+      119,
+      233
+     ],
+     "anchor": [
+      0.11,
+      -0.15
+     ],
+     "idle_px": 1953
+    },
+    {
+     "id": "perisai",
+     "index": 6,
+     "color": [
+      168,
+      186,
+      108
+     ],
+     "anchor": [
+      -0.24,
+      -0.45
+     ],
+     "idle_px": 5884
+    },
+    {
+     "id": "rantai_borgol",
+     "index": 7,
+     "color": [
+      192,
+      253,
+      239
+     ],
+     "anchor": [
+      0.18,
+      -0.35
+     ],
+     "idle_px": 2591
+    }
+   ]
+  },
+  "wraith": {
+   "sheet": "wraith_battle_sheet.png",
+   "mask": "wraith_battle_mask.png",
+   "cell": [
+    240,
+    320
+   ],
+   "rows": [
+    "idle",
+    "attack",
+    "skill",
+    "hurt",
+    "death"
+   ],
+   "limbs": [
+    {
+     "id": "kepala",
+     "index": 0,
+     "color": [
+      24,
+      40,
+      90
+     ],
+     "anchor": [
+      0.0,
+      -0.88
+     ],
+     "idle_px": 6115
+    },
+    {
+     "id": "torso",
+     "index": 1,
+     "color": [
+      48,
+      107,
+      221
+     ],
+     "anchor": [
+      0.0,
+      -0.54
+     ],
+     "idle_px": 6603
+    },
+    {
+     "id": "tangan_kanan",
+     "index": 2,
+     "color": [
+      72,
+      174,
+      96
+     ],
+     "anchor": [
+      -0.25,
+      -0.44
+     ],
+     "idle_px": 2548
+    },
+    {
+     "id": "tangan_kiri",
+     "index": 3,
+     "color": [
+      96,
+      241,
+      227
+     ],
+     "anchor": [
+      0.21,
+      -0.48
+     ],
+     "idle_px": 2717
+    },
+    {
+     "id": "kaki_kanan",
+     "index": 4,
+     "color": [
+      120,
+      52,
+      102
+     ],
+     "anchor": [
+      -0.11,
+      -0.15
+     ],
+     "idle_px": 3394
+    },
+    {
+     "id": "kaki_kiri",
+     "index": 5,
+     "color": [
+      144,
+      119,
+      233
+     ],
+     "anchor": [
+      0.11,
+      -0.15
+     ],
+     "idle_px": 3315
+    },
+    {
+     "id": "sayap_kabut",
+     "index": 6,
+     "color": [
+      168,
+      186,
+      108
+     ],
+     "anchor": [
+      -0.34,
+      -0.74
+     ],
+     "idle_px": 4557
+    },
+    {
+     "id": "panji",
+     "index": 7,
+     "color": [
+      192,
+      253,
+      239
+     ],
+     "anchor": [
+      0.3,
+      -0.45
+     ],
+     "idle_px": 3979
+    }
+   ]
+  },
+  "sela_wraith": {
+   "sheet": "sela_wraith_battle_sheet.png",
+   "mask": "sela_wraith_battle_mask.png",
+   "cell": [
+    240,
+    320
+   ],
+   "rows": [
+    "idle",
+    "attack",
+    "skill",
+    "hurt",
+    "death"
+   ],
+   "limbs": [
+    {
+     "id": "kepala",
+     "index": 0,
+     "color": [
+      24,
+      40,
+      90
+     ],
+     "anchor": [
+      -0.06,
+      -0.85
+     ],
+     "idle_px": 1153
+    },
+    {
+     "id": "torso",
+     "index": 1,
+     "color": [
+      48,
+      107,
+      221
+     ],
+     "anchor": [
+      0.0,
+      -0.54
+     ],
+     "idle_px": 4302
+    },
+    {
+     "id": "tangan_kanan",
+     "index": 2,
+     "color": [
+      72,
+      174,
+      96
+     ],
+     "anchor": [
+      -0.19,
+      -0.46
+     ],
+     "idle_px": 674
+    },
+    {
+     "id": "tangan_kiri",
+     "index": 3,
+     "color": [
+      96,
+      241,
+      227
+     ],
+     "anchor": [
+      0.21,
+      -0.42
+     ],
+     "idle_px": 2000
+    },
+    {
+     "id": "kaki_kanan",
+     "index": 4,
+     "color": [
+      120,
+      52,
+      102
+     ],
+     "anchor": [
+      -0.11,
+      -0.15
+     ],
+     "idle_px": 2057
+    },
+    {
+     "id": "kaki_kiri",
+     "index": 5,
+     "color": [
+      144,
+      119,
+      233
+     ],
+     "anchor": [
+      0.11,
+      -0.15
+     ],
+     "idle_px": 2842
+    },
+    {
+     "id": "rantai",
+     "index": 6,
+     "color": [
+      168,
+      186,
+      108
+     ],
+     "anchor": [
+      -0.19,
+      -0.36
+     ],
+     "idle_px": 2231
+    },
+    {
+     "id": "kerudung",
+     "index": 7,
+     "color": [
+      192,
+      253,
+      239
+     ],
+     "anchor": [
+      0.09,
+      -0.86
+     ],
+     "idle_px": 2865
+    }
+   ]
+  },
+  "dog": {
+   "sheet": "dog_battle_sheet.png",
+   "mask": "dog_battle_mask.png",
+   "cell": [
+    320,
+    240
+   ],
+   "rows": [
+    "idle",
+    "attack",
+    "skill",
+    "hurt",
+    "death"
+   ],
+   "limbs": [
+    {
+     "id": "kepala",
+     "index": 0,
+     "color": [
+      24,
+      40,
+      90
+     ],
+     "anchor": [
+      -0.34,
+      -0.62
+     ],
+     "idle_px": 3593
+    },
+    {
+     "id": "rahang",
+     "index": 1,
+     "color": [
+      48,
+      107,
+      221
+     ],
+     "anchor": [
+      -0.42,
+      -0.52
+     ],
+     "idle_px": 1240
+    },
+    {
+     "id": "torso",
+     "index": 2,
+     "color": [
+      72,
+      174,
+      96
+     ],
+     "anchor": [
+      0.02,
+      -0.48
+     ],
+     "idle_px": 7071
+    },
+    {
+     "id": "kaki_depan_kanan",
+     "index": 3,
+     "color": [
+      96,
+      241,
+      227
+     ],
+     "anchor": [
+      -0.2,
+      -0.2
+     ],
+     "idle_px": 2414
+    },
+    {
+     "id": "kaki_depan_kiri",
+     "index": 4,
+     "color": [
+      120,
+      52,
+      102
+     ],
+     "anchor": [
+      -0.1,
+      -0.11
+     ],
+     "idle_px": 1597
+    },
+    {
+     "id": "kaki_belakang_kanan",
+     "index": 5,
+     "color": [
+      144,
+      119,
+      233
+     ],
+     "anchor": [
+      0.22,
+      -0.14
+     ],
+     "idle_px": 2370
+    },
+    {
+     "id": "kaki_belakang_kiri",
+     "index": 6,
+     "color": [
+      168,
+      186,
+      108
+     ],
+     "anchor": [
+      0.32,
+      -0.16
+     ],
+     "idle_px": 1670
+    },
+    {
+     "id": "ekor_sengat",
+     "index": 7,
+     "color": [
+      192,
+      253,
+      239
+     ],
+     "anchor": [
+      0.34,
+      -0.72
+     ],
+     "idle_px": 3685
+    }
+   ]
+  }
+ }
+}
