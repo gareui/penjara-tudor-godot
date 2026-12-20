@@ -1,5 +1,5 @@
 extends Node2D
-# PENJARA TUDOR v2 — dungeon horror turn-based limb combat.
+# PENJARA TUDOR v3 — dungeon horror turn-based limb combat.
 # LOTM fan non-komersial: Hunter Seq.9 -> Provoker Seq.8 -> Pyromaniac Seq.7 (api hanya Seq.7).
 # Bahasa visual/komposisi mengikuti riset genre dungeon-horror; semua aset/teks/audio orisinal.
 
@@ -101,6 +101,13 @@ var coin_choice := ""
 var end_title := ""
 var end_text := ""
 var menu_tab := "item"
+var landscape_status := ""
+var landscape_poll := 0.0
+var pressed_action := ""
+var pressed_t := 0.0
+var hover_pos := Vector2(-999, -999)
+var coin_phase := "choose"
+var coin_won := false
 var joy_active := false
 var joy_id := -1
 var joy_origin := Vector2.ZERO
@@ -244,6 +251,12 @@ func _vp() -> Vector2:
 
 func _process(delta: float) -> void:
 	time += delta
+	pressed_t = maxf(0.0, pressed_t - delta)
+	if landscape_status == "pending":
+		landscape_poll -= delta
+		if landscape_poll <= 0.0:
+			landscape_poll = 0.3
+			_poll_landscape()
 	msg_t = maxf(0.0, msg_t - delta)
 	shake = maxf(0.0, shake - delta * 26.0)
 	foe_flash = maxf(0.0, foe_flash - delta * 3.0)
@@ -253,8 +266,10 @@ func _process(delta: float) -> void:
 	dmg_floats = dmg_floats.filter(func(d): return float(d["t"]) < 0.9)
 	if coin_t > 0.0:
 		coin_t -= delta
-		if coin_t <= 0.0 and coin_result != "":
-			_resolve_coin()
+		if coin_t <= 0.0 and coin_result != "" and coin_phase == "spin":
+			coin_phase = "result"
+			coin_won = coin_choice == coin_result
+			_sfx("coin_land", -5.0)
 	if state == "explore":
 		_update_explore(delta)
 	queue_redraw()
@@ -362,11 +377,20 @@ func _interact() -> void:
 				state = "choice"
 				_sfx("ui_move")
 
+func _coin_stakes() -> Array:
+	match coin_context:
+		"loot": return ["Menang: dapat barang berguna", "Kalah: wadah kosong"]
+		"save": return ["Menang: tidur aman, tubuh pulih", "Kalah: penjaga menemukanmu"]
+		"battle": return ["Menang: serangan nasib meleset", "Kalah: satu anggota tubuh hancur"]
+	return ["", ""]
+
 func _coin_flip(ctx: String) -> void:
 	coin_context = ctx
 	coin_result = ""
 	coin_choice = ""
 	coin_t = 0.0
+	coin_phase = "choose"
+	coin_won = false
 	state = "coin"
 	_sfx("coin_flip", -6.0)
 
@@ -374,12 +398,12 @@ func _pick_coin(choice: String) -> void:
 	if coin_result != "": return
 	coin_choice = choice
 	coin_result = "lentera" if rng.randf() < 0.5 else "padam"
-	coin_t = 1.15
+	coin_phase = "spin"
+	coin_t = 1.5
 	_sfx("coin_flip", -4.0)
 
 func _resolve_coin() -> void:
-	_sfx("coin_land", -5.0)
-	var won := coin_choice == coin_result
+	var won := coin_won
 	match coin_context:
 		"loot":
 			if won:
@@ -401,7 +425,7 @@ func _resolve_coin() -> void:
 				_say("Langkah sepatu di koridor. Kau terbangun terlambat.")
 				var g := _make_foe("Penjaga Tudor", "guard", pos + Vector2(90, 0), 1.0)
 				enemies.append(g)
-				coin_result = ""; coin_choice = ""
+				coin_result = ""; coin_choice = ""; coin_phase = "choose"
 				_start_battle(g)
 				return
 			state = "explore"
@@ -417,6 +441,7 @@ func _resolve_coin() -> void:
 			_check_death()
 	coin_result = ""
 	coin_choice = ""
+	coin_phase = "choose"
 
 func _choice(give_food: bool) -> void:
 	prisoner_done = true
@@ -713,13 +738,43 @@ func _pick_bekal(b: String) -> void:
 	_say("Penjara Tudor. Gerbang keluar di timur. Jangan percaya gelap.")
 	_sfx("door_creak", -8.0)
 
+# ---------------- landscape ----------------
+func _lock_landscape() -> void:
+	_sfx("ui_confirm", -10.0)
+	if OS.has_feature("web"):
+		landscape_status = "pending"
+		landscape_poll = 0.4
+		JavaScriptBridge.eval("window.__pt_land='pending';(async()=>{try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen();}if(screen.orientation&&screen.orientation.lock){await screen.orientation.lock('landscape');}window.__pt_land='ok';}catch(e){window.__pt_land='fail:'+((e&&e.name)||e);}})();")
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		landscape_status = "ok"
+
+func _poll_landscape() -> void:
+	if not OS.has_feature("web"):
+		return
+	var r = JavaScriptBridge.eval("window.__pt_land||''")
+	if r is String and r != "" and r != "pending":
+		landscape_status = r
+
+func _landscape_label() -> String:
+	if landscape_status == "pending": return "MENGUNCI..."
+	if landscape_status == "ok": return "LANDSCAPE TERKUNCI"
+	if landscape_status.begins_with("fail"): return "GAGAL - PUTAR HP MANUAL"
+	return "KUNCI LANDSCAPE"
+
 # ---------------- input ----------------
 func _btn(rect: Rect2, label: String, action: String, disabled := false) -> void:
 	buttons.append({"rect": rect, "label": label, "action": action, "disabled": disabled})
 
 func _input(event: InputEvent) -> void:
 	var vp := _vp()
+	if event is InputEventMouseMotion:
+		hover_pos = (event as InputEventMouseMotion).position
 	if vp.y > vp.x:
+		if event is InputEventScreenTouch and event.pressed:
+			_press(event.position)
+		elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			_press(event.position)
 		return
 	if event is InputEventScreenTouch:
 		var t := event as InputEventScreenTouch
@@ -780,6 +835,8 @@ func _do_guard() -> void:
 func _press(p: Vector2) -> bool:
 	for b in buttons:
 		if (b["rect"] as Rect2).has_point(p):
+			pressed_action = b["action"]
+			pressed_t = 0.22
 			if b["disabled"]:
 				_sfx("ui_move", -16.0)
 				return true
@@ -822,6 +879,8 @@ func _action(a: String) -> void:
 	elif a == "back": battle_sub = "attack"; pending_skill = ""
 	elif a == "choice_food": _choice(true)
 	elif a == "choice_take": _choice(false)
+	elif a == "lock_landscape": _lock_landscape()
+	elif a == "coin_resolve": _resolve_coin()
 	elif a.begins_with("coin:"): _pick_coin(a.trim_prefix("coin:"))
 	elif a == "to_title":
 		state = "title"; _play_ambient("ambient_title")
@@ -839,40 +898,86 @@ func _bar(r: Rect2, frac: float, col: Color) -> void:
 	draw_rect(Rect2(r.position, Vector2(r.size.x * clampf(frac, 0.0, 1.0), r.size.y)), col)
 	draw_rect(r, PANEL_LINE, false, 1.0)
 
+func _btn_style(b: Dictionary) -> Dictionary:
+	var r: Rect2 = b["rect"]
+	var dis: bool = b["disabled"]
+	var pressed: bool = pressed_t > 0.0 and pressed_action == b["action"]
+	var hover: bool = r.has_point(hover_pos) and not dis
+	return {"pressed": pressed, "hover": hover, "dis": dis}
+
 func _draw_buttons() -> void:
 	for b in buttons:
 		var r: Rect2 = b["rect"]
-		var dis: bool = b["disabled"]
 		var label: String = b["label"]
+		if label == "":
+			continue
+		var st := _btn_style(b)
+		var dis: bool = st["dis"]
+		var pressed: bool = st["pressed"]
+		var hover: bool = st["hover"]
+		var off := Vector2(0, 2) if pressed else Vector2.ZERO
 		if label.begins_with("circle:"):
-			var c := r.get_center()
-			draw_circle(c, r.size.x * 0.5, Color(0.03, 0.03, 0.04, 0.55))
-			draw_arc(c, r.size.x * 0.5, 0, TAU, 40, Color(0.85, 0.81, 0.72, 0.35), 1.5)
-			_txt(label.trim_prefix("circle:"), c + Vector2(-r.size.x * 0.5, 7), 19, CREAM_DIM if dis else CREAM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
-		elif label.begins_with("menu:"):
-			var txt := label.trim_prefix("menu:")
-			var col := CREAM_DIM if dis else CREAM
-			_txt("›", r.position + Vector2(0, r.size.y * 0.72), 30, AMBER)
-			_txt(txt, r.position + Vector2(30, r.size.y * 0.72), 29, col)
-		elif label.begins_with("cmd:"):
-			var txt := label.trim_prefix("cmd:")
-			var col := Color(0.4, 0.38, 0.34) if dis else CREAM
-			_txt("›", r.position + Vector2(2, r.size.y * 0.74), 26, AMBER)
-			_txt(txt, r.position + Vector2(28, r.size.y * 0.74), 26, col)
-		elif label == "":
-			pass
+			var parts := label.trim_prefix("circle:").split("|")
+			var c := r.get_center() + off
+			var rad := r.size.x * 0.5
+			draw_circle(c + Vector2(0, 4), rad, Color(0, 0, 0, 0.55))
+			draw_circle(c, rad, Color(0.16, 0.12, 0.07, 0.92) if pressed else Color(0.07, 0.06, 0.055, 0.88))
+			draw_arc(c, rad - 2, 0, TAU, 48, AMBER if (hover or pressed) else Color(0.85, 0.81, 0.72, 0.65), 3.0)
+			draw_arc(c, rad - 9, 0, TAU, 48, Color(0.85, 0.81, 0.72, 0.22), 1.5)
+			_txt(parts[0], c + Vector2(-r.size.x * 0.5, 4), 24, CREAM_DIM if dis else CREAM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+			if parts.size() > 1:
+				_txt(parts[1], c + Vector2(-r.size.x * 0.5, 28), 15, AMBER, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+		elif label.begins_with("primary:") or label.begins_with("danger:") or label.begins_with("menu:") or label.begins_with("cmd:"):
+			var kind := label.get_slice(":", 0)
+			var txt := label.trim_prefix(kind + ":")
+			var rr := Rect2(r.position + off, r.size)
+			var fill := Color(0.10, 0.09, 0.08, 0.94)
+			var edge := Color(0.85, 0.81, 0.72, 0.55)
+			var tcol := CREAM
+			if kind == "primary":
+				fill = Color(0.72, 0.46, 0.14, 0.97)
+				edge = Color(0.98, 0.80, 0.45)
+				tcol = Color(0.08, 0.05, 0.02)
+			elif kind == "danger":
+				fill = Color(0.34, 0.07, 0.08, 0.96)
+				edge = BLOOD_LT
+			if dis:
+				fill = Color(0.05, 0.05, 0.05, 0.85)
+				edge = Color(0.4, 0.38, 0.34, 0.5)
+				tcol = Color(0.45, 0.43, 0.40)
+			elif pressed:
+				fill = fill.lightened(0.22)
+				edge = Color(1, 0.9, 0.6)
+			elif hover:
+				fill = fill.lightened(0.12)
+				edge = AMBER
+			draw_rect(Rect2(rr.position + Vector2(0, 4), rr.size), Color(0, 0, 0, 0.5))
+			draw_rect(rr, fill)
+			draw_rect(rr, edge, false, 2.5)
+			draw_rect(Rect2(rr.position + Vector2(4, 4), rr.size - Vector2(8, 8)), Color(edge, 0.28), false, 1.0)
+			var fs := 27 if kind == "menu" else 24
+			if kind == "cmd":
+				_txt(">", rr.position + Vector2(14, rr.size.y * 0.68), fs, AMBER if not dis else tcol)
+				_txt(txt, rr.position + Vector2(42, rr.size.y * 0.68), fs, tcol)
+			else:
+				_txt(txt, rr.position + Vector2(0, rr.size.y * 0.68), fs, tcol, HORIZONTAL_ALIGNMENT_CENTER, rr.size.x)
 		else:
-			draw_rect(r, Color(0.05, 0.045, 0.04, 0.82))
-			draw_rect(r, PANEL_LINE, false, 1.2)
-			_txt(label, r.position + Vector2(0, r.size.y * 0.68), 22, CREAM_DIM if dis else CREAM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+			var rr2 := Rect2(r.position + off, r.size)
+			draw_rect(Rect2(rr2.position + Vector2(0, 4), rr2.size), Color(0, 0, 0, 0.5))
+			draw_rect(rr2, Color(0.13, 0.11, 0.09, 0.95) if (hover or pressed) else Color(0.07, 0.065, 0.06, 0.94))
+			draw_rect(rr2, AMBER if (hover or pressed) else PANEL_LINE, false, 2.0)
+			_txt(label, rr2.position + Vector2(0, rr2.size.y * 0.68), 23, CREAM_DIM if dis else CREAM, HORIZONTAL_ALIGNMENT_CENTER, rr2.size.x)
 
 func _draw() -> void:
 	buttons.clear()
 	var vp := _vp()
 	draw_rect(Rect2(Vector2.ZERO, vp), Color(0.01, 0.01, 0.012))
 	if vp.y > vp.x:
-		_txt("PUTAR HP", Vector2(0, vp.y * 0.5), 44, CREAM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
-		_txt("Penjara Tudor dimainkan landscape.", Vector2(0, vp.y * 0.5 + 44), 22, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+		_txt("PUTAR HP", Vector2(0, vp.y * 0.34), 52, CREAM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+		_txt("Penjara Tudor dimainkan landscape.", Vector2(0, vp.y * 0.34 + 50), 24, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+		_btn(Rect2(vp.x * 0.08, vp.y * 0.48, vp.x * 0.84, 96), "primary:" + _landscape_label(), "lock_landscape", landscape_status == "pending" or landscape_status == "ok")
+		_txt("Ketuk tombol, layar penuh dan terkunci miring.", Vector2(0, vp.y * 0.48 + 130), 21, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+		_draw_buttons()
 		return
 	match state:
 		"title": _draw_title(vp)
@@ -901,11 +1006,12 @@ func _draw_title(vp: Vector2) -> void:
 	_txt("PENJARA", Vector2(0, vp.y * 0.30), 92, CREAM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
 	_txt("TUDOR", Vector2(0, vp.y * 0.30 + 88), 92, CREAM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
 	_txt("—  reruntuhan keluarga Tudor  —", Vector2(0, vp.y * 0.30 + 128), 23, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
-	var mx := vp.x * 0.5 - 150.0
-	var my := vp.y * 0.64
-	_btn(Rect2(mx, my, 340, 46), "menu:Mulai", "new")
-	_btn(Rect2(mx, my + 56, 340, 46), "menu:Lanjut", "continue")
-	_txt("Hunter Red Priest · Seq.9 · api hanya Seq.7", Vector2(0, vp.y * 0.93), 18, Color(0.42, 0.40, 0.36), HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+	var mx := vp.x * 0.5 - 210.0
+	var my := vp.y * 0.62
+	_btn(Rect2(mx, my, 420, 58), "primary:MULAI", "new")
+	_btn(Rect2(mx, my + 70, 420, 58), "menu:LANJUT", "continue")
+	_btn(Rect2(mx, my + 140, 420, 58), "menu:" + _landscape_label(), "lock_landscape", landscape_status == "pending" or landscape_status == "ok")
+	_txt("Hunter Red Priest · Seq.9 · api hanya Seq.7", Vector2(0, vp.y * 0.965), 18, Color(0.42, 0.40, 0.36), HORIZONTAL_ALIGNMENT_CENTER, vp.x)
 	if int(meta["deaths"]) > 0 or int(meta["escapes"]) > 0:
 		_txt("mati " + str(meta["deaths"]) + " · keluar " + str(meta["escapes"]), Vector2(0, vp.y * 0.93 + 26), 17, Color(0.38, 0.36, 0.32), HORIZONTAL_ALIGNMENT_CENTER, vp.x)
 
@@ -928,6 +1034,13 @@ func _draw_intro(vp: Vector2) -> void:
 func _cam(vp: Vector2) -> Vector2:
 	return pos - vp * 0.5
 
+func _sprite_outlined(key: String, rect: Rect2, tint := Color(1, 1, 1)) -> void:
+	if not tex.has(key):
+		return
+	for off in [Vector2(-3, 0), Vector2(3, 0), Vector2(0, -3), Vector2(0, 3), Vector2(-2, -2), Vector2(2, -2)]:
+		draw_texture_rect(tex[key], Rect2(rect.position + off, rect.size), false, Color(0.02, 0.015, 0.01, 0.95))
+	draw_texture_rect(tex[key], rect, false, tint)
+
 func _draw_explore(vp: Vector2, frozen := false) -> void:
 	var cam := _cam(vp)
 	var c0 := int(floor(cam.x / TILE)) - 1
@@ -940,16 +1053,28 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 			var ch := _tile(c, r)
 			if ch == "#":
 				if tex.has("wall_stone"):
-					draw_texture_rect(tex["wall_stone"], Rect2(sp, Vector2(TILE, TILE)), false, Color(0.40, 0.38, 0.35))
+					draw_texture_rect(tex["wall_stone"], Rect2(sp, Vector2(TILE, TILE)), false, Color(0.72, 0.68, 0.62))
 				else:
-					draw_rect(Rect2(sp, Vector2(TILE, TILE)), Color(0.20, 0.18, 0.16))
-				draw_rect(Rect2(sp + Vector2(0, TILE - 10), Vector2(TILE, 10)), Color(0, 0, 0, 0.45))
+					draw_rect(Rect2(sp, Vector2(TILE, TILE)), Color(0.34, 0.31, 0.28))
+				# tepi atas dinding terang + muka dinding bawah: tembok terbaca sebagai tembok
+				if _tile(c, r - 1) != "#":
+					draw_rect(Rect2(sp, Vector2(TILE, 7)), Color(0.88, 0.80, 0.66, 0.9))
+				if _tile(c, r + 1) != "#":
+					draw_rect(Rect2(sp + Vector2(0, TILE - 16), Vector2(TILE, 16)), Color(0.16, 0.13, 0.11, 0.95))
+					draw_rect(Rect2(sp + Vector2(0, TILE - 18), Vector2(TILE, 3)), Color(0.92, 0.84, 0.68, 0.85))
+				if _tile(c - 1, r) != "#":
+					draw_rect(Rect2(sp, Vector2(4, TILE)), Color(0.85, 0.78, 0.64, 0.55))
+				if _tile(c + 1, r) != "#":
+					draw_rect(Rect2(sp + Vector2(TILE - 4, 0), Vector2(4, TILE)), Color(0, 0, 0, 0.55))
 			else:
 				if tex.has("floor_stone"):
-					var tint := 0.34 + 0.06 * float((c * 7 + r * 13) % 3)
-					draw_texture_rect(tex["floor_stone"], Rect2(sp, Vector2(TILE, TILE)), false, Color(tint, tint * 0.97, tint * 0.92))
+					var tint := 0.30 + 0.05 * float((c * 7 + r * 13) % 3)
+					draw_texture_rect(tex["floor_stone"], Rect2(sp, Vector2(TILE, TILE)), false, Color(tint, tint * 0.96, tint * 0.90))
 				else:
-					draw_rect(Rect2(sp, Vector2(TILE, TILE)), Color(0.13, 0.12, 0.11))
+					draw_rect(Rect2(sp, Vector2(TILE, TILE)), Color(0.11, 0.10, 0.095))
+				draw_rect(Rect2(sp, Vector2(TILE, TILE)), Color(0, 0, 0, 0.35), false, 1.0)
+				if _tile(c, r - 1) == "#":
+					draw_rect(Rect2(sp, Vector2(TILE, 14)), Color(0, 0, 0, 0.45))
 	# props dari peta
 	for r in MAP.size():
 		var row: String = MAP[r]
@@ -1006,9 +1131,9 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 		var key := "guard_explore"
 		if e["kind"] == "cultist": key = "cultist_explore"
 		if e["kind"] == "boss": key = "guard_explore"
-		var h := 118.0 if e["boss"] else 96.0
+		var h := 132.0 if e["boss"] else 110.0
 		if tex.has(key):
-			draw_texture_rect(tex[key], Rect2(sp - Vector2(h * 0.34, h - 6), Vector2(h * 0.68, h)), false, Color(0.82, 0.80, 0.78))
+			_sprite_outlined(key, Rect2(sp - Vector2(h * 0.34, h - 6), Vector2(h * 0.68, h)), Color(1.02, 1.0, 0.98))
 		else:
 			draw_rect(Rect2(sp - Vector2(22, 88), Vector2(44, 92)), Color(0.16, 0.15, 0.17))
 		if float(e["alert"]) > 0.0:
@@ -1016,17 +1141,22 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 	# pemain
 	var hp := pos - cam
 	var bob := sin(time * 9.0) * 3.0 if moving else sin(time * 2.0) * 1.2
-	_ellipse(hp + Vector2(0, 5), 28, 8, Color(0, 0, 0, 0.55))
+	_ellipse(hp + Vector2(0, 5), 32, 9, Color(0, 0, 0, 0.6))
+	draw_arc(hp + Vector2(0, 5), 30, 0, PI, 28, Color(0.92, 0.66, 0.28, 0.75), 2.5)
 	if tex.has("hero_explore"):
-		var rect := Rect2(hp - Vector2(34, 104 + bob), Vector2(68, 108))
+		var rect := Rect2(hp - Vector2(39, 120 + bob), Vector2(78, 124))
 		if face < 0:
 			draw_set_transform(hp, 0, Vector2(-1, 1))
-			draw_texture_rect(tex["hero_explore"], Rect2(-34, -104 - bob, 68, 108), false, Color(0.95, 0.93, 0.90))
+			for off in [Vector2(-3, 0), Vector2(3, 0), Vector2(0, -3), Vector2(0, 3)]:
+				draw_texture_rect(tex["hero_explore"], Rect2(Vector2(-39, -120 - bob) + off, Vector2(78, 124)), false, Color(0.02, 0.015, 0.01, 0.95))
+			draw_texture_rect(tex["hero_explore"], Rect2(-39, -120 - bob, 78, 124), false, Color(1.05, 1.02, 0.98))
 			draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 		else:
-			draw_texture_rect(tex["hero_explore"], rect, false, Color(0.95, 0.93, 0.90))
+			_sprite_outlined("hero_explore", rect, Color(1.05, 1.02, 0.98))
 	else:
 		draw_rect(Rect2(hp - Vector2(20, 92), Vector2(40, 96)), Color(0.12, 0.11, 0.14))
+	draw_circle(hp + Vector2(30 * face, -52 + bob), 5, Color(1.0, 0.72, 0.32))
+	draw_arc(hp + Vector2(30 * face, -52 + bob), 10, 0, TAU, 20, Color(1.0, 0.72, 0.32, 0.55), 2.0)
 	# kegelapan + lentera
 	_draw_darkness(vp, hp)
 	if frozen: return
@@ -1044,21 +1174,25 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 		_panel_rect(r, 0.82)
 		_txt(msg, r.position + Vector2(24, 40), 24, CREAM)
 	# analog
-	if joy_active:
-		draw_circle(joy_origin, 58, Color(1, 1, 1, 0.05))
-		draw_arc(joy_origin, 58, 0, TAU, 40, Color(0.85, 0.81, 0.72, 0.28), 1.5)
-		draw_circle(joy_origin + joy_vec * 42.0, 24, Color(0.85, 0.81, 0.72, 0.30))
-	else:
-		draw_arc(Vector2(108, vp.y - 108), 52, 0, TAU, 40, Color(0.85, 0.81, 0.72, 0.16), 1.5)
-		draw_circle(Vector2(108, vp.y - 108), 20, Color(0.85, 0.81, 0.72, 0.12))
+	var joy_c := joy_origin if joy_active else Vector2(118, vp.y - 118)
+	draw_circle(joy_c + Vector2(0, 4), 66, Color(0, 0, 0, 0.45))
+	draw_circle(joy_c, 66, Color(0.06, 0.055, 0.05, 0.72))
+	draw_arc(joy_c, 64, 0, TAU, 48, Color(0.92, 0.86, 0.74, 0.75), 3.0)
+	for dirv in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+		draw_circle(joy_c + dirv * 50.0, 4, Color(0.92, 0.86, 0.74, 0.55))
+	var knob := joy_c + joy_vec * 44.0
+	draw_circle(knob + Vector2(0, 3), 30, Color(0, 0, 0, 0.5))
+	draw_circle(knob, 30, Color(0.20, 0.16, 0.11, 0.96))
+	draw_arc(knob, 28, 0, TAU, 40, AMBER, 3.0)
+	_txt("GERAK", joy_c + Vector2(-60, 92), 16, Color(0.85, 0.81, 0.72, 0.8), HORIZONTAL_ALIGNMENT_CENTER, 120)
 	var near := _nearest_pickup()
-	var act_label := "circle:·"
+	var act_label := "circle:AKSI|dekat benda"
 	if not near.is_empty():
-		act_label = "circle:Ambil" if near["kind"] in ["kunci", "roti", "artefak"] else "circle:Lihat"
+		act_label = "circle:AMBIL|ketuk" if near["kind"] in ["kunci", "roti", "artefak"] else "circle:LIHAT|ketuk"
 	elif pos.distance_to(_marker("X")) < 110.0:
-		act_label = "circle:Keluar"
-	_btn(Rect2(vp.x - 196, vp.y - 196, 92, 92), act_label, "interact")
-	_btn(Rect2(vp.x - 104, vp.y - 196, 92, 92), "circle:Tas", "menu")
+		act_label = "circle:KELUAR|gerbang"
+	_btn(Rect2(vp.x - 238, vp.y - 222, 112, 112), act_label, "interact")
+	_btn(Rect2(vp.x - 118, vp.y - 222, 104, 104), "circle:TAS|menu", "menu")
 
 func _ellipse(c: Vector2, rx: float, ry: float, col: Color) -> void:
 	var pts := PackedVector2Array()
@@ -1068,11 +1202,11 @@ func _ellipse(c: Vector2, rx: float, ry: float, col: Color) -> void:
 	draw_colored_polygon(pts, col)
 
 func _draw_darkness(vp: Vector2, center: Vector2) -> void:
-	var radius := lerpf(150.0, 430.0, lantern / 100.0)
+	var radius := lerpf(210.0, 520.0, lantern / 100.0)
 	# cincin gelap bertahap
 	for i in range(26, 0, -1):
 		var r := radius + float(i) * 26.0
-		var a := 0.085
+		var a := 0.062
 		draw_arc(center, r, 0, TAU, 64, Color(0, 0, 0, a), 27.0)
 	# sudut layar
 	for i in 16:
@@ -1086,12 +1220,12 @@ func _draw_battle(vp: Vector2) -> void:
 	# latar ruangan gelap: dinding atas, lantai bawah
 	if tex.has("wall_stone"):
 		for x in range(0, int(vp.x), 256):
-			draw_texture_rect(tex["wall_stone"], Rect2(x, 0, 256, vp.y * 0.62), false, Color(0.22, 0.21, 0.20))
+			draw_texture_rect(tex["wall_stone"], Rect2(x, 0, 256, vp.y * 0.62), false, Color(0.46, 0.43, 0.40))
 	if tex.has("floor_stone"):
 		for x in range(0, int(vp.x), 256):
-			draw_texture_rect(tex["floor_stone"], Rect2(x, vp.y * 0.60, 256, vp.y * 0.40), false, Color(0.28, 0.27, 0.25))
+			draw_texture_rect(tex["floor_stone"], Rect2(x, vp.y * 0.60, 256, vp.y * 0.40), false, Color(0.34, 0.32, 0.29))
 	draw_rect(Rect2(0, 0, vp.x, vp.y * 0.30), Color(0, 0, 0, 0.55))
-	draw_rect(Rect2(0, vp.y * 0.58, vp.x, 3), Color(0, 0, 0, 0.6))
+	draw_rect(Rect2(0, vp.y * 0.58, vp.x, 5), Color(0.88, 0.80, 0.66, 0.55))
 	var sh := Vector2(rng.randf_range(-shake, shake), rng.randf_range(-shake, shake)) if shake > 0.5 else Vector2.ZERO
 	# musuh besar kanan-tengah 55-75% tinggi
 	var foe_h := vp.y * (0.78 if foe.get("boss", false) else 0.62)
@@ -1104,7 +1238,7 @@ func _draw_battle(vp: Vector2) -> void:
 	var tint := Color(1, 1, 1)
 	if foe_flash > 0.3: tint = Color(1.4, 0.55, 0.5)
 	if tex.has(key):
-		draw_texture_rect(tex[key], Rect2(foe_c - Vector2(foe_w * 0.5, foe_h), Vector2(foe_w, foe_h)), false, tint)
+		_sprite_outlined(key, Rect2(foe_c - Vector2(foe_w * 0.5, foe_h), Vector2(foe_w, foe_h)), tint)
 	else:
 		draw_rect(Rect2(foe_c - Vector2(foe_w * 0.3, foe_h), Vector2(foe_w * 0.6, foe_h)), Color(0.14, 0.13, 0.15))
 	# anggota hancur ditandai darah
@@ -1114,7 +1248,7 @@ func _draw_battle(vp: Vector2) -> void:
 			var a: Vector2 = foe_c + Vector2(anchors[limb].x * foe_w, anchors[limb].y * foe_h)
 			if foe["limbs"][limb]["hp"] <= 0.0:
 				draw_circle(a, 26, Color(0.45, 0.09, 0.10, 0.55))
-				_txt("✕", a + Vector2(-16, 12), 34, BLOOD_LT, HORIZONTAL_ALIGNMENT_CENTER, 32)
+				_txt("X", a + Vector2(-16, 12), 34, BLOOD_LT, HORIZONTAL_ALIGNMENT_CENTER, 32)
 			elif battle_sub == "target":
 				var pulse := 0.6 + 0.4 * sin(time * 5.0)
 				draw_arc(a, 30, 0, TAU, 32, Color(0.85, 0.81, 0.72, pulse), 2.0)
@@ -1125,7 +1259,7 @@ func _draw_battle(vp: Vector2) -> void:
 	var htint := Color(1, 1, 1)
 	if hero_flash > 0.3: htint = Color(1.4, 0.55, 0.5)
 	if tex.has("hero_battle"):
-		draw_texture_rect(tex["hero_battle"], Rect2(hero_c - Vector2(hero_h * 0.34, hero_h), Vector2(hero_h * 0.68, hero_h)), false, htint)
+		_sprite_outlined("hero_battle", Rect2(hero_c - Vector2(hero_h * 0.34, hero_h), Vector2(hero_h * 0.68, hero_h)), htint)
 	else:
 		draw_rect(Rect2(hero_c - Vector2(34, hero_h), Vector2(68, hero_h)), Color(0.12, 0.11, 0.14))
 	# pesan atas
@@ -1136,51 +1270,50 @@ func _draw_battle(vp: Vector2) -> void:
 	for d in dmg_floats:
 		var p: Vector2 = d["pos"] + Vector2(0, -float(d["t"]) * 52.0)
 		_txt(d["txt"], p, 34, Color(d["col"], 1.0 - float(d["t"])), HORIZONTAL_ALIGNMENT_CENTER, 90)
-	# bar perintah bawah 22%
-	var br := Rect2(0, vp.y * 0.78, vp.x, vp.y * 0.22)
-	draw_rect(br, Color(0.01, 0.01, 0.015, 0.92))
-	draw_rect(Rect2(0, vp.y * 0.78, vp.x, 2), PANEL_LINE)
-	_txt("Hunter · Seq." + str(sequence), Vector2(36, vp.y * 0.78 + 42), 26, CREAM)
-	_txt("Tubuh", Vector2(36, vp.y * 0.78 + 74), 19, CREAM_DIM)
-	_bar(Rect2(118, vp.y * 0.78 + 58, 210, 15), body / body_max, BLOOD_LT)
-	_txt(str(int(body)) + "/" + str(int(body_max)), Vector2(338, vp.y * 0.78 + 74), 19, CREAM)
-	_txt("Pikiran", Vector2(36, vp.y * 0.78 + 104), 19, CREAM_DIM)
-	_bar(Rect2(118, vp.y * 0.78 + 88, 210, 15), mind / 100.0, MIND_COL)
-	_txt(str(int(mind)), Vector2(338, vp.y * 0.78 + 104), 19, CREAM)
+	# bar perintah bawah: status kiri, tombol besar kanan, tidak ada yang terpotong
+	var bar_y := vp.y * 0.74
+	var br := Rect2(0, bar_y, vp.x, vp.y - bar_y)
+	draw_rect(br, Color(0.01, 0.01, 0.015, 0.96))
+	draw_rect(Rect2(0, bar_y, vp.x, 3), AMBER)
+	_txt("Hunter · Seq." + str(sequence), Vector2(32, bar_y + 40), 28, CREAM)
+	_txt("Tubuh", Vector2(32, bar_y + 74), 20, CREAM_DIM)
+	_bar(Rect2(116, bar_y + 58, 200, 17), body / body_max, BLOOD_LT)
+	_txt(str(int(body)) + "/" + str(int(body_max)), Vector2(326, bar_y + 74), 20, CREAM)
+	_txt("Pikiran", Vector2(32, bar_y + 106), 20, CREAM_DIM)
+	_bar(Rect2(116, bar_y + 90, 200, 17), mind / 100.0, MIND_COL)
+	_txt(str(int(mind)), Vector2(326, bar_y + 106), 20, CREAM)
 	var limb_txt := ""
 	for limb in ["kepala", "lengan", "kaki", "torso"]:
 		limb_txt += limb + " " + str(int(limbs[limb])) + "   "
-	_txt(limb_txt, Vector2(36, vp.y * 0.78 + 136), 18, CREAM_DIM)
-	var cx := vp.x * 0.52
-	var cy := vp.y * 0.78 + 26
+	_txt(limb_txt, Vector2(32, bar_y + 142), 19, CREAM_DIM)
+	var cx := vp.x * 0.47
+	var cy := bar_y + 18
+	var bw := (vp.x - cx - 36.0) / 3.0
 	match battle_sub:
 		"attack":
-			_btn(Rect2(cx, cy, 250, 40), "cmd:Serang", "cmd_attack")
-			_btn(Rect2(cx, cy + 44, 250, 40), "cmd:Skill", "cmd_skill")
-			_btn(Rect2(cx + 270, cy, 250, 40), "cmd:Jaga", "cmd_guard")
-			_btn(Rect2(cx + 270, cy + 44, 250, 40), "cmd:Item", "cmd_item")
-			_btn(Rect2(cx + 270, cy + 88, 250, 40), "cmd:Kabur", "cmd_flee")
+			var cmds := [["SERANG", "cmd_attack"], ["SKILL", "cmd_skill"], ["JAGA", "cmd_guard"], ["ITEM", "cmd_item"], ["KABUR", "cmd_flee"]]
+			for i in cmds.size():
+				_btn(Rect2(cx + (i % 3) * bw, cy + (i / 3) * 68, bw - 12, 58), "cmd:" + cmds[i][0], cmds[i][1])
 		"target":
-			_txt("Sasar anggota tubuhnya:", Vector2(cx, cy + 30), 23, CREAM_DIM)
+			_txt("Sasar anggota tubuhnya:", Vector2(cx, cy + 28), 24, CREAM)
 			var names := ["kepala", "lengan", "kaki", "torso"]
 			for i in names.size():
 				var limb: String = names[i]
 				var dead: bool = foe["limbs"][limb]["hp"] <= 0.0
-				var label: String = limb.capitalize() + ("  ✕" if dead else "  " + str(int(foe["limbs"][limb]["hp"])))
-				_btn(Rect2(cx + (i % 2) * 270, cy + 44 + (i / 2) * 44, 250, 40), "cmd:" + label, "limb:" + limb, dead)
-			_btn(Rect2(cx, cy + 132, 250, 36), "cmd:Kembali", "back")
+				var label: String = limb.capitalize() + (" HANCUR" if dead else " " + str(int(foe["limbs"][limb]["hp"])))
+				_btn(Rect2(cx + (i % 3) * bw, cy + 40 + (i / 3) * 62, bw - 12, 54), "cmd:" + label, "limb:" + limb, dead)
+			_btn(Rect2(cx + 2 * bw, cy + 102, bw - 12, 54), "cmd:KEMBALI", "back")
 		"skill":
-			_btn(Rect2(cx, cy, 270, 40), "cmd:Perangkap Hunter", "skill:trap")
-			_btn(Rect2(cx, cy + 44, 270, 40), "cmd:Indra Hunter", "skill:senses")
-			_btn(Rect2(cx + 290, cy, 270, 40), "cmd:Provoke" + ("  🔒8" if sequence > 8 else ""), "skill:provoke", sequence > 8)
-			_btn(Rect2(cx + 290, cy + 44, 270, 40), "cmd:Gagak Api" + ("  🔒7" if sequence > 7 else ""), "skill:fire", sequence > 7)
-			_btn(Rect2(cx, cy + 92, 250, 38), "cmd:Kembali", "back")
+			_btn(Rect2(cx, cy, bw * 1.5 - 12, 58), "cmd:Perangkap Hunter", "skill:trap")
+			_btn(Rect2(cx + bw * 1.5, cy, bw * 1.5 - 12, 58), "cmd:Indra Hunter", "skill:senses")
+			_btn(Rect2(cx, cy + 68, bw * 1.5 - 12, 58), "cmd:Provoke" + (" TERKUNCI Seq.8" if sequence > 8 else ""), "skill:provoke", sequence > 8)
+			_btn(Rect2(cx + bw * 1.5, cy + 68, bw * 1.5 - 12, 58), "cmd:Gagak Api" + (" TERKUNCI Seq.7" if sequence > 7 else ""), "skill:fire", sequence > 7)
 		"item":
 			var kinds := ["roti", "penenang", "kain", "minyak"]
 			for i in kinds.size():
 				var k: String = kinds[i]
-				_btn(Rect2(cx + (i % 2) * 270, cy + (i / 2) * 44, 250, 40), "cmd:" + k.capitalize() + " ×" + str(items[k]), "use:" + k, items[k] <= 0)
-			_btn(Rect2(cx, cy + 96, 250, 38), "cmd:Kembali", "back")
+				_btn(Rect2(cx + (i % 3) * bw, cy + (i / 3) * 68, bw - 12, 58), "cmd:" + k.capitalize() + " x" + str(items[k]), "use:" + k, items[k] <= 0)
+			_btn(Rect2(cx + bw, cy + 68, bw - 12, 58), "cmd:KEMBALI", "back")
 
 func _draw_menu(vp: Vector2) -> void:
 	draw_rect(Rect2(Vector2.ZERO, vp), Color(0, 0, 0, 0.72))
@@ -1248,23 +1381,68 @@ func _draw_menu(vp: Vector2) -> void:
 		if lines[i][0] != "":
 			_txt("×" + str(items[lines[i][0]]), lr.position + Vector2(lr.size.x - 90, 34), 24, CREAM, HORIZONTAL_ALIGNMENT_RIGHT, 70)
 			_btn(lr, "", "use:" + lines[i][0], items[lines[i][0]] <= 0)
-	_btn(Rect2(r.position.x + r.size.x - 170, r.position.y + r.size.y - 66, 140, 46), "Tutup", "close_menu")
+	_btn(Rect2(r.position.x + r.size.x - 560, r.position.y + r.size.y - 74, 360, 56), "menu:" + _landscape_label(), "lock_landscape", landscape_status == "pending" or landscape_status == "ok")
+	_btn(Rect2(r.position.x + r.size.x - 184, r.position.y + r.size.y - 74, 160, 56), "primary:TUTUP", "close_menu")
+
+func _draw_coin_face(c: Vector2, rx: float, ry: float, face_name: String) -> void:
+	# koin emas: rim, ring dalam, gambar sisi terbaca
+	_ellipse(c + Vector2(0, 6), rx, ry, Color(0, 0, 0, 0.55))
+	_ellipse(c, rx, ry, Color(0.86, 0.68, 0.34))
+	_ellipse(c, rx * 0.88, ry * 0.88, Color(0.66, 0.50, 0.24))
+	_ellipse(c, rx * 0.76, ry * 0.76, Color(0.78, 0.60, 0.30))
+	if rx < ry * 0.28:
+		return
+	var ink := Color(0.16, 0.11, 0.05)
+	if face_name == "lentera":
+		# lentera: gantungan, badan, api
+		draw_arc(c + Vector2(0, -ry * 0.52), rx * 0.20, PI, TAU, 20, ink, 5.0)
+		draw_rect(Rect2(c + Vector2(-rx * 0.34, -ry * 0.48), Vector2(rx * 0.68, ry * 0.10)), ink)
+		draw_rect(Rect2(c + Vector2(-rx * 0.30, -ry * 0.38), Vector2(rx * 0.60, ry * 0.66)), ink)
+		_ellipse(c + Vector2(0, -ry * 0.05), rx * 0.16, ry * 0.24, Color(1.0, 0.72, 0.30))
+		_ellipse(c + Vector2(0, ry * 0.02), rx * 0.08, ry * 0.13, Color(1.0, 0.92, 0.62))
+		draw_rect(Rect2(c + Vector2(-rx * 0.36, ry * 0.30), Vector2(rx * 0.72, ry * 0.10)), ink)
+	else:
+		# gerhana padam: cakram gelap bertepi cahaya
+		draw_circle(c, ry * 0.42, Color(0.98, 0.84, 0.52))
+		draw_circle(c + Vector2(rx * 0.16, -ry * 0.05), ry * 0.40, Color(0.10, 0.09, 0.10))
+		for i in 8:
+			var a := TAU * float(i) / 8.0
+			draw_line(c + Vector2(cos(a) * rx * 0.52, sin(a) * ry * 0.56), c + Vector2(cos(a) * rx * 0.66, sin(a) * ry * 0.70), ink, 4.0)
 
 func _draw_coin(vp: Vector2) -> void:
-	draw_rect(Rect2(Vector2.ZERO, vp), Color(0, 0, 0, 0.86))
-	var c := Vector2(vp.x * 0.5, vp.y * 0.38)
-	var spin := absf(cos(time * 6.0)) if coin_result == "" else absf(cos(coin_t * 9.0))
-	var rw := 92.0 * maxf(spin, 0.12)
-	_ellipse(c, rw, 92, Color(0.72, 0.60, 0.34))
-	_ellipse(c, rw * 0.82, 76, Color(0.55, 0.44, 0.24))
-	if spin > 0.45:
-		_txt("✦" if coin_result != "padam" else "☾", c + Vector2(-30, 22), 58, Color(0.20, 0.16, 0.10), HORIZONTAL_ALIGNMENT_CENTER, 60)
-	_txt("Lempar Segel Nasib", Vector2(0, vp.y * 0.62), 30, CREAM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
-	if coin_result == "":
-		_btn(Rect2(vp.x * 0.5 - 300, vp.y * 0.70, 260, 54), "Lentera", "coin:lentera")
-		_btn(Rect2(vp.x * 0.5 + 40, vp.y * 0.70, 260, 54), "Padam", "coin:padam")
+	draw_rect(Rect2(Vector2.ZERO, vp), Color(0, 0, 0, 0.88))
+	var stakes := _coin_stakes()
+	_txt("SEGEL NASIB", Vector2(0, vp.y * 0.10), 40, CREAM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+	_txt(stakes[0], Vector2(0, vp.y * 0.10 + 42), 24, Color(0.72, 0.86, 0.62), HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+	_txt(stakes[1], Vector2(0, vp.y * 0.10 + 74), 24, Color(0.90, 0.55, 0.48), HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+	var c := Vector2(vp.x * 0.5, vp.y * 0.44)
+	if coin_phase == "choose":
+		# dua sisi ditunjukkan berdampingan sebelum memilih
+		_draw_coin_face(c + Vector2(-210, 0), 92, 92, "lentera")
+		_draw_coin_face(c + Vector2(210, 0), 92, 92, "padam")
+		_txt("KEPALA", c + Vector2(-310, 132), 30, CREAM, HORIZONTAL_ALIGNMENT_CENTER, 200)
+		_txt("Lentera", c + Vector2(-310, 164), 22, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 200)
+		_txt("EKOR", c + Vector2(110, 132), 30, CREAM, HORIZONTAL_ALIGNMENT_CENTER, 200)
+		_txt("Gerhana padam", c + Vector2(110, 164), 22, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 200)
+		_txt("Pilih satu sisi. Koin dilempar.", Vector2(0, vp.y * 0.72), 24, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+		_btn(Rect2(vp.x * 0.5 - 430, vp.y * 0.78, 400, 72), "primary:PILIH KEPALA", "coin:lentera")
+		_btn(Rect2(vp.x * 0.5 + 30, vp.y * 0.78, 400, 72), "danger:PILIH EKOR", "coin:padam")
+	elif coin_phase == "spin":
+		var t := 1.5 - coin_t
+		var flip := cos(t * 14.0)
+		var face_name := coin_result
+		if flip < 0.0:
+			face_name = "padam" if coin_result == "lentera" else "lentera"
+		var bounce := -absf(sin(t * 5.2)) * 46.0 * (coin_t / 1.5)
+		_draw_coin_face(c + Vector2(0, bounce), 118.0 * maxf(absf(flip), 0.08), 118, face_name)
+		_txt("Koin berputar...", Vector2(0, vp.y * 0.72), 30, CREAM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+		_txt("Pilihanmu: " + ("KEPALA (Lentera)" if coin_choice == "lentera" else "EKOR (Gerhana padam)"), Vector2(0, vp.y * 0.72 + 42), 24, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
 	else:
-		_txt("Segel berputar…", Vector2(0, vp.y * 0.74), 24, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+		_draw_coin_face(c, 128, 128, coin_result)
+		var hasil := "KEPALA!" if coin_result == "lentera" else "EKOR!"
+		_txt(hasil, Vector2(0, vp.y * 0.68), 54, Color(0.98, 0.84, 0.45), HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+		_txt("KAU MENANG - " + stakes[0].trim_prefix("Menang: ") if coin_won else "KAU KALAH - " + stakes[1].trim_prefix("Kalah: "), Vector2(0, vp.y * 0.68 + 52), 27, Color(0.72, 0.86, 0.62) if coin_won else Color(0.90, 0.55, 0.48), HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+		_btn(Rect2(vp.x * 0.5 - 220, vp.y * 0.84, 440, 72), "primary:LANJUT", "coin_resolve")
 
 func _draw_choice(vp: Vector2) -> void:
 	draw_rect(Rect2(Vector2.ZERO, vp), Color(0, 0, 0, 0.78))
@@ -1301,14 +1479,18 @@ func _setup_shot(mode: String) -> void:
 			state = "menu"
 			items["penenang"] = 1
 		"coin":
-			state = "coin"; coin_context = "loot"
+			state = "coin"; coin_context = "loot"; coin_phase = "choose"
+		"coinspin":
+			state = "coin"; coin_context = "battle"; coin_choice = "lentera"; coin_result = "lentera"; coin_phase = "spin"; coin_t = 0.9
+		"coinresult":
+			state = "coin"; coin_context = "battle"; coin_choice = "lentera"; coin_result = "lentera"; coin_phase = "result"; coin_won = true
 		"choice":
 			state = "choice"
 
 func _capture_shot() -> void:
 	await get_tree().create_timer(1.2).timeout
 	var img := get_viewport().get_texture().get_image()
-	img.save_png("res://build/shot-v2-" + shot_mode + ".png")
+	img.save_png("res://build/shot-v3-" + shot_mode + ".png")
 	print("SHOT SAVED ", shot_mode)
 	get_tree().quit()
 
@@ -1339,7 +1521,8 @@ func _run_autotest() -> void:
 	# coin flip loot
 	_coin_flip("loot")
 	_pick_coin("lentera")
-	coin_t = 0.01
+	_check(coin_phase == "spin", "koin berputar")
+	coin_phase = "result"; coin_won = coin_choice == coin_result
 	_resolve_coin()
 	_check(state == "explore" or state == "battle", "coin flip selesai")
 	# pilihan moral
