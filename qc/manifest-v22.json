@@ -1,0 +1,213 @@
+{
+ "version": "v22",
+ "actors": {
+  "sipir_sumur": {
+   "explore_sheet": "sipir_sumur_explore_sheet.png",
+   "cell": [
+    72,
+    96
+   ],
+   "battle_sheet": "sipir_sumur_battle_sheet.png",
+   "battle_cell": [
+    120,
+    160
+   ],
+   "portrait": "sipir_sumur_portrait.png",
+   "body": {
+    "sho": 1.34,
+    "waist": 0.76,
+    "hem": 0.7,
+    "leg": 40,
+    "torso": 32,
+    "head_w": 0.92,
+    "head_h": 1.08,
+    "stance": 0.7,
+    "arm": 1.3,
+    "hunch": 0.0,
+    "belly": 0.0,
+    "neck": 1.2,
+    "sho_drop": 3.2
+   },
+   "mask_idle_px": {
+    "kepala": 4739,
+    "torso": 7377,
+    "tangan_kanan": 2122,
+    "tangan_kiri": 3098,
+    "kaki_kanan": 3262,
+    "kaki_kiri": 3088,
+    "ember_sumur": 2148,
+    "rantai_basah": 2674
+   },
+   "limbs": [
+    {
+     "id": "kepala",
+     "index": 0,
+     "anchor": [
+      0.0,
+      -0.88
+     ]
+    },
+    {
+     "id": "torso",
+     "index": 1,
+     "anchor": [
+      0.0,
+      -0.54
+     ]
+    },
+    {
+     "id": "tangan_kanan",
+     "index": 2,
+     "anchor": [
+      -0.25,
+      -0.44
+     ]
+    },
+    {
+     "id": "tangan_kiri",
+     "index": 3,
+     "anchor": [
+      0.25,
+      -0.44
+     ]
+    },
+    {
+     "id": "kaki_kanan",
+     "index": 4,
+     "anchor": [
+      -0.11,
+      -0.15
+     ]
+    },
+    {
+     "id": "kaki_kiri",
+     "index": 5,
+     "anchor": [
+      0.11,
+      -0.15
+     ]
+    },
+    {
+     "id": "ember_sumur",
+     "index": 6,
+     "anchor": [
+      0.3,
+      -0.3
+     ]
+    },
+    {
+     "id": "rantai_basah",
+     "index": 7,
+     "anchor": [
+      -0.32,
+      -0.68
+     ]
+    }
+   ]
+  },
+  "penakar": {
+   "explore_sheet": "penakar_explore_sheet.png",
+   "cell": [
+    72,
+    96
+   ],
+   "battle_sheet": "penakar_battle_sheet.png",
+   "battle_cell": [
+    120,
+    160
+   ],
+   "portrait": "penakar_portrait.png",
+   "body": {
+    "sho": 1.55,
+    "waist": 0.82,
+    "hem": 0.8,
+    "leg": 36,
+    "torso": 34,
+    "head_w": 1.0,
+    "head_h": 0.94,
+    "stance": 1.25,
+    "arm": 1.65,
+    "hunch": 2.4,
+    "belly": 2.2,
+    "neck": 2.8,
+    "sho_drop": 2.4
+   },
+   "mask_idle_px": {
+    "kepala": 3072,
+    "torso": 7596,
+    "tangan_kanan": 6261,
+    "tangan_kiri": 2480,
+    "kaki_kanan": 3943,
+    "kaki_kiri": 3885,
+    "rahang_ukur": 1482,
+    "gulungan_rantai": 3069
+   },
+   "limbs": [
+    {
+     "id": "kepala",
+     "index": 0,
+     "anchor": [
+      0.0,
+      -0.88
+     ]
+    },
+    {
+     "id": "torso",
+     "index": 1,
+     "anchor": [
+      0.0,
+      -0.54
+     ]
+    },
+    {
+     "id": "tangan_kanan",
+     "index": 2,
+     "anchor": [
+      -0.25,
+      -0.44
+     ]
+    },
+    {
+     "id": "tangan_kiri",
+     "index": 3,
+     "anchor": [
+      0.25,
+      -0.44
+     ]
+    },
+    {
+     "id": "kaki_kanan",
+     "index": 4,
+     "anchor": [
+      -0.11,
+      -0.15
+     ]
+    },
+    {
+     "id": "kaki_kiri",
+     "index": 5,
+     "anchor": [
+      0.11,
+      -0.15
+     ]
+    },
+    {
+     "id": "rahang_ukur",
+     "index": 6,
+     "anchor": [
+      0.34,
+      -0.28
+     ]
+    },
+    {
+     "id": "gulungan_rantai",
+     "index": 7,
+     "anchor": [
+      0.34,
+      -0.68
+     ]
+    }
+   ]
+  }
+ }
+}

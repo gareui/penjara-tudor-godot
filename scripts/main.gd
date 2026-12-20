@@ -1,5 +1,5 @@
 extends Node2D
-# PENJARA TUDOR v21 siklus 6: status tubuh bertahap (perdarahan ringan/berat, infeksi per anggota tahap 1-3 + daun pahit obatnya; dulu infeksi = timer mati tanpa obat), tidur/save berisiko terbaca (Sela berjaga, berdarah/infeksi tidak sembuh saat tidur, kasur sama dicatat patroli), koin nasib taruhan dinamis + jebakan peti sumur, telegraf per anggota pemicu semua musuh (hancurkan anggotanya = batal), Danger Intuition Hunter, sumur vertikal selatan + Ruang Timbang Bawah rahasia kedua + rute bukti alternatif (catatan/bahan), miniboss Sipir Sumur + Penakar Rantai, dokumen ke-10, bug hunt ekonomi item/softlock pintu-kunci (BFS semua pickup/pintu). Riset: research/riset-v21-fnh-lotm-status.md. v20 siklus 5: performa HP (cache prop/obor/marker, darkness ringan, musuh jauh tidur, redraw statis 30fps, preload inti+lazy/background, export tanpa piskel/tools), audit layar 844x390+1280x720+portrait terkunci (base adaptif 540, tombol tak potong/tumpang, teks diet), dialog portrait bust kanan+narasi bawah+pilihan kanan & cahaya jendela ruang sita sesuai skill, petunjuk opsional tidak menuntun, bug hunt analog/tombol/ketuk target/party/potion, timing frame skill (idle/walk/attack/skill/hit/death). v19 siklus 4: hunger/mind Sela terpisah + perintah party di battle (sasar anggota/rantai/jaga/item), portrait tinta khas semua NPC, 4 dokumen lore bebas baru (9 total), jejak pilihan konsekuensi jangka panjang, epilog ending diperjelas, bug hunt save/load/checkpoint/death/ending. v18 siklus 3: evidence bebas urutan, mask ID limb per frame, bug hunt playthrough, poles punggung boss/kerudung wraith/jendela, UI anti-duplikat, balance pacing. v17 labirin/ruang sita (56x34, save aman). v12 — pixel dibuat ulang jelas (tools/redraw_pixels_v12.py, proyek assets/piskel/): lantai/tembok/props digambar baru, karakter outline+detail ditegaskan, skala aktor diperbesar. LDtk level v11, save tetap format v10.
+# PENJARA TUDOR v22 siklus 7: sheet/portrait/mask khusus miniboss Sipir Sumur (kolom basah helm ember+ember air lumut) & Penakar Rantai (bahu segitiga+celemek+rahang ukur), telegraf ember/rahang + bagian khusus rantai basah/gulungan, audio adaptif (boss_loop untuk boss/miniboss/gema, lapisan detak tension saat HP rendah/telegraf, volume musik/suara di Pengaturan, SFX rantai/tetes sumur/patah anggota; audit tanpa static tools/audit_audio_v22.py), keseimbangan sim playthrough (kepala HP24/eva0.45 anti trivial, Penakar 1.45, Sipir Sumur 1.95, Boss 2.2, tusukan Sela 6-9, minyak +40), bug hunt seed/koin/save (sanitasi tipe+clamp checkpoint, migrasi kind miniboss save lama), UI nameplate boss/miniboss. v21 siklus 6: status tubuh bertahap (perdarahan ringan/berat, infeksi per anggota tahap 1-3 + daun pahit obatnya; dulu infeksi = timer mati tanpa obat), tidur/save berisiko terbaca (Sela berjaga, berdarah/infeksi tidak sembuh saat tidur, kasur sama dicatat patroli), koin nasib taruhan dinamis + jebakan peti sumur, telegraf per anggota pemicu semua musuh (hancurkan anggotanya = batal), Danger Intuition Hunter, sumur vertikal selatan + Ruang Timbang Bawah rahasia kedua + rute bukti alternatif (catatan/bahan), miniboss Sipir Sumur + Penakar Rantai, dokumen ke-10, bug hunt ekonomi item/softlock pintu-kunci (BFS semua pickup/pintu). Riset: research/riset-v21-fnh-lotm-status.md. v20 siklus 5: performa HP (cache prop/obor/marker, darkness ringan, musuh jauh tidur, redraw statis 30fps, preload inti+lazy/background, export tanpa piskel/tools), audit layar 844x390+1280x720+portrait terkunci (base adaptif 540, tombol tak potong/tumpang, teks diet), dialog portrait bust kanan+narasi bawah+pilihan kanan & cahaya jendela ruang sita sesuai skill, petunjuk opsional tidak menuntun, bug hunt analog/tombol/ketuk target/party/potion, timing frame skill (idle/walk/attack/skill/hit/death). v19 siklus 4: hunger/mind Sela terpisah + perintah party di battle (sasar anggota/rantai/jaga/item), portrait tinta khas semua NPC, 4 dokumen lore bebas baru (9 total), jejak pilihan konsekuensi jangka panjang, epilog ending diperjelas, bug hunt save/load/checkpoint/death/ending. v18 siklus 3: evidence bebas urutan, mask ID limb per frame, bug hunt playthrough, poles punggung boss/kerudung wraith/jendela, UI anti-duplikat, balance pacing. v17 labirin/ruang sita (56x34, save aman). v12 — pixel dibuat ulang jelas (tools/redraw_pixels_v12.py, proyek assets/piskel/): lantai/tembok/props digambar baru, karakter outline+detail ditegaskan, skala aktor diperbesar. LDtk level v11, save tetap format v10.
 # LOTM fan non-komersial: Hunter Seq.9 -> Provoker Seq.8 -> Pyromaniac Seq.7 (api hanya Seq.7) -> Conspirer Seq.6. Ritual formal baru wajib Seq.5 (Reaper).
 # Bahasa visual/komposisi mengikuti riset genre dungeon-horror; semua aset/teks/audio orisinal.
 
@@ -106,6 +106,7 @@ var font: Font
 var tex := {}
 var sfx := {}
 var amb_player: AudioStreamPlayer
+var amb2_player: AudioStreamPlayer  # v22 lapisan detak adaptif
 var amb_name := ""
 var sfx_players: Array = []
 var buttons: Array = []
@@ -156,7 +157,7 @@ var lantern := 100.0
 var guarding := false
 var trap_set := false
 var bekal := ""
-var meta := {"guide_on": false, "deaths": 0, "escapes": 0, "recipes": [], "best": "", "evidence_known": 0, "best_seq": 0, "endings": [], "checkpoint": {}, "docs_known": 0, "hints_on": true, "hints_seen": []}
+var meta := {"guide_on": false, "deaths": 0, "escapes": 0, "recipes": [], "best": "", "evidence_known": 0, "best_seq": 0, "endings": [], "checkpoint": {}, "docs_known": 0, "hints_on": true, "hints_seen": [], "music_vol": 2, "sfx_vol": 2}
 
 var enemies: Array = []
 var pickups: Array = []
@@ -323,21 +324,21 @@ func _build_load_queue() -> void:
 	# muncul jauh lebih cepat di HP; tidak ada aset yang hilang.
 	load_queue.clear(); lazy_jobs.clear()
 	var essential_tex := ["title_bg", "hero_portrait", "sela_portrait", "floor_stone", "wall_stone", "hero_explore_sheet", "hero_battle_sheet", "guard_explore_sheet", "guard_battle_sheet", "sela_explore_sheet", "sela_battle_sheet", "barrel", "crate", "bones", "chains", "bed", "altar", "torch", "meja_sita", "lemari_arsip", "jendela_jeruji", "rak_arsip"]
-	var deferred_tex := ["prisoner_explore_sheet", "prisoner_battle_sheet", "cultist_explore_sheet", "cultist_battle_sheet", "boss_explore_sheet", "boss_battle_sheet", "dog_explore_sheet", "dog_battle_sheet", "sipir_explore_sheet", "sipir_battle_sheet", "wraith_explore_sheet", "wraith_battle_sheet", "sela_wraith_explore_sheet", "sela_wraith_battle_sheet", "guard_portrait", "boss_portrait", "cultist_portrait", "dog_portrait", "sipir_portrait", "wraith_portrait", "sela_wraith_portrait", "prisoner_portrait", "bram_portrait", "petugas_portrait", "tahanan2_portrait", "pemuja_portrait", "item_dokumen", "item_roti", "item_penenang", "item_kain", "item_minyak", "item_daging", "item_peluru", "item_perak", "item_kunci", "item_characteristic", "item_senapan", "item_perangkap", "item_panji", "item_artefak", "item_daun", "sumur"]
+	var deferred_tex := ["prisoner_explore_sheet", "prisoner_battle_sheet", "cultist_explore_sheet", "cultist_battle_sheet", "boss_explore_sheet", "boss_battle_sheet", "dog_explore_sheet", "dog_battle_sheet", "sipir_explore_sheet", "sipir_battle_sheet", "sipir_sumur_explore_sheet", "sipir_sumur_battle_sheet", "penakar_explore_sheet", "penakar_battle_sheet", "wraith_explore_sheet", "wraith_battle_sheet", "sela_wraith_explore_sheet", "sela_wraith_battle_sheet", "guard_portrait", "boss_portrait", "cultist_portrait", "dog_portrait", "sipir_portrait", "sipir_sumur_portrait", "penakar_portrait", "wraith_portrait", "sela_wraith_portrait", "prisoner_portrait", "bram_portrait", "petugas_portrait", "tahanan2_portrait", "pemuja_portrait", "item_dokumen", "item_roti", "item_penenang", "item_kain", "item_minyak", "item_daging", "item_peluru", "item_perak", "item_kunci", "item_characteristic", "item_senapan", "item_perangkap", "item_panji", "item_artefak", "item_daun", "sumur"]
 	for n in essential_tex:
 		load_queue.append(["tex", n, "res://assets/art/" + n + ".png", "Menyiapkan penjara"])
 	for n in ["torch", "candle", "flame_pillar", "hit_spark", "bleeding", "collect_burst", "magic_circle", "curse", "dark_explosion"]:
 		load_queue.append(["fx", n, "res://assets/fx/" + n + ".png", "Menyalakan obor"])
-	for n in ["ambient_title", "ambient_dungeon", "battle_loop"]:
+	for n in ["ambient_title", "ambient_dungeon", "battle_loop", "boss_loop", "tension_loop"]:
 		load_queue.append(["ogg", n, "res://assets/audio/" + n + ".ogg", "Menyalakan lentera"])
 	load_essential = load_queue.size()
 	for n in deferred_tex:
 		var job := ["tex", n, "res://assets/art/" + n + ".png", "Menyiapkan potret dan barang"]
 		load_queue.append(job); lazy_jobs["tex:" + n] = job
-	for n in ["guard", "cultist", "boss", "sipir", "wraith", "sela_wraith", "dog"]:
+	for n in ["guard", "cultist", "boss", "sipir", "wraith", "sela_wraith", "dog", "sipir_sumur", "penakar"]:
 		var job2 := ["mask", n, "res://assets/mask/" + n + "_battle_mask.png", "Memetakan anggota tubuh"]
 		load_queue.append(job2); lazy_jobs["mask:" + n] = job2
-	for n in ["sting_detect", "step_stone", "hit_flesh", "hit_metal", "guard", "coin_flip", "coin_land", "ui_move", "ui_confirm", "door_creak", "eat", "death", "fire", "provoke", "trap"]:
+	for n in ["sting_detect", "step_stone", "hit_flesh", "hit_metal", "guard", "coin_flip", "coin_land", "ui_move", "ui_confirm", "door_creak", "eat", "death", "fire", "provoke", "trap", "chain_rattle", "well_drip", "limb_break"]:
 		var job3 := ["wav", n, "res://assets/audio/" + n + ".wav", "Mendengarkan koridor"]
 		load_queue.append(job3); lazy_jobs["sfx:" + n] = job3
 	load_total = load_essential
@@ -345,6 +346,9 @@ func _build_load_queue() -> void:
 	amb_player = AudioStreamPlayer.new()
 	amb_player.volume_db = -16.0
 	add_child(amb_player)
+	amb2_player = AudioStreamPlayer.new()
+	amb2_player.volume_db = -42.0
+	add_child(amb2_player)
 	for i in 6:
 		var pl := AudioStreamPlayer.new()
 		pl.volume_db = -8.0
@@ -396,6 +400,20 @@ func _finish_loading() -> void:
 	if state == "loading":
 		state = "title"
 	_play_ambient("ambient_title" if state == "title" else "ambient_dungeon")
+	if sfx.has("tension_loop") and amb2_player != null and not amb2_player.playing:
+		amb2_player.stream = sfx["tension_loop"]
+		amb2_player.volume_db = -42.0
+		amb2_player.play()
+
+func _music_db() -> float:
+	# v22 level volume Pengaturan 0..3 (0 = bisu)
+	return [-60.0, -23.0, -16.0, -11.0][clampi(int(meta.get("music_vol", 2)), 0, 3)]
+
+func _sfx_db() -> float:
+	return [-60.0, -7.0, 0.0, 4.0][clampi(int(meta.get("sfx_vol", 2)), 0, 3)]
+
+func _vol_label(level: int) -> String:
+	return ["BISU", "PELAN", "SEDANG", "KERAS"][clampi(level, 0, 3)]
 
 func _load_fraction() -> float:
 	return clampf(float(load_done) / float(maxi(load_total, 1)), 0.0, 1.0)
@@ -403,25 +421,34 @@ func _load_fraction() -> float:
 func _play_ambient(n: String) -> void:
 	if amb_name == n: return
 	amb_name = n
-	if sfx.has(n):
+	if sfx.has(n) and int(meta.get("music_vol", 2)) > 0:
 		amb_player.stream = sfx[n]
 		amb_fade = 0.0
-		amb_player.volume_db = -34.0
+		amb_player.volume_db = _music_db() - 18.0
 		amb_player.play()
 	else:
 		amb_player.stop()
 
 func _sfx(n: String, vol := -8.0) -> void:
+	if int(meta.get("sfx_vol", 2)) <= 0:
+		return
 	if not sfx.has(n):
 		_ensure_lazy("sfx:" + n)
 	if not sfx.has(n): return
 	for pl in sfx_players:
 		if not pl.playing:
 			pl.stream = sfx[n]
-			pl.volume_db = vol
+			pl.volume_db = vol + _sfx_db()
 			pl.pitch_scale = rng.randf_range(0.94, 1.06)
 			pl.play()
 			return
+
+func _num(v: Variant, def: float, lo: float, hi: float) -> float:
+	# v22 bug hunt save: tipe rusak (string/dict/null) tidak boleh crash/NaN.
+	return clampf(float(v), lo, hi) if (v is int or v is float) else def
+
+func _int(v: Variant, def: int, lo: int, hi: int) -> int:
+	return clampi(int(v), lo, hi) if (v is int or v is float) else def
 
 func _load_meta() -> void:
 	if FileAccess.file_exists(SAVE_PATH):
@@ -430,6 +457,13 @@ func _load_meta() -> void:
 		if d is Dictionary:
 			for k in meta.keys():
 				if d.has(k): meta[k] = d[k]
+	for k in ["recipes", "endings", "hints_seen"]:
+		if not (meta.get(k) is Array): meta[k] = []
+	if not (meta.get("checkpoint") is Dictionary): meta["checkpoint"] = {}
+	meta["music_vol"] = _int(meta.get("music_vol", 2), 2, 0, 3)
+	meta["sfx_vol"] = _int(meta.get("sfx_vol", 2), 2, 0, 3)
+	meta["deaths"] = _int(meta.get("deaths", 0), 0, 0, 99999)
+	meta["escapes"] = _int(meta.get("escapes", 0), 0, 0, 99999)
 
 func _save_meta() -> void:
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -572,7 +606,7 @@ func _reset_run() -> void:
 			match ch:
 				"G": enemies.append(_make_foe("Penjaga Tudor", "guard", p, 1.0))
 				"C": enemies.append(_make_foe("Pemuja Api", "cultist", p, 1.15))
-				"B": enemies.append(_make_foe("Kepala Penjara Tudor", "boss", p, 1.9))
+				"B": enemies.append(_make_foe("Kepala Penjara Tudor", "boss", p, 2.2))
 				"K": pickups.append({"kind": "kunci", "pos": p, "taken": false})
 				"F": pickups.append({"kind": "roti", "pos": p, "taken": false})
 				"b": pickups.append({"kind": "tong", "pos": p, "taken": false})
@@ -659,8 +693,8 @@ func _reset_run() -> void:
 	pickups.append({"kind": "daun", "pos": Vector2(52.5 * TILE, 41.5 * TILE), "taken": false})
 	pickups.append({"kind": "peti_jebakan", "pos": Vector2(53.5 * TILE, 40.5 * TILE), "taken": false})
 	pickups.append({"kind": "portal2", "pos": Vector2(52.5 * TILE, 39.5 * TILE), "taken": false})
-	enemies.append(_make_foe("Penakar Rantai", "guard", Vector2(46.5 * TILE, 37.5 * TILE), 1.25))
-	enemies.append(_make_foe("Sipir Sumur", "sipir", Vector2(41.5 * TILE, 40.5 * TILE), 1.7))
+	enemies.append(_make_foe("Penakar Rantai", "penakar", Vector2(46.5 * TILE, 37.5 * TILE), 1.45))
+	enemies.append(_make_foe("Sipir Sumur", "sipir_sumur", Vector2(41.5 * TILE, 40.5 * TILE), 1.95))
 
 
 # ---------- v21: status tubuh bertahap + telegraf anggota ----------
@@ -704,6 +738,8 @@ func _telegraph_spec(kind: String) -> Dictionary:
 		"wraith": return {"part": "sayap_kabut", "name": "Kepakan sayap kabut", "msg": "sayap kabutnya mengembang. Robek sayapnya, JAGA, atau lempar segel."}
 		"sela_wraith": return {"part": "rantai", "name": "Seretan rantai Sela", "msg": "rantai yang ia seret terangkat. Putuskan rantainya, JAGA, atau lempar segel."}
 		"boss": return {"part": "topeng", "name": "Tatapan di balik topeng", "msg": "topengnya miring ke arahmu. Hancurkan topengnya, JAGA, atau lempar segel."}
+		"sipir_sumur": return {"part": "ember_sumur", "name": "Siram ember sumur", "msg": "mengangkat ember sumurnya. Pecahkan ember itu, JAGA, atau lempar segel."}
+		"penakar": return {"part": "rahang_ukur", "name": "Jepitan rahang ukur", "msg": "membuka rahang ukurnya ke lehermu. Patahkan rahang itu, JAGA, atau lempar segel."}
 	return {}
 
 func _reachable_cells() -> Dictionary:
@@ -739,7 +775,7 @@ func _limb_defs(kind: String) -> Array:
 		]
 		return d
 	d = [
-		{"id": "kepala", "label": "Kepala", "icon": "head", "anchor": Vector2(0.0, -0.88), "hp": 18.0, "eva": 0.55},
+		{"id": "kepala", "label": "Kepala", "icon": "head", "anchor": Vector2(0.0, -0.88), "hp": 24.0, "eva": 0.45},  # v22 sim: kepala bukan jalan pintas
 		{"id": "torso", "label": "Torso", "icon": "torso", "anchor": Vector2(0.0, -0.54), "hp": 46.0, "eva": 0.95},
 		{"id": "tangan_kanan", "label": "Tangan kanan", "icon": "arm", "anchor": Vector2(-0.25, -0.44), "hp": 13.0, "eva": 0.78},
 		{"id": "tangan_kiri", "label": "Tangan kiri", "icon": "arm", "anchor": Vector2(0.25, -0.44), "hp": 13.0, "eva": 0.78},
@@ -760,6 +796,12 @@ func _limb_defs(kind: String) -> Array:
 		"wraith":
 			d.append({"id": "sayap_kabut", "label": "Sayap kabut", "icon": "madness", "anchor": Vector2(-0.40, -0.72), "hp": 14.0, "eva": 0.58, "special": true})
 			d.append({"id": "panji", "label": "Panji di punggung", "icon": "banner", "anchor": Vector2(0.30, -0.45), "hp": 14.0, "eva": 0.64, "special": true})
+		"sipir_sumur":
+			d.append({"id": "ember_sumur", "label": "Ember sumur", "icon": "sumur", "anchor": Vector2(0.30, -0.30), "hp": 15.0, "eva": 0.66, "special": true})
+			d.append({"id": "rantai_basah", "label": "Gulungan rantai basah", "icon": "trap", "anchor": Vector2(-0.32, -0.68), "hp": 14.0, "eva": 0.70, "special": true})
+		"penakar":
+			d.append({"id": "rahang_ukur", "label": "Rahang alat ukur", "icon": "scale", "anchor": Vector2(0.34, -0.28), "hp": 14.0, "eva": 0.62, "special": true})
+			d.append({"id": "gulungan_rantai", "label": "Gulungan rantai bahu", "icon": "trap", "anchor": Vector2(0.34, -0.68), "hp": 14.0, "eva": 0.70, "special": true})
 		"sela_wraith":
 			d.append({"id": "rantai", "label": "Rantai Sela", "icon": "trap", "anchor": Vector2(-0.19, -0.36), "hp": 11.0, "eva": 0.66, "special": true})
 			d[0]["anchor"] = Vector2(-0.06, -0.85)
@@ -949,7 +991,8 @@ func _queue_foe_death() -> void:
 func _make_foe(nama: String, kind: String, p: Vector2, scale_hp: float) -> Dictionary:
 	var eva_mod := 0.0
 	if kind == "dog": eva_mod = 0.10
-	elif kind == "sipir": eva_mod = -0.10
+	elif kind == "sipir" or kind == "sipir_sumur": eva_mod = -0.10
+	elif kind == "penakar": eva_mod = -0.04
 	elif kind == "wraith": eva_mod = 0.06
 	var fl := {}
 	for d in _limb_defs(kind):
@@ -957,7 +1000,7 @@ func _make_foe(nama: String, kind: String, p: Vector2, scale_hp: float) -> Dicti
 		fl[d["id"]] = {"hp": mx, "max": mx, "eva": clampf(float(d["eva"]) + eva_mod, 0.15, 0.97)}
 	return {"name": nama, "kind": kind, "pos": p, "home": p, "limbs": fl, "alive": true,
 		"alert": 0.0, "patrol_t": rng.randf_range(0.0, 4.0), "dir": Vector2.RIGHT,
-		"dmg": 7.0 * scale_hp, "boss": kind == "boss" or kind == "wraith", "provoked": 0, "trapped": false, "bleeding": false, "bleed_stage": 0, "bound": 0, "incited": 0, "deceived": 0}
+		"dmg": 7.0 * scale_hp, "boss": kind in ["boss", "wraith", "sipir_sumur", "penakar"], "miniboss": kind in ["sipir_sumur", "penakar"], "provoked": 0, "trapped": false, "bleeding": false, "bleed_stage": 0, "bound": 0, "incited": 0, "deceived": 0}
 
 func _say(s: String) -> void:
 	msg = s; msg_t = 4.5
@@ -1007,7 +1050,12 @@ func _process(delta: float) -> void:
 	time += delta
 	if amb_fade < 1.0 and amb_player != null:
 		amb_fade = minf(1.0, amb_fade + delta * 0.7)
-		amb_player.volume_db = lerpf(-34.0, -16.0, amb_fade)
+		amb_player.volume_db = lerpf(_music_db() - 18.0, _music_db(), amb_fade)
+	if amb2_player != null and amb2_player.playing:
+		# v22 musik adaptif: detak naik saat battle berbahaya, turun di luar.
+		var danger := state == "battle" and (telegraph or body < 26.0 or (companion and sela_in_battle and companion_hp < 10.0))
+		var tgt := (-15.0 + _sfx_db()) if danger and int(meta.get("music_vol", 2)) > 0 else -42.0
+		amb2_player.volume_db = move_toward(amb2_player.volume_db, tgt, delta * 14.0)
 	pressed_t = maxf(0.0, pressed_t - delta)
 	if landscape_status == "pending":
 		landscape_poll -= delta
@@ -1719,6 +1767,15 @@ func _resolve_coin() -> void:
 					"sipir":
 						_hurt_player("lengan", dmg); _add_bleed(1)
 						battle_msg = "Segel padam. Rantai borgol melilit lenganmu sampai berdarah."
+					"sipir_sumur":
+						_hurt_player("kepala", dmg * 0.8); _add_infect("kaki")
+						mind = maxf(0.0, mind - 10.0)
+						_sfx("well_drip", -6.0)
+						battle_msg = "Segel padam. Air sumur menyiram wajahmu — kotor, dingin, menular."
+					"penakar":
+						_hurt_player("lengan", dmg); _add_bleed(1)
+						_sfx("chain_rattle", -6.0)
+						battle_msg = "Segel padam. Rahang ukurnya menjepit lenganmu persis di ukuran yang ia catat."
 					_:
 						_hurt_player(limb, dmg)
 						battle_msg = "Segel padam. " + limb.capitalize() + "mu dihancurkan."
@@ -1743,7 +1800,7 @@ func _save_checkpoint() -> void:
 		for k in e["limbs"].keys(): lh[k] = float(e["limbs"][k]["hp"])
 		foe_state.append({"kind": e["kind"], "name": e["name"], "dmg": float(e.get("dmg", 7.0)), "x": (e["pos"] as Vector2).x, "y": (e["pos"] as Vector2).y,
 			"alive": e["alive"], "limbs": lh, "bleeding": e.get("bleeding", false), "bleed_stage": int(e.get("bleed_stage", 0)), "provoked": int(e.get("provoked", 0)), "incited": int(e.get("incited", 0)), "deceived": int(e.get("deceived", 0))})
-	meta["checkpoint"] = {"v": 21, "bleed_stage": bleed_stage, "infect_stage": infect_stage, "infect_limb": infect_limb, "infect_t": infect_t, "secret2": secret2_found, "last_bed_x": last_bed.x, "last_bed_y": last_bed.y, "sela_hunger": sela_hunger, "sela_mind": sela_mind, "sela_talk": sela_talk, "sela_dead": sela_dead, "choices": choices.duplicate(), "renggut": renggut_count, "pemuja_ajar": pemuja_ajar, "banner_burned": banner_burned, "foes": foe_state, "sela_cd": sela_cd, "boss_phase": boss_phase, "x": pos.x, "y": pos.y, "body": body, "hunger": hunger, "mind": mind,
+	meta["checkpoint"] = {"v": 22, "bleed_stage": bleed_stage, "infect_stage": infect_stage, "infect_limb": infect_limb, "infect_t": infect_t, "secret2": secret2_found, "last_bed_x": last_bed.x, "last_bed_y": last_bed.y, "sela_hunger": sela_hunger, "sela_mind": sela_mind, "sela_talk": sela_talk, "sela_dead": sela_dead, "choices": choices.duplicate(), "renggut": renggut_count, "pemuja_ajar": pemuja_ajar, "banner_burned": banner_burned, "foes": foe_state, "sela_cd": sela_cd, "boss_phase": boss_phase, "x": pos.x, "y": pos.y, "body": body, "hunger": hunger, "mind": mind,
 		"madness": madness, "spirituality": spirituality, "digestion": digestion, "sequence": sequence,
 		"beyonder": beyonder, "evidence": evidence_stage, "evidence_got": evidence_got.duplicate(), "bahan": has_bahan, "limbs": limbs.duplicate(),
 		"items": items.duplicate(), "key": has_key, "artifact": has_artifact, "char": characteristic,
@@ -1759,12 +1816,12 @@ func _load_checkpoint() -> bool:
 	if not (cp is Dictionary) or cp.is_empty():
 		return false
 	_reset_run()
-	pos = Vector2(float(cp.get("x", pos.x)), float(cp.get("y", pos.y)))
-	body = float(cp.get("body", body)); hunger = float(cp.get("hunger", hunger))
-	mind = float(cp.get("mind", mind)); madness = float(cp.get("madness", madness))
-	spirituality = float(cp.get("spirituality", 0.0)); digestion = float(cp.get("digestion", 0.0))
-	sequence = int(cp.get("sequence", 0)); beyonder = bool(cp.get("beyonder", false))
-	_set_evidence(int(cp.get("evidence", 0)))
+	pos = Vector2(_num(cp.get("x", pos.x), pos.x, -400.0, 56.0 * TILE + 400.0), _num(cp.get("y", pos.y), pos.y, -400.0, 43.0 * TILE + 400.0))
+	body = _num(cp.get("body", body), body, 0.0, 999.0); hunger = _num(cp.get("hunger", hunger), hunger, -99.0, 999.0)
+	mind = _num(cp.get("mind", mind), mind, -99.0, 999.0); madness = _num(cp.get("madness", madness), madness, -99.0, 999.0)
+	spirituality = _num(cp.get("spirituality", 0.0), 0.0, -99.0, 999.0); digestion = _num(cp.get("digestion", 0.0), 0.0, -99.0, 999.0)
+	sequence = _int(cp.get("sequence", 0), 0, -9, 99); beyonder = bool(cp.get("beyonder", false))
+	_set_evidence(_int(cp.get("evidence", 0), 0, 0, 6))
 	if cp.get("evidence_got") is Array and (cp["evidence_got"] as Array).size() == 6:
 		evidence_got = []
 		evidence_stage = 0
@@ -1774,54 +1831,72 @@ func _load_checkpoint() -> bool:
 	has_bahan = bool(cp.get("bahan", false))
 	if cp.get("limbs") is Dictionary:
 		for k in limbs.keys():
-			if cp["limbs"].has(k): limbs[k] = float(cp["limbs"][k])
+			if cp["limbs"].has(k): limbs[k] = _num(cp["limbs"][k], float(limbs[k]), -99.0, 999.0)
 	if cp.get("items") is Dictionary:
 		for k in items.keys():
-			if cp["items"].has(k): items[k] = int(cp["items"][k])
+			if cp["items"].has(k): items[k] = _int(cp["items"][k], int(items[k]), -99, 999)
 	has_key = bool(cp.get("key", false)); has_artifact = bool(cp.get("artifact", false))
-	characteristic = int(cp.get("char", 0)); lantern = float(cp.get("lantern", 100.0))
+	characteristic = _int(cp.get("char", 0), 0, -9, 99); lantern = _num(cp.get("lantern", 100.0), 100.0, -99.0, 999.0)
 	prisoner_done = bool(cp.get("prisoner", false)); boss_dead = bool(cp.get("boss", false))
-	companion = bool(cp.get("companion", false)); companion_hp = float(cp.get("companion_hp", 34.0))
-	companion_pos = Vector2(float(cp.get("companion_x", pos.x - 54)), float(cp.get("companion_y", pos.y + 26)))
+	companion = bool(cp.get("companion", false)); companion_hp = _num(cp.get("companion_hp", 34.0), 34.0, -99.0, 999.0)
+	companion_pos = Vector2(_num(cp.get("companion_x", pos.x - 54), pos.x - 54, -400.0, 56.0 * TILE + 400.0), _num(cp.get("companion_y", pos.y + 26), pos.y + 26, -400.0, 43.0 * TILE + 400.0))
 	control_sela = bool(cp.get("control_sela", false)) and companion
 	sela_order = str(cp.get("sela_order", "ikut"))
-	has_banner = bool(cp.get("banner", false)); docs_read = int(cp.get("docs", 0))
-	kills = int(cp.get("kills", 0)); sleep_left = int(cp.get("sleep", 3))
+	has_banner = bool(cp.get("banner", false)); docs_read = _int(cp.get("docs", 0), 0, 0, 99)
+	kills = _int(cp.get("kills", 0), 0, 0, 9999); sleep_left = _int(cp.get("sleep", 3), 3, 0, 9)
 	bram_done = bool(cp.get("bram", false)); cultist_done = bool(cp.get("cultist", false))
 	petugas_done = bool(cp.get("petugas", false)); tahanan2_done = bool(cp.get("tahanan2", false))
 	secret_found = bool(cp.get("secret", false)); wraith_dead = bool(cp.get("wraith", false))
 	sela_wraith = bool(cp.get("sela_wraith", false)); banner_burned = bool(cp.get("banner_burned", false))
 	bleeding = bool(cp.get("bleeding", false)); infected = bool(cp.get("infected", false))
 	# v21 tahap status; checkpoint lama: bool -> tahap 1.
-	bleed_stage = clampi(int(cp.get("bleed_stage", 1 if bleeding else 0)), 0, 2)
-	infect_stage = clampi(int(cp.get("infect_stage", 1 if infected else 0)), 0, 3)
+	bleed_stage = _int(cp.get("bleed_stage", 1 if bleeding else 0), 1 if bleeding else 0, 0, 2)
+	infect_stage = _int(cp.get("infect_stage", 1 if infected else 0), 1 if infected else 0, 0, 3)
 	infect_limb = str(cp.get("infect_limb", "kaki" if infected else ""))
-	infect_t = clampf(float(cp.get("infect_t", 0.0)), 0.0, 74.0)
+	infect_t = _num(cp.get("infect_t", 0.0), 0.0, 0.0, 74.0)
 	secret2_found = bool(cp.get("secret2", false))
-	last_bed = Vector2(float(cp.get("last_bed_x", 0.0)), float(cp.get("last_bed_y", 0.0)))
+	last_bed = Vector2(_num(cp.get("last_bed_x", 0.0), 0.0, -400.0, 56.0 * TILE + 400.0), _num(cp.get("last_bed_y", 0.0), 0.0, -400.0, 43.0 * TILE + 400.0))
 	_sync_status()
 	# v19: kebutuhan/jejak Sela; checkpoint lama dapat nilai wajar.
-	sela_hunger = clampf(float(cp.get("sela_hunger", 62.0 if companion else 38.0)), 0.0, 100.0)
-	sela_mind = clampf(float(cp.get("sela_mind", 68.0 if companion else 55.0)), 0.0, 100.0)
-	sela_talk = maxi(0, int(cp.get("sela_talk", 0)))
+	sela_hunger = _num(cp.get("sela_hunger", 62.0 if companion else 38.0), 62.0 if companion else 38.0, 0.0, 100.0)
+	sela_mind = _num(cp.get("sela_mind", 68.0 if companion else 55.0), 68.0 if companion else 55.0, 0.0, 100.0)
+	sela_talk = _int(cp.get("sela_talk", 0), 0, 0, 999)
 	sela_dead = bool(cp.get("sela_dead", false))
 	choices = {}
 	if cp.get("choices") is Dictionary:
 		for k in cp["choices"].keys(): choices[str(k)] = str(cp["choices"][k])
-	renggut_count = maxi(0, int(cp.get("renggut", 0)))
+	renggut_count = _int(cp.get("renggut", 0), 0, 0, 99)
 	pemuja_ajar = bool(cp.get("pemuja_ajar", false))
 	docs_read = clampi(docs_read, 0, DOCS.size())
 	sleep_left = clampi(sleep_left, 0, 4)
-	for k in items.keys(): items[k] = maxi(0, int(items[k]))
+	# v22 sanitasi nilai checkpoint: di luar rentang = save rusak/diedit.
+	body = clampf(body, 1.0, body_max)
+	hunger = clampf(hunger, 0.0, 100.0); mind = clampf(mind, 0.0, 100.0)
+	madness = clampf(madness, 0.0, 100.0); lantern = clampf(lantern, 0.0, 100.0)
+	digestion = clampf(digestion, 0.0, 100.0)
+	spirituality = clampf(spirituality, 0.0, 80.0)
+	characteristic = clampi(characteristic, 0, 9)
+	companion_hp = clampf(companion_hp, 0.0, 34.0)
+	if beyonder:
+		sequence = clampi(sequence, 6, 9)
+	else:
+		sequence = 0
+	for k in limbs.keys():
+		limbs[k] = clampf(float(limbs[k]), 0.0, float(limb_max[k]))
+	limbs["kepala"] = maxf(1.0, float(limbs["kepala"]))
+	limbs["torso"] = maxf(1.0, float(limbs["torso"]))
+	for k in items.keys(): items[k] = clampi(int(items[k]), 0, 99)
 	if companion and companion_hp <= 0.0:
 		companion = false; control_sela = false; sela_dead = true
 	if sela_order not in ["ikut", "tunggu", "serang"]: sela_order = "ikut"
 	if not _can_stand(pos): pos = _marker("S")
 	if companion and not _can_stand(companion_pos): companion_pos = pos + Vector2(-54, 26)
-	run_time = float(cp.get("run_time", 0.0)); saved_once = true
-	for i in cp.get("taken", []):
-		if int(i) >= 0 and int(i) < pickups.size(): pickups[int(i)]["taken"] = true
-	sela_cd = int(cp.get("sela_cd", 3)); boss_phase = int(cp.get("boss_phase", 0))
+	run_time = _num(cp.get("run_time", 0.0), 0.0, 0.0, 999999.0); saved_once = true
+	if cp.get("taken") is Array:
+		for i in cp["taken"]:
+			var ii := _int(i, -1, -1, 99999)
+			if ii >= 0 and ii < pickups.size(): pickups[ii]["taken"] = true
+	sela_cd = _int(cp.get("sela_cd", 3), 3, 0, 9); boss_phase = _int(cp.get("boss_phase", 0), 0, 0, 1)
 	if cp.get("foes") is Array and not (cp["foes"] as Array).is_empty():
 		# v9: musuh dibangun ulang persis (HP anggota, posisi, hidup/mati).
 		enemies.clear()
@@ -1833,40 +1908,51 @@ func _load_checkpoint() -> bool:
 				"sipir": sc = 1.45
 				"wraith": sc = 2.35
 				"sela_wraith": sc = 1.25
-				"boss": sc = 1.9
+				"boss": sc = 2.2
+				"sipir_sumur": sc = 1.95
+				"penakar": sc = 1.45
 				"cultist": sc = 1.15
 			if fd.has("dmg"):
-				sc = float(fd["dmg"]) / 7.0  # v18: skala persis (labirin 1.05/1.2 dll)
-			var fe := _make_foe(str(fd.get("name", "Penjaga Tudor")), str(fd.get("kind", "guard")),
-				Vector2(float(fd.get("x", pos.x)), float(fd.get("y", pos.y))), sc)
+				sc = clampf(_num(fd["dmg"], 7.0, 1.0, 30.0) / 7.0, 0.3, 3.2)  # v18 skala persis + v22 clamp
+			var fkind := str(fd.get("kind", "guard"))
+			var fname := str(fd.get("name", "Penjaga Tudor"))
+			# v22 migrasi: miniboss save lama berkind guard/sipir.
+			if fname == "Sipir Sumur": fkind = "sipir_sumur"
+			elif fname == "Penakar Rantai": fkind = "penakar"
+			if fkind not in ["guard", "cultist", "boss", "dog", "sipir", "wraith", "sela_wraith", "sipir_sumur", "penakar"]:
+				fkind = "guard"
+			var fe := _make_foe(fname, fkind,
+				Vector2(_num(fd.get("x", pos.x), pos.x, -400.0, 56.0 * TILE + 400.0), _num(fd.get("y", pos.y), pos.y, -400.0, 43.0 * TILE + 400.0)), sc)
 			fe["alive"] = bool(fd.get("alive", true))
 			fe["bleeding"] = bool(fd.get("bleeding", false))
-			fe["bleed_stage"] = clampi(int(fd.get("bleed_stage", 1 if fe["bleeding"] else 0)), 0, 2)
-			fe["provoked"] = int(fd.get("provoked", 0)); fe["incited"] = int(fd.get("incited", 0)); fe["deceived"] = int(fd.get("deceived", 0))
+			fe["bleed_stage"] = _int(fd.get("bleed_stage", 1 if fe["bleeding"] else 0), 1 if fe["bleeding"] else 0, 0, 2)
+			fe["provoked"] = _int(fd.get("provoked", 0), 0, 0, 9); fe["incited"] = _int(fd.get("incited", 0), 0, 0, 9); fe["deceived"] = _int(fd.get("deceived", 0), 0, 0, 9)
 			if fd.get("limbs") is Dictionary:
 				for k in fe["limbs"].keys():
-					if fd["limbs"].has(k): fe["limbs"][k]["hp"] = clampf(float(fd["limbs"][k]), 0.0, float(fe["limbs"][k]["max"]))
+					if fd["limbs"].has(k): fe["limbs"][k]["hp"] = _num(fd["limbs"][k], float(fe["limbs"][k]["max"]), 0.0, float(fe["limbs"][k]["max"]))
 				# save v12 ke bawah: lengan/kaki tunggal dipecah kanan-kiri
 				if fd["limbs"].has("lengan"):
 					for k in ["tangan_kanan", "tangan_kiri"]:
 						if fe["limbs"].has(k):
-							fe["limbs"][k]["hp"] = clampf(float(fd["limbs"]["lengan"]) * 0.5, 0.0, float(fe["limbs"][k]["max"]))
+							fe["limbs"][k]["hp"] = clampf(_num(fd["limbs"]["lengan"], 0.0, 0.0, 999.0) * 0.5, 0.0, float(fe["limbs"][k]["max"]))
 				if fd["limbs"].has("kaki"):
 					for k in fe["limbs"].keys():
 						if str(k).begins_with("kaki"):
-							fe["limbs"][k]["hp"] = clampf(float(fd["limbs"]["kaki"]) * 0.25, 0.0, float(fe["limbs"][k]["max"]))
+							fe["limbs"][k]["hp"] = clampf(_num(fd["limbs"]["kaki"], 0.0, 0.0, 999.0) * 0.25, 0.0, float(fe["limbs"][k]["max"]))
 			enemies.append(fe)
 	else:
 		# checkpoint v8 lama: hanya indeks musuh mati yang tersimpan.
-		for i in cp.get("dead", []):
-			if int(i) >= 0 and int(i) < enemies.size(): enemies[int(i)]["alive"] = false
+		if cp.get("dead") is Array:
+			for i in cp["dead"]:
+				var ii2 := _int(i, -1, -1, 99999)
+				if ii2 >= 0 and ii2 < enemies.size(): enemies[ii2]["alive"] = false
 	if sela_wraith and not companion:
 		_spawn_sela_wraith()
 	# Checkpoint lama (sebelum v17) tidak punya musuh sayap timur/labirin:
 	# tambahkan yang belum ada agar area baru tidak kosong, tanpa duplikat.
 	var have_names := {}
 	for e in enemies: have_names[str(e["name"])] = true
-	for spec in [["Penjaga Labirin", "guard", 49.5, 8.5, 1.05], ["Penjaga Jeruji", "guard", 43.5, 18.5, 1.1], ["Anjing Labirin", "dog", 53.5, 19.5, 0.68], ["Pemuja Bawah", "cultist", 44.5, 26.5, 1.2], ["Penakar Rantai", "guard", 46.5, 37.5, 1.25], ["Sipir Sumur", "sipir", 41.5, 40.5, 1.7]]:
+	for spec in [["Penjaga Labirin", "guard", 49.5, 8.5, 1.05], ["Penjaga Jeruji", "guard", 43.5, 18.5, 1.1], ["Anjing Labirin", "dog", 53.5, 19.5, 0.68], ["Pemuja Bawah", "cultist", 44.5, 26.5, 1.2], ["Penakar Rantai", "penakar", 46.5, 37.5, 1.45], ["Sipir Sumur", "sipir_sumur", 41.5, 40.5, 1.95]]:
 		if not have_names.has(spec[0]):
 			enemies.append(_make_foe(spec[0], spec[1], Vector2(float(spec[2]) * TILE, float(spec[3]) * TILE), float(spec[4])))
 	return true
@@ -2152,7 +2238,7 @@ func _use_item(kind: String) -> bool:
 				_say("Kain menahan darah." + (" Masih berdarah ringan — satu kain lagi." if bleed_stage > 0 else " Untuk sekarang."))
 				_acting(3.0, 9, "Obat penghenti darah adalah pengetahuan Hunter.")
 			else:
-				lantern = minf(100.0, lantern + 25.0)
+				lantern = minf(100.0, lantern + 40.0)  # v22 ekonomi lentera
 				_say("Kain jadi sumbu. Lentera menyala lagi.")
 		"daun":
 			if infect_stage > 0:
@@ -2213,8 +2299,12 @@ func _start_battle(e: Dictionary) -> void:
 		battle_msg = "Gema Alista Tudor menoleh. Panji di belakangnya berkibar tanpa angin."
 	elif e["kind"] == "sela_wraith":
 		battle_msg = "Ia masih memakai wajah Sela. Itu bagian terburuknya."
-	_play_ambient("battle_loop")
+	_play_ambient("boss_loop" if e.get("boss", false) else "battle_loop")  # v22 adaptif
 	_sfx("sting_detect", -5.0)
+	if e["kind"] == "sipir_sumur":
+		_sfx("well_drip", -7.0); _sfx("chain_rattle", -9.0)
+	elif e["kind"] == "penakar":
+		_sfx("chain_rattle", -7.0)
 
 func _end_battle() -> void:
 	_reset_joy()
@@ -2266,6 +2356,8 @@ func _attack_limb(limb: String, mult := 1.0, sure := false) -> void:
 		var dmg := _player_damage() * mult * rng.randf_range(0.85, 1.2)
 		if _part_hp(foe, "perisai") > 0.0 and limb != "perisai":
 			dmg *= 0.72
+		if _part_hp(foe, "rantai_basah") > 0.0 and limb != "rantai_basah":
+			dmg *= 0.88  # gulungan rantai basah = armor bahu Sipir Sumur
 		if items["peluru"] > 0 and pending_skill == "" and limb in ["kepala", "torso"]:
 			# v18: peluru hanya terpakai tembakan badan/kepala, bukan potong anggota kecil.
 			items["peluru"] -= 1
@@ -2287,6 +2379,9 @@ func _attack_limb(limb: String, mult := 1.0, sure := false) -> void:
 			foe["bleed_stage"] = clampi(int(foe.get("bleed_stage", 0)) + 1, 0, 2)
 			foe["bleeding"] = int(foe["bleed_stage"]) > 0
 		if fl["hp"] <= 0.0:
+			_sfx("limb_break", -5.0)
+			if limb in ["rantai_basah", "gulungan_rantai", "rantai", "rantai_borgol"]:
+				_sfx("chain_rattle", -7.0)
 			battle_msg = label + "nya hancur. " + _part_destroyed_msg(limb)
 		else:
 			battle_msg = label + "nya terkoyak." + (" Ia berdarah." if foe["bleeding"] else "")
@@ -2328,6 +2423,10 @@ func _part_destroyed_msg(limb: String) -> String:
 		"ekor_sengat": return "Ekor sengatnya terpotong. Tidak ada lagi racun dari belakang."
 		"rantai": return "Rantai yang ia seret putus."
 		"kerudung": return "Kerudungnya robek. Wajah Sela akhirnya terlihat utuh."
+		"ember_sumur": return "Embernya pecah, air lumut tumpah. Ia tidak bisa lagi menyiram nasib."
+		"rantai_basah": return "Gulungan rantai basahnya jatuh. Seranganmu kini masuk lebih dalam."
+		"rahang_ukur": return "Rahang ukurnya patah. Ia berhenti mengukurmu."
+		"gulungan_rantai": return "Gulungan rantainya runtuh. Ia tak lagi hafal ukuran langkahmu."
 		"tangan_kanan", "tangan_kiri": return "Satu tangan hilang. Serangannya melemah."
 		"kaki_kanan", "kaki_kiri", "kaki_depan_kanan", "kaki_depan_kiri", "kaki_belakang_kanan", "kaki_belakang_kiri": return "Langkahnya pincang."
 	return "Ia menjerit tanpa suara."
@@ -2340,7 +2439,7 @@ func _foe_died() -> void:
 	foe["alive"] = false
 	kills += 1
 	# v18 koreksi lore: characteristic hanya dari Beyonder, bukan penjaga manusia.
-	if foe["kind"] in ["cultist", "boss", "wraith", "sipir", "sela_wraith"]:
+	if foe["kind"] in ["cultist", "boss", "wraith", "sipir", "sela_wraith", "sipir_sumur"]:  # penakar manusia: tidak
 		characteristic += 1
 	if foe["kind"] == "wraith":
 		wraith_dead = true
@@ -2482,7 +2581,7 @@ func _sela_strike(limb: String) -> void:
 	if sela_mind < 25.0 and rng.randf() < 0.30:
 		battle_msg = "Pikiran Sela retak — tusukannya meleset dari " + label + "nya."
 	else:
-		var dmg := rng.randf_range(7.0, 11.0) * (0.5 if sela_hunger < 25.0 else 1.0)
+		var dmg := rng.randf_range(6.0, 9.0) * (0.5 if sela_hunger < 25.0 else 1.0)  # v22 sim
 		foe["limbs"][limb]["hp"] = maxf(0.0, float(foe["limbs"][limb]["hp"]) - dmg)
 		foe_flash = 1.0
 		_trigger_anim("foe", "hurt")
@@ -2600,6 +2699,7 @@ func _foe_turn_real() -> void:
 		var target: String = ["lengan", "kaki", "torso", "kepala"][rng.randi_range(0, 3)]
 		var dmg := float(foe["dmg"]) * rng.randf_range(0.7, 1.15)
 		if int(foe["provoked"]) > 0: dmg *= 0.6
+		if _part_hp(foe, "gulungan_rantai") > 0.0: dmg *= 1.12  # Penakar sudah mengukurmu
 		if int(foe.get("incited", 0)) > 0:
 			dmg *= 0.55
 			foe["limbs"]["torso"]["hp"] = maxf(0.0, float(foe["limbs"]["torso"]["hp"]) - 5.0)
@@ -3146,6 +3246,19 @@ func _action(a: String) -> void:
 		if bool(meta["hints_on"]):
 			meta["hints_seen"] = []  # nyalakan lagi = petunjuk diulang sekali
 		_save_meta()
+	elif a == "music_vol":
+		meta["music_vol"] = (int(meta.get("music_vol", 2)) + 1) % 4
+		_save_meta()
+		if int(meta["music_vol"]) == 0:
+			amb_player.stop(); amb_name = ""
+		else:
+			var cur := amb_name
+			amb_name = ""
+			_play_ambient(cur if cur != "" else "ambient_title")
+	elif a == "sfx_vol":
+		meta["sfx_vol"] = (int(meta.get("sfx_vol", 2)) + 1) % 4
+		_save_meta()
+		_sfx("chain_rattle", -8.0)
 	elif a == "guide_toggle":
 		guide_on = not guide_on
 		meta["guide_on"] = guide_on
@@ -4311,6 +4424,8 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 				match e["kind"]:
 					"dog": h = 92.0; wr = 1.33
 					"sipir": h = 142.0
+					"sipir_sumur": h = 156.0
+					"penakar": h = 140.0
 					"wraith": h = 164.0
 					"sela_wraith": h = 138.0
 				if tex.has(key):
@@ -4322,12 +4437,8 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 					var erc := _walk_row_col(edir, ephase, emoving)
 					_draw_frame(key, int(erc[0]), int(erc[1]), Rect2(sp - Vector2(wdt * 0.5, h), Vector2(wdt, h)), Color(0.96, 0.94, 0.90), bool(erc[2]))
 				if e["name"] == "Sipir Sumur":
-					draw_line(sp + Vector2(-26, -h * 0.72), sp + Vector2(24, -h * 0.38), AMBER, 7.0)
-					draw_arc(sp + Vector2(30, -h * 0.30), 13, 0, TAU, 20, Color(0.85, 0.81, 0.72), 3.0)
 					_txt("SIPIR SUMUR", sp + Vector2(-80, -h - 34), 17, AMBER, HORIZONTAL_ALIGNMENT_CENTER, 160)
 				elif e["name"] == "Penakar Rantai":
-					draw_circle(sp + Vector2(24, -h * 0.42), 10, Color(0.62, 0.16, 0.15))
-					draw_arc(sp + Vector2(-28, -h * 0.34), 12, 0, TAU, 20, Color(0.85, 0.81, 0.72), 3.0)
 					_txt("PENAKAR RANTAI", sp + Vector2(-90, -h - 34), 17, Color(0.92, 0.72, 0.55), HORIZONTAL_ALIGNMENT_CENTER, 180)
 				if e["kind"] == "dog":
 					_icon_chip("dog", sp + Vector2(0, -h - 20), 16, HUNGER_COL)
@@ -4613,12 +4724,15 @@ func _draw_battle(vp: Vector2) -> void:
 		_draw_frame(key, int(frc[0]), int(frc[1]), Rect2(foe_c - Vector2(foe_w * 0.5, foe_h), Vector2(foe_w, foe_h)), tint)
 	else:
 		draw_rect(Rect2(foe_c - Vector2(foe_w * 0.3, foe_h), Vector2(foe_w * 0.6, foe_h)), Color(0.14, 0.13, 0.15))
-	if str(foe.get("name", "")) == "Sipir Sumur":
-		draw_line(foe_c + Vector2(-foe_w * 0.24, -foe_h * 0.74), foe_c + Vector2(foe_w * 0.22, -foe_h * 0.40), AMBER, 10.0)
-		draw_arc(foe_c + Vector2(foe_w * 0.30, -foe_h * 0.30), 20, 0, TAU, 24, Color(0.85, 0.81, 0.72), 4.0)
-	elif str(foe.get("name", "")) == "Penakar Rantai":
-		draw_circle(foe_c + Vector2(foe_w * 0.20, -foe_h * 0.44), 16, Color(0.62, 0.16, 0.15))
-		draw_arc(foe_c + Vector2(-foe_w * 0.26, -foe_h * 0.34), 19, 0, TAU, 24, Color(0.85, 0.81, 0.72), 4.0)
+	if foe.get("boss", false) and not foe.is_empty() and foe["limbs"].has("torso"):
+		# v22 nameplate boss/miniboss: nama + bar torso beruas, tanpa teks lain.
+		var np_w := 300.0
+		var np_r := Rect2(vp.x - np_w - 18.0, vp.y * 0.035 + 66.0, np_w, 52.0)
+		_panel_rect(np_r, 0.88)
+		_icon_chip("boss", np_r.position + Vector2(26, 26), 17, BLOOD_LT)
+		_txt(str(foe["name"]).to_upper(), np_r.position + Vector2(48, 24), 20, IVORY, HORIZONTAL_ALIGNMENT_LEFT, np_w - 56.0)
+		var tfrac := clampf(_part_hp(foe, "torso") / maxf(1.0, float(foe["limbs"]["torso"]["max"])), 0.0, 1.0)
+		_bar(Rect2(np_r.position + Vector2(48, 34), Vector2(np_w - 64.0, 9.0)), tfrac, BLOOD_LT if tfrac < 0.35 else AMBER)
 	if telegraph and telegraph_part != "" and not foe.is_empty() and foe["limbs"].has(telegraph_part):
 		# Anggota pemicu berdenyut amber: sasaran counterplay terbaca di badan.
 		var tanch: Vector2 = _limb_def(str(foe["kind"]), telegraph_part)["anchor"]
@@ -4990,22 +5104,24 @@ func _draw_portrait_gate(vp: Vector2) -> void:
 func _draw_settings(vp: Vector2) -> void:
 	draw_rect(Rect2(Vector2.ZERO, vp), Color(0, 0, 0, 0.78))
 	var rw := minf(680.0, vp.x * 0.94)
-	var rh := minf(500.0, vp.y * 0.94)
+	var rh := minf(560.0, vp.y * 0.96)
 	var r := Rect2(vp.x * 0.5 - rw * 0.5, vp.y * 0.5 - rh * 0.5, rw, rh)
-	var k := rh / 500.0
+	var k := rh / 560.0
 	_panel_rect(r, 0.97)
-	_icon_chip("gear", r.position + Vector2(r.size.x * 0.5 - 150, 46 * k), 24, AMBER)
+	_icon_chip("gear", r.position + Vector2(r.size.x * 0.5 - 168, 46 * k), 22, AMBER)
 	_txt("PENGATURAN", r.position + Vector2(0, 58 * k), 38, CREAM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
-	_btn(Rect2(r.position.x + 70, r.position.y + 84 * k, rw - 140, 64 * k + 8), "primary:rotate|" + _landscape_label(), "lock_landscape", landscape_status == "pending" or landscape_status == "ok")
+	_btn(Rect2(r.position.x + 70, r.position.y + 80 * k, rw - 140, 58 * k + 8), "primary:rotate|" + _landscape_label(), "lock_landscape", landscape_status == "pending" or landscape_status == "ok")
 	var status := "Selalu landscape, walau HP portrait."
 	if landscape_status == "pending": status = "Mengunci... tunggu sebentar."
 	elif landscape_status == "ok": status = "Terkunci landscape asli, layar penuh."
 	elif landscape_status.begins_with("fail"): status = "Browser menolak kunci. Tetap landscape diputar."
-	_txt(status, r.position + Vector2(0, 176 * k), 21, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
-	_btn(Rect2(r.position.x + 70, r.position.y + 196 * k, rw - 140, 54 * k + 6), "menu:objective|PENANDA BUKTI: " + ("NYALA" if guide_on else "MATI (jurnal samar)"), "guide_toggle")
-	_btn(Rect2(r.position.x + 70, r.position.y + 268 * k, rw - 140, 54 * k + 6), "menu:eye|PETUNJUK KONTROL: " + ("NYALA" if bool(meta.get("hints_on", true)) else "MATI"), "hints_toggle")
-	_txt("Analog kiri gerak · tombol kanan aksi · ketuk lantai diam", r.position + Vector2(0, 352 * k), 20, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
-	_txt("Efek pixel: pixelfx © Patch & Hugo Duprez (MIT)", r.position + Vector2(0, 382 * k), 15, Color(0.55, 0.50, 0.42), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+	_txt(status, r.position + Vector2(0, 162 * k), 21, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+	_btn(Rect2(r.position.x + 70, r.position.y + 178 * k, rw - 140, 52 * k + 6), "menu:objective|PENANDA BUKTI: " + ("NYALA" if guide_on else "MATI (jurnal samar)"), "guide_toggle")
+	_btn(Rect2(r.position.x + 70, r.position.y + 240 * k, rw - 140, 52 * k + 6), "menu:eye|PETUNJUK KONTROL: " + ("NYALA" if bool(meta.get("hints_on", true)) else "MATI"), "hints_toggle")
+	_btn(Rect2(r.position.x + 70, r.position.y + 302 * k, (rw - 152) * 0.5, 52 * k + 6), "MUSIK: " + _vol_label(int(meta.get("music_vol", 2))), "music_vol")
+	_btn(Rect2(r.position.x + 82 + (rw - 152) * 0.5, r.position.y + 302 * k, (rw - 152) * 0.5, 52 * k + 6), "SUARA: " + _vol_label(int(meta.get("sfx_vol", 2))), "sfx_vol")
+	_txt("Analog kiri gerak · tombol kanan aksi · ketuk lantai diam", r.position + Vector2(0, 386 * k), 20, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+	_txt("Efek pixel: pixelfx © Patch & Hugo Duprez (MIT) · audio orisinal", r.position + Vector2(0, 414 * k), 15, Color(0.55, 0.50, 0.42), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
 	_btn(Rect2(r.position.x + rw * 0.5 - 150, r.position.y + rh - 66 * k - 8, 300, 52 * k + 6), "menu:footprints|KEMBALI", "close_settings")
 
 func _pathway_name() -> String:
@@ -5499,8 +5615,19 @@ func _setup_shot(mode: String) -> void:
 			state = "explore"; companion = true; companion_pos = pos + Vector2(-64, 34)
 			for e in enemies:
 				if e["name"] == "Sipir Sumur": _start_battle(e)
-			telegraph = true; telegraph_part = "rantai_borgol"; telegraph_name = "Lilitan rantai borgol"
-			battle_msg = "Sipir Sumur memutar rantai borgolnya. Putuskan rantainya, JAGA, atau lempar segel."
+			telegraph = true; telegraph_part = "ember_sumur"; telegraph_name = "Siram ember sumur"
+			battle_msg = "Sipir Sumur mengangkat ember sumurnya. Pecahkan ember itu, JAGA, atau lempar segel."
+		"penakar":
+			state = "explore"; companion = true; companion_pos = pos + Vector2(-64, 34)
+			beyonder = true; sequence = 9
+			for e in enemies:
+				if e["name"] == "Penakar Rantai": _start_battle(e)
+			telegraph = true; telegraph_part = "rahang_ukur"; telegraph_name = "Jepitan rahang ukur"
+			battle_msg = "Penakar Rantai membuka rahang ukurnya ke lehermu. Patahkan rahang itu, JAGA, atau lempar segel."
+		"minibossexplore":
+			state = "explore"; companion = true
+			pos = Vector2(43.5 * TILE, 39.5 * TILE); companion_pos = pos + Vector2(-64, 34)
+			zone_t = 0.5; zone_name = "Sumur Bawah"
 		"status":
 			state = "explore"; companion = true
 			bleed_stage = 2; infect_stage = 2; infect_limb = "kaki"; _sync_status()
@@ -5537,7 +5664,7 @@ func _capture_shot() -> void:
 				print("AUDIT OVERLAP ", shot_mode, " ", buttons[i]["action"], " x ", buttons[j]["action"])
 	print("AUDIT ", shot_mode, " vp=", vp, " buttons=", buttons.size(), " oob=", oob, " overlap=", ovl)
 	var img := get_viewport().get_texture().get_image()
-	img.save_png("res://build/shot-v21-" + shot_mode + ".png")
+	img.save_png("res://build/shot-v22-" + shot_mode + ".png")
 	print("SHOT SAVED ", shot_mode)
 	get_tree().quit()
 
@@ -5711,7 +5838,7 @@ func _run_autotest() -> void:
 	_check(_lantern_radius(Vector2(1280, 720)) < 1280.0 * 0.15, "radius padam sangat sempit")
 	lantern = 100.0
 	# v7: loading bertahap, ikon, border, save lama aman
-	_check(load_essential == 34 and load_total == 34 and load_queue.is_empty() and lazy_jobs.is_empty(), "preload inti 34 + lazy/background tuntas " + str(load_done))
+	_check(load_essential == 36 and load_total == 36 and load_queue.is_empty() and lazy_jobs.is_empty(), "preload inti 36 + lazy/background tuntas " + str(load_done))
 	_check(absf(_load_fraction() - 1.0) < 0.001, "progres loading jujur 100%")
 	_check(ICON_KINDS.size() >= 40, "ikon sistem " + str(ICON_KINDS.size()))
 	for k in ["evidence", "hunger", "mind", "madness", "head", "arm", "leg", "torso", "key", "boss", "save", "objective", "fire", "lock", "ritual", "journal", "profile"]:
@@ -5996,7 +6123,7 @@ func _run_autotest() -> void:
 	_reset_run(); state = "explore"; beyonder = true; sequence = 6; digestion = 55.0; banner_burned = true
 	enemies[0]["incited"] = 2
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 21, "checkpoint versi 21")
+	_check(int(meta["checkpoint"].get("v", 0)) == 22, "checkpoint versi 22")
 	_reset_run()
 	_check(_load_checkpoint() and sequence == 6 and banner_burned and int(enemies[0].get("incited", 0)) == 2, "checkpoint v10 muat utuh")
 	meta["checkpoint"] = {"v": 9, "x": pos.x, "y": pos.y, "evidence": 6, "sequence": 7, "beyonder": true, "items": {"roti": 2}, "dead": [], "taken": [], "foes": [{"kind": "guard", "name": "Penjaga Tudor", "x": pos.x, "y": pos.y, "alive": true, "limbs": {"torso": 20.0}}]}
@@ -6331,7 +6458,7 @@ func _run_autotest() -> void:
 	foe["limbs"]["torso"]["hp"] = 0.0; _foe_died()
 	_check(characteristic == 1, "pemuja Beyonder characteristic")
 	# mask ID limb per frame + kiri-kanan anatomis
-	_check(mask_img.size() == 7, "mask 7 kind termuat")
+	_check(mask_img.size() == 9, "mask 9 kind termuat")
 	_reset_run(); state = "explore"; time = 0.0
 	_start_battle(enemies[0]); battle_sub = "target"
 	var vp18 := _vp()
@@ -6723,6 +6850,121 @@ func _run_autotest() -> void:
 	foe21["pos"] = pos + Vector2(150, 0); foe21["alert"] = 0.0; foe21["home"] = foe21["pos"]
 	_update_explore(0.016)
 	_check(msg.contains("Indra Hunter") and msg.contains("timur"), "Danger Intuition arah timur: " + msg)
+	# ===== v22: miniboss sheet sendiri, audio adaptif, balance, seed/save =====
+	_reset_run(); state = "explore"
+	for k22 in ["sipir_sumur_explore_sheet", "sipir_sumur_battle_sheet", "sipir_sumur_portrait",
+			"penakar_explore_sheet", "penakar_battle_sheet", "penakar_portrait"]:
+		_check(tex.has(k22), "aset miniboss v22 " + k22)
+		_check(tex[k22].get_width() > 0, "tekstur miniboss valid " + k22)
+	_check(mask_img.has("sipir_sumur") and mask_img.has("penakar"), "mask limb miniboss termuat")
+	var mini22 := {}
+	for e in enemies:
+		if e["kind"] in ["sipir_sumur", "penakar"]: mini22[e["kind"]] = e
+	_check(mini22.size() == 2, "dua miniboss berkind sendiri (bukan pinjam sheet)")
+	_check(bool(mini22["sipir_sumur"]["boss"]) and bool(mini22["penakar"]["boss"]), "miniboss = boss flag (musik/nameplate)")
+	_check(_part_hp(mini22["sipir_sumur"], "ember_sumur") > 0.0 and _part_hp(mini22["sipir_sumur"], "rantai_basah") > 0.0, "Sipir Sumur: ember + rantai basah")
+	_check(_part_hp(mini22["penakar"], "rahang_ukur") > 0.0 and _part_hp(mini22["penakar"], "gulungan_rantai") > 0.0, "Penakar: rahang ukur + gulungan")
+	_check(str(_telegraph_spec("sipir_sumur")["part"]) == "ember_sumur", "telegraf Sipir Sumur = ember")
+	_check(str(_telegraph_spec("penakar")["part"]) == "rahang_ukur", "telegraf Penakar = rahang ukur")
+	# mask miniboss: piksel ember/rahang terbaca sebagai ID-nya (frame idle)
+	for kind22 in ["sipir_sumur", "penakar"]:
+		var img22: Image = mask_img[kind22]
+		var cw22 := img22.get_width() / 6
+		var ch22 := img22.get_height() / 5
+		var want22 := "ember_sumur" if kind22 == "sipir_sumur" else "rahang_ukur"
+		var idx22 := -1
+		var defs22 := _limb_defs(kind22)
+		for di in defs22.size():
+			if defs22[di]["id"] == want22: idx22 = di
+		var anch22: Vector2 = defs22[idx22]["anchor"]
+		var px22 := img22.get_pixel(clampi(int((0.5 + anch22.x) * cw22), 0, cw22 - 1),
+			clampi(int((1.0 + anch22.y) * ch22), 0, ch22 - 1))
+		_check(px22.a > 0.5 and int(round(px22.r * 255.0 / 24.0)) - 1 == idx22,
+			"mask anchor " + want22 + " terbaca ID benar")
+	# audio adaptif: boss/miniboss boss_loop, penjaga battle_loop, volume
+	_check(sfx.has("boss_loop") and sfx.has("tension_loop"), "musik boss + lapisan detak termuat")
+	_check(sfx.has("chain_rattle") and sfx.has("well_drip") and sfx.has("limb_break"), "SFX rantai/sumur/patah termuat")
+	meta["music_vol"] = 2; meta["sfx_vol"] = 2
+	_start_battle(mini22["penakar"])
+	_check(amb_name == "boss_loop", "battle miniboss memakai boss_loop: " + amb_name)
+	_end_battle()
+	_start_battle(enemies[0])
+	_check(amb_name == "battle_loop", "battle penjaga memakai battle_loop")
+	_end_battle()
+	meta["music_vol"] = 0
+	_check(_music_db() <= -60.0 and _vol_label(0) == "BISU", "volume musik bisu")
+	meta["music_vol"] = 2
+	# balance sim v22: kepala bukan jalan pintas, skala miniboss/boss
+	var kepala22 := _limb_def("guard", "kepala")
+	_check(float(kepala22["hp"]) == 24.0 and float(kepala22["eva"]) == 0.45, "kepala HP24 eva0.45 (sim v22)")
+	_check(absf(float(mini22["penakar"]["dmg"]) - 7.0 * 1.45) < 0.01, "Penakar skala 1.45")
+	_check(absf(float(mini22["sipir_sumur"]["dmg"]) - 7.0 * 1.95) < 0.01, "Sipir Sumur skala 1.95")
+	var boss22: Dictionary = {}
+	for e in enemies:
+		if e["kind"] == "boss": boss22 = e
+	_check(absf(float(boss22["dmg"]) - 7.0 * 2.2) < 0.01, "Boss skala 2.2")
+	_check(float(boss22["limbs"]["kepala"]["max"]) > 50.0, "kepala boss >50 HP: tidak mati 2 giliran")
+	# bug hunt seed/koin: distribusi 20 seed x 200 lemparan wajar + resolve aman
+	var coin_ok := true
+	for sd in range(1, 21):
+		rng.seed = sd * 7919
+		var wins := 0
+		for i in 200:
+			if rng.randf() < 0.5: wins += 1
+		if wins < 68 or wins > 132: coin_ok = false
+	_check(coin_ok, "koin nasib distribusi wajar 20 seed")
+	rng.seed = 22022
+	_reset_run(); state = "explore"
+	for i in 40:
+		_coin_flip("loot")
+		_pick_coin("lentera" if i % 2 == 0 else "padam")
+		coin_won = coin_choice == coin_result
+		_resolve_coin()
+	_check(state == "explore", "40x koin loot resolve kembali explore")
+	var items_ok := true
+	for k in items.keys():
+		if int(items[k]) < 0 or int(items[k]) > 99: items_ok = false
+	_check(items_ok, "item tidak negatif sesudah koin acak")
+	# bug hunt save: fuzz checkpoint rusak -> load tidak crash, nilai ter-clamp,
+	# kind miniboss lama termigrasi, kind asing jadi guard.
+	var fuzz_ok := true
+	for i in 60:
+		rng.seed = 9000 + i * 131
+		_reset_run(); state = "explore"
+		_save_checkpoint()
+		var cpf: Dictionary = meta["checkpoint"].duplicate(true)
+		cpf["body"] = [999.0, -50.0, "rusak", null][i % 4]
+		cpf["hunger"] = rng.randf_range(-200.0, 400.0)
+		cpf["sequence"] = [99, -3, "x", 7][i % 4]
+		cpf["beyonder"] = i % 2 == 0
+		cpf["char"] = rng.randi_range(-5, 40)
+		cpf["lantern"] = rng.randf_range(-50.0, 300.0)
+		cpf["x"] = [1e9, "jauh", -5000.0, 800.0][i % 4]
+		cpf["taken"] = [0, 3, 99999, "x", -2] if i % 3 != 0 else "bukan array"
+		cpf["limbs"] = {"kepala": 999.0, "torso": -9.0, "lengan": "x", "kaki": 12.0}
+		cpf["items"] = {"roti": -4, "perak": 500, "daun": "banyak"}
+		if cpf.get("foes") is Array and not (cpf["foes"] as Array).is_empty():
+			var foes_f: Array = cpf["foes"]
+			foes_f[0] = {"kind": "kind_asing", "name": "???", "dmg": "besar", "x": "a", "y": null, "alive": true, "limbs": {}}
+			foes_f.append({"kind": "sipir", "name": "Sipir Sumur", "dmg": 11.9, "x": 41.5 * TILE, "y": 40.5 * TILE, "alive": true, "limbs": {"kepala": 30.0}})
+			foes_f.append({"kind": "guard", "name": "Penakar Rantai", "dmg": 8.75, "x": 46.5 * TILE, "y": 37.5 * TILE, "alive": true, "limbs": {}})
+			cpf["foes"] = foes_f
+		meta["checkpoint"] = cpf
+		if not _load_checkpoint():
+			fuzz_ok = false; break
+		if body < 1.0 or body > body_max or hunger < 0.0 or hunger > 100.0: fuzz_ok = false
+		if lantern < 0.0 or lantern > 100.0 or characteristic < 0 or characteristic > 9: fuzz_ok = false
+		if beyonder and (sequence < 6 or sequence > 9): fuzz_ok = false
+		if not beyonder and sequence != 0: fuzz_ok = false
+		if float(limbs["kepala"]) < 1.0 or float(limbs["kepala"]) > 26.0: fuzz_ok = false
+		var kinds_f := {}
+		for e in enemies: kinds_f[str(e["kind"])] = true
+		if kinds_f.has("kind_asing"): fuzz_ok = false
+		if not kinds_f.has("sipir_sumur") or not kinds_f.has("penakar"): fuzz_ok = false
+	_check(fuzz_ok, "fuzz save 60x: clamp+migrasi kind miniboss+tanpa crash")
+	meta["checkpoint"] = {}; _save_meta()
+	rng.randomize()
+	_reset_run(); state = "explore"
 	# performa headless: 90 frame explore
 	state = "explore"; pos = _marker("S")
 	var perf_t0 := Time.get_ticks_msec()
