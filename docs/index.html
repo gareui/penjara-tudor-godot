@@ -1,117 +1,90 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 	<head>
 		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover">
+		<meta name="theme-color" content="#070607">
 		<title>Penjara Tudor</title>
 		<style>
-html, body, #canvas {
-	margin: 0;
-	padding: 0;
-	border: 0;
-}
-
-body {
-	color: white;
-	background-color: black;
-	overflow: hidden;
-	touch-action: none;
-}
-
-#canvas {
-	display: block;
-}
-
-#canvas:focus {
-	outline: none;
-}
-
-#status, #status-splash, #status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
-}
-
-#status, #status-splash {
-	top: 0;
-	bottom: 0;
-}
-
-#status {
-	background-color: #242424;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	visibility: hidden;
-}
-
-#status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
-}
-
-#status-splash.show-image--false {
-	display: none;
-}
-
-#status-splash.fullsize--true {
-	height: 100%;
-	width: 100%;
-	object-fit: contain;
-}
-
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
-}
-
-#status-progress, #status-notice {
-	display: none;
-}
-
-#status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
-}
-
-#status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
-	border: 1px solid #9b3943;
-	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-	line-height: 1.3;
-	margin: 0 2rem;
-	overflow: hidden;
-	padding: 1rem;
-	text-align: center;
-	z-index: 1;
-}
+html, body, #canvas { margin: 0; padding: 0; border: 0; }
+body { color: #d8cfb8; background: #070607; overflow: hidden; touch-action: none;
+	font-family: Georgia, 'Times New Roman', 'Liberation Serif', serif; }
+#canvas { display: block; }
+#canvas:focus { outline: none; }
+#status { position: absolute; inset: 0; display: flex; flex-direction: column;
+	justify-content: center; align-items: center; visibility: hidden; text-align: center;
+	background:
+		radial-gradient(ellipse 62% 52% at 50% 42%, rgba(217,140,51,.13), rgba(0,0,0,0) 62%),
+		repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 86px, rgba(20,17,14,.85) 86px 98px, rgba(0,0,0,0) 98px 184px),
+		linear-gradient(#100d0b, #070607 55%, #030304); }
+#status::after { content: ""; position: absolute; inset: 14px; pointer-events: none;
+	border: 1px solid rgba(216,207,184,.34); outline: 1px solid rgba(216,207,184,.13); outline-offset: 5px; }
+#status-splash { display: none; }
+.emblem { width: min(21vmin, 150px); height: auto; filter: drop-shadow(0 0 22px rgba(255,176,61,.28));
+	animation: flicker 3.4s ease-in-out infinite; }
+@keyframes flicker { 0%,100% { opacity: .92; } 42% { opacity: 1; } 58% { opacity: .84; } 72% { opacity: .97; } }
+@media (prefers-reduced-motion: reduce) { .emblem { animation: none; } }
+.logo { margin-top: 1.2vmin; font-size: clamp(30px, 7.2vmin, 64px); letter-spacing: .34em; text-indent: .34em;
+	line-height: 1.08; color: #e6dcc2; text-shadow: 0 3px 0 #000, 0 0 26px rgba(0,0,0,.9); }
+.logo b { display: block; font-weight: 400; color: #cbbd97; }
+.rule { display: flex; align-items: center; gap: 12px; width: min(520px, 76vw); margin: 2vmin 0 1.2vmin; }
+.rule::before, .rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #7a1d1d, transparent); }
+.rule i { width: 9px; height: 9px; background: #d98c33; transform: rotate(45deg); box-shadow: 0 0 12px rgba(217,140,51,.8); }
+.sub { font-size: clamp(13px, 2.3vmin, 18px); letter-spacing: .22em; text-indent: .22em; color: #948b74; }
+.frame { position: relative; width: min(560px, 82vw); margin-top: 4.2vmin; padding: 16px 20px 14px;
+	background: rgba(8,7,8,.88); border: 1.5px solid rgba(216,207,184,.55);
+	box-shadow: inset 0 0 0 4px rgba(8,7,8,.9), inset 0 0 0 5px rgba(216,207,184,.18), 0 14px 34px rgba(0,0,0,.65); }
+.frame::before, .frame::after { content: ""; position: absolute; width: 9px; height: 9px; background: #d98c33;
+	transform: rotate(45deg); top: -6px; }
+.frame::before { left: -6px; } .frame::after { right: -6px; }
+#load-stage { font-size: clamp(14px, 2.5vmin, 19px); letter-spacing: .14em; color: #e6dcc2; }
+.bar { height: 12px; margin: 12px 0 9px; background: #171310; border: 1px solid rgba(216,207,184,.4); overflow: hidden; }
+#load-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #7a1d1d, #d98c33 70%, #ffc45e);
+	transition: width .25s ease-out; }
+.bar.indeterminate #load-fill { width: 34%; animation: slide 1.4s ease-in-out infinite alternate; }
+@keyframes slide { from { margin-left: 0; } to { margin-left: 66%; } }
+#load-meta { display: flex; justify-content: space-between; font-size: clamp(12px, 2.1vmin, 16px); color: #948b74; }
+#load-pct { color: #ffc45e; font-size: 1.18em; }
+.tip { margin-top: 2.6vmin; font-size: clamp(12px, 2.1vmin, 16px); color: #7d7460; letter-spacing: .08em; }
+#status-progress { display: none; }
+#status-notice { display: none; max-width: min(620px, 86vw); margin-top: 3vmin; padding: 16px 20px;
+	background: rgba(38,10,12,.94); border: 1.5px solid #9b3943; color: #e8d8c8; line-height: 1.45; z-index: 1; }
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
 	</head>
 	<body>
-		<canvas id="canvas">
-			Your browser does not support the canvas tag.
-		</canvas>
-
-		<noscript>
-			Your browser does not support JavaScript.
-		</noscript>
-
-		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
+		<canvas id="canvas">Browser ini tidak mendukung canvas.</canvas>
+		<noscript>Browser ini tidak mendukung JavaScript.</noscript>
+		<div id="status" role="status" aria-live="polite">
+			<img id="status-splash" class="show-image--true fullsize--false use-filter--true" src="index.png" alt="">
+			<svg class="emblem" viewBox="0 0 160 190" aria-hidden="true">
+				<polygon points="80,6 146,88 80,184 14,88" fill="rgba(10,8,7,.72)" stroke="#cbbd97" stroke-width="3"/>
+				<polygon points="80,20 132,88 80,168 28,88" fill="none" stroke="rgba(203,189,151,.35)" stroke-width="1.5"/>
+				<path d="M62 52 a18 14 0 0 1 36 0" fill="none" stroke="#cbbd97" stroke-width="5"/>
+				<rect x="52" y="52" width="56" height="10" fill="#cbbd97"/>
+				<rect x="58" y="62" width="44" height="62" fill="#171310" stroke="#cbbd97" stroke-width="4"/>
+				<ellipse cx="80" cy="94" rx="11" ry="20" fill="#ffb03d"/>
+				<ellipse cx="80" cy="100" rx="5.5" ry="11" fill="#fff3d6"/>
+				<rect x="50" y="124" width="60" height="10" fill="#cbbd97"/>
+				<rect x="72" y="140" width="16" height="16" transform="rotate(45 80 148)" fill="#7a1d1d"/>
+			</svg>
+			<div class="logo">PENJARA<b>TUDOR</b></div>
+			<div class="rule"><i></i></div>
+			<div class="sub">MANUSIA BIASA · IKUTI BUKTI · CAPAI KEILAHIAN</div>
+			<div class="frame" id="load-frame">
+				<div id="load-stage">Menyalakan lentera…</div>
+				<div class="bar indeterminate" id="load-bar"><div id="load-fill"></div></div>
+				<div id="load-meta"><span id="load-bytes">Menyiapkan unduhan</span><span id="load-pct"></span></div>
+			</div>
+			<div class="tip">Landscape · analog kiri gerak · tombol kanan aksi</div>
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
 		</div>
-
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":985088,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":612900,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -119,31 +92,31 @@ const engine = new Engine(GODOT_CONFIG);
 	const statusOverlay = document.getElementById('status');
 	const statusProgress = document.getElementById('status-progress');
 	const statusNotice = document.getElementById('status-notice');
-
+	const loadFrame = document.getElementById('load-frame');
+	const loadStage = document.getElementById('load-stage');
+	const loadBar = document.getElementById('load-bar');
+	const loadFill = document.getElementById('load-fill');
+	const loadBytes = document.getElementById('load-bytes');
+	const loadPct = document.getElementById('load-pct');
 	let initializing = true;
 	let statusMode = '';
 
 	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
-		}
+		if (statusMode === mode || !initializing) return;
 		if (mode === 'hidden') {
 			statusOverlay.remove();
 			initializing = false;
 			return;
 		}
 		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		loadFrame.style.display = mode === 'progress' ? 'block' : 'none';
 		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
 		statusMode = mode;
 	}
 
 	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
-		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
+		while (statusNotice.lastChild) statusNotice.removeChild(statusNotice.lastChild);
+		text.split('\n').forEach((line) => {
 			statusNotice.appendChild(document.createTextNode(line));
 			statusNotice.appendChild(document.createElement('br'));
 		});
@@ -151,20 +124,14 @@ const engine = new Engine(GODOT_CONFIG);
 
 	function displayFailureNotice(err) {
 		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
-		}
+		loadStage.textContent = 'Lentera padam';
+		setStatusNotice(err instanceof Error ? err.message : (typeof err === 'string' ? err : 'Kesalahan tidak dikenal. Muat ulang halaman.'));
 		setStatusMode('notice');
 		initializing = false;
 	}
 
-	const missing = Engine.getMissingFeatures({
-		threads: GODOT_THREADS_ENABLED,
-	});
+	const mb = (n) => (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
+	const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
 
 	if (missing.length !== 0) {
 		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
@@ -174,42 +141,40 @@ const engine = new Engine(GODOT_CONFIG);
 			} catch (err) {
 				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
 			}
-			// There's a chance that installing the service worker would fix the issue
 			Promise.race([
 				serviceWorkerRegistrationPromise.then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
+					if (registration != null) return Promise.reject(new Error('Service worker already exists.'));
 					return registration;
 				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).then(() => {
-				// Reload if there was no error.
-				window.location.reload();
-			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
-			});
+				new Promise((resolve) => setTimeout(() => resolve(), 2000)),
+			]).then(() => window.location.reload())
+			.catch((err) => console.error('Error while registering service worker:', err));
 		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
+			displayFailureNotice('Fitur browser yang dibutuhkan belum tersedia:\n' + missing.join('\n'));
 		}
 	} else {
 		setStatusMode('progress');
 		engine.startGame({
 			'onProgress': function (current, total) {
 				if (current > 0 && total > 0) {
+					// Progres jujur: byte mesin + data game yang benar-benar terunduh.
+					const pct = Math.min(100, Math.floor(current / total * 100));
+					loadBar.classList.remove('indeterminate');
+					loadFill.style.width = pct + '%';
+					loadPct.textContent = pct + '%';
+					loadBytes.textContent = mb(current) + ' / ' + mb(total);
+					loadStage.textContent = pct < 92 ? 'Mengunduh penjara…' : 'Menyiapkan sel…';
 					statusProgress.value = current;
 					statusProgress.max = total;
 				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
+					loadStage.textContent = 'Menyalakan lentera…';
+					loadBytes.textContent = 'Menyiapkan unduhan';
 				}
 			},
 		}).then(() => {
+			loadStage.textContent = 'Gerbang terbuka';
+			loadFill.style.width = '100%';
+			loadPct.textContent = '100%';
 			setStatusMode('hidden');
 		}, displayFailureNotice);
 	}

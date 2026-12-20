@@ -1,7 +1,8 @@
 # PENJARA TUDOR
 
 RPG dungeon gelap fan non-komersial (Godot 4.7.2). Fear and Hunger-inspired + LOTM Red Priest.
-Hunter Seq.9 terlempar ke penjara bawah Reruntuhan Tudor. Api hanya terbuka di Pyromaniac Seq.7.
+Manusia biasa mengikuti 6 bukti menjadi Beyonder Red Priest di penjara bawah Reruntuhan Tudor.
+Api hanya terbuka di Pyromaniac Seq.7; Provoke di Seq.8.
 
 **Main di browser: https://gareui.github.io/penjara-tudor-godot/**
 
@@ -9,7 +10,9 @@ Hunter Seq.9 terlempar ke penjara bawah Reruntuhan Tudor. Api hanya terbuka di P
 - Landscape (kunci landscape + fullscreen ada di menu **Pengaturan**, dari title atau tas). Analog kiri floating untuk gerak (tap lantai tidak menggerakkan), tombol kanan untuk interaksi/tas.
 - Sentuh musuh = combat turn-based: pilih anggota tubuh (kepala/tangan/kaki/torso), lalu Serang/Trap/Senses/Guard/Item/Kabur.
 - Cedera per anggota: tangan = damage turun, kaki = gerak lambat, kepala = sanity turun.
-- Tas membuka tab **Karakter**: potret Hunter + profil (Sequence, tubuh/lapar/pikiran, madness, digestion, cedera anggota, equipment, status).
+- Loading berlogo Penjara Tudor dengan progres unduhan + preload aset jujur (shell HTML kustom `web/shell.html`).
+- Ikon petunjuk semua sistem (bukti/lapar/pikiran/madness/anggota tubuh/item/skill terkunci/tujuan/boss/save) + border popup satu bahasa Tudor.
+- Tas membuka tab **Karakter**: potret Hunter + profil (Sequence, tubuh/lapar/pikiran, madness, digestion, cedera anggota, equipment, status). Tab **Bukti** = jurnal evidence.
 - Hunger, sanity, madness, Spirituality, digestion berjalan. Makanan langka.
 - Ambil kunci di ruang siksa, kalahkan Kepala Penjara Tudor, keluar gerbang timur.
 - Mati = run berakhir permanen; pengetahuan/resep tersimpan.
