@@ -1,0 +1,5 @@
+.godot/
+build/web/
+build/windows/
+build/linux/
+*.import
