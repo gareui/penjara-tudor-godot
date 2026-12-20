@@ -23,6 +23,7 @@ Api hanya terbuka di Pyromaniac Seq.7; Provoke di Seq.8.
 - Tidur di kasur = checkpoint, terbatas 3x per run, tetap lempar Segel Nasib. LANJUT memuat checkpoint.
 - 6 akhir: manusia biasa, kabur, berdua, Pyromaniac, gila, dan dua soal panji hangus. Madness tinggi = bisikan + halusinasi.
 - Ada ruangan yang tidak ada di denah. Dinding retak di belakang altar. Jangan angkat panjinya kalau pikiranmu retak.
+- v9: art khusus Anjing Penjara/Sipir Besi/Gema Alista/Sela (party+wraith), skill Rantai Sela (mengikat musuh 1 giliran tiap 3 giliran), checkpoint menyimpan HP/posisi musuh (save v8 tetap termigrasi), balance acting/lapar/lentera, audio loop mulus + fade, performa darkness diringankan.
 
 ## Build
 ```
