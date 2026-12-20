@@ -16,6 +16,13 @@ Api hanya terbuka di Pyromaniac Seq.7; Provoke di Seq.8.
 - Hunger, sanity, madness, Spirituality, digestion berjalan. Makanan langka.
 - Ambil kunci di ruang siksa, kalahkan Kepala Penjara Tudor, keluar gerbang timur.
 - Mati = run berakhir permanen; pengetahuan/resep tersimpan.
+- v8: prolog cerita, 4 dokumen Tudor, NPC Bram (suap perak/roti/provoke) dan pemuja sekarat.
+- Sela: beri roti = ia jadi party (mengikuti + membantu battle, bisa tumbang); renggut characteristic-nya = ia menunggumu di gerbang sebagai wraith.
+- Digestion lewat acting, bukan membunuh: Hunter berburu/bertahan, Provoker memancing, Pyromaniac membakar. Penuh -> ritual di altar (1 characteristic) untuk naik Sequence.
+- Musuh baru: Anjing Penjara (cepat, daging), Sipir Besi (perak). Limb musuh berpengaruh: lengan hancur = damage turun, kaki hancur = tak bisa serangan nasib, torso berdarah tiap giliran. Boss punya fase 2.
+- Tidur di kasur = checkpoint, terbatas 3x per run, tetap lempar Segel Nasib. LANJUT memuat checkpoint.
+- 6 akhir: manusia biasa, kabur, berdua, Pyromaniac, gila, dan dua soal panji hangus. Madness tinggi = bisikan + halusinasi.
+- Ada ruangan yang tidak ada di denah. Dinding retak di belakang altar. Jangan angkat panjinya kalau pikiranmu retak.
 
 ## Build
 ```
