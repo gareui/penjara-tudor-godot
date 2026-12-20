@@ -1,5 +1,5 @@
 extends Node2D
-# PENJARA TUDOR v4 — dungeon horror turn-based limb combat.
+# PENJARA TUDOR v5 — dungeon horror turn-based limb combat.
 # LOTM fan non-komersial: Hunter Seq.9 -> Provoker Seq.8 -> Pyromaniac Seq.7 (api hanya Seq.7).
 # Bahasa visual/komposisi mengikuti riset genre dungeon-horror; semua aset/teks/audio orisinal.
 
@@ -199,6 +199,27 @@ func _tile(c: int, r: int) -> String:
 func _solid_at(p: Vector2) -> bool:
 	return _tile(int(floor(p.x / TILE)), int(floor(p.y / TILE))) == "#"
 
+# Titik pijakan adalah telapak kaki (pos), bukan tengah sprite. Seluruh
+# elips kaki harus berada di lantai agar sprite tidak pernah terlihat
+# menapak muka/tepi tembok, dari arah mana pun.
+func _can_stand(p: Vector2) -> bool:
+	for off in [Vector2.ZERO, Vector2(-17, 0), Vector2(17, 0), Vector2(0, -16), Vector2(0, 16), Vector2(-13, -12), Vector2(13, -12), Vector2(-13, 12), Vector2(13, 12)]:
+		if _solid_at(p + off):
+			return false
+	return true
+
+# Gerak per sumbu: menempel dinding tetap bisa meluncur sejajar dinding,
+# tanpa kaki menembus tile tembok.
+func _try_move(from: Vector2, delta_vec: Vector2) -> Vector2:
+	var out := from
+	var nx := Vector2(out.x + delta_vec.x, out.y)
+	if _can_stand(nx):
+		out = nx
+	var ny := Vector2(out.x, out.y + delta_vec.y)
+	if _can_stand(ny):
+		out = ny
+	return out
+
 func _marker(ch: String) -> Vector2:
 	for r in MAP.size():
 		var row: String = MAP[r]
@@ -288,9 +309,7 @@ func _update_explore(delta: float) -> void:
 	elif hunger < 25.0: speed = 140.0
 	if moving:
 		if absf(v.x) > 0.1: face = signf(v.x)
-		var np := pos + v * speed * delta
-		if not _solid_at(np + Vector2(0, -6)) and not _solid_at(np + Vector2(-16, 0)) and not _solid_at(np + Vector2(16, 0)):
-			pos = np
+		pos = _try_move(pos, v * speed * delta)
 		step_t -= delta
 		if step_t <= 0.0:
 			step_t = 0.38
@@ -328,11 +347,10 @@ func _update_explore(delta: float) -> void:
 			var dir := (pos - ep).normalized()
 			var esp := 62.0 if e["kind"] != "boss" else 44.0
 			if e["limbs"]["kaki"]["hp"] <= 0.0: esp *= 0.35
-			var np2 := ep + dir * esp * delta
-			if not _solid_at(np2): e["pos"] = np2
+			e["pos"] = _try_move(ep, dir * esp * delta)
 		else:
-			var np3 := ep + (e["dir"] as Vector2) * 34.0 * delta
-			if not _solid_at(np3) and np3.distance_to(e["home"]) < 190.0:
+			var np3 := _try_move(ep, (e["dir"] as Vector2) * 34.0 * delta)
+			if np3.distance_to(e["home"]) < 190.0:
 				e["pos"] = np3
 		if dist < 52.0:
 			_start_battle(e)
@@ -1048,124 +1066,162 @@ func _sprite_outlined(key: String, rect: Rect2, tint := Color(1, 1, 1)) -> void:
 		draw_texture_rect(tex[key], Rect2(rect.position + off, rect.size), false, Color(0.02, 0.015, 0.01, 0.95))
 	draw_texture_rect(tex[key], rect, false, tint)
 
+func _draw_wall_tile(sp: Vector2, c: int, r: int) -> void:
+	if tex.has("wall_stone"):
+		draw_texture_rect(tex["wall_stone"], Rect2(sp, Vector2(TILE, TILE)), false, Color(0.52, 0.49, 0.44))
+	else:
+		draw_rect(Rect2(sp, Vector2(TILE, TILE)), Color(0.26, 0.24, 0.21))
+	# Muka vertikal hanya di sisi yang menghadap lantai. Tepi terang adalah
+	# bibir atas tembok, bukan permukaan pijakan.
+	if _tile(c, r - 1) != "#":
+		draw_rect(Rect2(sp, Vector2(TILE, 4)), Color(0.50, 0.45, 0.36, 0.65))
+	if _tile(c, r + 1) != "#":
+		draw_rect(Rect2(sp + Vector2(0, TILE - 18), Vector2(TILE, 18)), Color(0.10, 0.085, 0.07, 0.98))
+		draw_rect(Rect2(sp + Vector2(0, TILE - 20), Vector2(TILE, 3)), Color(0.52, 0.46, 0.36, 0.65))
+	if _tile(c - 1, r) != "#":
+		draw_rect(Rect2(sp, Vector2(4, TILE)), Color(0.58, 0.52, 0.42, 0.45))
+	if _tile(c + 1, r) != "#":
+		draw_rect(Rect2(sp + Vector2(TILE - 4, 0), Vector2(4, TILE)), Color(0, 0, 0, 0.55))
+
+func _draw_actor_shadow(sp: Vector2, rx: float) -> void:
+	# Bayangan kontak persis di telapak kaki: penanda lantai yang dibaca mata.
+	_ellipse(sp + Vector2(0, 3), rx, rx * 0.30, Color(0, 0, 0, 0.72))
+	_ellipse(sp + Vector2(0, 2), rx * 0.62, rx * 0.20, Color(0, 0, 0, 0.55))
+
 func _draw_explore(vp: Vector2, frozen := false) -> void:
 	var cam := _cam(vp)
 	var c0 := int(floor(cam.x / TILE)) - 1
 	var c1 := int(floor((cam.x + vp.x) / TILE)) + 1
 	var r0 := int(floor(cam.y / TILE)) - 1
 	var r1 := int(floor((cam.y + vp.y) / TILE)) + 1
+	# 1) Lantai saja dulu, jauh lebih gelap dari tembok.
 	for r in range(r0, r1 + 1):
 		for c in range(c0, c1 + 1):
+			if _tile(c, r) == "#":
+				continue
 			var sp := Vector2(c * TILE, r * TILE) - cam
-			var ch := _tile(c, r)
-			if ch == "#":
-				if tex.has("wall_stone"):
-					draw_texture_rect(tex["wall_stone"], Rect2(sp, Vector2(TILE, TILE)), false, Color(0.72, 0.68, 0.62))
-				else:
-					draw_rect(Rect2(sp, Vector2(TILE, TILE)), Color(0.34, 0.31, 0.28))
-				# tepi atas dinding terang + muka dinding bawah: tembok terbaca sebagai tembok
-				if _tile(c, r - 1) != "#":
-					draw_rect(Rect2(sp, Vector2(TILE, 7)), Color(0.88, 0.80, 0.66, 0.9))
-				if _tile(c, r + 1) != "#":
-					draw_rect(Rect2(sp + Vector2(0, TILE - 16), Vector2(TILE, 16)), Color(0.16, 0.13, 0.11, 0.95))
-					draw_rect(Rect2(sp + Vector2(0, TILE - 18), Vector2(TILE, 3)), Color(0.92, 0.84, 0.68, 0.85))
-				if _tile(c - 1, r) != "#":
-					draw_rect(Rect2(sp, Vector2(4, TILE)), Color(0.85, 0.78, 0.64, 0.55))
-				if _tile(c + 1, r) != "#":
-					draw_rect(Rect2(sp + Vector2(TILE - 4, 0), Vector2(4, TILE)), Color(0, 0, 0, 0.55))
+			if tex.has("floor_stone"):
+				var tint := 0.20 + 0.035 * float((c * 7 + r * 13) % 3)
+				draw_texture_rect(tex["floor_stone"], Rect2(sp, Vector2(TILE, TILE)), false, Color(tint, tint * 0.96, tint * 0.90))
 			else:
-				if tex.has("floor_stone"):
-					var tint := 0.30 + 0.05 * float((c * 7 + r * 13) % 3)
-					draw_texture_rect(tex["floor_stone"], Rect2(sp, Vector2(TILE, TILE)), false, Color(tint, tint * 0.96, tint * 0.90))
-				else:
-					draw_rect(Rect2(sp, Vector2(TILE, TILE)), Color(0.11, 0.10, 0.095))
-				draw_rect(Rect2(sp, Vector2(TILE, TILE)), Color(0, 0, 0, 0.35), false, 1.0)
-				if _tile(c, r - 1) == "#":
-					draw_rect(Rect2(sp, Vector2(TILE, 14)), Color(0, 0, 0, 0.45))
-	# props dari peta
+				draw_rect(Rect2(sp, Vector2(TILE, TILE)), Color(0.075, 0.07, 0.065))
+			draw_rect(Rect2(sp, Vector2(TILE, TILE)), Color(0, 0, 0, 0.42), false, 1.0)
+			if _tile(c, r - 1) == "#":
+				# Bayangan kaki tembok jatuh ke lantai di depannya.
+				draw_rect(Rect2(sp, Vector2(TILE, 16)), Color(0, 0, 0, 0.58))
+				draw_rect(Rect2(sp + Vector2(0, 16), Vector2(TILE, 8)), Color(0, 0, 0, 0.28))
+	# 2) Semua yang berdiri diurutkan menurut y telapak/base-nya. Tembok
+	#    di selatan aktor digambar sesudah aktor (menutup kaki di belakangnya),
+	#    tembok di utara digambar sebelum aktor. Inilah depth 3/4 yang benar.
+	var drawables: Array = []
+	for r in range(r0, r1 + 1):
+		for c in range(c0, c1 + 1):
+			if _tile(c, r) == "#":
+				drawables.append({"y": float(r + 1) * TILE - 1.0, "kind": "wall", "c": c, "r": r})
 	for r in MAP.size():
 		var row: String = MAP[r]
 		for c in row.length():
 			var ch := row[c]
-			var sp := Vector2(c * TILE, r * TILE) - cam
-			if sp.x < -120 or sp.y < -120 or sp.x > vp.x + 120 or sp.y > vp.y + 120: continue
-			match ch:
-				"T":
-					if tex.has("torch"):
-						draw_texture_rect(tex["torch"], Rect2(sp + Vector2(18, 6), Vector2(44, 66)), false)
-					draw_circle(sp + Vector2(40, 26), 52.0 + sin(time * 7.0 + c) * 4.0, Color(0.85, 0.5, 0.18, 0.10))
-				"o":
-					if tex.has("bones"):
-						draw_texture_rect(tex["bones"], Rect2(sp + Vector2(8, 30), Vector2(64, 42)), false, Color(0.8, 0.78, 0.72))
-				"a":
-					if tex.has("altar"):
-						draw_texture_rect(tex["altar"], Rect2(sp + Vector2(2, 14), Vector2(76, 58)), false)
-				"X":
-					draw_rect(Rect2(sp + Vector2(8, -26), Vector2(64, 106)), Color(0.10, 0.09, 0.08))
-					for i in 5:
-						draw_rect(Rect2(sp + Vector2(14 + i * 13, -26), Vector2(5, 106)), Color(0.32, 0.30, 0.28))
-					_txt("KELUAR", sp + Vector2(-20, -38), 19, Color(0.55, 0.72, 0.62), HORIZONTAL_ALIGNMENT_CENTER, 120)
-	# pickup
+			if ch in ["T", "o", "a", "X"]:
+				drawables.append({"y": float(r + 1) * TILE - 4.0, "kind": "prop", "ch": ch, "c": c, "r": r})
 	for p in pickups:
-		if p["taken"]: continue
-		var sp: Vector2 = p["pos"] - cam
-		if sp.x < -90 or sp.y < -90 or sp.x > vp.x + 90 or sp.y > vp.y + 90: continue
-		match p["kind"]:
-			"tong":
-				if tex.has("barrel"): draw_texture_rect(tex["barrel"], Rect2(sp - Vector2(30, 52), Vector2(60, 62)), false)
-			"peti":
-				if tex.has("crate"): draw_texture_rect(tex["crate"], Rect2(sp - Vector2(32, 44), Vector2(64, 54)), false)
-			"kasur":
-				if tex.has("bed"): draw_texture_rect(tex["bed"], Rect2(sp - Vector2(42, 34), Vector2(84, 48)), false)
-				_txt("tidur", sp + Vector2(-40, -48), 17, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 80)
-			"tahanan":
-				if tex.has("prisoner_explore"): draw_texture_rect(tex["prisoner_explore"], Rect2(sp - Vector2(30, 86), Vector2(60, 92)), false)
-				_txt("tahanan", sp + Vector2(-50, -96), 17, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 100)
-			"kunci":
-				draw_circle(sp + Vector2(0, -8), 7, AMBER)
-				draw_rect(Rect2(sp + Vector2(-2, -8), Vector2(4, 22)), AMBER)
-			"roti":
-				draw_circle(sp + Vector2(0, -6), 11, Color(0.55, 0.40, 0.24))
-			"artefak":
-				draw_circle(sp + Vector2(0, -16), 20.0 + sin(time * 3.0) * 3.0, Color(0.5, 0.12, 0.14, 0.25))
-				draw_circle(sp + Vector2(0, -16), 8, BLOOD_LT)
-	# musuh
+		if not p["taken"]:
+			drawables.append({"y": (p["pos"] as Vector2).y + 8.0, "kind": "pickup", "data": p})
 	for e in enemies:
-		if not e["alive"]: continue
-		var sp: Vector2 = e["pos"] - cam
-		if sp.x < -110 or sp.y < -140 or sp.x > vp.x + 110 or sp.y > vp.y + 110: continue
-		_ellipse(sp + Vector2(0, 4), 30, 9, Color(0, 0, 0, 0.5))
-		var key := "guard_explore"
-		if e["kind"] == "cultist": key = "cultist_explore"
-		if e["kind"] == "boss": key = "guard_explore"
-		var h := 132.0 if e["boss"] else 110.0
-		if tex.has(key):
-			_sprite_outlined(key, Rect2(sp - Vector2(h * 0.34, h - 6), Vector2(h * 0.68, h)), Color(1.02, 1.0, 0.98))
-		else:
-			draw_rect(Rect2(sp - Vector2(22, 88), Vector2(44, 92)), Color(0.16, 0.15, 0.17))
-		if float(e["alert"]) > 0.0:
-			_txt("!", sp + Vector2(-15, -h - 12), 38, Color(0.90, 0.78, 0.35), HORIZONTAL_ALIGNMENT_CENTER, 30)
-	# pemain
-	var hp := pos - cam
-	var bob := sin(time * 9.0) * 3.0 if moving else sin(time * 2.0) * 1.2
-	_ellipse(hp + Vector2(0, 5), 32, 9, Color(0, 0, 0, 0.6))
-	draw_arc(hp + Vector2(0, 5), 30, 0, PI, 28, Color(0.92, 0.66, 0.28, 0.75), 2.5)
-	if tex.has("hero_explore"):
-		var rect := Rect2(hp - Vector2(39, 120 + bob), Vector2(78, 124))
-		if face < 0:
-			draw_set_transform(hp, 0, Vector2(-1, 1))
-			for off in [Vector2(-3, 0), Vector2(3, 0), Vector2(0, -3), Vector2(0, 3)]:
-				draw_texture_rect(tex["hero_explore"], Rect2(Vector2(-39, -120 - bob) + off, Vector2(78, 124)), false, Color(0.02, 0.015, 0.01, 0.95))
-			draw_texture_rect(tex["hero_explore"], Rect2(-39, -120 - bob, 78, 124), false, Color(1.05, 1.02, 0.98))
-			draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
-		else:
-			_sprite_outlined("hero_explore", rect, Color(1.05, 1.02, 0.98))
-	else:
-		draw_rect(Rect2(hp - Vector2(20, 92), Vector2(40, 96)), Color(0.12, 0.11, 0.14))
-	draw_circle(hp + Vector2(30 * face, -52 + bob), 5, Color(1.0, 0.72, 0.32))
-	draw_arc(hp + Vector2(30 * face, -52 + bob), 10, 0, TAU, 20, Color(1.0, 0.72, 0.32, 0.55), 2.0)
-	# kegelapan + lentera
-	_draw_darkness(vp, hp)
+		if e["alive"]:
+			drawables.append({"y": (e["pos"] as Vector2).y, "kind": "enemy", "data": e})
+	drawables.append({"y": pos.y, "kind": "hero"})
+	drawables.sort_custom(func(a, b): return float(a["y"]) < float(b["y"]))
+	for d in drawables:
+		match d["kind"]:
+			"wall":
+				var wc: int = d["c"]
+				var wr: int = d["r"]
+				_draw_wall_tile(Vector2(wc * TILE, wr * TILE) - cam, wc, wr)
+			"prop":
+				var sp := Vector2(int(d["c"]) * TILE, int(d["r"]) * TILE) - cam
+				if sp.x < -120 or sp.y < -120 or sp.x > vp.x + 120 or sp.y > vp.y + 120:
+					continue
+				match d["ch"]:
+					"T":
+						if tex.has("torch"):
+							draw_texture_rect(tex["torch"], Rect2(sp + Vector2(18, 6), Vector2(44, 66)), false, Color(0.9, 0.86, 0.8))
+					"o":
+						if tex.has("bones"):
+							draw_texture_rect(tex["bones"], Rect2(sp + Vector2(8, 34), Vector2(64, 38)), false, Color(0.62, 0.60, 0.55))
+					"a":
+						_draw_actor_shadow(sp + Vector2(40, 72), 34)
+						if tex.has("altar"):
+							draw_texture_rect(tex["altar"], Rect2(sp + Vector2(2, 14), Vector2(76, 58)), false, Color(0.82, 0.8, 0.76))
+					"X":
+						draw_rect(Rect2(sp + Vector2(8, -26), Vector2(64, 106)), Color(0.07, 0.065, 0.06))
+						for i in 5:
+							draw_rect(Rect2(sp + Vector2(14 + i * 13, -26), Vector2(5, 106)), Color(0.26, 0.24, 0.22))
+						_txt("KELUAR", sp + Vector2(-20, -38), 19, Color(0.45, 0.62, 0.52), HORIZONTAL_ALIGNMENT_CENTER, 120)
+			"pickup":
+				var p: Dictionary = d["data"]
+				var sp: Vector2 = p["pos"] - cam
+				if sp.x < -90 or sp.y < -90 or sp.x > vp.x + 90 or sp.y > vp.y + 90:
+					continue
+				match p["kind"]:
+					"tong":
+						_draw_actor_shadow(sp + Vector2(0, 8), 30)
+						if tex.has("barrel"): draw_texture_rect(tex["barrel"], Rect2(sp - Vector2(30, 44), Vector2(60, 54)), false, Color(0.85, 0.82, 0.78))
+					"peti":
+						_draw_actor_shadow(sp + Vector2(0, 8), 32)
+						if tex.has("crate"): draw_texture_rect(tex["crate"], Rect2(sp - Vector2(32, 38), Vector2(64, 48)), false, Color(0.85, 0.82, 0.78))
+					"kasur":
+						if tex.has("bed"): draw_texture_rect(tex["bed"], Rect2(sp - Vector2(42, 28), Vector2(84, 40)), false, Color(0.78, 0.76, 0.72))
+						_txt("tidur", sp + Vector2(-40, -42), 17, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 80)
+					"tahanan":
+						_draw_actor_shadow(sp, 26)
+						if tex.has("prisoner_explore"): draw_texture_rect(tex["prisoner_explore"], Rect2(sp - Vector2(30, 92), Vector2(60, 92)), false, Color(0.9, 0.88, 0.84))
+						_txt("tahanan", sp + Vector2(-50, -100), 17, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 100)
+					"kunci":
+						draw_circle(sp + Vector2(0, -8), 7, AMBER)
+						draw_rect(Rect2(sp + Vector2(-2, -8), Vector2(4, 22)), AMBER)
+					"roti":
+						draw_circle(sp + Vector2(0, -6), 11, Color(0.45, 0.32, 0.19))
+					"artefak":
+						draw_circle(sp + Vector2(0, -16), 18.0 + sin(time * 3.0) * 3.0, Color(0.5, 0.12, 0.14, 0.22))
+						draw_circle(sp + Vector2(0, -16), 8, BLOOD_LT)
+			"enemy":
+				var e: Dictionary = d["data"]
+				var sp: Vector2 = e["pos"] - cam
+				if sp.x < -110 or sp.y < -150 or sp.x > vp.x + 110 or sp.y > vp.y + 110:
+					continue
+				_draw_actor_shadow(sp, 32 if e["boss"] else 27)
+				var key := "guard_explore"
+				if e["kind"] == "cultist": key = "cultist_explore"
+				var h := 132.0 if e["boss"] else 110.0
+				if tex.has(key):
+					# Bawah sprite persis di telapak kaki (sp.y).
+					_sprite_outlined(key, Rect2(sp - Vector2(h * 0.34, h), Vector2(h * 0.68, h)), Color(0.94, 0.92, 0.88))
+				else:
+					draw_rect(Rect2(sp - Vector2(22, 92), Vector2(44, 92)), Color(0.14, 0.13, 0.15))
+				if float(e["alert"]) > 0.0:
+					_txt("!", sp + Vector2(-15, -h - 12), 38, Color(0.90, 0.78, 0.35), HORIZONTAL_ALIGNMENT_CENTER, 30)
+			"hero":
+				var hp := pos - cam
+				var bob := sin(time * 9.0) * 2.5 if moving else sin(time * 2.0) * 1.0
+				_draw_actor_shadow(hp, 30)
+				if tex.has("hero_explore"):
+					# Bob hanya menggerakkan badan ke atas; telapak tetap di hp.y.
+					var rect := Rect2(hp - Vector2(39, 122 + bob), Vector2(78, 122 + bob))
+					if face < 0:
+						draw_set_transform(hp, 0, Vector2(-1, 1))
+						for off in [Vector2(-3, 0), Vector2(3, 0), Vector2(0, -3), Vector2(0, 3)]:
+							draw_texture_rect(tex["hero_explore"], Rect2(Vector2(-39, -122 - bob) + off, Vector2(78, 122 + bob)), false, Color(0.02, 0.015, 0.01, 0.95))
+						draw_texture_rect(tex["hero_explore"], Rect2(-39, -122 - bob, 78, 122 + bob), false, Color(0.98, 0.95, 0.90))
+						draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+					else:
+						_sprite_outlined("hero_explore", rect, Color(0.98, 0.95, 0.90))
+				else:
+					draw_rect(Rect2(hp - Vector2(20, 96), Vector2(40, 96)), Color(0.11, 0.10, 0.13))
+				draw_circle(hp + Vector2(30 * face, -52 + bob), 5, Color(1.0, 0.72, 0.32))
+				draw_arc(hp + Vector2(30 * face, -52 + bob), 10, 0, TAU, 20, Color(1.0, 0.72, 0.32, 0.5), 2.0)
+	# kegelapan + lentera (di atas dunia, di bawah UI)
+	_draw_darkness(vp, pos - cam, cam)
 	if frozen: return
 	# HUD minim: hanya status kritis + tombol transparan
 	if hunger < 30.0:
@@ -1208,20 +1264,60 @@ func _ellipse(c: Vector2, rx: float, ry: float, col: Color) -> void:
 		pts.append(c + Vector2(cos(a) * rx, sin(a) * ry))
 	draw_colored_polygon(pts, col)
 
-func _draw_darkness(vp: Vector2, center: Vector2) -> void:
-	var radius := lerpf(210.0, 520.0, lantern / 100.0)
-	# cincin gelap bertahap
-	for i in range(26, 0, -1):
-		var r := radius + float(i) * 26.0
-		var a := 0.062
-		draw_arc(center, r, 0, TAU, 64, Color(0, 0, 0, a), 27.0)
-	# sudut layar
-	for i in 16:
-		var a := 0.035 * float(16 - i)
-		draw_rect(Rect2(0, i * 5, vp.x, 5), Color(0, 0, 0, a))
-		draw_rect(Rect2(0, vp.y - (i + 1) * 5, vp.x, 5), Color(0, 0, 0, a))
+func _lantern_radius(vp: Vector2) -> float:
+	# Resep riset F&H: lubang cahaya lentera ±28-35% lebar layar, tanpa
+	# lentera ±12-18%. Dipakai sisi gelap resep itu: penuh 27%, padam 13%.
+	var frac := lerpf(0.13, 0.27, clampf(lantern / 100.0, 0.0, 1.0))
+	return vp.x * frac + sin(time * 6.3) * 4.0 + sin(time * 17.0) * 2.0
+
+func _draw_darkness(vp: Vector2, center: Vector2, cam: Vector2) -> void:
+	var radius := _lantern_radius(vp)
+	var focus := center + Vector2(0, -46)
+	# Di luar radius: nyaris hitam total (empat bidang di luar kotak cahaya).
+	var box := Rect2(focus - Vector2(radius, radius), Vector2(radius * 2.0, radius * 2.0))
+	draw_rect(Rect2(0, 0, vp.x, maxf(0.0, box.position.y)), Color(0, 0, 0, 0.985))
+	draw_rect(Rect2(0, box.end.y, vp.x, maxf(0.0, vp.y - box.end.y)), Color(0, 0, 0, 0.985))
+	draw_rect(Rect2(0, box.position.y, maxf(0.0, box.position.x), box.size.y), Color(0, 0, 0, 0.985))
+	draw_rect(Rect2(box.end.x, box.position.y, maxf(0.0, vp.x - box.end.x), box.size.y), Color(0, 0, 0, 0.985))
+	# Sudut kotak cahaya di luar lingkaran juga hitam total.
+	for corner in [Vector2(box.position.x, box.position.y), Vector2(box.end.x, box.position.y), Vector2(box.end.x, box.end.y), Vector2(box.position.x, box.end.y)]:
+		var pts := PackedVector2Array([corner])
+		var a0 := atan2(corner.y - focus.y, corner.x - focus.x) - PI * 0.25
+		for i in 25:
+			var a := a0 + PI * 0.5 * float(i) / 24.0
+			pts.append(focus + Vector2(cos(a), sin(a)) * radius)
+		draw_colored_polygon(pts, Color(0, 0, 0, 0.985))
+	# Falloff keras: inti terbaca, lalu cepat tenggelam ke hitam. Cincin
+	# tipis bertahap agar tidak ada lingkaran cahaya fiktif yang rapi.
+	var steps := 56
+	for i in range(steps, 0, -1):
+		var t := float(i) / float(steps)
+		var r := radius * t
+		var a := 0.0
+		if t > 0.34:
+			a = pow((t - 0.34) / 0.66, 1.5) * 0.985
+		if a > 0.003:
+			draw_arc(focus, r, 0, TAU, 72, Color(0, 0, 0, a), radius / float(steps) + 1.5)
+	# Kolam cahaya obor tetap: kecil, bersumber, tetap kalah oleh gelap.
+	for r in MAP.size():
+		var row: String = MAP[r]
+		for c in row.length():
+			if row[c] != "T":
+				continue
+			var tp := Vector2(c * TILE + 40, r * TILE + 30) - cam
+			if tp.distance_to(focus) > radius + 170.0:
+				continue
+			for i in range(18, 0, -1):
+				var t := float(i) / 18.0
+				draw_circle(tp, 92.0 * t, Color(0.85, 0.46, 0.16, 0.016 * (1.0 - t)))
+	# Kabut gelap bergeser lambat di tepi cahaya: jarak pandang tak pasti.
+	for i in 7:
+		var a := time * 0.05 + float(i) * 0.9
+		var fp := focus + Vector2(cos(a), sin(a) * 0.62) * radius * (0.72 + 0.05 * sin(time * 0.4 + i))
+		_ellipse(fp, 150.0, 42.0, Color(0.015, 0.015, 0.02, 0.16))
+	# Kehangatan lentera hanya di inti, sangat tipis.
 	if lantern > 5.0:
-		draw_circle(center + Vector2(0, -52), radius * 0.55, Color(0.85, 0.52, 0.20, 0.045))
+		draw_circle(focus, radius * 0.42, Color(0.85, 0.52, 0.20, 0.035))
 
 func _draw_battle(vp: Vector2) -> void:
 	# latar ruangan gelap: dinding atas, lantai bawah
@@ -1598,6 +1694,16 @@ func _setup_shot(mode: String) -> void:
 		"explore":
 			state = "explore"
 			pos = _marker("G") + Vector2(-260, 120)
+		"wall":
+			# Kaki rapat ke tembok selatan ruangan awal: telapak harus tetap
+			# di lantai, tembok di belakang/bawah tidak jadi pijakan.
+			state = "explore"
+			pos = Vector2(4.5 * TILE, 4.0 * TILE - 20.0)
+			face = -1.0
+		"wallnorth":
+			state = "explore"
+			pos = Vector2(4.5 * TILE, 1.0 * TILE + 20.0)
+			face = 1.0
 		"battle":
 			state = "explore"
 			_start_battle(enemies[0])
@@ -1623,7 +1729,7 @@ func _setup_shot(mode: String) -> void:
 func _capture_shot() -> void:
 	await get_tree().create_timer(1.2).timeout
 	var img := get_viewport().get_texture().get_image()
-	img.save_png("res://build/shot-v4-" + shot_mode + ".png")
+	img.save_png("res://build/shot-v5-" + shot_mode + ".png")
 	print("SHOT SAVED ", shot_mode)
 	get_tree().quit()
 
@@ -1726,6 +1832,39 @@ func _run_autotest() -> void:
 	bleeding = true; madness = 55.0
 	_check(_portrait_conditions().has("berdarah"), "kondisi potret berdarah")
 	_check(_portrait_conditions().has("madness tinggi"), "kondisi potret madness")
+	# v5: kaki tidak pernah masuk tembok dari empat arah + vision gelap
+	_reset_run(); state = "explore"
+	var south := Vector2(4.5 * TILE, 4.0 * TILE - 20.0)
+	_check(_can_stand(south), "kaki rapat tembok selatan di lantai")
+	_check(not _can_stand(south + Vector2(0, 12)), "kaki tidak masuk tembok selatan")
+	var pushed := south
+	for i in 30:
+		pushed = _try_move(pushed, Vector2(0, 8))
+	_check(_can_stand(pushed) and pushed.y <= south.y + 1.0, "dorong selatan berhenti di lantai")
+	var north := Vector2(4.5 * TILE, 1.0 * TILE + 20.0)
+	_check(_can_stand(north), "kaki rapat tembok utara di lantai")
+	pushed = north
+	for i in 30:
+		pushed = _try_move(pushed, Vector2(0, -8))
+	_check(_can_stand(pushed) and pushed.y >= north.y - 1.0, "dorong utara berhenti di lantai")
+	var west := Vector2(1.0 * TILE + 22.0, 2.5 * TILE)
+	pushed = west
+	for i in 30:
+		pushed = _try_move(pushed, Vector2(-8, 0))
+	_check(_can_stand(pushed) and pushed.x >= west.x - 1.0, "dorong barat berhenti di lantai")
+	var east := Vector2(6.0 * TILE - 22.0, 2.5 * TILE)
+	pushed = east
+	for i in 30:
+		pushed = _try_move(pushed, Vector2(8, 0))
+	_check(_can_stand(pushed) and pushed.x <= east.x + 1.0, "dorong timur berhenti di lantai")
+	var slid := _try_move(south, Vector2(24, 24))
+	_check(slid.x > south.x and _can_stand(slid), "meluncur sejajar tembok")
+	lantern = 100.0
+	var full_r := _lantern_radius(Vector2(1280, 720))
+	_check(full_r < 1280.0 * 0.29, "radius lentera penuh sempit " + str(int(full_r)))
+	lantern = 0.0
+	_check(_lantern_radius(Vector2(1280, 720)) < 1280.0 * 0.15, "radius padam sangat sempit")
+	lantern = 100.0
 	if test_fails.is_empty():
 		print("AUTOTEST PASS ", test_checks, " cek")
 	else:
