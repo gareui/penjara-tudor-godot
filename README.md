@@ -6,9 +6,10 @@ Hunter Seq.9 terlempar ke penjara bawah Reruntuhan Tudor. Api hanya terbuka di P
 **Main di browser: https://gareui.github.io/penjara-tudor-godot/**
 
 ## Cara main
-- Landscape. Analog kiri floating untuk gerak (tap lantai tidak menggerakkan), tombol kanan untuk interaksi/tas.
+- Landscape (kunci landscape + fullscreen ada di menu **Pengaturan**, dari title atau tas). Analog kiri floating untuk gerak (tap lantai tidak menggerakkan), tombol kanan untuk interaksi/tas.
 - Sentuh musuh = combat turn-based: pilih anggota tubuh (kepala/tangan/kaki/torso), lalu Serang/Trap/Senses/Guard/Item/Kabur.
 - Cedera per anggota: tangan = damage turun, kaki = gerak lambat, kepala = sanity turun.
+- Tas membuka tab **Karakter**: potret Hunter + profil (Sequence, tubuh/lapar/pikiran, madness, digestion, cedera anggota, equipment, status).
 - Hunger, sanity, madness, Spirituality, digestion berjalan. Makanan langka.
 - Ambil kunci di ruang siksa, kalahkan Kepala Penjara Tudor, keluar gerbang timur.
 - Mati = run berakhir permanen; pengetahuan/resep tersimpan.

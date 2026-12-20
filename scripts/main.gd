@@ -1,5 +1,5 @@
 extends Node2D
-# PENJARA TUDOR v3 — dungeon horror turn-based limb combat.
+# PENJARA TUDOR v4 — dungeon horror turn-based limb combat.
 # LOTM fan non-komersial: Hunter Seq.9 -> Provoker Seq.8 -> Pyromaniac Seq.7 (api hanya Seq.7).
 # Bahasa visual/komposisi mengikuti riset genre dungeon-horror; semua aset/teks/audio orisinal.
 
@@ -100,7 +100,8 @@ var coin_t := 0.0
 var coin_choice := ""
 var end_title := ""
 var end_text := ""
-var menu_tab := "item"
+var menu_tab := "karakter"
+var settings_return := "title"
 var landscape_status := ""
 var landscape_poll := 0.0
 var pressed_action := ""
@@ -134,7 +135,7 @@ func _ready() -> void:
 	queue_redraw()
 
 func _load_assets() -> void:
-	var names := ["floor_stone","wall_stone","hero_explore","hero_battle","guard_battle","prisoner_battle","cultist_battle","boss_battle","guard_explore","prisoner_explore","cultist_explore","barrel","crate","bones","chains","bed","altar","torch","title_bg"]
+	var names := ["floor_stone","wall_stone","hero_explore","hero_battle","guard_battle","prisoner_battle","cultist_battle","boss_battle","guard_explore","prisoner_explore","cultist_explore","barrel","crate","bones","chains","bed","altar","torch","title_bg","hero_portrait"]
 	for n in names:
 		var p: String = "res://assets/art/" + n + ".png"
 		if ResourceLoader.exists(p):
@@ -819,6 +820,8 @@ func _key(k: int) -> void:
 				state = "menu"; _sfx("ui_move", -14.0)
 		"menu":
 			if k == KEY_ESCAPE or k == KEY_TAB: state = "explore"
+		"settings":
+			if k == KEY_ESCAPE: state = settings_return
 		"battle":
 			if k == KEY_1: battle_sub = "target"; pending_skill = ""
 			if k == KEY_2: battle_sub = "skill"
@@ -880,6 +883,10 @@ func _action(a: String) -> void:
 	elif a == "choice_food": _choice(true)
 	elif a == "choice_take": _choice(false)
 	elif a == "lock_landscape": _lock_landscape()
+	elif a == "open_settings":
+		settings_return = "menu" if state == "menu" else "title"
+		state = "settings"
+	elif a == "close_settings": state = settings_return
 	elif a == "coin_resolve": _resolve_coin()
 	elif a.begins_with("coin:"): _pick_coin(a.trim_prefix("coin:"))
 	elif a == "to_title":
@@ -973,10 +980,7 @@ func _draw() -> void:
 	var vp := _vp()
 	draw_rect(Rect2(Vector2.ZERO, vp), Color(0.01, 0.01, 0.012))
 	if vp.y > vp.x:
-		_txt("PUTAR HP", Vector2(0, vp.y * 0.34), 52, CREAM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
-		_txt("Penjara Tudor dimainkan landscape.", Vector2(0, vp.y * 0.34 + 50), 24, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
-		_btn(Rect2(vp.x * 0.08, vp.y * 0.48, vp.x * 0.84, 96), "primary:" + _landscape_label(), "lock_landscape", landscape_status == "pending" or landscape_status == "ok")
-		_txt("Ketuk tombol, layar penuh dan terkunci miring.", Vector2(0, vp.y * 0.48 + 130), 21, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+		_draw_portrait_gate(vp)
 		_draw_buttons()
 		return
 	match state:
@@ -985,6 +989,9 @@ func _draw() -> void:
 		"explore": _draw_explore(vp)
 		"battle": _draw_battle(vp)
 		"menu": _draw_explore(vp, true); _draw_menu(vp)
+		"settings":
+			if settings_return == "menu": _draw_explore(vp, true)
+			_draw_settings(vp)
 		"coin": _draw_explore(vp, true); _draw_coin(vp)
 		"choice": _draw_explore(vp, true); _draw_choice(vp)
 		"dead", "win": _draw_end(vp)
@@ -1010,7 +1017,7 @@ func _draw_title(vp: Vector2) -> void:
 	var my := vp.y * 0.62
 	_btn(Rect2(mx, my, 420, 58), "primary:MULAI", "new")
 	_btn(Rect2(mx, my + 70, 420, 58), "menu:LANJUT", "continue")
-	_btn(Rect2(mx, my + 140, 420, 58), "menu:" + _landscape_label(), "lock_landscape", landscape_status == "pending" or landscape_status == "ok")
+	_btn(Rect2(mx, my + 140, 420, 58), "menu:PENGATURAN", "open_settings")
 	_txt("Hunter Red Priest · Seq.9 · api hanya Seq.7", Vector2(0, vp.y * 0.965), 18, Color(0.42, 0.40, 0.36), HORIZONTAL_ALIGNMENT_CENTER, vp.x)
 	if int(meta["deaths"]) > 0 or int(meta["escapes"]) > 0:
 		_txt("mati " + str(meta["deaths"]) + " · keluar " + str(meta["escapes"]), Vector2(0, vp.y * 0.93 + 26), 17, Color(0.38, 0.36, 0.32), HORIZONTAL_ALIGNMENT_CENTER, vp.x)
@@ -1319,6 +1326,9 @@ func _draw_menu(vp: Vector2) -> void:
 	draw_rect(Rect2(Vector2.ZERO, vp), Color(0, 0, 0, 0.72))
 	var r := Rect2(vp.x * 0.05, vp.y * 0.06, vp.x * 0.90, vp.y * 0.88)
 	_panel_rect(r, 0.96)
+	if menu_tab == "karakter":
+		_draw_profile(vp, r)
+		return
 	# kolom kiri party
 	var lx := r.position.x + 30
 	_txt("Hunter", Vector2(lx, r.position.y + 58), 32, CREAM)
@@ -1340,12 +1350,12 @@ func _draw_menu(vp: Vector2) -> void:
 	if bleeding: _txt("berdarah", Vector2(lx, r.position.y + 560), 20, BLOOD_LT)
 	if infected: _txt("infeksi", Vector2(lx, r.position.y + 588), 20, Color(0.45, 0.62, 0.35))
 	# kanan: tab + daftar
-	var rx := r.position.x + vp.x * 0.34
-	var tabs := [["item", "Item"], ["senjata", "Senjata"], ["buku", "Buku"]]
+	var rx := r.position.x + vp.x * 0.30
+	var tabs := [["karakter", "Karakter"], ["item", "Item"], ["senjata", "Senjata"], ["buku", "Buku"]]
 	for i in tabs.size():
-		var tr := Rect2(rx + i * 170, r.position.y + 26, 150, 42)
+		var tr := Rect2(rx + i * 162, r.position.y + 26, 146, 42)
 		var active: bool = menu_tab == tabs[i][0]
-		_txt(tabs[i][1], tr.position + Vector2(0, 30), 25, CREAM if active else CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 150)
+		_txt(tabs[i][1], tr.position + Vector2(0, 30), 25, CREAM if active else CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 146)
 		if active:
 			draw_rect(Rect2(tr.position + Vector2(18, 38), Vector2(114, 2)), AMBER)
 		_btn(tr, "", "tab:" + tabs[i][0])
@@ -1381,7 +1391,125 @@ func _draw_menu(vp: Vector2) -> void:
 		if lines[i][0] != "":
 			_txt("×" + str(items[lines[i][0]]), lr.position + Vector2(lr.size.x - 90, 34), 24, CREAM, HORIZONTAL_ALIGNMENT_RIGHT, 70)
 			_btn(lr, "", "use:" + lines[i][0], items[lines[i][0]] <= 0)
-	_btn(Rect2(r.position.x + r.size.x - 560, r.position.y + r.size.y - 74, 360, 56), "menu:" + _landscape_label(), "lock_landscape", landscape_status == "pending" or landscape_status == "ok")
+	_btn(Rect2(r.position.x + r.size.x - 560, r.position.y + r.size.y - 74, 360, 56), "menu:PENGATURAN", "open_settings")
+	_btn(Rect2(r.position.x + r.size.x - 184, r.position.y + r.size.y - 74, 160, 56), "primary:TUTUP", "close_menu")
+
+func _draw_portrait_gate(vp: Vector2) -> void:
+	var fs := int(vp.x * 0.13)
+	_txt("PUTAR HP", Vector2(0, vp.y * 0.44), fs, CREAM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+	_txt("Penjara Tudor dimainkan landscape.", Vector2(0, vp.y * 0.44 + fs * 0.75), int(vp.x * 0.045), CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+	_txt("Kunci landscape ada di Pengaturan.", Vector2(0, vp.y * 0.44 + fs * 1.25), int(vp.x * 0.045), CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+
+func _draw_settings(vp: Vector2) -> void:
+	draw_rect(Rect2(Vector2.ZERO, vp), Color(0, 0, 0, 0.78))
+	var r := Rect2(vp.x * 0.5 - 340, vp.y * 0.5 - 230, 680, 460)
+	_panel_rect(r, 0.97)
+	_txt("PENGATURAN", r.position + Vector2(0, 64), 38, CREAM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+	_btn(Rect2(r.position.x + 90, r.position.y + 110, 500, 72), "primary:" + _landscape_label(), "lock_landscape", landscape_status == "pending" or landscape_status == "ok")
+	var status := "Belum dikunci. Ketuk untuk layar penuh + landscape."
+	if landscape_status == "pending": status = "Mengunci... tunggu sebentar."
+	elif landscape_status == "ok": status = "Terkunci landscape, layar penuh."
+	elif landscape_status.begins_with("fail"): status = "Gagal di browser ini. Putar HP manual."
+	_txt(status, r.position + Vector2(0, 224), 22, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+	_txt("Analog kiri: gerak · Tombol kanan: aksi", r.position + Vector2(0, 286), 22, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+	_txt("Ketuk lantai tidak menggerakkan.", r.position + Vector2(0, 322), 20, Color(0.5, 0.47, 0.42), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+	_btn(Rect2(r.position.x + 190, r.position.y + 362, 300, 60), "menu:KEMBALI", "close_settings")
+
+func _pathway_name() -> String:
+	if sequence == 7: return "Pyromaniac"
+	if sequence == 8: return "Provoker"
+	return "Hunter"
+
+func _portrait_conditions() -> Array:
+	var out: Array = []
+	if bleeding: out.append("berdarah")
+	if infected: out.append("infeksi")
+	if hunger < 30.0: out.append("lapar")
+	if mind < 30.0: out.append("pikiran rapuh")
+	if madness >= 40.0: out.append("madness tinggi")
+	if limbs["kepala"] < limb_max["kepala"] * 0.5: out.append("kepala cedera")
+	if limbs["lengan"] <= 0.0: out.append("lengan hancur")
+	if limbs["kaki"] <= 0.0: out.append("kaki hancur")
+	if limbs["torso"] < limb_max["torso"] * 0.5: out.append("torso cedera")
+	if out.is_empty(): out.append("utuh")
+	return out
+
+func _profile_data() -> Dictionary:
+	return {"name": "Hunter", "pathway": "Red Priest", "sequence": sequence,
+		"title": _pathway_name(), "body": body, "hunger": hunger, "mind": mind,
+		"madness": madness, "spirituality": spirituality, "digestion": digestion,
+		"limbs": limbs.duplicate(), "conditions": _portrait_conditions(),
+		"equipment": ["Senapan Hunter", "Perangkap Hunter",
+			"Sealed artifact" if has_artifact else "Artefak: belum",
+			"Kunci gerbang" if has_key else "Kunci: belum"]}
+
+func _draw_profile(vp: Vector2, r: Rect2) -> void:
+	# tab row (sama posisi dengan menu lain)
+	var rx := r.position.x + vp.x * 0.30
+	var tabs := [["karakter", "Karakter"], ["item", "Item"], ["senjata", "Senjata"], ["buku", "Buku"]]
+	for i in tabs.size():
+		var tr := Rect2(rx + i * 162, r.position.y + 26, 146, 42)
+		var active: bool = menu_tab == tabs[i][0]
+		_txt(tabs[i][1], tr.position + Vector2(0, 30), 25, CREAM if active else CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 146)
+		if active:
+			draw_rect(Rect2(tr.position + Vector2(18, 38), Vector2(114, 2)), AMBER)
+		_btn(tr, "", "tab:" + tabs[i][0])
+	# potret besar kiri
+	var lx := r.position.x + 30
+	var frame := Rect2(lx, r.position.y + 84, 300, 408)
+	draw_rect(frame, Color(0.05, 0.04, 0.045, 0.95))
+	draw_rect(frame, PANEL_LINE, false, 2.0)
+	var tint := Color(1, 1, 1)
+	if madness >= 40.0: tint = Color(0.92, 0.82, 1.05)
+	if mind < 30.0: tint = Color(0.72, 0.74, 0.82)
+	if body < body_max * 0.35: tint = Color(1.05, 0.78, 0.74)
+	if tex.has("hero_portrait"):
+		draw_texture_rect(tex["hero_portrait"], Rect2(frame.position + Vector2(6, 14), Vector2(288, 360)), false, tint)
+	else:
+		draw_rect(Rect2(frame.position + Vector2(60, 60), Vector2(180, 280)), Color(0.14, 0.12, 0.11))
+	# overlay kondisi pada potret
+	if bleeding or limbs["kepala"] < limb_max["kepala"] * 0.5:
+		draw_line(frame.position + Vector2(196, 128), frame.position + Vector2(206, 196), Color(0.55, 0.10, 0.10, 0.9), 5.0)
+		draw_line(frame.position + Vector2(206, 196), frame.position + Vector2(200, 238), Color(0.45, 0.08, 0.09, 0.75), 3.0)
+	if limbs["lengan"] <= 0.0:
+		_txt("X", frame.position + Vector2(238, 300), 44, BLOOD_LT, HORIZONTAL_ALIGNMENT_CENTER, 44)
+	if madness >= 40.0:
+		draw_rect(frame, Color(0.30, 0.16, 0.38, 0.16 + 0.05 * sin(time * 3.0)))
+	if body < body_max * 0.35:
+		var pulse := 0.10 + 0.06 * sin(time * 4.0)
+		draw_rect(frame, Color(0.45, 0.06, 0.07, pulse))
+	_txt(" · ".join(_portrait_conditions()), Vector2(lx, frame.position.y + frame.size.y + 34), 20, BLOOD_LT if _portrait_conditions()[0] != "utuh" else CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 300)
+	# stat kanan
+	var sx := rx + 6
+	var sw := r.position.x + r.size.x - sx - 34
+	_txt("Hunter", Vector2(sx, r.position.y + 116), 38, CREAM)
+	_txt("Red Priest · Seq." + str(sequence) + " " + _pathway_name(), Vector2(sx, r.position.y + 148), 22, AMBER)
+	_txt("Bayangan: takut gelap", Vector2(sx, r.position.y + 176), 19, Color(0.5, 0.47, 0.42))
+	var rows := [["Tubuh", body / body_max, BLOOD_LT, str(int(body)) + "/" + str(int(body_max))],
+		["Lapar", hunger / 100.0, HUNGER_COL, str(int(hunger))],
+		["Pikiran", mind / 100.0, MIND_COL, str(int(mind))]]
+	for i in rows.size():
+		var y := r.position.y + 196 + i * 40
+		_txt(rows[i][0], Vector2(sx, y + 17), 21, CREAM_DIM)
+		_bar(Rect2(sx + 104, y, sw - 190, 15), rows[i][1], rows[i][2])
+		_txt(rows[i][3], Vector2(sx + sw - 78, y + 17), 21, CREAM)
+	_txt("Madness " + str(int(madness)), Vector2(sx, r.position.y + 340), 21, Color(0.72, 0.52, 0.65))
+	_txt("Digestion " + str(int(digestion)) + "%", Vector2(sx + sw * 0.52, r.position.y + 340), 21, CREAM_DIM)
+	_txt("Spirituality " + str(int(spirituality)), Vector2(sx, r.position.y + 372), 21, MIND_COL)
+	_txt("Lentera " + str(int(lantern)) + "%", Vector2(sx + sw * 0.52, r.position.y + 372), 21, AMBER)
+	# cedera anggota tubuh
+	var limb_names := ["kepala", "lengan", "kaki", "torso"]
+	for li in limb_names.size():
+		var ln: String = limb_names[li]
+		var y := r.position.y + 398 + li * 34
+		var frac: float = limbs[ln] / limb_max[ln]
+		var word := "utuh" if frac > 0.66 else ("cedera" if frac > 0.0 else "HANCUR")
+		_txt(ln.capitalize(), Vector2(sx, y + 16), 20, CREAM_DIM)
+		_bar(Rect2(sx + 104, y, sw - 320, 13), frac, BLOOD_LT if frac <= 0.5 else Color(0.55, 0.50, 0.40))
+		_txt(str(int(limbs[ln])) + "/" + str(int(limb_max[ln])) + " " + word, Vector2(sx + sw - 208, y + 16), 20, BLOOD_LT if word != "utuh" else CREAM_DIM)
+	var eq: Array = _profile_data()["equipment"]
+	_txt(" · ".join(eq), Vector2(sx, r.position.y + 552), 20, CREAM_DIM)
+	_btn(Rect2(r.position.x + r.size.x - 560, r.position.y + r.size.y - 74, 360, 56), "menu:PENGATURAN", "open_settings")
 	_btn(Rect2(r.position.x + r.size.x - 184, r.position.y + r.size.y - 74, 160, 56), "primary:TUTUP", "close_menu")
 
 func _draw_coin_face(c: Vector2, rx: float, ry: float, face_name: String) -> void:
@@ -1476,8 +1604,13 @@ func _setup_shot(mode: String) -> void:
 			battle_msg = "Penjaga Tudor bersiap. Udara berbau besi. Jaga, atau lempar segel."
 			telegraph = true
 		"menu":
-			state = "menu"
+			state = "menu"; menu_tab = "item"
 			items["penenang"] = 1
+		"profile":
+			state = "menu"; menu_tab = "karakter"
+			limbs["kepala"] = 13.0; madness = 42.0; bleeding = true; body = 44.0
+		"settings":
+			state = "settings"; settings_return = "title"
 		"coin":
 			state = "coin"; coin_context = "loot"; coin_phase = "choose"
 		"coinspin":
@@ -1490,7 +1623,7 @@ func _setup_shot(mode: String) -> void:
 func _capture_shot() -> void:
 	await get_tree().create_timer(1.2).timeout
 	var img := get_viewport().get_texture().get_image()
-	img.save_png("res://build/shot-v3-" + shot_mode + ".png")
+	img.save_png("res://build/shot-v4-" + shot_mode + ".png")
 	print("SHOT SAVED ", shot_mode)
 	get_tree().quit()
 
@@ -1547,6 +1680,52 @@ func _run_autotest() -> void:
 	# audio/aset termuat
 	_check(tex.size() >= 10, "aset art termuat " + str(tex.size()))
 	_check(sfx.size() >= 10, "aset audio termuat " + str(sfx.size()))
+	# v4: kunci landscape hanya di Pengaturan (cek lewat frame gambar asli)
+	state = "title"; queue_redraw()
+	await get_tree().process_frame; await get_tree().process_frame
+	var acts: Array = buttons.map(func(b): return b["action"])
+	_check(not acts.has("lock_landscape"), "title tanpa tombol kunci")
+	_check(acts.has("open_settings"), "title ada Pengaturan")
+	get_window().size = Vector2i(390, 844)
+	queue_redraw()
+	await get_tree().process_frame; await get_tree().process_frame
+	_check(_vp().y > _vp().x, "viewport potret untuk gate")
+	_check(buttons.is_empty(), "portrait gate tanpa tombol")
+	get_window().size = Vector2i(1280, 720)
+	state = "settings"; settings_return = "title"; queue_redraw()
+	await get_tree().process_frame; await get_tree().process_frame
+	acts = buttons.map(func(b): return b["action"])
+	_check(acts.has("lock_landscape"), "pengaturan ada tombol kunci")
+	_check(acts.has("close_settings"), "pengaturan ada kembali")
+	state = "menu"; menu_tab = "item"; queue_redraw()
+	await get_tree().process_frame; await get_tree().process_frame
+	acts = buttons.map(func(b): return b["action"])
+	_check(not acts.has("lock_landscape"), "menu tanpa tombol kunci")
+	_check(acts.has("open_settings"), "menu ada Pengaturan")
+	_check(acts.has("tab:karakter"), "menu ada tab Karakter")
+	# alur pengaturan kembali ke asal
+	state = "title"; _action("open_settings")
+	_check(state == "settings" and settings_return == "title", "pengaturan dari title")
+	_action("close_settings")
+	_check(state == "title", "kembali ke title")
+	state = "menu"; _action("open_settings")
+	_check(settings_return == "menu", "pengaturan dari menu")
+	_action("close_settings")
+	_check(state == "menu", "kembali ke menu")
+	# profil karakter
+	_reset_run(); state = "menu"; menu_tab = "karakter"; queue_redraw()
+	await get_tree().process_frame; await get_tree().process_frame
+	acts = buttons.map(func(b): return b["action"])
+	_check(acts.has("tab:item") and acts.has("open_settings"), "profil tampil dengan tab+pengaturan")
+	_check(not acts.has("lock_landscape"), "profil tanpa tombol kunci")
+	var pd := _profile_data()
+	_check(pd["name"] == "Hunter" and int(pd["sequence"]) == 9, "profil nama+sequence")
+	_check((pd["limbs"] as Dictionary).size() == 4, "profil 4 anggota tubuh")
+	_check((pd["equipment"] as Array).size() == 4, "profil equipment")
+	_check(tex.has("hero_portrait"), "potret termuat")
+	bleeding = true; madness = 55.0
+	_check(_portrait_conditions().has("berdarah"), "kondisi potret berdarah")
+	_check(_portrait_conditions().has("madness tinggi"), "kondisi potret madness")
 	if test_fails.is_empty():
 		print("AUTOTEST PASS ", test_checks, " cek")
 	else:
