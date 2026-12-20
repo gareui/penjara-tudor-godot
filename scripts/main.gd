@@ -116,7 +116,7 @@ var lantern := 100.0
 var guarding := false
 var trap_set := false
 var bekal := ""
-var meta := {"deaths": 0, "escapes": 0, "recipes": [], "best": "", "evidence_known": 0, "best_seq": 0, "endings": [], "checkpoint": {}, "docs_known": 0}
+var meta := {"guide_on": false, "deaths": 0, "escapes": 0, "recipes": [], "best": "", "evidence_known": 0, "best_seq": 0, "endings": [], "checkpoint": {}, "docs_known": 0}
 
 var enemies: Array = []
 var pickups: Array = []
@@ -174,6 +174,12 @@ var sleep_left := 3
 var boss_phase := 0
 var ending_id := ""
 var ritual_mode := "potion"
+var ritual_step := 0
+# v16: party bisa dikendalikan, penanda bukti opsional, pacing lambat
+var control_sela := false
+var sela_order := "ikut"  # ikut | tunggu | serang
+var sela_atk_cd := 0.0
+var guide_on := false
 var sela_cd := 3
 var flame_dodge := 0
 var banner_burned := false
@@ -221,6 +227,7 @@ func _ready() -> void:
 		if a == "--autotest": autotest = true
 		if a.begins_with("--shot="): shot_mode = a.trim_prefix("--shot=")
 	_load_meta()
+	guide_on = bool(meta.get("guide_on", false))
 	_load_ldtk()
 	if FileAccess.file_exists("res://assets/fx/fx.json"):
 		var parsed = JSON.parse_string(FileAccess.get_file_as_string("res://assets/fx/fx.json"))
@@ -432,7 +439,7 @@ func _reset_run() -> void:
 	has_key = false; has_artifact = false; characteristic = 0
 	lantern = 100.0; guarding = false; trap_set = false
 	prisoner_done = false; boss_dead = false; saved_once = false
-	companion_trail.clear(); companion = false; companion_hp = 34.0; sela_cd = 3; flame_dodge = 0; banner_burned = false; companion_pos = pos + Vector2(-60, 30)
+	companion_trail.clear(); companion = false; control_sela = false; sela_order = "ikut"; sela_atk_cd = 0.0; ritual_step = 0; companion_hp = 34.0; sela_cd = 3; flame_dodge = 0; banner_burned = false; companion_pos = pos + Vector2(-60, 30)
 	sela_wraith = false; bram_done = false; cultist_done = false
 	docs_read = 0; has_banner = false; secret_found = false; wraith_dead = false
 	kills = 0; run_time = 0.0; sleep_left = 3; boss_phase = 0; ending_id = ""
@@ -767,23 +774,39 @@ func _update_explore(delta: float) -> void:
 	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN): v.y += 1.0
 	if v.length() > 1.0: v = v.normalized()
 	moving = v.length() > 0.12
-	var speed := 198.0 if beyonder and sequence <= 6 else 185.0
-	if limbs["kaki"] <= 0.0: speed = 78.0
-	elif hunger < 25.0: speed = 140.0
-	if moving:
+	# v16 pacing: langkah berat, penjara terasa jauh (185 -> 152 px/dtk)
+	var speed := 164.0 if beyonder and sequence <= 6 else 152.0
+	if limbs["kaki"] <= 0.0: speed = 66.0
+	elif hunger < 25.0: speed = 116.0
+	if control_sela and companion:
+		# Analog menggerakkan Sela; hero mengikuti di belakangnya.
+		companion_moving = moving
+		if moving:
+			if absf(v.x) > 0.1: companion_face = signf(v.x)
+			companion_dir = v.normalized()
+			companion_pos = _try_move(companion_pos, v * speed * 0.94 * delta)
+			companion_walk += delta * 8.0
+		var to_sela := companion_pos - pos
+		moving = to_sela.length() > 78.0
+		if moving:
+			hero_dir = to_sela.normalized()
+			if absf(hero_dir.x) > 0.1: face = signf(hero_dir.x)
+			pos = _try_move(pos, hero_dir * speed * 0.92 * delta)
+			walk_phase += delta * 8.0
+	elif moving:
 		if absf(v.x) > 0.1: face = signf(v.x)
 		hero_dir = v.normalized()
 		pos = _try_move(pos, v * speed * delta)
-		walk_phase += delta * 9.5
+		walk_phase += delta * 8.0
 		if dust.size() < 26 and rng.randf() < 0.35:
 			dust.append({"pos": pos + Vector2(rng.randf_range(-14, 14), rng.randf_range(-4, 4)), "t": 0.0})
 		step_t -= delta
 		if step_t <= 0.0:
-			step_t = 0.38
+			step_t = 0.46
 			_sfx("step_stone", -20.0)
 	run_time += delta
-	hunger = maxf(0.0, hunger - delta * 0.18)
-	lantern = maxf(0.0, lantern - delta * 0.42)
+	hunger = maxf(0.0, hunger - delta * 0.11)
+	lantern = maxf(0.0, lantern - delta * 0.26)
 	if beyonder:
 		spirituality = minf(_sp_max(), spirituality + delta * 0.45)
 	_update_companion(delta)
@@ -793,7 +816,7 @@ func _update_explore(delta: float) -> void:
 			hallu_t = rng.randf_range(9.0, 16.0)
 			_say(["Seseorang memanggil namamu. Kau tidak punya nama di sini.", "Panji berkibar di tempat yang tidak ada angin.", "Langkah kaki mengikuti. Berhenti saat kau berhenti."][rng.randi_range(0, 2)])
 			mind = maxf(0.0, mind - 3.0)
-	var mind_rate := 0.08 if lantern > 5.0 else 0.36
+	var mind_rate := 0.05 if lantern > 5.0 else 0.24
 	mind = clampf(mind - delta * mind_rate, 0.0, 100.0)
 	if hunger <= 0.0:
 		body -= delta * 0.8
@@ -809,27 +832,30 @@ func _update_explore(delta: float) -> void:
 	for e in enemies:
 		if not e["alive"]: continue
 		var ep: Vector2 = e["pos"]
-		var dist := ep.distance_to(pos)
+		var prey := pos
+		if companion and ep.distance_to(companion_pos) < ep.distance_to(pos):
+			prey = companion_pos
+		var dist := ep.distance_to(prey)
 		e["patrol_t"] = float(e["patrol_t"]) - delta
 		if float(e["patrol_t"]) <= 0.0:
 			e["patrol_t"] = rng.randf_range(2.0, 5.0)
 			e["dir"] = [Vector2.RIGHT, Vector2.LEFT, Vector2.UP, Vector2.DOWN][rng.randi_range(0, 3)]
-		var see := 215.0 if lantern > 5.0 else 150.0
+		var see := 190.0 if lantern > 5.0 else 132.0
 		if dist < see and float(e["alert"]) <= 0.0:
 			e["alert"] = 1.2
 			_sfx("sting_detect", -6.0)
 			_say("Sesuatu melihatmu dari gelap.")
 		if float(e["alert"]) > 0.0:
 			e["alert"] = float(e["alert"]) - delta
-			var dir := (pos - ep).normalized()
-			var esp := 92.0 if e["kind"] == "dog" else (44.0 if e["boss"] else 62.0)
+			var dir := (prey - ep).normalized()
+			var esp := 78.0 if e["kind"] == "dog" else (38.0 if e["boss"] else 52.0)
 			var legs_n := _legs_alive(e)
 			if legs_n == 0: esp *= 0.22
 			elif legs_n == 1: esp *= 0.55
 			e["dir"] = dir
 			e["pos"] = _try_move(ep, dir * esp * delta)
 		else:
-			var np3 := _try_move(ep, (e["dir"] as Vector2) * 34.0 * delta)
+			var np3 := _try_move(ep, (e["dir"] as Vector2) * 26.0 * delta)
 			if np3.distance_to(e["home"]) < 190.0:
 				e["pos"] = np3
 		if dist < 52.0:
@@ -846,6 +872,35 @@ func _update_companion(delta: float) -> void:
 	if not companion:
 		companion_moving = false
 		return
+	if control_sela:
+		return  # Sela digerakkan pemain; hero yang mengikuti (di _update_explore)
+	if sela_order == "tunggu":
+		companion_moving = false
+		return
+	if sela_order == "serang":
+		sela_atk_cd = maxf(0.0, sela_atk_cd - delta)
+		var foe_near: Dictionary = {}
+		var fd := 300.0
+		for e in enemies:
+			if e["alive"] and companion_pos.distance_to(e["pos"]) < fd:
+				fd = companion_pos.distance_to(e["pos"]); foe_near = e
+		if not foe_near.is_empty():
+			var to_foe: Vector2 = (foe_near["pos"] as Vector2) - companion_pos
+			companion_moving = to_foe.length() > 54.0
+			if companion_moving:
+				companion_dir = to_foe.normalized()
+				if absf(to_foe.x) > 6.0: companion_face = signf(to_foe.x)
+				companion_pos = _try_move(companion_pos, companion_dir * 138.0 * delta)
+				companion_walk += delta * 8.0
+			elif sela_atk_cd <= 0.0:
+				sela_atk_cd = 2.4
+				_trigger_anim("sela", "attack")
+				var limb_ids: Array = foe_near["limbs"].keys()
+				var lid: String = limb_ids[rng.randi_range(0, limb_ids.size() - 1)]
+				# tusukan Sela melemahkan, tidak membunuh di eksplorasi
+				foe_near["limbs"][lid]["hp"] = maxf(1.0, float(foe_near["limbs"][lid]["hp"]) - 4.0)
+				_say("Sela menusuk " + str(foe_near["name"]) + " lalu mundur.")
+			return
 	# titik target: ~100px di belakang hero sepanjang jejak
 	var target := pos + Vector2(-58.0 * face, 30.0)
 	var acc := 0.0
@@ -866,7 +921,7 @@ func _update_companion(delta: float) -> void:
 		companion_stuck = 0.0
 		return
 	if companion_moving:
-		var speed := clampf(dist * 3.4, 90.0, 275.0)
+		var speed := clampf(dist * 3.0, 80.0, 205.0)
 		var before := companion_pos
 		companion_pos = _try_move(companion_pos, to_target.normalized() * speed * delta)
 		if absf(to_target.x) > 6.0:
@@ -889,21 +944,28 @@ func _update_companion(delta: float) -> void:
 		if _can_stand(pushed):
 			companion_pos = pushed
 
+func _active_pos() -> Vector2:
+	return companion_pos if (control_sela and companion) else pos
+
 func _nearest_pickup() -> Dictionary:
 	var best := {}
 	var bd := 95.0
 	for p in pickups:
 		if p["taken"]: continue
-		var d := (p["pos"] as Vector2).distance_to(pos)
+		var d := (p["pos"] as Vector2).distance_to(_active_pos())
 		if d < bd:
 			bd = d; best = p
 	return best
 
+const VAGUE_HINTS := ["sel tempat kau bangun menyimpan jejak", "tulisan penjaga tertinggal di ruang jaga", "tahanan lain tahu lebih dari yang ia katakan", "sisa ritual menunjuk dinding yang salah", "bahan dikeringkan di tempat pemuja berdoa", "sesuatu berdenyut di ruang timur laut"]
+
 func _objective_text() -> String:
 	if not beyonder:
 		if evidence_stage < EVIDENCE.size():
-			return "Bukti " + str(evidence_stage + 1) + "/6 · " + EVIDENCE[evidence_stage]["name"]
-		return "Ritual di altar timur"
+			if guide_on:
+				return "Bukti " + str(evidence_stage + 1) + "/6 · " + EVIDENCE[evidence_stage]["name"]
+			return "Jurnal · " + VAGUE_HINTS[evidence_stage]
+		return "Ritual di altar timur" if guide_on else "Jurnal · altar menunggu di timur"
 	if digestion >= 100.0 and sequence > 6: return "Ritual naik Seq." + str(sequence - 1) + " di altar"
 	if sequence == 9: return "Acting Hunter " + str(int(digestion)) + "% · Seq.8"
 	if sequence == 8: return "Acting Provoker " + str(int(digestion)) + "% · Seq.7"
@@ -931,7 +993,10 @@ func _gain_evidence(stage: int) -> void:
 	if evidence_stage >= 6:
 		_say("Semua bukti lengkap. Ritual potion menunggu di altar timur.")
 	else:
-		_say("Bukti " + str(evidence_stage) + "/6: " + EVIDENCE[stage]["name"] + ". Berikutnya: " + EVIDENCE[evidence_stage]["name"] + ".")
+		if guide_on:
+			_say("Bukti " + str(evidence_stage) + "/6: " + EVIDENCE[stage]["name"] + ". Berikutnya: " + EVIDENCE[evidence_stage]["name"] + ".")
+		else:
+			_say("Bukti " + str(evidence_stage) + "/6 tercatat di jurnal. " + VAGUE_HINTS[evidence_stage].capitalize() + ".")
 
 func _acting(amount: float, role_seq: int, what: String) -> void:
 	# Digestion kanon: dicerna dengan MEMAINKAN nama potion (acting),
@@ -959,7 +1024,7 @@ func _show_doc(title: String, icon: String, lines: Array) -> void:
 func _interact() -> void:
 	var p: Dictionary = _nearest_pickup()
 	if p.is_empty():
-		if pos.distance_to(_marker("X")) < 110.0:
+		if _active_pos().distance_to(_marker("X")) < 110.0:
 			if boss_dead or has_key:
 				_win()
 			else:
@@ -983,7 +1048,7 @@ func _interact() -> void:
 				if characteristic < 1:
 					_say("Potion tercerna, tapi ritual butuh 1 characteristic. Kalahkan Beyonder lain.")
 				else:
-					ritual_mode = "advance"
+					ritual_mode = "advance"; ritual_step = 0
 					state = "ritual"
 					_sfx("ui_move", -8.0)
 			elif beyonder and sequence == 6 and digestion >= 100.0:
@@ -991,7 +1056,7 @@ func _interact() -> void:
 			elif beyonder:
 				_say("Altar dingin. Cerna potion lewat acting dulu: " + str(int(digestion)) + "%.")
 			elif evidence_stage >= 6 and has_bahan and characteristic > 0:
-				ritual_mode = "potion"
+				ritual_mode = "potion"; ritual_step = 0
 				state = "ritual"
 				_sfx("ui_move", -8.0)
 			else:
@@ -1170,7 +1235,7 @@ func _save_checkpoint() -> void:
 		"beyonder": beyonder, "evidence": evidence_stage, "bahan": has_bahan, "limbs": limbs.duplicate(),
 		"items": items.duplicate(), "key": has_key, "artifact": has_artifact, "char": characteristic,
 		"lantern": lantern, "prisoner": prisoner_done, "boss": boss_dead, "companion": companion,
-		"companion_hp": companion_hp, "banner": has_banner, "docs": docs_read, "kills": kills,
+		"companion_hp": companion_hp, "control_sela": control_sela, "sela_order": sela_order, "companion_x": companion_pos.x, "companion_y": companion_pos.y, "banner": has_banner, "docs": docs_read, "kills": kills,
 		"sleep": sleep_left, "bram": bram_done, "cultist": cultist_done, "secret": secret_found,
 		"wraith": wraith_dead, "sela_wraith": sela_wraith, "taken": taken_idx, "dead": dead_idx,
 		"bleeding": bleeding, "infected": infected, "run_time": run_time}
@@ -1197,7 +1262,9 @@ func _load_checkpoint() -> bool:
 	characteristic = int(cp.get("char", 0)); lantern = float(cp.get("lantern", 100.0))
 	prisoner_done = bool(cp.get("prisoner", false)); boss_dead = bool(cp.get("boss", false))
 	companion = bool(cp.get("companion", false)); companion_hp = float(cp.get("companion_hp", 34.0))
-	companion_pos = pos + Vector2(-54, 26)
+	companion_pos = Vector2(float(cp.get("companion_x", pos.x - 54)), float(cp.get("companion_y", pos.y + 26)))
+	control_sela = bool(cp.get("control_sela", false)) and companion
+	sela_order = str(cp.get("sela_order", "ikut"))
 	has_banner = bool(cp.get("banner", false)); docs_read = int(cp.get("docs", 0))
 	kills = int(cp.get("kills", 0)); sleep_left = int(cp.get("sleep", 3))
 	bram_done = bool(cp.get("bram", false)); cultist_done = bool(cp.get("cultist", false))
@@ -1635,7 +1702,7 @@ func _foe_turn() -> void:
 		foe["bound"] = int(foe["bound"]) - 1
 		battle_msg = foe["name"] + " terikat rantai Sela. Satu giliran hilang."
 		guarding = false
-		hunger = maxf(0.0, hunger - 1.2)
+		hunger = maxf(0.0, hunger - 0.8)
 		mind = maxf(0.0, mind - 1.0)
 		_check_death()
 		return
@@ -1644,7 +1711,7 @@ func _foe_turn() -> void:
 		telegraph = false
 		battle_msg = foe["name"] + " menyerang bayangan yang kau tanam di kepalanya."
 		guarding = false
-		hunger = maxf(0.0, hunger - 1.2); mind = maxf(0.0, mind - 1.0)
+		hunger = maxf(0.0, hunger - 0.8); mind = maxf(0.0, mind - 1.0)
 		_check_death()
 		return
 	if flame_dodge > 0 and (telegraph or turn % 3 != 0 or not (foe["boss"] or foe["kind"] == "guard" or foe["kind"] == "sipir")):
@@ -1653,7 +1720,7 @@ func _foe_turn() -> void:
 		battle_msg = "Kau menyatu dengan api dan muncul di belakangnya. Serangannya membakar udara kosong."
 		_sfx("fire", -8.0)
 		guarding = false
-		hunger = maxf(0.0, hunger - 1.2); mind = maxf(0.0, mind - 1.0)
+		hunger = maxf(0.0, hunger - 0.8); mind = maxf(0.0, mind - 1.0)
 		_check_death()
 		return
 	# telegraf serangan nasib: giliran genap musuh besar
@@ -1733,7 +1800,7 @@ func _foe_turn() -> void:
 		_queue_foe_death()
 		return
 	guarding = false
-	hunger = maxf(0.0, hunger - 1.2)
+	hunger = maxf(0.0, hunger - 0.8)
 	mind = maxf(0.0, mind - 1.0)
 	_check_death()
 
@@ -2004,6 +2071,11 @@ func _key(k: int) -> void:
 			if k == KEY_ENTER or k == KEY_SPACE: _new_game()
 		"explore":
 			if k == KEY_E: _interact()
+			if k == KEY_C: _action("party_switch")
+			if k == KEY_G: _action("guide_toggle")
+			if k == KEY_1: _action("sela_order:ikut")
+			if k == KEY_2: _action("sela_order:tunggu")
+			if k == KEY_3: _action("sela_order:serang")
 			if k == KEY_TAB or k == KEY_I or k == KEY_ESCAPE:
 				state = "menu"; _sfx("ui_move", -14.0)
 		"menu":
@@ -2109,8 +2181,26 @@ func _action(a: String) -> void:
 		settings_return = "menu" if state == "menu" else "title"
 		state = "settings"
 	elif a == "close_settings": state = settings_return
-	elif a == "drink_potion": _coin_flip("ritual" if ritual_mode == "potion" else "advance")
-	elif a == "ritual_back": state = "explore"
+	elif a == "party_switch":
+		if companion:
+			control_sela = not control_sela
+			_say("Kau mengendalikan Sela. Hero mengikuti." if control_sela else "Kau mengendalikan hero. Sela: " + sela_order + ".")
+	elif a.begins_with("sela_order:"):
+		sela_order = a.trim_prefix("sela_order:")
+		control_sela = false
+		_say({"ikut": "Sela: \"Di belakangmu.\"", "tunggu": "Sela menunggu di sini. Ia tidak akan mengikuti.", "serang": "Sela menyerang musuh terdekat. Hati-hati, ia bisa tumbang."}[sela_order])
+	elif a == "guide_toggle":
+		guide_on = not guide_on
+		meta["guide_on"] = guide_on
+		_save_meta()
+		_say("Penanda bukti dinyalakan. Panah dan sorotan menunjukkan jalan." if guide_on else "Penanda dimatikan. Hanya jurnal samar yang menemani.")
+	elif a == "ritual_next":
+		ritual_step = mini(3, ritual_step + 1)
+		_sfx("ui_move", -8.0)
+	elif a == "drink_potion":
+		if ritual_step >= 3:
+			_coin_flip("ritual" if ritual_mode == "potion" else "advance")
+	elif a == "ritual_back": ritual_step = 0; state = "explore"
 	elif a == "coin_resolve": _resolve_coin()
 	elif a.begins_with("coin:"): _pick_coin(a.trim_prefix("coin:"))
 	elif a == "to_title":
@@ -2655,7 +2745,7 @@ func _draw_intro(vp: Vector2) -> void:
 		_btn(r, "", "bekal:" + opts[i][0])
 
 func _cam(vp: Vector2) -> Vector2:
-	return pos - vp * 0.5
+	return _active_pos() - vp * 0.5
 
 func _sprite_outlined(key: String, rect: Rect2, tint := Color(1, 1, 1), flip := false) -> void:
 	if not tex.has(key):
@@ -2873,7 +2963,7 @@ func _draw_pixel_fx(vp: Vector2, cam: Vector2) -> void:
 		draw_rect(Rect2(dp, Vector2(3, 3)), Color(0.92, 0.84, 0.66, 0.20 * (1.0 - ph2)))
 	# Percik bukti aktif.
 	for p in pickups:
-		if p["kind"] == "evidence" and not p["taken"] and int(p["stage"]) == evidence_stage:
+		if p["kind"] == "evidence" and not p["taken"] and int(p["stage"]) == evidence_stage and (guide_on or _active_pos().distance_to(p["pos"]) < 200.0):
 			var ep: Vector2 = p["pos"] - cam
 			if ep.x < -60 or ep.y < -60 or ep.x > vp.x + 60 or ep.y > vp.y + 60:
 				continue
@@ -3004,10 +3094,11 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 						_txt("tahanan", sp + Vector2(-50, -78), 17, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 100)
 					"evidence":
 						var st2: int = int(p["stage"])
-						var glow := Color(0.85, 0.55, 0.20, 0.30) if st2 == evidence_stage else Color(0.4, 0.38, 0.34, 0.18)
+						var near_ev: bool = guide_on or _active_pos().distance_to(p["pos"]) < 200.0
+						var glow := Color(0.85, 0.55, 0.20, 0.30) if (st2 == evidence_stage and near_ev) else Color(0.4, 0.38, 0.34, 0.12)
 						draw_circle(sp + Vector2(0, -18), 26.0 + sin(time * 3.0) * 3.0, glow)
-						_icon_chip(EVIDENCE[st2]["icon"], sp + Vector2(0, -18), 23, AMBER if st2 == evidence_stage else CREAM_DIM)
-						if st2 == evidence_stage:
+						_icon_chip(EVIDENCE[st2]["icon"], sp + Vector2(0, -18), 23, AMBER if (st2 == evidence_stage and near_ev) else CREAM_DIM)
+						if st2 == evidence_stage and near_ev:
 							_txt("BUKTI " + str(st2 + 1) + "/6", sp + Vector2(-50, -58), 16, AMBER, HORIZONTAL_ALIGNMENT_CENTER, 100)
 					"altar":
 						_icon_chip("ritual", sp + Vector2(0, -34), 21, AMBER if evidence_stage >= 6 and not beyonder else CREAM_DIM)
@@ -3095,7 +3186,7 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 				draw_circle(hp + Vector2(30 * face, -52 + bob), 5, Color(1.0, 0.72, 0.32))
 				draw_arc(hp + Vector2(30 * face, -52 + bob), 10, 0, TAU, 20, Color(1.0, 0.72, 0.32, 0.5), 2.0)
 	# kegelapan + lentera (di atas dunia, di bawah UI)
-	_draw_darkness(vp, pos - cam, cam)
+	_draw_darkness(vp, _active_pos() - cam, cam)
 	_draw_pixel_fx(vp, cam)
 	if frozen: return
 	# HUD tepi: ikon + bar tipis saja (diet teks), tengah layar bersih.
@@ -3128,8 +3219,14 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 			draw_texture_rect(tex["sela_portrait"], Rect2(cr.position + Vector2(5, 4), Vector2(36, 44)), false)
 		else:
 			_icon("companion", cr.position + Vector2(28, 26), 34, AMBER)
-		_txt("Sela", cr.position + Vector2(52, 24), 20, CREAM)
+		_txt("Sela" + (" · KAMU" if control_sela else " · " + sela_order), cr.position + Vector2(52, 24), 18, AMBER if control_sela else CREAM)
 		_bar(Rect2(cr.position.x + 52, cr.position.y + 32, 140, 10), companion_hp / 34.0, Color(0.62, 0.82, 0.55))
+		# v16: ganti kontrol + perintah party (tombol kanan, besar untuk jempol)
+		var pb := [["companion|GANTI: " + ("HERO" if control_sela else "SELA"), "party_switch"],
+			["footprints|IKUT", "sela_order:ikut"], ["hand|TUNGGU", "sela_order:tunggu"], ["sword|SERANG", "sela_order:serang"]]
+		for i in pb.size():
+			var active_o: bool = (i == 0 and control_sela) or (i > 0 and not control_sela and sela_order == ["ikut", "tunggu", "serang"][i - 1])
+			_btn(Rect2(vp.x - 226, 76 + i * 56, 212, 50), ("primary:" if active_o else "menu:") + pb[i][0], pb[i][1])
 	if msg_t > 0.0 and msg != "":
 		var r := Rect2(vp.x * 0.19, vp.y - 104, vp.x * 0.52, 58)
 		_panel_rect(r, 0.82)
@@ -3148,9 +3245,10 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 			_diamond(pip, 7.0 + sin(time * 4.0) * 1.5, CREAM)
 		else:
 			_diamond(pip, 5.0, Color(0.45, 0.42, 0.38, 0.7))
-	_icon("seq" if beyonder else "evidence", orr.position + Vector2(ow - 34, 29), 32, AMBER)
+	_icon("objective" if guide_on else "journal", orr.position + Vector2(ow - 34, 29), 32, AMBER if guide_on else CREAM_DIM)
+	_btn(Rect2(orr.end.x - 64, orr.position.y, 64, 58), "", "guide_toggle")
 	var opos := _objective_pos() - cam
-	if opos.x < 30 or opos.x > vp.x - 30 or opos.y < 70 or opos.y > vp.y - 30:
+	if guide_on and (opos.x < 30 or opos.x > vp.x - 30 or opos.y < 70 or opos.y > vp.y - 30):
 		var dir := (opos - vp * 0.5).normalized()
 		var ap := vp * 0.5 + dir * Vector2(vp.x * 0.44, vp.y * 0.40)
 		var perp := Vector2(-dir.y, dir.x)
@@ -3560,7 +3658,7 @@ func _draw_menu(vp: Vector2) -> void:
 	var lines: Array = []
 	if menu_tab == "bukti":
 		for i in EVIDENCE.size():
-			lines.append(["", EVIDENCE[i]["name"], EVIDENCE[i]["hint"] if i <= evidence_stage else "Belum terungkap.", EVIDENCE[i]["icon"]])
+			lines.append(["", EVIDENCE[i]["name"] if i < evidence_stage else ("Bukti " + str(i + 1) + " · belum dipahami"), (EVIDENCE[i]["hint"] if guide_on else VAGUE_HINTS[i].capitalize()) if i <= evidence_stage else "Belum terungkap.", EVIDENCE[i]["icon"]])
 		lines.append(["", "Acting = digestion", "Berburu · memancing · membakar · berkonspirasi", "digestion"])
 	elif menu_tab == "item":
 		lines = [
@@ -3645,8 +3743,9 @@ func _draw_settings(vp: Vector2) -> void:
 	_txt("Analog kiri: gerak · Tombol kanan: aksi", r.position + Vector2(0, 286), 22, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
 	_icon("hand", r.position + Vector2(r.size.x * 0.5 - 168, 314), 28, CREAM_DIM)
 	_txt("Ketuk lantai tidak menggerakkan.", r.position + Vector2(0, 322), 20, Color(0.5, 0.47, 0.42), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
-	_txt("Efek pixel: pixelfx © Patch & Hugo Duprez (MIT)", r.position + Vector2(0, 350), 17, Color(0.55, 0.50, 0.42), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
-	_btn(Rect2(r.position.x + 190, r.position.y + 378, 300, 60), "menu:footprints|KEMBALI", "close_settings")
+	_btn(Rect2(r.position.x + 90, r.position.y + 332, 500, 52), "menu:objective|PENANDA BUKTI: " + ("NYALA" if guide_on else "MATI (jurnal samar)"), "guide_toggle")
+	_txt("Efek pixel: pixelfx © Patch & Hugo Duprez (MIT)", r.position + Vector2(0, 408), 16, Color(0.55, 0.50, 0.42), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+	_btn(Rect2(r.position.x + 190, r.position.y + 416, 300, 44), "menu:footprints|KEMBALI", "close_settings")
 
 func _pathway_name() -> String:
 	if not beyonder: return "Manusia"
@@ -3820,22 +3919,49 @@ func _draw_coin(vp: Vector2) -> void:
 		_btn(Rect2(vp.x * 0.5 - 220, vp.y * 0.84, 440, 72), "primary:check|LANJUT", "coin_resolve")
 
 func _draw_ritual(vp: Vector2) -> void:
+	# v16: alur minum potion terbaca langkah demi langkah, bukan satu tombol.
+	# 1 periksa syarat -> 2 campur -> 3 duduk tenangkan pikiran -> 4 minum (segel nasib).
 	draw_rect(Rect2(Vector2.ZERO, vp), Color(0, 0, 0, 0.84))
-	var r := Rect2(vp.x * 0.5 - 380, vp.y * 0.14, 760, vp.y * 0.72)
+	var r := Rect2(vp.x * 0.5 - 430, vp.y * 0.07, 860, vp.y * 0.86)
 	_panel_rect(r, 0.95)
-	_draw_fx("magic_circle", Vector2(vp.x * 0.5, vp.y * 0.94), vp.y * 0.98, 0.38, 0.0, true)
-	_txt("RITUAL POTION HUNTER" if ritual_mode == "potion" else "RITUAL NAIK SEQUENCE " + str(sequence - 1), r.position + Vector2(0, 62), 36, CREAM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
-	var checks := [["evidence", "6/6 bukti"], ["leaf", "bahan"], ["diamond", "characteristic"]]
-	for i in checks.size():
-		var cx3 := r.get_center().x + (float(i) - 1.0) * 220.0
-		_icon_chip(checks[i][0], Vector2(cx3 - 62, r.position.y + 98), 20, AMBER)
-		_icon("check", Vector2(cx3 - 34, r.position.y + 98), 24, Color(0.62, 0.82, 0.55))
-		_txt(checks[i][1], Vector2(cx3 - 16, r.position.y + 106), 22, AMBER)
-	_txt("Manusia → Hunter 9 → Provoker 8 → Pyromaniac 7 → Conspirer 6 → …", r.position + Vector2(0, 150), 22, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
-	_txt("Minum potion berisiko madness." if ritual_mode == "potion" else "Characteristic dikonsumsi. Segel nasib menentukan madness.", r.position + Vector2(0, 216), 25, CREAM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
-	_txt("Tidak ada jalan kembali jadi manusia biasa.", r.position + Vector2(0, 252), 25, CREAM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
-	_btn(Rect2(r.position.x + 80, r.position.y + r.size.y - 170, 600, 64), "primary:sedative|" + ("MINUM POTION" if ritual_mode == "potion" else "JALANKAN RITUAL"), "drink_potion")
-	_btn(Rect2(r.position.x + 80, r.position.y + r.size.y - 90, 600, 56), "menu:footprints|BELUM", "ritual_back")
+	_draw_fx("magic_circle", Vector2(vp.x * 0.5, vp.y * 0.96), vp.y * 0.9, 0.34, 0.0, true)
+	_txt("RITUAL POTION HUNTER" if ritual_mode == "potion" else "RITUAL NAIK SEQUENCE " + str(sequence - 1), r.position + Vector2(0, 54), 36, CREAM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+	_txt("Manusia → Hunter 9 → Provoker 8 → Pyromaniac 7 (api) → Conspirer 6", r.position + Vector2(0, 88), 20, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+	var reqs := [["evidence", "Bukti " + str(mini(evidence_stage, 6)) + "/6", evidence_stage >= 6],
+		["leaf", "Bahan potion", has_bahan or beyonder],
+		["diamond", "Characteristic x" + str(characteristic), characteristic > 0],
+		["digestion", ("Digestion " + str(int(digestion)) + "%") if beyonder else "Tubuh manusia biasa", (digestion >= 100.0) if beyonder else true]]
+	for i in reqs.size():
+		var cx3 := r.position.x + 120.0 + float(i) * 205.0
+		_icon_chip(reqs[i][0], Vector2(cx3 - 52, r.position.y + 122), 19, AMBER if reqs[i][2] else BLOOD_LT)
+		_icon("check" if reqs[i][2] else "warning", Vector2(cx3 - 26, r.position.y + 122), 22, Color(0.62, 0.82, 0.55) if reqs[i][2] else BLOOD_LT)
+		_txt(reqs[i][1], Vector2(cx3 - 8, r.position.y + 130), 19, AMBER if reqs[i][2] else BLOOD_LT)
+	var steps := [
+		["1 · PERIKSA", "Baca formula lagi. Semua syarat harus ada."],
+		["2 · CAMPUR", "Bahan dilarutkan, characteristic di tengah lingkaran."],
+		["3 · DUDUK", "Tenangkan pikiran; madness membuat potion berbalik."],
+		["4 · MINUM", "Minum habis. Segel Nasib menentukan cernaannya."]]
+	if ritual_mode == "advance":
+		steps[1][1] = "Characteristic disiapkan di lingkaran. Ia dikonsumsi."
+		steps[3][1] = "Telan characteristic. Segel Nasib menentukan madness."
+	for i in steps.size():
+		var sy := r.position.y + 156.0 + float(i) * 62.0
+		var done: bool = i < ritual_step
+		var now: bool = i == ritual_step
+		if now:
+			draw_rect(Rect2(r.position.x + 56, sy - 26, r.size.x - 112, 54), Color(0.72, 0.46, 0.14, 0.20))
+			draw_rect(Rect2(r.position.x + 56, sy - 26, r.size.x - 112, 54), AMBER, false, 1.5)
+		_diamond(Vector2(r.position.x + 92, sy), 13.0, Color(0.62, 0.82, 0.55) if done else (AMBER if now else Color(0.4, 0.38, 0.34)))
+		if done:
+			_icon("check", Vector2(r.position.x + 92, sy), 20, Color(0.08, 0.10, 0.06))
+		_txt(steps[i][0], Vector2(r.position.x + 122, sy + 2), 24, CREAM if (now or done) else CREAM_DIM)
+		_txt(steps[i][1], Vector2(r.position.x + 282, sy + 2), 18, CREAM_DIM if not now else CREAM)
+	_txt("Tidak ada jalan kembali jadi manusia biasa. Api baru menjawab di Pyromaniac Seq.7.", r.position + Vector2(0, r.size.y - 148), 20, Color(0.72, 0.62, 0.50), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+	if ritual_step < 3:
+		_btn(Rect2(r.position.x + 130, r.position.y + r.size.y - 128, 600, 60), "primary:ritual|" + ["PERIKSA SYARAT", "CAMPUR BAHAN", "DUDUK DI LINGKARAN"][ritual_step], "ritual_next")
+	else:
+		_btn(Rect2(r.position.x + 130, r.position.y + r.size.y - 128, 600, 60), "primary:sedative|" + ("MINUM POTION" if ritual_mode == "potion" else "TELAN CHARACTERISTIC"), "drink_potion")
+	_btn(Rect2(r.position.x + 230, r.position.y + r.size.y - 58, 400, 46), "menu:footprints|BELUM — MUNDUR", "ritual_back")
 
 func _draw_choice(vp: Vector2) -> void:
 	draw_rect(Rect2(Vector2.ZERO, vp), Color(0, 0, 0, 0.78))
@@ -4005,6 +4131,13 @@ func _setup_shot(mode: String) -> void:
 			_start_battle(enemies[0])
 			_trigger_anim("foe", "death"); anim_foe_t = 0.45; death_t = 0.45
 			battle_msg = "Penjaga Tudor tumbang."
+		"partycontrol":
+			state = "explore"; companion = true; evidence_stage = 3; control_sela = true
+			pos = Vector2(15.5 * TILE, 10.5 * TILE)
+			companion_pos = pos + Vector2(90, 10)
+			_say("Kau mengendalikan Sela. Hero mengikuti.")
+		"ritualsteps":
+			state = "ritual"; ritual_mode = "potion"; ritual_step = 2; evidence_stage = 6; has_bahan = true; characteristic = 1; time = 0.65
 		"party":
 			state = "explore"; companion = true; evidence_stage = 3
 			pos = Vector2(15.5 * TILE, 10.5 * TILE)
@@ -4020,7 +4153,7 @@ func _setup_shot(mode: String) -> void:
 func _capture_shot() -> void:
 	await get_tree().create_timer(1.2).timeout
 	var img := get_viewport().get_texture().get_image()
-	img.save_png("res://build/shot-v15-" + shot_mode + ".png")
+	img.save_png("res://build/shot-v16-" + shot_mode + ".png")
 	print("SHOT SAVED ", shot_mode)
 	get_tree().quit()
 
@@ -4032,7 +4165,11 @@ func _run_autotest() -> void:
 	_reset_run()
 	state = "explore"
 	_check(not beyonder and sequence == 0 and spirituality == 0.0, "mulai manusia biasa")
-	_check(evidence_stage == 0 and _objective_text().contains("1/6"), "objective bukti pertama")
+	guide_on = false
+	_check(evidence_stage == 0 and _objective_text().begins_with("Jurnal"), "objective samar tanpa penanda")
+	guide_on = true
+	_check(_objective_text().contains("1/6"), "objective bukti pertama saat penanda nyala")
+	guide_on = false
 	# evidence chain berurutan
 	for st in [0, 1]:
 		for p in pickups:
@@ -4586,6 +4723,58 @@ func _run_autotest() -> void:
 	_trigger_anim("sela", "skill"); anim_sela_t = 0.30
 	_check(int(_battle_row_col("sela")[0]) == 2, "frame jurus Sela")
 	_check(_frame_src("hero_battle_sheet", 1, 3).position.x > 0.0, "src frame battle bergeser kolom")
+	# ===== v16: party dikendalikan, perintah, ritual langkah, penanda, pacing =====
+	_reset_run(); state = "explore"; companion = true
+	companion_pos = pos + Vector2(80, 0)
+	_action("party_switch")
+	_check(control_sela and _active_pos() == companion_pos, "switch kontrol ke Sela")
+	joy_vec = Vector2.RIGHT
+	var sela_x0 := companion_pos.x
+	_update_explore(0.5)
+	joy_vec = Vector2.ZERO
+	_check(companion_pos.x > sela_x0 + 20.0, "analog menggerakkan Sela saat dikendalikan")
+	_action("sela_order:tunggu")
+	_check(sela_order == "tunggu" and not control_sela, "perintah tunggu")
+	var wait_pos := companion_pos
+	_update_companion(0.5)
+	_check(companion_pos == wait_pos, "Sela diam saat tunggu")
+	_action("sela_order:serang")
+	enemies[0]["pos"] = companion_pos + Vector2(120, 0)
+	enemies[0]["alive"] = true
+	var foe_x0: float = (enemies[0]["pos"] as Vector2).x
+	_update_companion(0.5)
+	_check(companion_pos.x > wait_pos.x + 10.0 and companion_pos.x < foe_x0, "Sela mendekati musuh saat serang")
+	_action("sela_order:ikut")
+	_check(sela_order == "ikut", "perintah ikut")
+	# ritual: minum terkunci sebelum langkah 4
+	state = "ritual"; ritual_mode = "potion"; ritual_step = 0
+	evidence_stage = 6; has_bahan = true; characteristic = 1; beyonder = false; sequence = 0
+	_action("drink_potion")
+	_check(state == "ritual", "minum terkunci sebelum langkah selesai")
+	_action("ritual_next"); _action("ritual_next"); _action("ritual_next")
+	_check(ritual_step == 3, "ritual 3 langkah persiapan selesai")
+	_action("drink_potion")
+	_check(state == "coin" and coin_context == "ritual", "langkah 4 minum membuka segel nasib")
+	_pick_coin("lentera"); coin_t = 0.0; coin_phase = "result"; coin_won = true
+	_resolve_coin()
+	_check(beyonder and sequence == 9, "ritual langkah penuh jadi Hunter seq9")
+	# penanda opsional tersimpan di meta
+	guide_on = false
+	_action("guide_toggle")
+	_check(guide_on and bool(meta.get("guide_on", false)), "penanda nyala tersimpan")
+	_action("guide_toggle")
+	_check(not guide_on and _objective_text().begins_with("Jurnal") or beyonder, "penanda mati kembali samar")
+	# pacing: lapar & lentera lebih lambat dari v15 (0.18/0.42 per dtk)
+	_reset_run(); state = "explore"
+	var h0 := hunger; var l0 := lantern
+	_update_explore(10.0)
+	_check(h0 - hunger < 1.5 and l0 - lantern < 3.5, "pacing sumber daya diperlambat")
+	# checkpoint menyimpan kontrol/perintah party
+	companion = true; control_sela = true; sela_order = "tunggu"
+	companion_pos = pos + Vector2(64, 32)
+	_save_checkpoint()
+	control_sela = false; sela_order = "ikut"
+	_check(_load_checkpoint() and control_sela and sela_order == "tunggu", "checkpoint simpan kontrol+perintah Sela")
 	# performa headless: 90 frame explore
 	state = "explore"; pos = _marker("S")
 	var t0 := Time.get_ticks_msec()
