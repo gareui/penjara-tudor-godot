@@ -1,6 +1,6 @@
 extends Node2D
-# PENJARA TUDOR v9 — polish/stabilisasi: art khusus anjing/sipir/gema/Sela, skill Rantai Sela, checkpoint HP musuh, balance acting/ekonomi, performa. v8 — cerita/NPC/party, acting-digestion, ending bercabang, ruangan rahasia. Evidence loop: manusia biasa -> Beyonder -> keilahian.
-# LOTM fan non-komersial: Hunter Seq.9 -> Provoker Seq.8 -> Pyromaniac Seq.7 (api hanya Seq.7).
+# PENJARA TUDOR v10 — Conspirer Seq.6 playable (Hasutan/Konspirasi/Transformasi Api), arsip Alista, ending Conspirer + Panji Dibakar, save v10 migrasi v9. v9 art khusus/Rantai Sela/checkpoint musuh; v8 cerita/NPC/party/acting-digestion.
+# LOTM fan non-komersial: Hunter Seq.9 -> Provoker Seq.8 -> Pyromaniac Seq.7 (api hanya Seq.7) -> Conspirer Seq.6. Ritual formal baru wajib Seq.5 (Reaper).
 # Bahasa visual/komposisi mengikuti riset genre dungeon-horror; semua aset/teks/audio orisinal.
 
 const TILE := 80.0
@@ -47,7 +47,7 @@ const EVIDENCE := [
 	{"icon": "scroll", "name": "Catatan penjaga", "hint": "Ruang jaga, utara", "text": ["\"Tahanan baru jangan diberi nama. Nama membuat mereka", "ingat siapa dirinya. Yang ingat, mulai bermimpi.", "Yang bermimpi, mulai mendengar panji itu berkibar.\""]},
 	{"icon": "speech", "name": "Kesaksian tahanan", "hint": "Sel tengah", "text": ["Sela berbisik: keluarga Tudor tidak mati.", "Mereka hanya berhenti jadi manusia di bawah sini.", "\"Kepala Penjara menjaga gerbang. Bukan dari kita.", "Dari sesuatu yang ingin keluar memakai tubuh kita.\""]},
 	{"icon": "candle", "name": "Sisa ritual", "hint": "Altar timur", "text": ["Lilin-lilin meleleh ke arah yang sama: ke dinding utara.", "Di balik dinding itu, kata Sela, ada ruang yang", "tidak digambar di denah penjara mana pun."]},
-	{"icon": "leaf", "name": "Bahan potion", "hint": "Ruang pemuja", "text": ["Bahan-bahan potion Hunter, dikeringkan rapi.", "Catatan kecil: \"Potion tidak dicerna dengan membunuh.", "Cerna dengan MEMAINKAN namanya. Hunter berburu.", "Provoker memancing. Pyromaniac membakar.\""]},
+	{"icon": "leaf", "name": "Bahan potion", "hint": "Ruang pemuja", "text": ["Bahan-bahan potion Hunter, dikeringkan rapi.", "Catatan kecil: \"Potion tidak dicerna dengan membunuh.", "Cerna dengan MEMAINKAN namanya. Hunter berburu.", "Provoker memancing. Pyromaniac membakar.", "Conspirer menyembunyikan motif sejatinya.\""]},
 	{"icon": "diamond", "name": "Characteristic", "hint": "Ruang artefak timur laut", "text": ["Characteristic Hunter, masih hangat.", "Sesuatu di dalamnya berdenyut seperti jantung kedua.", "Formula + bahan + characteristic. Tinggal altar."]},
 ]
 const DOCS := [
@@ -55,6 +55,7 @@ const DOCS := [
 	{"icon": "book", "title": "Sejarah Tudor (robek)", "lines": ["Alista Tudor merebut jalan keilahian yang bukan", "miliknya, dan jadi Blood Emperor setengah gila.", "Uniqueness Red Priest berwujud panji hangus", "berlumuran darah. Keluarga itu menguburnya di sini,", "di bawah penjara, agar tidak ada yang mengangkatnya lagi."]},
 	{"icon": "candle", "title": "Doa pemuja api", "lines": ["\"Api hanya menjawab Pyromaniac. Sebelum itu,", "siapa pun yang mengaku membawa api adalah pembohong", "atau orang gila. Hunter berburu. Provoker memancing.", "Baru kemudian, api.\""]},
 	{"icon": "banner", "title": "Ukiran di ruang panji", "lines": ["\"Yang mengangkat panji dengan pikiran utuh", "akan memimpin. Yang mengangkatnya dengan pikiran", "retak akan dipimpin. Keduanya tidak pernah", "menjadi manusia lagi.\""]},
+	{"icon": "conspiracy", "title": "Arsip konspirasi Alista", "lines": ["Tulisan Alista Tudor, sebelum ia jadi Blood Emperor:", "\"Conspirer tidak memerintah. Ia menghasut, menyesatkan,", "lalu membiarkan orang lain merasa rencananya sendiri.", "Motif sejati tidak pernah ditulis. Api hanya kendaraan:", "menyatu dengannya, muncul di titik jatuhnya.", "Di atas ini, Reaper menuntut ritual formal —", "konspirasi menangkap yang lebih tinggi, hidup-hidup.\""]},
 ]
 const PROLOG := [
 	["PENJARA DI BAWAH RERUNTUHAN", ["Kau ditangkap karena mencuri roti di pasar Tingen.", "Hukumannya seharusnya tiga hari.", "Tapi gerbang yang ditutup di belakangmu bukan gerbang penjara kota."]],
@@ -63,7 +64,7 @@ const PROLOG := [
 ]
 # Semua ikon digambar vektor orisinal (tanpa emoji/aset luar): terbaca di HP,
 # satu bahasa garis krem/amber/darah dengan border popup Tudor.
-const ICON_KINDS := ["evidence","footprints","scroll","speech","candle","leaf","diamond","hunger","body","mind","madness","spirituality","digestion","lantern","key","objective","interact","boss","save","head","arm","leg","torso","bread","sedative","cloth","oil","bullet","trap","senses","provoke","fire","lock","guard","attack","flee","bag","journal","profile","settings","coin","ritual","check","warning","bleeding","infection","seq","sword","book","gear","rotate","hand","eye","stairs","banner","companion","crack","portal","meat","silver","armor","dog"]
+const ICON_KINDS := ["evidence","footprints","scroll","speech","candle","leaf","diamond","hunger","body","mind","madness","spirituality","digestion","lantern","key","objective","interact","boss","save","head","arm","leg","torso","bread","sedative","cloth","oil","bullet","trap","senses","provoke","fire","lock","guard","attack","flee","bag","journal","profile","settings","coin","ritual","check","warning","bleeding","infection","seq","sword","book","gear","rotate","hand","eye","stairs","banner","companion","crack","portal","meat","silver","armor","dog","conspiracy","incite","flame_jump"]
 
 var state := "loading"
 var load_queue: Array = []
@@ -174,6 +175,8 @@ var boss_phase := 0
 var ending_id := ""
 var ritual_mode := "potion"
 var sela_cd := 3
+var flame_dodge := 0
+var banner_burned := false
 var amb_fade := 1.0
 var hallu_t := 8.0
 
@@ -330,7 +333,7 @@ func _reset_run() -> void:
 	has_key = false; has_artifact = false; characteristic = 0
 	lantern = 100.0; guarding = false; trap_set = false
 	prisoner_done = false; boss_dead = false; saved_once = false
-	companion = false; companion_hp = 34.0; sela_cd = 3; companion_pos = pos + Vector2(-60, 30)
+	companion = false; companion_hp = 34.0; sela_cd = 3; flame_dodge = 0; banner_burned = false; companion_pos = pos + Vector2(-60, 30)
 	sela_wraith = false; bram_done = false; cultist_done = false
 	docs_read = 0; has_banner = false; secret_found = false; wraith_dead = false
 	kills = 0; run_time = 0.0; sleep_left = 3; boss_phase = 0; ending_id = ""
@@ -372,6 +375,8 @@ func _reset_run() -> void:
 	pickups.append({"kind": "retak", "pos": Vector2(33.5 * TILE, 9.5 * TILE), "taken": false})
 	pickups.append({"kind": "portal", "pos": Vector2(3.5 * TILE, 19.5 * TILE), "taken": false})
 	pickups.append({"kind": "panji", "pos": Vector2(16.5 * TILE, 19.5 * TILE), "taken": false})
+	# v10: dokumen ke-5 ditambah paling akhir agar indeks taken checkpoint v9 tidak bergeser.
+	pickups.append({"kind": "dokumen", "doc": 4, "pos": Vector2(24.5 * TILE, 21.5 * TILE), "taken": false})
 
 func _make_foe(nama: String, kind: String, p: Vector2, scale_hp: float) -> Dictionary:
 	var base := {"kepala": [18.0, 0.55], "lengan": [26.0, 0.8], "kaki": [24.0, 0.75], "torso": [46.0, 0.95]}
@@ -384,7 +389,7 @@ func _make_foe(nama: String, kind: String, p: Vector2, scale_hp: float) -> Dicti
 		fl[k] = {"hp": base[k][0] * scale_hp, "max": base[k][0] * scale_hp, "eva": clampf(base[k][1] + eva_mod, 0.15, 0.97)}
 	return {"name": nama, "kind": kind, "pos": p, "home": p, "limbs": fl, "alive": true,
 		"alert": 0.0, "patrol_t": rng.randf_range(0.0, 4.0), "dir": Vector2.RIGHT,
-		"dmg": 7.0 * scale_hp, "boss": kind == "boss" or kind == "wraith", "provoked": 0, "trapped": false, "bleeding": false, "bound": 0}
+		"dmg": 7.0 * scale_hp, "boss": kind == "boss" or kind == "wraith", "provoked": 0, "trapped": false, "bleeding": false, "bound": 0, "incited": 0, "deceived": 0}
 
 func _say(s: String) -> void:
 	msg = s; msg_t = 4.5
@@ -425,6 +430,15 @@ func _process(delta: float) -> void:
 		_update_explore(delta)
 	queue_redraw()
 
+func _sp_max() -> float:
+	if not beyonder: return 0.0
+	match sequence:
+		9: return 26.0
+		8: return 34.0
+		7: return 44.0
+		6: return 54.0
+	return 54.0
+
 func _update_explore(delta: float) -> void:
 	var v := joy_vec
 	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT): v.x -= 1.0
@@ -433,7 +447,7 @@ func _update_explore(delta: float) -> void:
 	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN): v.y += 1.0
 	if v.length() > 1.0: v = v.normalized()
 	moving = v.length() > 0.12
-	var speed := 185.0
+	var speed := 198.0 if beyonder and sequence <= 6 else 185.0
 	if limbs["kaki"] <= 0.0: speed = 78.0
 	elif hunger < 25.0: speed = 140.0
 	if moving:
@@ -447,8 +461,7 @@ func _update_explore(delta: float) -> void:
 	hunger = maxf(0.0, hunger - delta * 0.18)
 	lantern = maxf(0.0, lantern - delta * 0.42)
 	if beyonder:
-		var sp_max := 26.0 if sequence == 9 else (34.0 if sequence == 8 else 44.0)
-		spirituality = minf(sp_max, spirituality + delta * 0.45)
+		spirituality = minf(_sp_max(), spirituality + delta * 0.45)
 	if companion:
 		var target := pos + Vector2(-54.0 * face, 26.0)
 		if companion_pos.distance_to(pos) > 300.0 or not _can_stand(companion_pos):
@@ -517,13 +530,15 @@ func _objective_text() -> String:
 		if evidence_stage < EVIDENCE.size():
 			return "Bukti " + str(evidence_stage + 1) + "/6 · " + EVIDENCE[evidence_stage]["name"]
 		return "Ritual di altar timur"
-	if digestion >= 100.0 and sequence > 7: return "Ritual naik Seq." + str(sequence - 1) + " di altar"
+	if digestion >= 100.0 and sequence > 6: return "Ritual naik Seq." + str(sequence - 1) + " di altar"
 	if sequence == 9: return "Acting Hunter " + str(int(digestion)) + "% · Seq.8"
 	if sequence == 8: return "Acting Provoker " + str(int(digestion)) + "% · Seq.7"
-	return "Pyromaniac Seq.7 · gerbang timur"
+	if sequence == 7: return "Acting Pyromaniac " + str(int(digestion)) + "% · Seq.6"
+	if digestion < 100.0: return "Acting Conspirer " + str(int(digestion)) + "%"
+	return "Conspirer Seq.6 · gerbang timur"
 
 func _objective_pos() -> Vector2:
-	if beyonder and digestion >= 100.0 and sequence > 7:
+	if beyonder and digestion >= 100.0 and sequence > 6:
 		return _marker("a")
 	if beyonder:
 		return _marker("X")
@@ -553,8 +568,10 @@ func _acting(amount: float, role_seq: int, what: String) -> void:
 	if digestion >= 100.0:
 		return
 	digestion = minf(100.0, digestion + gain)
-	if digestion >= 100.0 and sequence > 7:
+	if digestion >= 100.0 and sequence > 6:
 		_say("Potion tercerna lewat acting. Ritual naik Sequence menunggu di altar (butuh 1 characteristic).")
+	elif digestion >= 100.0 and sequence == 6:
+		_say("Conspirer tercerna. Seq.5 Reaper butuh ritual formal di luar penjara ini.")
 	elif what != "":
 		_say(what + " Digestion " + str(int(digestion)) + "%.")
 
@@ -588,15 +605,15 @@ func _interact() -> void:
 			_gain_evidence(st)
 			_show_doc("Bukti " + str(st + 1) + "/6 · " + EVIDENCE[st]["name"], EVIDENCE[st]["icon"], EVIDENCE[st]["text"])
 		"altar":
-			if beyonder and digestion >= 100.0 and sequence > 7:
+			if beyonder and digestion >= 100.0 and sequence > 6:
 				if characteristic < 1:
 					_say("Potion tercerna, tapi ritual butuh 1 characteristic. Kalahkan Beyonder lain.")
 				else:
 					ritual_mode = "advance"
 					state = "ritual"
 					_sfx("ui_move", -8.0)
-			elif beyonder and sequence == 7 and digestion >= 100.0:
-				_say("Di atas Seq.7 ritualnya formal dan bahannya bukan di penjara ini. Keilahian butuh jauh lebih dari tangga.")
+			elif beyonder and sequence == 6 and digestion >= 100.0:
+				_say("Seq.5 Reaper menuntut ritual formal: konspirasi menangkap target lebih tinggi hidup-hidup. Bukan di penjara ini.")
 			elif beyonder:
 				_say("Altar dingin. Cerna potion lewat acting dulu: " + str(int(digestion)) + "%.")
 			elif evidence_stage >= 6 and has_bahan and characteristic > 0:
@@ -642,7 +659,7 @@ func _interact() -> void:
 			meta["docs_known"] = maxi(int(meta.get("docs_known", 0)), docs_read)
 			_save_meta()
 			var d: Dictionary = DOCS[int(p["doc"])]
-			_show_doc(d["title"] + "  (" + str(docs_read) + "/4)", d["icon"], d["lines"])
+			_show_doc(d["title"] + "  (" + str(docs_read) + "/5)", d["icon"], d["lines"])
 		"retak":
 			if not secret_found:
 				secret_found = true
@@ -708,7 +725,7 @@ func _resolve_coin() -> void:
 				body = minf(body_max, body + 14.0)
 				mind = minf(100.0, mind + 18.0)
 				madness = maxf(0.0, madness - 8.0)
-				if beyonder: spirituality = minf(44.0, spirituality + 12.0)
+				if beyonder: spirituality = minf(_sp_max(), spirituality + 12.0)
 				meta["best"] = "Seq." + str(sequence)
 				_save_checkpoint()
 				_say("Tidur aman. Checkpoint tersimpan. Sisa tidur: " + str(sleep_left) + ".")
@@ -737,13 +754,15 @@ func _resolve_coin() -> void:
 			characteristic = maxi(0, characteristic - 1)
 			sequence -= 1
 			digestion = 20.0 if won else 0.0
-			spirituality = 34.0 if sequence == 8 else 44.0
+			spirituality = _sp_max()
 			if not won:
 				madness = minf(100.0, madness + 25.0)
 				mind = maxf(0.0, mind - 18.0)
 			meta["best_seq"] = maxi(int(meta.get("best_seq", 0)), 16 - sequence)
 			_save_meta()
-			_say("Ritual selesai. Kau " + _pathway_name() + " Sequence " + str(sequence) + " sekarang." + (" Api menjawab." if sequence == 7 else ""))
+			var extra := " Api menjawab." if sequence == 7 else (" Hasutan, Konspirasi, Transformasi Api terbuka." if sequence == 6 else "")
+			if sequence == 6 and companion: extra += " Sela: \"Kau berubah. Aku tetap ikut.\""
+			_say("Ritual selesai. Kau " + _pathway_name() + " Sequence " + str(sequence) + " sekarang." + extra)
 			state = "explore"
 		"battle":
 			if won:
@@ -771,8 +790,8 @@ func _save_checkpoint() -> void:
 		var lh := {}
 		for k in e["limbs"].keys(): lh[k] = float(e["limbs"][k]["hp"])
 		foe_state.append({"kind": e["kind"], "name": e["name"], "x": (e["pos"] as Vector2).x, "y": (e["pos"] as Vector2).y,
-			"alive": e["alive"], "limbs": lh, "bleeding": e.get("bleeding", false), "provoked": int(e.get("provoked", 0))})
-	meta["checkpoint"] = {"v": 9, "foes": foe_state, "sela_cd": sela_cd, "boss_phase": boss_phase, "x": pos.x, "y": pos.y, "body": body, "hunger": hunger, "mind": mind,
+			"alive": e["alive"], "limbs": lh, "bleeding": e.get("bleeding", false), "provoked": int(e.get("provoked", 0)), "incited": int(e.get("incited", 0)), "deceived": int(e.get("deceived", 0))})
+	meta["checkpoint"] = {"v": 10, "banner_burned": banner_burned, "foes": foe_state, "sela_cd": sela_cd, "boss_phase": boss_phase, "x": pos.x, "y": pos.y, "body": body, "hunger": hunger, "mind": mind,
 		"madness": madness, "spirituality": spirituality, "digestion": digestion, "sequence": sequence,
 		"beyonder": beyonder, "evidence": evidence_stage, "bahan": has_bahan, "limbs": limbs.duplicate(),
 		"items": items.duplicate(), "key": has_key, "artifact": has_artifact, "char": characteristic,
@@ -809,7 +828,7 @@ func _load_checkpoint() -> bool:
 	kills = int(cp.get("kills", 0)); sleep_left = int(cp.get("sleep", 3))
 	bram_done = bool(cp.get("bram", false)); cultist_done = bool(cp.get("cultist", false))
 	secret_found = bool(cp.get("secret", false)); wraith_dead = bool(cp.get("wraith", false))
-	sela_wraith = bool(cp.get("sela_wraith", false))
+	sela_wraith = bool(cp.get("sela_wraith", false)); banner_burned = bool(cp.get("banner_burned", false))
 	bleeding = bool(cp.get("bleeding", false)); infected = bool(cp.get("infected", false))
 	run_time = float(cp.get("run_time", 0.0)); saved_once = true
 	for i in cp.get("taken", []):
@@ -832,7 +851,7 @@ func _load_checkpoint() -> bool:
 				Vector2(float(fd.get("x", pos.x)), float(fd.get("y", pos.y))), sc)
 			fe["alive"] = bool(fd.get("alive", true))
 			fe["bleeding"] = bool(fd.get("bleeding", false))
-			fe["provoked"] = int(fd.get("provoked", 0))
+			fe["provoked"] = int(fd.get("provoked", 0)); fe["incited"] = int(fd.get("incited", 0)); fe["deceived"] = int(fd.get("deceived", 0))
 			if fd.get("limbs") is Dictionary:
 				for k in fe["limbs"].keys():
 					if fd["limbs"].has(k): fe["limbs"][k]["hp"] = clampf(float(fd["limbs"][k]), 0.0, float(fe["limbs"][k]["max"]))
@@ -910,6 +929,14 @@ func _dialog_action(a: String) -> void:
 				if p["kind"] == "npc_bram": p["taken"] = true
 			_acting(14.0, 8, "Provokasi bekerja. Bram kabur, peraknya tertinggal.")
 			state = "explore"
+		"dlg:bram_incite":
+			bram_done = true
+			items["minyak"] += 1; items["roti"] += 1; items["perak"] += 1
+			mind = minf(100.0, mind + 5.0)
+			for p in pickups:
+				if p["kind"] == "npc_bram": p["taken"] = true
+			_acting(14.0, 6, "Bram yakin membuka simpanannya adalah idenya sendiri.")
+			state = "explore"
 		"dlg:cult_sedative":
 			if items["penenang"] > 0:
 				items["penenang"] -= 1; cultist_done = true
@@ -919,7 +946,7 @@ func _dialog_action(a: String) -> void:
 					_acting(15.0, sequence, "Pemuja mengajarimu memainkan namamu dengan benar.")
 				else:
 					mind = minf(100.0, mind + 20.0)
-					_say("\"Hunter berburu. Provoker memancing. Pyromaniac membakar. Ingat itu.\"")
+					_say("\"Hunter berburu. Provoker memancing. Pyromaniac membakar. Conspirer menyembunyikan motif.\"")
 			else:
 				_say("Kau tidak punya penenang.")
 			state = "explore"
@@ -946,6 +973,17 @@ func _dialog_action(a: String) -> void:
 					madness = minf(100.0, madness + 15.0)
 					_say("Panji Hangus di tanganmu. Sealed artifact terkuat di penjara ini. Bawa keluar, atau jangan.")
 					state = "explore"
+		"dlg:panji_burn":
+			if not wraith_dead:
+				_say("Gema Alista menjaga panji itu. Kalahkan dia dulu.")
+				state = "explore"
+			else:
+				for p in pickups:
+					if p["kind"] == "panji": p["taken"] = true
+				banner_burned = true
+				madness = maxf(0.0, madness - 20.0); mind = minf(100.0, mind + 15.0)
+				_acting(16.0, 6, "")
+				_finish_ending("panji_dibakar", "PANJI DIBAKAR", "Kau membaca konspirasi Alista, lalu membakar umpannya.\nUniqueness Red Priest jadi abu di ruang tanpa denah.\nTidak ada yang memimpin. Tidak ada yang dipimpin.")
 		"dlg:panji_leave":
 			state = "explore"
 
@@ -1021,7 +1059,8 @@ func _player_damage() -> float:
 	elif limbs["lengan"] < 12.0: d = 9.0
 	if hunger < 25.0: d *= 0.75
 	if has_artifact: d += 4.0
-	if beyonder and sequence == 7: d += 5.0
+	if beyonder and sequence <= 7: d += 5.0
+	if beyonder and sequence <= 6: d += 3.0
 	return d
 
 func _float_dmg(txt: String, at: Vector2, col: Color) -> void:
@@ -1145,7 +1184,7 @@ func _foe_turn() -> void:
 				_foe_died()
 				return
 	if beyonder:
-		spirituality = minf(44.0, spirituality + 2.0)
+		spirituality = minf(_sp_max(), spirituality + 2.0)
 	if foe.get("bleeding", false):
 		foe["limbs"]["torso"]["hp"] = maxf(0.0, float(foe["limbs"]["torso"]["hp"]) - 4.0)
 		if _foe_dead():
@@ -1158,6 +1197,23 @@ func _foe_turn() -> void:
 		guarding = false
 		hunger = maxf(0.0, hunger - 1.2)
 		mind = maxf(0.0, mind - 1.0)
+		_check_death()
+		return
+	if int(foe.get("deceived", 0)) > 0:
+		foe["deceived"] = int(foe["deceived"]) - 1
+		telegraph = false
+		battle_msg = foe["name"] + " menyerang bayangan yang kau tanam di kepalanya."
+		guarding = false
+		hunger = maxf(0.0, hunger - 1.2); mind = maxf(0.0, mind - 1.0)
+		_check_death()
+		return
+	if flame_dodge > 0 and (telegraph or turn % 3 != 0 or not (foe["boss"] or foe["kind"] == "guard" or foe["kind"] == "sipir")):
+		flame_dodge -= 1
+		telegraph = false
+		battle_msg = "Kau menyatu dengan api dan muncul di belakangnya. Serangannya membakar udara kosong."
+		_sfx("fire", -8.0)
+		guarding = false
+		hunger = maxf(0.0, hunger - 1.2); mind = maxf(0.0, mind - 1.0)
 		_check_death()
 		return
 	# telegraf serangan nasib: giliran genap musuh besar
@@ -1188,10 +1244,14 @@ func _foe_turn() -> void:
 		var target: String = ["lengan", "kaki", "torso", "kepala"][rng.randi_range(0, 3)]
 		var dmg := float(foe["dmg"]) * rng.randf_range(0.7, 1.15)
 		if int(foe["provoked"]) > 0: dmg *= 0.6
+		if int(foe.get("incited", 0)) > 0:
+			dmg *= 0.55
+			foe["limbs"]["torso"]["hp"] = maxf(0.0, float(foe["limbs"]["torso"]["hp"]) - 5.0)
 		if foe["limbs"]["lengan"]["hp"] <= 0.0: dmg *= 0.45
 		var acc := 0.82
 		if foe["limbs"]["kepala"]["hp"] < foe["limbs"]["kepala"]["max"] * 0.5: acc = 0.62
 		if foe["kind"] == "dog": acc = 0.88
+		if int(foe.get("incited", 0)) > 0: acc -= 0.25
 		if companion and rng.randf() < 0.30:
 			companion_hp -= dmg
 			if companion_hp <= 0.0:
@@ -1209,6 +1269,11 @@ func _foe_turn() -> void:
 	if not acted:
 		battle_msg = "Ia merangkak. Tidak ada lagi yang bisa menyerang."
 	if int(foe["provoked"]) > 0: foe["provoked"] = int(foe["provoked"]) - 1
+	if int(foe.get("incited", 0)) > 0: foe["incited"] = int(foe["incited"]) - 1
+	if _foe_dead():
+		battle_msg = "Hasutanmu membuatnya menghabisi dirinya sendiri."
+		_foe_died()
+		return
 	guarding = false
 	hunger = maxf(0.0, hunger - 1.2)
 	mind = maxf(0.0, mind - 1.0)
@@ -1264,11 +1329,50 @@ func _act_skill(skill: String) -> void:
 			pending_skill = "fire"
 			battle_msg = "Gagak api terbang. Pilih sasarannya."
 			battle_sub = "target"
+		"incite":
+			if sequence > 6:
+				battle_msg = "Hasutan terkunci. Conspirer Sequence 6 belum tercapai."
+				return
+			if spirituality < 8.0:
+				battle_msg = "Spirituality tidak cukup."
+				return
+			spirituality -= 8.0
+			foe["incited"] = 2
+			_acting(12.0, 6, "")
+			battle_msg = "Kau menyalakan api di hatinya. Ia mulai membenci dirinya sendiri."
+			_sfx("provoke", -6.0)
+			_foe_turn()
+		"conspiracy":
+			if sequence > 6:
+				battle_msg = "Konspirasi terkunci. Conspirer Sequence 6 belum tercapai."
+				return
+			if spirituality < 12.0:
+				battle_msg = "Spirituality tidak cukup."
+				return
+			spirituality -= 12.0
+			foe["deceived"] = 2
+			_acting(14.0, 6, "")
+			battle_msg = "Motifmu tersembunyi. Ia yakin bayangan itu adalah kau."
+			_sfx("trap", -6.0)
+			_foe_turn()
+		"flame_jump":
+			if sequence > 6:
+				battle_msg = "Transformasi Api terkunci. Conspirer Sequence 6 belum tercapai."
+				return
+			if spirituality < 10.0:
+				battle_msg = "Spirituality tidak cukup."
+				return
+			spirituality -= 10.0
+			flame_dodge = 1
+			_acting(12.0, 6, "")
+			battle_msg = "Tubuhmu jadi api sesaat. Serangan berikutnya tidak akan menemukanmu."
+			_sfx("fire", -6.0)
+			_foe_turn()
 
 func _check_sequence() -> void:
 	# Naik Sequence tidak otomatis: digestion penuh lewat acting, lalu
 	# ritual di altar mengonsumsi 1 characteristic (lihat _interact altar).
-	if beyonder and digestion >= 100.0 and sequence > 7:
+	if beyonder and digestion >= 100.0 and sequence > 6:
 		_say("Potion tercerna. Ritual naik Sequence menunggu di altar.")
 
 func _check_death() -> void:
@@ -1309,6 +1413,8 @@ func _win() -> void:
 		_finish_ending("berdua", "DUA ORANG KELUAR", "Kau dan Sela keluar sebelum fajar.\nDua nama yang gagal dihapus penjara Tudor.\nDi luar, kalian mulai lagi dari roti yang dibagi dua.")
 	elif not beyonder:
 		_finish_ending("manusia", "MANUSIA BIASA KELUAR", "Kau tidak mengambil jalan keilahian.\nKau hanya mencuri roti, dan pulang sebagai manusia.\nDi penjara Tudor, itu kemenangan paling langka.")
+	elif sequence <= 6:
+		_finish_ending("conspirer", "CONSPIRER KELUAR", "Tidak ada yang tahu motifmu keluar dari penjara ini.\nHunter, Provoker, Pyromaniac, Conspirer.\nDi Tingen, seseorang baru saja mulai mengikuti rencanamu\ntanpa pernah mendengar namamu.")
 	elif sequence == 7:
 		_finish_ending("pyromaniac", "PYROMANIAC KELUAR", "Api kecil menyala di telapakmu saat gerbang tertutup.\nHunter, Provoker, Pyromaniac. Tangga itu nyata,\ndan kau baru di anak tangga ketiga dari bawah.")
 	else:
@@ -1467,7 +1573,13 @@ func _action(a: String) -> void:
 	elif a == "cmd_guard": _do_guard()
 	elif a == "cmd_item": battle_sub = "item"
 	elif a == "cmd_flee":
-		if rng.randf() < 0.55:
+		if beyonder and sequence <= 6 and spirituality >= 10.0:
+			spirituality -= 10.0
+			_acting(8.0, 6, "")
+			_say("Kau menyatu dengan gagak api dan muncul di koridor lain.")
+			_sfx("fire", -6.0)
+			_end_battle()
+		elif rng.randf() < 0.55:
 			_say("Kau kabur ke gelap. Lukanya tetap, begitu juga lukamu.")
 			_acting(5.0, 9, "Menghilang adalah acting Hunter.")
 			_end_battle()
@@ -1700,6 +1812,22 @@ func _icon(kind: String, c: Vector2, s: float, col := CREAM) -> void:
 			draw_circle(c, u * 0.78, Color(0.78, 0.80, 0.84))
 			draw_arc(c, u * 0.78, 0, TAU, 32, col, w)
 			_diamond(c, u * 0.3, Color(0.35, 0.37, 0.42))
+		"conspiracy":
+			draw_arc(c + Vector2(0, -u * 0.1), u * 0.78, PI * 0.08, PI * 0.92, 24, col, w)
+			draw_arc(c + Vector2(0, u * 0.55), u * 0.62, PI * 1.15, PI * 1.85, 24, col, w)
+			_ellipse(c + Vector2(-u * 0.36, -u * 0.08), u * 0.17, u * 0.10, col)
+			_ellipse(c + Vector2(u * 0.36, -u * 0.08), u * 0.17, u * 0.10, col)
+			draw_line(c + Vector2(-u * 0.3, u * 0.48), c + Vector2(u * 0.3, u * 0.48), col, w)
+		"incite":
+			draw_arc(c + Vector2(-u * 0.15, -u * 0.12), u * 0.66, 0, TAU, 28, col, w)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-u * 0.35, u * 0.45), c + Vector2(-u * 0.7, u * 0.9), c + Vector2(u * 0.05, u * 0.5)]), col)
+			_ellipse(c + Vector2(u * 0.42, -u * 0.3), u * 0.26, u * 0.42, Color(0.85, 0.38, 0.12))
+			_ellipse(c + Vector2(u * 0.42, -u * 0.12), u * 0.13, u * 0.22, AMBER)
+		"flame_jump":
+			draw_arc(c + Vector2(-u * 0.2, u * 0.35), u * 0.62, PI * 0.9, PI * 1.9, 24, col, w)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(u * 0.35, -u * 0.55), c + Vector2(u * 0.85, -u * 0.15), c + Vector2(u * 0.2, -u * 0.05)]), col)
+			_ellipse(c + Vector2(-u * 0.45, u * 0.35), u * 0.3, u * 0.48, Color(0.85, 0.38, 0.12))
+			_ellipse(c + Vector2(-u * 0.45, u * 0.52), u * 0.15, u * 0.26, AMBER)
 		"dog":
 			_ellipse(c + Vector2(0, u * 0.35), u * 0.55, u * 0.45, col)
 			for off in [Vector2(-u * 0.62, -u * 0.25), Vector2(-u * 0.22, -u * 0.5), Vector2(u * 0.22, -u * 0.5), Vector2(u * 0.62, -u * 0.25)]:
@@ -1900,10 +2028,10 @@ func _draw_title(vp: Vector2) -> void:
 	_btn(Rect2(mx, my, 420, 58), "primary:lantern|MULAI", "new")
 	_btn(Rect2(mx, my + 70, 420, 58), "menu:save|LANJUT", "continue")
 	_btn(Rect2(mx, my + 140, 420, 58), "menu:gear|PENGATURAN", "open_settings")
-	_txt("v9", Vector2(vp.x - 64, vp.y * 0.965), 17, Color(0.42, 0.40, 0.36), HORIZONTAL_ALIGNMENT_RIGHT, 44)
-	_txt("ikuti bukti · 6 akhir", Vector2(0, vp.y * 0.965), 18, Color(0.42, 0.40, 0.36), HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+	_txt("v10", Vector2(vp.x - 64, vp.y * 0.965), 17, Color(0.42, 0.40, 0.36), HORIZONTAL_ALIGNMENT_RIGHT, 44)
+	_txt("ikuti bukti · 9 akhir", Vector2(0, vp.y * 0.965), 18, Color(0.42, 0.40, 0.36), HORIZONTAL_ALIGNMENT_CENTER, vp.x)
 	if int(meta["deaths"]) > 0 or int(meta["escapes"]) > 0:
-		_txt("mati " + str(meta["deaths"]) + " · keluar " + str(meta["escapes"]) + " · akhir " + str(meta["endings"].size()) + "/6", Vector2(0, vp.y * 0.93 + 26), 17, Color(0.38, 0.36, 0.32), HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+		_txt("mati " + str(meta["deaths"]) + " · keluar " + str(meta["escapes"]) + " · akhir " + str(meta["endings"].size()) + "/9", Vector2(0, vp.y * 0.925), 17, Color(0.38, 0.36, 0.32), HORIZONTAL_ALIGNMENT_CENTER, vp.x)
 
 func _draw_prolog(vp: Vector2) -> void:
 	draw_rect(Rect2(Vector2.ZERO, vp), Color(0.012, 0.011, 0.014))
@@ -1946,6 +2074,7 @@ func _dialog_data() -> Dictionary:
 				"options": [["silver|Suap 2 perak (punya " + str(items["perak"]) + ")", "dlg:bram_bribe", items["perak"] < 2],
 					["bread|Beri roti", "dlg:bram_help", items["roti"] <= 0],
 					["provoke|Provoke · Seq.8", "dlg:bram_provoke", sequence > 8 or not beyonder],
+					["incite|Hasut Bram · Seq.6", "dlg:bram_incite", sequence > 6 or not beyonder],
 					["footprints|Pergi", "dlg:leave", false]]}
 		"pemuja":
 			return {"name": "Pemuja api sekarat", "sprite": "cultist_battle", "icon": "candle",
@@ -1954,9 +2083,13 @@ func _dialog_data() -> Dictionary:
 					["diamond|Ambil characteristic-nya", "dlg:cult_take", false],
 					["footprints|Pergi", "dlg:leave", false]]}
 		"panji":
+			var plines := ["Panji hangus berlumuran darah. Uniqueness Red Priest.", "Yang mengangkatnya dengan pikiran utuh akan memimpin.", "Yang mengangkatnya dengan pikiran retak akan dipimpin.", "Madness-mu sekarang: " + str(int(madness)) + (". Terlalu retak." if madness >= 60.0 else ". Masih utuh.")]
+			if beyonder and sequence <= 6:
+				plines.append("Kau membaca polanya: panji ini umpan Alista.")
 			return {"name": "Panji Hangus", "sprite": "", "icon": "banner",
-				"lines": ["Panji hangus berlumuran darah. Uniqueness Red Priest.", "Yang mengangkatnya dengan pikiran utuh akan memimpin.", "Yang mengangkatnya dengan pikiran retak akan dipimpin.", "Madness-mu sekarang: " + str(int(madness)) + (". Terlalu retak." if madness >= 60.0 else ". Masih utuh.")],
+				"lines": plines,
 				"options": [["banner|ANGKAT PANJI", "dlg:panji_take", false],
+					["fire|BAKAR PANJI · Seq.6", "dlg:panji_burn", sequence > 6 or not beyonder],
 					["footprints|Tinggalkan", "dlg:panji_leave", false]]}
 	return {"name": "", "sprite": "", "icon": "speech", "lines": [], "options": [["check|Tutup", "dlg:leave", false]]}
 
@@ -2427,6 +2560,17 @@ func _draw_battle(vp: Vector2) -> void:
 				var pulse := 0.6 + 0.4 * sin(time * 5.0)
 				draw_arc(a, 30, 0, TAU, 32, Color(0.85, 0.81, 0.72, pulse), 2.0)
 				_icon_chip({"kepala": "head", "lengan": "arm", "kaki": "leg", "torso": "torso"}[limb], a, 21, AMBER)
+	if not foe.is_empty():
+		var chips: Array = []
+		if int(foe.get("incited", 0)) > 0: chips.append("incite")
+		if int(foe.get("deceived", 0)) > 0: chips.append("conspiracy")
+		if int(foe.get("provoked", 0)) > 0: chips.append("provoke")
+		if int(foe.get("bound", 0)) > 0: chips.append("trap")
+		if foe.get("bleeding", false): chips.append("bleeding")
+		for ci in chips.size():
+			_icon_chip(chips[ci], foe_c + Vector2(-foe_w * 0.5 + ci * 44.0, -foe_h - 26), 17, AMBER)
+	if flame_dodge > 0:
+		_icon_chip("flame_jump", Vector2(vp.x * 0.17, vp.y * 0.74 - vp.y * 0.30 - 24), 17, AMBER)
 	# hero kecil kiri
 	var hero_h := vp.y * 0.30
 	var hero_c := Vector2(vp.x * 0.17, vp.y * 0.74)
@@ -2500,10 +2644,19 @@ func _draw_battle(vp: Vector2) -> void:
 				_btn(Rect2(cx + (i % 3) * bw, cy + 40 + (i / 3) * 62, bw - 12, 54), "cmd:" + label, "limb:" + limb, dead)
 			_btn(Rect2(cx + 2 * bw, cy + 102, bw - 12, 54), "cmd:footprints|KEMBALI", "back")
 		"skill":
-			_btn(Rect2(cx, cy, bw * 1.5 - 12, 58), "cmd:" + ("trap|Perangkap Hunter" if beyonder else "lock|Perangkap · Seq.9"), "skill:trap", not beyonder)
-			_btn(Rect2(cx + bw * 1.5, cy, bw * 1.5 - 12, 58), "cmd:" + ("senses|Indra Hunter" if beyonder else "lock|Indra · Seq.9"), "skill:senses", not beyonder)
-			_btn(Rect2(cx, cy + 68, bw * 1.5 - 12, 58), "cmd:" + ("lock|Provoke · Seq.8" if sequence > 8 else "provoke|Provoke"), "skill:provoke", sequence > 8)
-			_btn(Rect2(cx + bw * 1.5, cy + 68, bw * 1.5 - 12, 58), "cmd:" + ("lock|Gagak Api · Seq.7" if sequence > 7 else "fire|Gagak Api"), "skill:fire", sequence > 7)
+			var bw4 := (vp.x - cx - 36.0) / 4.0
+			var skills := [
+				[("trap|Jebak" if beyonder else "lock|Jebak·9"), "skill:trap", not beyonder],
+				[("senses|Indra" if beyonder else "lock|Indra·9"), "skill:senses", not beyonder],
+				[("lock|Provoke·8" if sequence > 8 else "provoke|Provoke"), "skill:provoke", sequence > 8],
+				[("lock|Gagak·7" if sequence > 7 else "fire|Gagak"), "skill:fire", sequence > 7],
+				[("lock|Hasut·6" if sequence > 6 else "incite|Hasut"), "skill:incite", sequence > 6],
+				[("lock|Siasat·6" if sequence > 6 else "conspiracy|Siasat"), "skill:conspiracy", sequence > 6],
+				[("lock|Lompat·6" if sequence > 6 else "flame_jump|Lompat"), "skill:flame_jump", sequence > 6],
+				["footprints|KEMBALI", "back", false],
+			]
+			for i in skills.size():
+				_btn(Rect2(cx + (i % 4) * bw4, cy + (i / 4) * 68, bw4 - 10, 58), "cmd:" + skills[i][0], skills[i][1], skills[i][2])
 		"item":
 			var kinds := ["roti", "daging", "penenang", "kain", "minyak"]
 			for i in kinds.size():
@@ -2561,7 +2714,7 @@ func _draw_menu(vp: Vector2) -> void:
 	if menu_tab == "bukti":
 		for i in EVIDENCE.size():
 			lines.append(["", EVIDENCE[i]["name"], EVIDENCE[i]["hint"] if i <= evidence_stage else "Belum terungkap.", EVIDENCE[i]["icon"]])
-		lines.append(["", "Acting = digestion", "Hunter berburu/bertahan · Provoker memancing · Pyromaniac membakar", "digestion"])
+		lines.append(["", "Acting = digestion", "Berburu · memancing · membakar · berkonspirasi", "digestion"])
 	elif menu_tab == "item":
 		lines = [
 			["roti", "Roti keras", "Lapar +42.", "bread"],
@@ -2581,10 +2734,10 @@ func _draw_menu(vp: Vector2) -> void:
 		]
 	else:
 		lines = [
-			["", "Catatan Tudor", "Api hanya menjawab Pyromaniac Seq.7.", "scroll"],
+			["", "Catatan Tudor", "Api Seq.7 · Hasutan/Konspirasi Seq.6.", "scroll"],
 			["", "Resep penenang", "Diketahui." if meta["recipes"].has("penenang") else "Belum diketahui.", "sedative"],
 			["", "Characteristic", str(characteristic) + " terkumpul. Ritual naik Seq. memakai 1.", "diamond"],
-			["", "Dokumen Tudor", str(docs_read) + "/4 terbaca di run ini.", "doc"],
+			["", "Dokumen Tudor", str(docs_read) + "/5 terbaca di run ini.", "doc"],
 			["", "Akhir ditemukan", str(meta["endings"].size()) + "/6 · tidur tersisa " + str(sleep_left) + "/3", "objective"],
 			["", "Keilahian Seq.0", "Butuh Uniqueness + 3 characteristic Seq.1 + ritual. Bukan tangga saja.", "seq"],
 		]
@@ -2637,6 +2790,7 @@ func _draw_settings(vp: Vector2) -> void:
 
 func _pathway_name() -> String:
 	if not beyonder: return "Manusia"
+	if sequence <= 6: return "Conspirer"
 	if sequence == 7: return "Pyromaniac"
 	if sequence == 8: return "Provoker"
 	return "Hunter"
@@ -2815,7 +2969,7 @@ func _draw_ritual(vp: Vector2) -> void:
 		_icon_chip(checks[i][0], Vector2(cx3 - 62, r.position.y + 98), 20, AMBER)
 		_icon("check", Vector2(cx3 - 34, r.position.y + 98), 24, Color(0.62, 0.82, 0.55))
 		_txt(checks[i][1], Vector2(cx3 - 16, r.position.y + 106), 22, AMBER)
-	_txt("Manusia → Seq.9 Hunter → Seq.8 → Seq.7 → … → Keilahian", r.position + Vector2(0, 150), 22, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+	_txt("Manusia → Hunter 9 → Provoker 8 → Pyromaniac 7 → Conspirer 6 → …", r.position + Vector2(0, 150), 22, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
 	_txt("Minum potion berisiko madness." if ritual_mode == "potion" else "Characteristic dikonsumsi. Segel nasib menentukan madness.", r.position + Vector2(0, 216), 25, CREAM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
 	_txt("Tidak ada jalan kembali jadi manusia biasa.", r.position + Vector2(0, 252), 25, CREAM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
 	_btn(Rect2(r.position.x + 80, r.position.y + r.size.y - 170, 600, 64), "primary:sedative|" + ("MINUM POTION" if ritual_mode == "potion" else "JALANKAN RITUAL"), "drink_potion")
@@ -2840,17 +2994,17 @@ func _draw_end(vp: Vector2) -> void:
 	if tex.has("title_bg"):
 		draw_texture_rect(tex["title_bg"], Rect2(Vector2.ZERO, vp), false, Color(0.35, 0.33, 0.31))
 	draw_rect(Rect2(Vector2.ZERO, vp), Color(0, 0, 0, 0.55))
-	var er := Rect2(vp.x * 0.5 - 460, vp.y * 0.22, 920, vp.y * 0.56)
+	var er := Rect2(vp.x * 0.5 - 460, vp.y * 0.16, 920, vp.y * 0.68)
 	_panel_rect(er, 0.88)
-	_icon_chip("boss" if state == "dead" else ("banner" if ending_id.begins_with("panji") else ("companion" if ending_id == "berdua" else ("madness" if ending_id == "gila" else "key"))), Vector2(vp.x * 0.5, er.position.y + 74), 34, BLOOD_LT if state == "dead" else AMBER)
-	_txt(end_title, Vector2(0, vp.y * 0.44), 76, BLOOD_LT if state == "dead" else CREAM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+	_icon_chip("boss" if state == "dead" else ("fire" if ending_id == "panji_dibakar" else ("conspiracy" if ending_id == "conspirer" else ("banner" if ending_id.begins_with("panji") else ("companion" if ending_id == "berdua" else ("madness" if ending_id == "gila" else "key"))))), Vector2(vp.x * 0.5, er.position.y + 74), 34, BLOOD_LT if state == "dead" else AMBER)
+	_txt(end_title, Vector2(0, vp.y * 0.40), 72, BLOOD_LT if state == "dead" else CREAM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
 	var elines := end_text.split("\n")
 	for i in elines.size():
-		_txt(elines[i], Vector2(0, vp.y * 0.44 + 54 + i * 34), 25, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+		_txt(elines[i], Vector2(0, vp.y * 0.40 + 54 + i * 34), 25, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
 	var mins := int(run_time) / 60
 	var secs := int(run_time) % 60
-	_txt(("Seq." + str(sequence) + " " + _pathway_name() if beyonder else "Manusia biasa") + " · bukti " + str(evidence_stage) + "/6 · dokumen " + str(docs_read) + "/4 · bunuh " + str(kills) + " · madness " + str(int(madness)) + " · " + str(mins) + ":" + ("%02d" % secs) + (" · akhir " + str(meta["endings"].size()) + "/6" if state == "win" else ""), Vector2(0, vp.y * 0.44 + 54 + elines.size() * 34 + 8), 21, AMBER, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
-	_btn(Rect2(vp.x * 0.5 - 170, vp.y * 0.70, 340, 56), "menu:lantern|Kembali", "to_title")
+	_txt(("Seq." + str(sequence) + " " + _pathway_name() if beyonder else "Manusia biasa") + " · bukti " + str(evidence_stage) + "/6 · dokumen " + str(docs_read) + "/5 · bunuh " + str(kills) + " · madness " + str(int(madness)) + " · " + str(mins) + ":" + ("%02d" % secs) + (" · akhir " + str(meta["endings"].size()) + "/9" if state == "win" else ""), Vector2(0, vp.y * 0.40 + 54 + elines.size() * 34 + 10), 21, AMBER, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+	_btn(Rect2(vp.x * 0.5 - 170, vp.y * 0.76, 340, 56), "menu:lantern|Kembali", "to_title")
 
 func _setup_shot(mode: String) -> void:
 	match mode:
@@ -2938,6 +3092,16 @@ func _setup_shot(mode: String) -> void:
 				if e["kind"] == want2:
 					pos = (e["pos"] as Vector2) + Vector2(-190, 60)
 			companion = true; companion_pos = pos + Vector2(-70, 30)
+		"conspirer":
+			state = "explore"; beyonder = true; sequence = 6; digestion = 64.0; evidence_stage = 6; spirituality = 54.0
+			_start_battle(enemies[0]); battle_sub = "skill"; companion = true
+			foe["incited"] = 2; flame_dodge = 1
+			battle_msg = "Conspirer Seq.6 — motifmu tersembunyi."
+		"panji6":
+			state = "dialog"; dialog_id = "panji"; beyonder = true; sequence = 6; wraith_dead = true; madness = 24.0
+		"ending6":
+			beyonder = true; sequence = 6; evidence_stage = 6; docs_read = 5; kills = 9; run_time = 902.0
+			_win()
 		"ending":
 			companion = true; beyonder = true; sequence = 8; evidence_stage = 6; docs_read = 3; kills = 7; run_time = 754.0
 			_finish_ending("berdua", "DUA ORANG KELUAR", "Kau dan Sela keluar sebelum fajar.\nDua nama yang gagal dihapus penjara Tudor.\nDi luar, kalian mulai lagi dari roti yang dibagi dua.")
@@ -2945,7 +3109,7 @@ func _setup_shot(mode: String) -> void:
 func _capture_shot() -> void:
 	await get_tree().create_timer(1.2).timeout
 	var img := get_viewport().get_texture().get_image()
-	img.save_png("res://build/shot-v9-" + shot_mode + ".png")
+	img.save_png("res://build/shot-v10-" + shot_mode + ".png")
 	print("SHOT SAVED ", shot_mode)
 	get_tree().quit()
 
@@ -3136,12 +3300,12 @@ func _run_autotest() -> void:
 	battle_sub = "skill"; queue_redraw()
 	await get_tree().process_frame; await get_tree().process_frame
 	var labels: Array = buttons.map(func(b): return b["label"])
-	_check(labels.any(func(l): return str(l).contains("lock|Gagak Api")), "api terkunci ikon gembok Seq.9")
+	_check(labels.any(func(l): return str(l).contains("lock|Gagak")), "api terkunci ikon gembok Seq.9")
 	_check(labels.any(func(l): return str(l).contains("lock|Provoke")), "provoke terkunci ikon gembok Seq.9")
 	sequence = 7; queue_redraw()
 	await get_tree().process_frame; await get_tree().process_frame
 	labels = buttons.map(func(b): return b["label"])
-	_check(labels.any(func(l): return str(l).contains("fire|Gagak Api")), "api terbuka ikon api Seq.7")
+	_check(labels.any(func(l): return str(l).contains("fire|Gagak")), "api terbuka ikon api Seq.7")
 	# ===== v8: cerita/NPC/party/kejutan/ending/save =====
 	_reset_run(); state = "explore"
 	_check(meta.has("endings") and meta.has("checkpoint") and meta.has("docs_known"), "migrasi save kunci baru")
@@ -3326,6 +3490,94 @@ func _run_autotest() -> void:
 	# ekonomi: sumber roti/perak/penenang cukup untuk pilihan utama
 	_reset_run()
 	_check(items["roti"] >= 1, "roti awal untuk Sela/Bram")
+	# ===== v10: Conspirer Seq6, cerita, ending, save migrasi =====
+	for k in ["conspiracy", "incite", "flame_jump"]:
+		_check(ICON_KINDS.has(k), "ikon v10 " + k)
+	# acting Pyromaniac penuh -> altar naik Conspirer
+	_reset_run(); state = "explore"; beyonder = true; sequence = 7; digestion = 20.0; characteristic = 1; spirituality = 44.0
+	guard_n = 0
+	while digestion < 100.0 and guard_n < 20:
+		guard_n += 1
+		_start_battle(enemies[0]); enemies[0]["alive"] = true; spirituality = 44.0
+		_act_skill("fire"); state = "battle"; pending_skill = ""
+		_end_battle()
+	_check(digestion >= 100.0 and guard_n <= 8, "acting Pyromaniac penuh dalam " + str(guard_n) + " battle")
+	_check(_objective_text().contains("Seq.6"), "objective ritual Seq6")
+	for pk in pickups:
+		if pk["kind"] == "altar": pos = pk["pos"]
+	_interact()
+	_check(state == "ritual" and ritual_mode == "advance", "altar membuka ritual Seq6")
+	_coin_flip("advance"); _pick_coin("lentera"); coin_phase = "result"; coin_won = true; _resolve_coin()
+	_check(sequence == 6 and characteristic == 0, "naik Conspirer Seq6 pakai characteristic")
+	_check(_pathway_name() == "Conspirer" and absf(_sp_max() - 54.0) < 0.01, "nama+spirituality Conspirer")
+	_check(absf(_player_damage() - 21.0) < 0.01, "damage Conspirer 13+5+3")
+	# skill Seq6 terkunci di Seq7, terbuka di Seq6
+	sequence = 7; spirituality = 44.0; _start_battle(enemies[0])
+	_act_skill("incite")
+	_check(battle_msg.contains("terkunci"), "Hasutan terkunci Seq7")
+	sequence = 6; spirituality = 54.0; digestion = 20.0
+	_act_skill("incite")
+	_check(int(foe.get("incited", 0)) >= 1 and digestion > 20.0, "Hasutan bekerja + acting Conspirer")
+	_end_battle(); _start_battle(enemies[0]); spirituality = 54.0
+	var body_before2: float = body
+	_act_skill("conspiracy")
+	_check(body == body_before2, "Konspirasi: musuh menyerang bayangan")
+	_end_battle(); _start_battle(enemies[0]); spirituality = 54.0; telegraph = true; foe["deceived"] = 0; foe["incited"] = 0
+	_act_skill("flame_jump")
+	_check(body == body_before2 and flame_dodge == 0, "Transformasi Api menghindari serangan nasib")
+	_end_battle()
+	# kabur Seq6 selalu berhasil
+	_start_battle(enemies[0]); spirituality = 54.0
+	_action("cmd_flee")
+	_check(state == "explore", "Transformasi Api kabur pasti Seq6")
+	# Seq6 digestion penuh: altar menolak, ritual formal Seq5
+	digestion = 100.0; characteristic = 1; msg = ""
+	for pk in pickups:
+		if pk["kind"] == "altar": pos = pk["pos"]
+	_interact()
+	_check(state == "explore" and msg.contains("Seq.5"), "altar Seq6: ritual formal Reaper")
+	# dokumen ke-5 arsip Alista
+	_reset_run(); state = "explore"
+	for pk in pickups:
+		if pk["kind"] == "dokumen" and int(pk["doc"]) == 4: pos = pk["pos"]
+	_interact()
+	_check(state == "doc" and docs_read == 1 and doc_title.contains("Arsip"), "arsip konspirasi Alista terbaca")
+	_action("doc_close")
+	# Hasut Bram
+	beyonder = true; sequence = 6; digestion = 10.0
+	_dialog_action("dlg:bram_incite")
+	_check(bram_done and digestion > 10.0, "Hasut Bram + acting")
+	# ending bakar panji (Conspirer) + ending Conspirer keluar
+	_reset_run(); state = "explore"; beyonder = true; sequence = 6; wraith_dead = true; madness = 30.0
+	_dialog_action("dlg:panji_burn")
+	_check(ending_id == "panji_dibakar" and banner_burned, "ending Panji Dibakar")
+	_reset_run(); beyonder = true; sequence = 6
+	_win()
+	_check(ending_id == "conspirer", "ending Conspirer keluar")
+	# checkpoint v10 roundtrip + migrasi v9 (tanpa banner_burned/incited)
+	_reset_run(); state = "explore"; beyonder = true; sequence = 6; digestion = 55.0; banner_burned = true
+	enemies[0]["incited"] = 2
+	_save_checkpoint()
+	_check(int(meta["checkpoint"].get("v", 0)) == 10, "checkpoint versi 10")
+	_reset_run()
+	_check(_load_checkpoint() and sequence == 6 and banner_burned and int(enemies[0].get("incited", 0)) == 2, "checkpoint v10 muat utuh")
+	meta["checkpoint"] = {"v": 9, "x": pos.x, "y": pos.y, "evidence": 6, "sequence": 7, "beyonder": true, "items": {"roti": 2}, "dead": [], "taken": [], "foes": [{"kind": "guard", "name": "Penjaga Tudor", "x": pos.x, "y": pos.y, "alive": true, "limbs": {"torso": 20.0}}]}
+	_save_meta()
+	_check(_load_checkpoint() and sequence == 7 and not banner_burned and int(enemies[0].get("incited", 0)) == 0, "checkpoint v9 termigrasi ke v10")
+	meta["checkpoint"] = {}; _save_meta()
+	# UI skill Seq6 tampil, Seq9 terkunci
+	_reset_run(); state = "explore"; beyonder = true; sequence = 6
+	_start_battle(enemies[0]); battle_sub = "skill"; queue_redraw()
+	await get_tree().process_frame; await get_tree().process_frame
+	labels = buttons.map(func(b): return b["label"])
+	_check(labels.any(func(l): return str(l).contains("incite|Hasut")), "UI Hasutan terbuka Seq6")
+	_check(labels.any(func(l): return str(l).contains("conspiracy|Siasat")), "UI Konspirasi terbuka Seq6")
+	_check(labels.any(func(l): return str(l).contains("flame_jump|Lompat")), "UI Api Lompat terbuka Seq6")
+	sequence = 9; queue_redraw()
+	await get_tree().process_frame; await get_tree().process_frame
+	labels = buttons.map(func(b): return b["label"])
+	_check(labels.any(func(l): return str(l).contains("lock|Hasut")), "UI Hasutan terkunci Seq9")
+	_end_battle()
 	# performa headless: 90 frame explore
 	state = "explore"; pos = _marker("S")
 	var t0 := Time.get_ticks_msec()

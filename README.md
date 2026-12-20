@@ -2,7 +2,7 @@
 
 RPG dungeon gelap fan non-komersial (Godot 4.7.2). Fear and Hunger-inspired + LOTM Red Priest.
 Manusia biasa mengikuti 6 bukti menjadi Beyonder Red Priest di penjara bawah Reruntuhan Tudor.
-Api hanya terbuka di Pyromaniac Seq.7; Provoke di Seq.8.
+Api hanya terbuka di Pyromaniac Seq.7; Provoke di Seq.8; Hasutan/Konspirasi/Transformasi Api di Conspirer Seq.6.
 
 **Main di browser: https://gareui.github.io/penjara-tudor-godot/**
 
@@ -21,9 +21,10 @@ Api hanya terbuka di Pyromaniac Seq.7; Provoke di Seq.8.
 - Digestion lewat acting, bukan membunuh: Hunter berburu/bertahan, Provoker memancing, Pyromaniac membakar. Penuh -> ritual di altar (1 characteristic) untuk naik Sequence.
 - Musuh baru: Anjing Penjara (cepat, daging), Sipir Besi (perak). Limb musuh berpengaruh: lengan hancur = damage turun, kaki hancur = tak bisa serangan nasib, torso berdarah tiap giliran. Boss punya fase 2.
 - Tidur di kasur = checkpoint, terbatas 3x per run, tetap lempar Segel Nasib. LANJUT memuat checkpoint.
-- 6 akhir: manusia biasa, kabur, berdua, Pyromaniac, gila, dan dua soal panji hangus. Madness tinggi = bisikan + halusinasi.
+- 9 akhir: manusia biasa, kabur, berdua, Pyromaniac, Conspirer, gila, dan tiga soal panji hangus (angkat utuh/angkat retak/bakar sebagai Conspirer). Madness tinggi = bisikan + halusinasi.
 - Ada ruangan yang tidak ada di denah. Dinding retak di belakang altar. Jangan angkat panjinya kalau pikiranmu retak.
 - v9: art khusus Anjing Penjara/Sipir Besi/Gema Alista/Sela (party+wraith), skill Rantai Sela (mengikat musuh 1 giliran tiap 3 giliran), checkpoint menyimpan HP/posisi musuh (save v8 tetap termigrasi), balance acting/lapar/lentera, audio loop mulus + fade, performa darkness diringankan.
+- v10: tangga playable satu langkah lagi — acting Pyromaniac (membakar) penuh, lalu altar + 1 characteristic naik **Conspirer Seq.6**: Hasutan (musuh melukai diri), Konspirasi (musuh menyerang bayangan), Transformasi Api (hindari serangan/kabur pasti). Seq.5 Reaper jujur berhenti: ritual formalnya (konspirasi menangkap target lebih tinggi hidup-hidup) bukan di penjara ini. Dokumen ke-5 arsip konspirasi Alista di ruang panji, Hasut Bram, pilihan Conspirer membakar Panji Hangus, ending Conspirer. Checkpoint v10, save v9 termigrasi. Riset kanon: `research/riset-conspirer-seq6.md`.
 
 ## Build
 ```
