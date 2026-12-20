@@ -1,5 +1,5 @@
 extends Node2D
-# PENJARA TUDOR v18 siklus 3: evidence bebas urutan, mask ID limb per frame, bug hunt playthrough, poles punggung boss/kerudung wraith/jendela, UI anti-duplikat, balance pacing. v17 labirin/ruang sita (56x34, save aman). v12 — pixel dibuat ulang jelas (tools/redraw_pixels_v12.py, proyek assets/piskel/): lantai/tembok/props digambar baru, karakter outline+detail ditegaskan, skala aktor diperbesar. LDtk level v11, save tetap format v10.
+# PENJARA TUDOR v19 siklus 4: hunger/mind Sela terpisah + perintah party di battle (sasar anggota/rantai/jaga/item), portrait tinta khas semua NPC, 4 dokumen lore bebas baru (9 total), jejak pilihan konsekuensi jangka panjang, epilog ending diperjelas, bug hunt save/load/checkpoint/death/ending. v18 siklus 3: evidence bebas urutan, mask ID limb per frame, bug hunt playthrough, poles punggung boss/kerudung wraith/jendela, UI anti-duplikat, balance pacing. v17 labirin/ruang sita (56x34, save aman). v12 — pixel dibuat ulang jelas (tools/redraw_pixels_v12.py, proyek assets/piskel/): lantai/tembok/props digambar baru, karakter outline+detail ditegaskan, skala aktor diperbesar. LDtk level v11, save tetap format v10.
 # LOTM fan non-komersial: Hunter Seq.9 -> Provoker Seq.8 -> Pyromaniac Seq.7 (api hanya Seq.7) -> Conspirer Seq.6. Ritual formal baru wajib Seq.5 (Reaper).
 # Bahasa visual/komposisi mengikuti riset genre dungeon-horror; semua aset/teks/audio orisinal.
 
@@ -68,6 +68,10 @@ const DOCS := [
 	{"icon": "candle", "title": "Doa pemuja api", "lines": ["\"Api hanya menjawab Pyromaniac. Sebelum itu,", "siapa pun yang mengaku membawa api adalah pembohong", "atau orang gila. Hunter berburu. Provoker memancing.", "Baru kemudian, api.\""]},
 	{"icon": "banner", "title": "Ukiran di ruang panji", "lines": ["\"Yang mengangkat panji dengan pikiran utuh", "akan memimpin. Yang mengangkatnya dengan pikiran", "retak akan dipimpin. Keduanya tidak pernah", "menjadi manusia lagi.\""]},
 	{"icon": "conspiracy", "title": "Arsip konspirasi Alista", "lines": ["Tulisan Alista Tudor, sebelum ia jadi Blood Emperor:", "\"Conspirer tidak memerintah. Ia menghasut, menyesatkan,", "lalu membiarkan orang lain merasa rencananya sendiri.", "Motif sejati tidak pernah ditulis. Api hanya kendaraan:", "menyatu dengannya, muncul di titik jatuhnya.", "Di atas ini, Reaper menuntut ritual formal —", "konspirasi menangkap yang lebih tinggi, hidup-hidup.\""]},
+	{"icon": "speech", "title": "Surat Sela yang tak terkirim", "lines": ["\"Ibu, aku masih di bawah. Jangan cari aku di daftar", "tahanan — nama kami dicoret sebelum kami mati.", "Kalau ada yang membagi rotinya denganku, sampaikan:", "aku memilih ikut. Bukan diselamatkan. Memilih.\""]},
+	{"icon": "key", "title": "Catatan Bram, 20 tahun", "lines": ["\"Tahun pertama aku hafal semua kunci.", "Tahun kesepuluh aku hafal semua tangisan.", "Tahun kedua puluh tanganku gemetar, dan aku mulai", "berharap ada tahanan yang cukup lapar untuk kabur,", "dan cukup baik untuk tidak jadi seperti mereka.\""]},
+	{"icon": "sedative", "title": "Resep penenang dapur bawah", "lines": ["Daun pahit, abu lilin, air yang tidak melihat langit.", "Diminum pelan. Yang terburu-buru mendengar panji.", "Catatan pinggir: \"Untuk Sela, setengah takaran.", "Pikirannya sudah cukup berat tanpa dibebani.\""]},
+	{"icon": "map", "title": "Coretan labirin tahanan", "lines": ["Garis-garis arang di balik daftar sitaan:", "\"Ikuti obor, bukan dinding. Dinding berbohong.", "Jalan buntu menyimpan roti, minyak, atau orang.", "Yang ketiga paling berbahaya — dan paling berguna.\""]},
 ]
 const PROLOG := [
 	["PENJARA DI BAWAH RERUNTUHAN", ["Kau ditangkap karena mencuri roti di pasar Tingen.", "Hukumannya seharusnya tiga hari.", "Tapi gerbang yang ditutup di belakangmu bukan gerbang penjara kota."]],
@@ -76,7 +80,7 @@ const PROLOG := [
 ]
 # Semua ikon digambar vektor orisinal (tanpa emoji/aset luar): terbaca di HP,
 # satu bahasa garis krem/amber/darah dengan border popup Tudor.
-const ICON_KINDS := ["evidence","footprints","scroll","speech","candle","leaf","diamond","hunger","body","mind","madness","spirituality","digestion","lantern","key","objective","interact","boss","save","head","arm","leg","torso","bread","sedative","cloth","oil","bullet","trap","senses","provoke","fire","lock","guard","attack","flee","bag","journal","profile","settings","coin","ritual","check","warning","bleeding","infection","seq","sword","book","gear","rotate","hand","eye","stairs","banner","companion","crack","portal","meat","silver","armor","dog","conspiracy","incite","flame_jump","scale","cabinet","door","map"]
+const ICON_KINDS := ["evidence","footprints","scroll","speech","candle","leaf","diamond","hunger","body","mind","madness","spirituality","digestion","lantern","key","objective","interact","boss","save","head","arm","leg","torso","bread","sedative","cloth","oil","bullet","trap","senses","provoke","fire","lock","guard","attack","flee","bag","journal","profile","settings","coin","ritual","check","warning","bleeding","infection","seq","sword","book","gear","rotate","hand","eye","stairs","banner","companion","crack","portal","meat","silver","armor","dog","conspiracy","incite","flame_jump","scale","cabinet","door","map","rantai_sela","janji","dokumen"]
 
 # v17: papan nama di pintu area baru (entry-exit terbaca, bukan panah bukti).
 const SIGNS := [[40, 2, "RUANG SITA"], [51, 2, "ARSIP"], [44, 6, "LABIRIN"], [43, 11, "GUDANG"], [49, 11, "SEL BARU"], [44, 17, "RUANG JERUJI"], [51, 17, "LABIRIN"], [48, 24, "BAWAH"], [46, 28, "LABIRIN SELATAN"], [4, 28, "SEL BAWAH"], [13, 28, "GUDANG BAWAH"], [23, 28, "RUANG DOA"], [33, 28, "ARSIP BAWAH"]]
@@ -202,6 +206,18 @@ var sela_order := "ikut"  # ikut | tunggu | serang
 var sela_atk_cd := 0.0
 var guide_on := false
 var sela_cd := 3
+# v19: kebutuhan Sela terpisah, perintah battle, jejak pilihan jangka panjang
+var sela_hunger := 38.0
+var sela_mind := 55.0
+var sela_talk := 0
+var sela_in_battle := false
+var sela_acted := false
+var sela_guard := false
+var sela_targeting := false
+var choices := {}
+var renggut_count := 0
+var pemuja_ajar := false
+var sela_dead := false
 var flame_dodge := 0
 var banner_burned := false
 var amb_fade := 1.0
@@ -273,10 +289,10 @@ func _build_load_queue() -> void:
 	# Layar loading in-game menyambung shell HTML (yang mengunduh wasm+pck),
 	# jadi tidak ada layar hitam kosong di antara unduhan dan title.
 	load_queue.clear()
-	var names := ["title_bg","hero_portrait","floor_stone","wall_stone","hero_explore_sheet","hero_battle_sheet","guard_explore_sheet","guard_battle_sheet","prisoner_explore_sheet","prisoner_battle_sheet","cultist_explore_sheet","cultist_battle_sheet","boss_explore_sheet","boss_battle_sheet","dog_explore_sheet","dog_battle_sheet","sipir_explore_sheet","sipir_battle_sheet","wraith_explore_sheet","wraith_battle_sheet","sela_explore_sheet","sela_battle_sheet","sela_wraith_explore_sheet","sela_wraith_battle_sheet","barrel","crate","bones","chains","bed","altar","torch","meja_sita","lemari_arsip","jendela_jeruji"]
+	var names := ["title_bg","hero_portrait","floor_stone","wall_stone","hero_explore_sheet","hero_battle_sheet","guard_explore_sheet","guard_battle_sheet","prisoner_explore_sheet","prisoner_battle_sheet","cultist_explore_sheet","cultist_battle_sheet","boss_explore_sheet","boss_battle_sheet","dog_explore_sheet","dog_battle_sheet","sipir_explore_sheet","sipir_battle_sheet","wraith_explore_sheet","wraith_battle_sheet","sela_explore_sheet","sela_battle_sheet","sela_wraith_explore_sheet","sela_wraith_battle_sheet","barrel","crate","bones","chains","bed","altar","torch","meja_sita","lemari_arsip","jendela_jeruji","rak_arsip"]
 	for n in names:
 		load_queue.append(["tex", n, "res://assets/art/" + n + ".png", "Menyiapkan penjara"])
-	for n in ["guard_portrait","boss_portrait","cultist_portrait","dog_portrait","sipir_portrait","wraith_portrait","sela_portrait","sela_wraith_portrait","prisoner_portrait","item_roti","item_penenang","item_kain","item_minyak","item_daging","item_peluru","item_perak","item_kunci","item_characteristic","item_senapan","item_perangkap","item_panji","item_artefak"]:
+	for n in ["guard_portrait","boss_portrait","cultist_portrait","dog_portrait","sipir_portrait","wraith_portrait","sela_portrait","sela_wraith_portrait","prisoner_portrait","bram_portrait","petugas_portrait","tahanan2_portrait","pemuja_portrait","item_dokumen","item_roti","item_penenang","item_kain","item_minyak","item_daging","item_peluru","item_perak","item_kunci","item_characteristic","item_senapan","item_perangkap","item_panji","item_artefak"]:
 		load_queue.append(["tex", n, "res://assets/art/" + n + ".png", "Menyiapkan potret dan barang"])
 	for n in ["torch","candle","flame_pillar","hit_spark","bleeding","collect_burst","magic_circle","curse","dark_explosion"]:
 		load_queue.append(["fx", n, "res://assets/fx/" + n + ".png", "Menyalakan obor"])
@@ -468,6 +484,8 @@ func _reset_run() -> void:
 	has_key = false; has_artifact = false; characteristic = 0
 	lantern = 100.0; guarding = false; trap_set = false
 	prisoner_done = false; boss_dead = false; saved_once = false
+	sela_hunger = 38.0; sela_mind = 55.0; sela_talk = 0; sela_in_battle = false; sela_acted = false; sela_guard = false; sela_targeting = false
+	choices = {}; renggut_count = 0; pemuja_ajar = false; sela_dead = false
 	companion_trail.clear(); companion = false; control_sela = false; sela_order = "ikut"; sela_atk_cd = 0.0; ritual_step = 0; companion_hp = 34.0; sela_cd = 3; flame_dodge = 0; banner_burned = false; companion_pos = pos + Vector2(-60, 30)
 	sela_wraith = false; bram_done = false; cultist_done = false; petugas_done = false; tahanan2_done = false; zone_name = ""
 	docs_read = 0; has_banner = false; secret_found = false; wraith_dead = false
@@ -547,6 +565,11 @@ func _reset_run() -> void:
 	enemies.append(_make_foe("Penjaga Jeruji", "guard", Vector2(43.5 * TILE, 18.5 * TILE), 1.1))
 	enemies.append(_make_foe("Anjing Labirin", "dog", Vector2(53.5 * TILE, 19.5 * TILE), 0.68))
 	enemies.append(_make_foe("Pemuja Bawah", "cultist", Vector2(44.5 * TILE, 26.5 * TILE), 1.2))
+	# v19: 4 dokumen lore ditemukan bebas urutan apa pun (append akhir).
+	pickups.append({"kind": "dokumen", "doc": 5, "pos": Vector2(5.5 * TILE, 29.5 * TILE), "taken": false})
+	pickups.append({"kind": "dokumen", "doc": 6, "pos": Vector2(12.5 * TILE, 3.5 * TILE), "taken": false})
+	pickups.append({"kind": "dokumen", "doc": 7, "pos": Vector2(23.5 * TILE, 29.5 * TILE), "taken": false})
+	pickups.append({"kind": "dokumen", "doc": 8, "pos": Vector2(52.5 * TILE, 18.5 * TILE), "taken": false})
 
 
 # ---------- v13: anggota tubuh musuh (tangan/kaki kanan-kiri + bagian khusus) ----------
@@ -711,7 +734,9 @@ func _confirm_target() -> void:
 	if foe.is_empty() or battle_sub != "target" or death_t > 0.0:
 		return
 	_ensure_selected_limb()
-	if pending_skill == "fire":
+	if sela_targeting:
+		_sela_strike(selected_limb)
+	elif pending_skill == "fire":
 		pending_skill = ""
 		_attack_limb(selected_limb, 1.9, true)
 	else:
@@ -893,10 +918,28 @@ func _update_explore(delta: float) -> void:
 		zone_name = ""
 	hunger = maxf(0.0, hunger - delta * 0.10)
 	lantern = maxf(0.0, lantern - delta * 0.22)
+	if companion:
+		# v19: Sela lapar & lelah pikiran sendiri, bukan bar hero kedua.
+		sela_hunger = maxf(0.0, sela_hunger - delta * 0.07)
+		sela_mind = clampf(sela_mind - delta * (0.03 if lantern > 5.0 else 0.12), 0.0, 100.0)
+		if sela_hunger <= 0.0:
+			companion_hp -= delta * 0.25
+			if msg_t <= 0.0: _say("Sela kelaparan. Beri dia roti — ketuk AKSI di dekatnya.")
+			if companion_hp <= 0.0:
+				companion = false; control_sela = false; sela_dead = true
+				madness = minf(100.0, madness + 22.0)
+				_say("Sela tumbang karena lapar di sampingmu. Penjara mengambil satu lagi.")
+		elif sela_hunger < 25.0 and msg_t <= 0.0 and rng.randf() < delta * 0.02:
+			_say("Perut Sela berbunyi. \"Aku masih bisa jalan. Tapi roti membantu.\"")
+		if companion and sela_mind <= 0.0:
+			madness = minf(100.0, madness + delta * 0.5)
+			if sela_order == "serang":
+				sela_order = "ikut"
+				_say("Pikiran Sela retak. Ia menolak menyerang dan menempel padamu.")
 	if beyonder:
 		spirituality = minf(_sp_max(), spirituality + delta * 0.45)
 	_update_companion(delta)
-	if madness >= 60.0:
+	if madness >= (50.0 if renggut_count >= 2 else 60.0):
 		hallu_t -= delta
 		if hallu_t <= 0.0:
 			hallu_t = rng.randf_range(9.0, 16.0)
@@ -926,7 +969,7 @@ func _update_explore(delta: float) -> void:
 		if float(e["patrol_t"]) <= 0.0:
 			e["patrol_t"] = rng.randf_range(2.0, 5.0)
 			e["dir"] = [Vector2.RIGHT, Vector2.LEFT, Vector2.UP, Vector2.DOWN][rng.randi_range(0, 3)]
-		var see := 190.0 if lantern > 5.0 else 132.0
+		var see := (190.0 if lantern > 5.0 else 132.0) * (1.15 if str(choices.get("bram", "")) in ["provoke", "hasut"] else 1.0)
 		if dist < see and float(e["alert"]) <= 0.0:
 			e["alert"] = 1.2
 			_sfx("sting_detect", -6.0)
@@ -1135,7 +1178,7 @@ func _acting(amount: float, role_seq: int, what: String) -> void:
 	# bukan membunuh. Peran sesuai Sequence penuh, peran lama setengah.
 	if not beyonder:
 		return
-	var gain := amount if sequence == role_seq else amount * 0.5
+	var gain := (amount if sequence == role_seq else amount * 0.5) * (1.1 if pemuja_ajar else 1.0)
 	if digestion >= 100.0:
 		return
 	digestion = minf(100.0, digestion + gain)
@@ -1161,6 +1204,11 @@ func _interact() -> void:
 				_win()
 			else:
 				_say("Gerbang terkunci. Kuncinya bukan di sini.")
+			return
+		if companion and _active_pos().distance_to(companion_pos if not control_sela else pos) < 120.0:
+			dialog_id = "sela_party"
+			state = "dialog"
+			_sfx("ui_move")
 		return
 	match p["kind"]:
 		"evidence":
@@ -1227,7 +1275,7 @@ func _interact() -> void:
 			meta["docs_known"] = maxi(int(meta.get("docs_known", 0)), docs_read)
 			_save_meta()
 			var d: Dictionary = DOCS[int(p["doc"])]
-			_show_doc(d["title"] + "  (" + str(docs_read) + "/5)", d["icon"], d["lines"])
+			_show_doc(d["title"] + "  (" + str(docs_read) + "/9)", d["icon"], d["lines"])
 		"retak":
 			if not secret_found:
 				secret_found = true
@@ -1320,6 +1368,10 @@ func _resolve_coin() -> void:
 				saved_once = true
 				body = minf(body_max, body + 14.0)
 				mind = minf(100.0, mind + 18.0)
+				if companion:
+					sela_mind = minf(100.0, sela_mind + 18.0)
+					sela_hunger = minf(100.0, sela_hunger + 10.0)
+					companion_hp = minf(34.0, companion_hp + 8.0)
 				madness = maxf(0.0, madness - 8.0)
 				if beyonder: spirituality = minf(_sp_max(), spirituality + 12.0)
 				meta["best"] = "Seq." + str(sequence)
@@ -1371,6 +1423,7 @@ func _resolve_coin() -> void:
 				battle_msg = "Segel padam. " + limb.capitalize() + "mu dihancurkan."
 			telegraph = false
 			state = "battle"
+			battle_sub = "attack"; sela_acted = false; sela_targeting = false
 			_check_death()
 	coin_result = ""
 	coin_choice = ""
@@ -1389,7 +1442,7 @@ func _save_checkpoint() -> void:
 		for k in e["limbs"].keys(): lh[k] = float(e["limbs"][k]["hp"])
 		foe_state.append({"kind": e["kind"], "name": e["name"], "dmg": float(e.get("dmg", 7.0)), "x": (e["pos"] as Vector2).x, "y": (e["pos"] as Vector2).y,
 			"alive": e["alive"], "limbs": lh, "bleeding": e.get("bleeding", false), "provoked": int(e.get("provoked", 0)), "incited": int(e.get("incited", 0)), "deceived": int(e.get("deceived", 0))})
-	meta["checkpoint"] = {"v": 10, "banner_burned": banner_burned, "foes": foe_state, "sela_cd": sela_cd, "boss_phase": boss_phase, "x": pos.x, "y": pos.y, "body": body, "hunger": hunger, "mind": mind,
+	meta["checkpoint"] = {"v": 19, "sela_hunger": sela_hunger, "sela_mind": sela_mind, "sela_talk": sela_talk, "sela_dead": sela_dead, "choices": choices.duplicate(), "renggut": renggut_count, "pemuja_ajar": pemuja_ajar, "banner_burned": banner_burned, "foes": foe_state, "sela_cd": sela_cd, "boss_phase": boss_phase, "x": pos.x, "y": pos.y, "body": body, "hunger": hunger, "mind": mind,
 		"madness": madness, "spirituality": spirituality, "digestion": digestion, "sequence": sequence,
 		"beyonder": beyonder, "evidence": evidence_stage, "evidence_got": evidence_got.duplicate(), "bahan": has_bahan, "limbs": limbs.duplicate(),
 		"items": items.duplicate(), "key": has_key, "artifact": has_artifact, "char": characteristic,
@@ -1438,9 +1491,27 @@ func _load_checkpoint() -> bool:
 	secret_found = bool(cp.get("secret", false)); wraith_dead = bool(cp.get("wraith", false))
 	sela_wraith = bool(cp.get("sela_wraith", false)); banner_burned = bool(cp.get("banner_burned", false))
 	bleeding = bool(cp.get("bleeding", false)); infected = bool(cp.get("infected", false))
+	# v19: kebutuhan/jejak Sela; checkpoint lama dapat nilai wajar.
+	sela_hunger = clampf(float(cp.get("sela_hunger", 62.0 if companion else 38.0)), 0.0, 100.0)
+	sela_mind = clampf(float(cp.get("sela_mind", 68.0 if companion else 55.0)), 0.0, 100.0)
+	sela_talk = maxi(0, int(cp.get("sela_talk", 0)))
+	sela_dead = bool(cp.get("sela_dead", false))
+	choices = {}
+	if cp.get("choices") is Dictionary:
+		for k in cp["choices"].keys(): choices[str(k)] = str(cp["choices"][k])
+	renggut_count = maxi(0, int(cp.get("renggut", 0)))
+	pemuja_ajar = bool(cp.get("pemuja_ajar", false))
+	docs_read = clampi(docs_read, 0, DOCS.size())
+	sleep_left = clampi(sleep_left, 0, 4)
+	for k in items.keys(): items[k] = maxi(0, int(items[k]))
+	if companion and companion_hp <= 0.0:
+		companion = false; control_sela = false; sela_dead = true
+	if sela_order not in ["ikut", "tunggu", "serang"]: sela_order = "ikut"
+	if not _can_stand(pos): pos = _marker("S")
+	if companion and not _can_stand(companion_pos): companion_pos = pos + Vector2(-54, 26)
 	run_time = float(cp.get("run_time", 0.0)); saved_once = true
 	for i in cp.get("taken", []):
-		if int(i) < pickups.size(): pickups[int(i)]["taken"] = true
+		if int(i) >= 0 and int(i) < pickups.size(): pickups[int(i)]["taken"] = true
 	sela_cd = int(cp.get("sela_cd", 3)); boss_phase = int(cp.get("boss_phase", 0))
 	if cp.get("foes") is Array and not (cp["foes"] as Array).is_empty():
 		# v9: musuh dibangun ulang persis (HP anggota, posisi, hidup/mati).
@@ -1478,7 +1549,7 @@ func _load_checkpoint() -> bool:
 	else:
 		# checkpoint v8 lama: hanya indeks musuh mati yang tersimpan.
 		for i in cp.get("dead", []):
-			if int(i) < enemies.size(): enemies[int(i)]["alive"] = false
+			if int(i) >= 0 and int(i) < enemies.size(): enemies[int(i)]["alive"] = false
 	if sela_wraith and not companion:
 		_spawn_sela_wraith()
 	# Checkpoint lama (sebelum v17) tidak punya musuh sayap timur/labirin:
@@ -1515,12 +1586,15 @@ func _choice(give_food: bool) -> void:
 				meta["recipes"].append("penenang")
 			companion = true
 			companion_hp = 34.0
+			sela_hunger = 74.0; sela_mind = 68.0
+			_record_choice("sela", "party")
 			companion_pos = pos + Vector2(-54, 26)
 			_save_meta()
 			_say("Sela makan, lalu berdiri. \"Aku ikut. Dua orang lebih sulit dihapus.\" Ia akan membantumu bertarung.")
 		else:
 			_say("Kau tidak punya roti.")
 	else:
+		_record_choice("sela", "renggut")
 		characteristic += 1
 		mind = maxf(0.0, mind - 22.0)
 		madness = minf(100.0, madness + 26.0)
@@ -1529,6 +1603,54 @@ func _choice(give_food: bool) -> void:
 		_say("Characteristic-nya hangat. Di belakangmu, sesuatu yang dulu Sela mulai berjalan ke gerbang.")
 	state = "explore"
 
+func _choices_summary() -> String:
+	if choices.is_empty():
+		return "Belum ada pilihan besar tercatat."
+	var parts: Array = []
+	var labels := {"sela": "Sela", "bram": "Bram", "pemuja": "Pemuja", "petugas": "Petugas", "tahanan2": "Tahanan"}
+	for who in ["sela", "bram", "pemuja", "petugas", "tahanan2"]:
+		if choices.has(who):
+			parts.append(labels[who] + ": " + str(choices[who]))
+	if renggut_count > 0:
+		parts.append("renggut x" + str(renggut_count))
+	return " · ".join(parts)
+
+func _epilogue() -> String:
+	# Akhir diperjelas oleh jejak pilihan, bukan hanya Sequence.
+	var lines: Array = []
+	if sela_dead:
+		lines.append("Sela tidak sampai ke gerbang. Namanya kau bawa keluar.")
+	elif companion:
+		lines.append("Sela keluar bersamamu, lapar " + str(int(sela_hunger)) + ", pikiran " + str(int(sela_mind)) + ".")
+	elif sela_wraith:
+		lines.append("Sesuatu berwajah Sela masih menunggu di gerbang.")
+	match str(choices.get("bram", "")):
+		"roti": lines.append("Bram tetap di dalam, menjaga pintu untuk orang berikutnya.")
+		"provoke", "hasut": lines.append("Bram kabur entah ke mana. Penjaga lain mengingat wajahmu.")
+	if docs_read >= 9:
+		lines.append("Sembilan dokumen Tudor terbaca. Tidak ada lagi yang disembunyikan penjara ini.")
+	elif docs_read >= 5:
+		lines.append(str(docs_read) + "/9 dokumen terbaca; sisanya masih di dalam.")
+	match str(choices.get("pemuja", "")):
+		"penenang": lines.append("Pemuja sekarat itu mengajarimu acting. Api mengingat caranya.")
+		"renggut": lines.append("Characteristic pemuja itu berdenyut tidak pada tempatnya.")
+	if renggut_count >= 2:
+		lines.append("Daftar sitaan mencatat " + str(renggut_count) + " nama yang kau renggut.")
+	if lines.is_empty():
+		return ""
+	return "\n—\n" + "\n".join(lines.slice(0, 3))
+
+func _petugas_cost() -> int:
+	# Jejak merenggut characteristic tercatat di daftar sitaan: harga naik.
+	return 2 if renggut_count >= 2 else 1
+
+func _record_choice(who: String, what: String) -> void:
+	choices[who] = what
+	if what == "renggut":
+		renggut_count += 1
+		if companion:
+			sela_mind = maxf(0.0, sela_mind - 12.0)
+
 func _dialog_action(a: String) -> void:
 	match a:
 		"dlg:leave":
@@ -1536,7 +1658,7 @@ func _dialog_action(a: String) -> void:
 			battle_grace = maxf(battle_grace, 1.2)
 		"dlg:bram_bribe":
 			if items["perak"] >= 2:
-				items["perak"] -= 2; bram_done = true
+				items["perak"] -= 2; bram_done = true; _record_choice("bram", "suap")
 				items["minyak"] += 1; items["roti"] += 1
 				for p in pickups:
 					if p["kind"] == "npc_bram": p["taken"] = true
@@ -1546,23 +1668,24 @@ func _dialog_action(a: String) -> void:
 			state = "explore"
 		"dlg:bram_help":
 			if items["roti"] > 0:
-				items["roti"] -= 1; bram_done = true
+				items["roti"] -= 1; bram_done = true; _record_choice("bram", "roti")
 				items["minyak"] += 1; mind = minf(100.0, mind + 10.0)
+				sleep_left = mini(4, sleep_left + 1)  # Bram menjaga satu tidur ekstra
 				for p in pickups:
 					if p["kind"] == "npc_bram": p["taken"] = true
-				_say("Bram makan sambil menangis. \"Dinding retak di belakang altar. Jangan angkat panjinya kalau pikiranmu retak.\"")
+				_say("Bram makan sambil menangis. \"Dinding retak di belakang altar. Dan tidur saja — sekali, aku yang jaga.\"")
 			else:
 				_say("Kau tidak punya roti untuk Bram.")
 			state = "explore"
 		"dlg:bram_provoke":
-			bram_done = true
+			bram_done = true; _record_choice("bram", "provoke")
 			items["perak"] += 2
 			for p in pickups:
 				if p["kind"] == "npc_bram": p["taken"] = true
 			_acting(14.0, 8, "Provokasi bekerja. Bram kabur, peraknya tertinggal.")
 			state = "explore"
 		"dlg:bram_incite":
-			bram_done = true
+			bram_done = true; _record_choice("bram", "hasut")
 			items["minyak"] += 1; items["roti"] += 1; items["perak"] += 1
 			mind = minf(100.0, mind + 5.0)
 			for p in pickups:
@@ -1571,7 +1694,7 @@ func _dialog_action(a: String) -> void:
 			state = "explore"
 		"dlg:cult_sedative":
 			if items["penenang"] > 0:
-				items["penenang"] -= 1; cultist_done = true
+				items["penenang"] -= 1; cultist_done = true; _record_choice("pemuja", "penenang"); pemuja_ajar = true
 				for p in pickups:
 					if p["kind"] == "npc_pemuja": p["taken"] = true
 				if beyonder:
@@ -1583,7 +1706,7 @@ func _dialog_action(a: String) -> void:
 				_say("Kau tidak punya penenang.")
 			state = "explore"
 		"dlg:cult_take":
-			cultist_done = true
+			cultist_done = true; _record_choice("pemuja", "renggut")
 			characteristic += 1
 			madness = minf(100.0, madness + 18.0)
 			for p in pickups:
@@ -1617,17 +1740,17 @@ func _dialog_action(a: String) -> void:
 				_acting(16.0, 6, "")
 				_finish_ending("panji_dibakar", "PANJI DIBAKAR", "Kau membaca konspirasi Alista, lalu membakar umpannya.\nUniqueness Red Priest jadi abu di ruang tanpa denah.\nTidak ada yang memimpin. Tidak ada yang dipimpin.")
 		"dlg:petugas_bribe":
-			if items["perak"] >= 1:
-				items["perak"] -= 1; petugas_done = true
+			if items["perak"] >= _petugas_cost():
+				items["perak"] -= _petugas_cost(); petugas_done = true; _record_choice("petugas", "suap")
 				items["minyak"] += 1
 				for p in pickups:
 					if p["kind"] == "npc_petugas": p["taken"] = true
 				_say("Petugas menimbang perakmu, lalu mencatatnya sebagai \"hilang\". \"Labirin di selatan gudang. Jangan ikuti dinding yang sama dua kali.\"")
 			else:
-				_say("Petugas mengetuk timbangan. \"Satu perak. Semua barang ada harganya, termasuk jalan.\"")
+				_say("Petugas mengetuk timbangan. \"" + str(_petugas_cost()) + " perak. Daftar sitaan mencatat jejakmu.\"")
 			state = "explore"
 		"dlg:petugas_provoke":
-			petugas_done = true
+			petugas_done = true; _record_choice("petugas", "provoke")
 			items["perak"] += 2
 			for p in pickups:
 				if p["kind"] == "npc_petugas": p["taken"] = true
@@ -1635,7 +1758,7 @@ func _dialog_action(a: String) -> void:
 			state = "explore"
 		"dlg:tahanan2_food":
 			if items["roti"] > 0:
-				items["roti"] -= 1; tahanan2_done = true
+				items["roti"] -= 1; tahanan2_done = true; _record_choice("tahanan2", "roti")
 				items["penenang"] += 1; mind = minf(100.0, mind + 8.0)
 				for p in pickups:
 					if p["kind"] == "npc_tahanan2": p["taken"] = true
@@ -1644,7 +1767,7 @@ func _dialog_action(a: String) -> void:
 				_say("Ia menatap tangan kosongmu dan diam.")
 			state = "explore"
 		"dlg:tahanan2_take":
-			tahanan2_done = true
+			tahanan2_done = true; _record_choice("tahanan2", "renggut")
 			characteristic += 1
 			mind = maxf(0.0, mind - 18.0)
 			madness = minf(100.0, madness + 22.0)
@@ -1652,6 +1775,40 @@ func _dialog_action(a: String) -> void:
 				if p["kind"] == "npc_tahanan2": p["taken"] = true
 			_say("Characteristic kedua yang kau renggut. Penjara mencatatnya, walau daftar sitaan tidak.")
 			state = "explore"
+		"dlg:sela_roti":
+			if items["roti"] > 0 and companion:
+				items["roti"] -= 1
+				sela_hunger = minf(100.0, sela_hunger + 42.0)
+				companion_hp = minf(34.0, companion_hp + 6.0)
+				sela_mind = minf(100.0, sela_mind + 4.0)
+				_say("Sela membelah roti itu dua dan mengembalikan separuhnya. \"Dua orang. Ingat?\"")
+			state = "explore"
+		"dlg:sela_daging":
+			if items["daging"] > 0 and companion:
+				items["daging"] -= 1
+				sela_hunger = minf(100.0, sela_hunger + 60.0)
+				sela_mind = maxf(0.0, sela_mind - 4.0)
+				_say("Sela makan tanpa bertanya daging apa. Di sini itu sopan.")
+			state = "explore"
+		"dlg:sela_penenang":
+			if items["penenang"] > 0 and companion:
+				items["penenang"] -= 1
+				sela_mind = minf(100.0, sela_mind + 34.0)
+				_say("Pahitnya membuat Sela meringis, lalu bernapas lega. \"Bisikannya mundur.\"")
+			state = "explore"
+		"dlg:sela_bicara":
+			var talks := [
+				["\"Keluargaku dulu pencatat sitaan. Kami menulis nama", "orang yang berubah, sampai nama kami sendiri ditulis.", "Aku hafal labirin karena aku yang menggambar denahnya —", "lalu membakarnya. Maaf. Itu sebabnya kita tersesat.\""],
+				["\"Characteristic-ku belum bangun. Kalau aku mati di sini,", "jangan ambil. Kubur saja dengan namaku.", "Nama adalah satu-satunya barang yang tidak disita.\""],
+				["\"Kepala Penjara dulu manusia. Bram bilang ia sukarela", "menjaga gerbang agar panji tidak keluar.", "Dua puluh tahun menjaga pintu bisa mengubah penjaganya", "jadi bagian dari pintu.\""],
+				["\"Kalau kita keluar, aku mau roti yang masih hangat.", "Bukan roti penjara. Roti pasar, dengan mentega.", "Kau yang traktir. Kau yang mencuri roti duluan, ingat?\""],
+			]
+			var ti := mini(sela_talk, talks.size() - 1)
+			if sela_talk < talks.size():
+				sela_mind = minf(100.0, sela_mind + 5.0)
+				mind = minf(100.0, mind + 3.0)
+			sela_talk += 1
+			_show_doc("Sela bicara", "speech", talks[ti])
 		"dlg:panji_leave":
 			state = "explore"
 
@@ -1713,6 +1870,10 @@ func _start_battle(e: Dictionary) -> void:
 	_ensure_selected_limb()
 	state = "battle"
 	battle_sub = "attack"
+	sela_acted = false; sela_guard = false; sela_targeting = false
+	sela_in_battle = companion and companion_hp > 0.0 and (control_sela or sela_order != "tunggu" or companion_pos.distance_to(pos) < 300.0)
+	if companion and not sela_in_battle:
+		battle_msg = e["name"] + " menghalangi jalanmu. Sela menunggu jauh — kau sendiri."
 	turn = 1
 	telegraph = false
 	guarding = false
@@ -1728,6 +1889,7 @@ func _start_battle(e: Dictionary) -> void:
 	_sfx("sting_detect", -5.0)
 
 func _end_battle() -> void:
+	sela_in_battle = false; sela_acted = false; sela_guard = false; sela_targeting = false
 	foe = {}
 	death_t = 0.0
 	state = "explore"
@@ -1808,19 +1970,6 @@ func _attack_limb(limb: String, mult := 1.0, sure := false) -> void:
 	if _foe_dead():
 		_queue_foe_death()
 		return
-	if companion and companion_hp > 0.0:
-		var opts: Array = []
-		for id in foe["limbs"].keys():
-			if _part_hp(foe, id) > 0.0 and id != "kepala":
-				opts.append(id)
-		if not opts.is_empty():
-			var cl: String = opts[rng.randi_range(0, opts.size() - 1)]
-			_trigger_anim("sela", "attack")
-			foe["limbs"][cl]["hp"] = maxf(0.0, float(foe["limbs"][cl]["hp"]) - rng.randf_range(5.0, 9.0))
-			battle_msg += " Sela menusuk " + _limb_label(str(foe["kind"]), cl).to_lower() + "nya."
-			if _foe_dead():
-				_queue_foe_death()
-				return
 	_foe_turn()
 
 func _part_destroyed_msg(limb: String) -> String:
@@ -1855,11 +2004,13 @@ func _foe_died() -> void:
 		_say("Gema Alista padam. Panji Hangus tidak dijaga lagi.")
 	elif foe["kind"] == "boss":
 		boss_dead = true
+		if str(choices.get("tahanan2", "")) == "roti":
+			items["penenang"] += 1  # titipan tahanan sel baru (disebut di pesan bawah)
 		if not has_key:
 			has_key = true
-			_say("Kepala Penjara tumbang. Kunci gerbang ada di pinggangnya.")
+			_say("Kepala Penjara tumbang. Kunci gerbang ada di pinggangnya." + (" Penenang titipan tahanan sel baru menunggumu." if str(choices.get("tahanan2", "")) == "roti" else ""))
 		else:
-			_say("Kepala Penjara tumbang. Gerbang timur tidak dijaga lagi.")
+			_say("Kepala Penjara tumbang. Gerbang timur tidak dijaga lagi." + (" Penenang titipan tahanan sel baru menunggumu." if str(choices.get("tahanan2", "")) == "roti" else ""))
 	elif foe["kind"] == "dog":
 		items["daging"] += 1
 		_say("Anjing itu mati. Dagingnya bisa dimakan. Di sini, itu kabar baik.")
@@ -1896,21 +2047,106 @@ func _hurt_player(limb: String, dmg: float) -> void:
 		infect_t = 0.0
 
 func _foe_turn() -> void:
+	# v19: setelah aksi hero, Sela menunggu PERINTAH pemain (bukan auto).
+	if foe.is_empty() or state != "battle" or death_t > 0.0: return
+	if sela_in_battle and companion and companion_hp > 0.0 and not sela_acted and not _foe_dead():
+		battle_sub = "sela"
+		battle_msg += " Giliran Sela — beri perintah."
+		return
+	_foe_turn_real()
+
+func _sela_battle_action(kind: String) -> void:
+	if foe.is_empty() or state != "battle" or death_t > 0.0 or sela_acted:
+		return
+	if kind == "sasar":
+		sela_targeting = true
+		battle_sub = "target"
+		_ensure_selected_limb()
+		battle_msg = "Sela menyasar: geser analog / arah / ketuk badan musuh."
+		return
+	sela_acted = true
+	battle_sub = "attack"
+	match kind:
+		"rantai":
+			if sela_cd > 0:
+				battle_msg = "Rantai Sela belum siap (" + str(sela_cd) + " giliran)."
+			elif sela_mind < 25.0 and rng.randf() < 0.35:
+				sela_cd = 2
+				battle_msg = "Tangan Sela gemetar. Rantainya meleset ke lantai."
+				_trigger_anim("sela", "skill")
+			else:
+				sela_cd = 3
+				foe["bound"] = 1
+				telegraph = false
+				var rdmg := 6.0 * (0.5 if sela_hunger < 25.0 else 1.0)
+				foe["limbs"]["torso"]["hp"] = maxf(0.0, float(foe["limbs"]["torso"]["hp"]) - rdmg)
+				battle_msg = "Rantai Sela melilit " + str(foe["name"]) + ". Satu giliran hilang."
+				_sfx("trap", -7.0)
+				_trigger_anim("sela", "skill")
+				skill_fx = "chain"; skill_fx_t = 0.62
+		"jaga":
+			sela_guard = true
+			sela_mind = minf(100.0, sela_mind + 2.0)
+			battle_msg = "Sela berdiri di depanmu, rantai terangkat."
+			_trigger_anim("sela", "guard")
+		"roti":
+			if items["roti"] > 0:
+				items["roti"] -= 1
+				sela_hunger = minf(100.0, sela_hunger + 42.0)
+				companion_hp = minf(34.0, companion_hp + 6.0)
+				battle_msg = "Sela makan cepat di tengah pertarungan."
+				_trigger_anim("sela", "item")
+		"penenang":
+			if items["penenang"] > 0:
+				items["penenang"] -= 1
+				sela_mind = minf(100.0, sela_mind + 34.0)
+				battle_msg = "Penenang bekerja. Tatapan Sela jernih lagi."
+				_trigger_anim("sela", "item")
+		_:  # tunggu
+			sela_mind = minf(100.0, sela_mind + 6.0)
+			sela_cd = maxi(0, sela_cd - 1)
+			battle_msg = "Sela menahan napas dan menunggu celah."
+	if _foe_dead():
+		_queue_foe_death()
+		return
+	_foe_turn_real()
+
+func _sela_strike(limb: String) -> void:
+	# Serangan Sela ke anggota yang dipilih pemain di badan musuh.
+	sela_targeting = false
+	sela_acted = true
+	battle_sub = "attack"
+	if foe.is_empty() or not foe["limbs"].has(limb) or _part_hp(foe, limb) <= 0.0:
+		battle_msg = "Sasaran Sela sudah hancur."
+		_foe_turn_real()
+		return
+	_trigger_anim("sela", "attack")
+	var label := _limb_label(str(foe["kind"]), limb).to_lower()
+	if sela_mind < 25.0 and rng.randf() < 0.30:
+		battle_msg = "Pikiran Sela retak — tusukannya meleset dari " + label + "nya."
+	else:
+		var dmg := rng.randf_range(7.0, 11.0) * (0.5 if sela_hunger < 25.0 else 1.0)
+		foe["limbs"][limb]["hp"] = maxf(0.0, float(foe["limbs"][limb]["hp"]) - dmg)
+		foe_flash = 1.0
+		_trigger_anim("foe", "hurt")
+		var vp := _vp()
+		_float_dmg(str(int(dmg)), _limb_screen_pos(vp, limb) + Vector2(-45, -54), Color(0.72, 0.86, 0.62))
+		battle_msg = "Sela menusuk " + label + "nya" + (" sampai hancur." if _part_hp(foe, limb) <= 0.0 else ".")
+	if _foe_dead():
+		_queue_foe_death()
+		return
+	_foe_turn_real()
+
+func _foe_turn_real() -> void:
 	if foe.is_empty() or state != "battle": return
 	turn += 1
-	if companion and companion_hp > 0.0:
-		sela_cd -= 1
-		if sela_cd <= 0:
-			sela_cd = 3
-			foe["bound"] = 1
-			foe["limbs"]["torso"]["hp"] = maxf(0.0, float(foe["limbs"]["torso"]["hp"]) - 6.0)
-			battle_msg += " Rantai Sela melilitnya!"
-			_sfx("trap", -7.0)
-			_trigger_anim("sela", "skill")
-			skill_fx = "chain"; skill_fx_t = 0.62
-			if _foe_dead():
-				_queue_foe_death()
-				return
+	sela_acted = false
+	var guarding_sela := sela_guard
+	sela_guard = false
+	if sela_in_battle and companion and companion_hp > 0.0:
+		sela_cd = maxi(0, sela_cd - 1)
+		sela_hunger = maxf(0.0, sela_hunger - 0.6)
+		sela_mind = maxf(0.0, sela_mind - 0.8)
 	if beyonder:
 		spirituality = minf(_sp_max(), spirituality + 2.0)
 	if foe.get("bleeding", false):
@@ -1996,11 +2232,13 @@ func _foe_turn() -> void:
 		if foe["kind"] == "dog": acc = 0.88
 		if int(foe.get("incited", 0)) > 0: acc -= 0.25
 		var limb_name := _limb_label(str(foe["kind"]), limb).to_lower()
-		if companion and rng.randf() < 0.30:
-			companion_hp -= dmg
+		if sela_in_battle and companion and rng.randf() < (0.65 if guarding_sela else 0.30):
+			companion_hp -= dmg * (0.5 if guarding_sela else 1.0)
 			_trigger_anim("sela", "hurt")
 			if companion_hp <= 0.0:
 				companion = false
+				sela_dead = true
+				sela_in_battle = false
 				control_sela = false
 				madness = minf(100.0, madness + 22.0)
 				battle_msg = "Sela tumbang melindungimu. Penjara mengambil satu lagi."
@@ -2136,11 +2374,11 @@ func _check_death() -> void:
 		_die("Penjara Tudor menyimpan namamu di antara tulang lain.")
 
 func _die(cause: String) -> void:
-	if state == "dead": return
+	if (state == "dead" and ending_id == "mati") or (state == "win" and ending_id != ""): return
 	state = "dead"
 	ending_id = "mati"
 	end_title = "KAU MATI"
-	end_text = cause
+	end_text = cause + _epilogue()
 	meta["deaths"] = int(meta["deaths"]) + 1
 	meta["checkpoint"] = {}
 	_save_meta()
@@ -2148,10 +2386,11 @@ func _die(cause: String) -> void:
 	_sfx("death", -5.0)
 
 func _finish_ending(id: String, title: String, text: String) -> void:
+	if (state == "win" and ending_id != "") or (state == "dead" and ending_id == "mati"): return
 	state = "win"
 	ending_id = id
 	end_title = title
-	end_text = text
+	end_text = text + _epilogue()
 	if not meta["endings"].has(id):
 		meta["endings"].append(id)
 	meta["escapes"] = int(meta["escapes"]) + 1
@@ -2161,6 +2400,7 @@ func _finish_ending(id: String, title: String, text: String) -> void:
 	_sfx("door_creak", -6.0)
 
 func _win() -> void:
+	if (state == "win" and ending_id != "") or (state == "dead" and ending_id == "mati"): return
 	if has_banner and madness < 60.0:
 		_finish_ending("panji", "PEMBAWA PANJI HANGUS", "Kau keluar membawa Uniqueness Red Priest.\nDi luar, kabut Tingen menoleh ke arahmu.\nKeluarga Tudor yang baru mulai dari satu orang.")
 	elif madness >= 70.0:
@@ -2356,6 +2596,11 @@ func _key(k: int) -> void:
 				elif k == KEY_DOWN or k == KEY_S: _move_target(Vector2.DOWN)
 				elif k == KEY_ENTER or k == KEY_SPACE or k == KEY_Z: _confirm_target()
 				elif k == KEY_ESCAPE: _action("back")
+			elif battle_sub == "sela":
+				if k == KEY_1: _sela_battle_action("sasar")
+				if k == KEY_2: _sela_battle_action("rantai")
+				if k == KEY_3: _sela_battle_action("jaga")
+				if k == KEY_4: _sela_battle_action("tunggu")
 			else:
 				if k == KEY_1: battle_sub = "target"; pending_skill = ""; _ensure_selected_limb()
 				if k == KEY_2: battle_sub = "skill"
@@ -2413,6 +2658,7 @@ func _action(a: String) -> void:
 	elif a == "cmd_skill": battle_sub = "skill"
 	elif a == "cmd_guard": _do_guard()
 	elif a == "cmd_item": battle_sub = "item"
+	elif a.begins_with("sela_cmd:"): _sela_battle_action(a.trim_prefix("sela_cmd:"))
 	elif a == "cmd_flee":
 		if beyonder and sequence <= 6 and spirituality >= 10.0:
 			spirituality -= 10.0
@@ -2438,16 +2684,23 @@ func _action(a: String) -> void:
 		_confirm_target()
 	elif a.begins_with("limb:"):
 		var limb := a.trim_prefix("limb:")
-		if pending_skill == "fire":
+		if sela_targeting:
+			_sela_strike(limb)
+		elif pending_skill == "fire":
 			pending_skill = ""
 			_attack_limb(limb, 1.9, true)
 		else:
 			_attack_limb(limb)
 	elif a.begins_with("skill:"): _act_skill(a.trim_prefix("skill:"))
 	elif a == "back":
-		if pending_skill == "fire": spirituality = minf(_sp_max(), spirituality + 9.0)
-		elif pending_skill == "senses": spirituality = minf(_sp_max(), spirituality + 4.0)
-		battle_sub = "attack"; pending_skill = ""
+		if sela_targeting:
+			sela_targeting = false
+			battle_sub = "sela"
+			battle_msg = "Giliran Sela — beri perintah."
+		else:
+			if pending_skill == "fire": spirituality = minf(_sp_max(), spirituality + 9.0)
+			elif pending_skill == "senses": spirituality = minf(_sp_max(), spirituality + 4.0)
+			battle_sub = "attack"; pending_skill = ""
 	elif a == "choice_food": _choice(true)
 	elif a == "choice_take": _choice(false)
 	elif a == "lock_landscape": _lock_landscape()
@@ -2735,6 +2988,20 @@ func _icon(kind: String, c: Vector2, s: float, col := CREAM) -> void:
 			draw_line(c + Vector2(-u * 0.3, -u * 0.85), c + Vector2(-u * 0.3, u * 0.6), col, w * 0.8)
 			draw_line(c + Vector2(u * 0.3, -u * 0.6), c + Vector2(u * 0.3, u * 0.85), col, w * 0.8)
 			_diamond(c, u * 0.2, AMBER)
+		"rantai_sela":
+			for i in 3:
+				var cc := c + Vector2((float(i) - 1.0) * u * 0.52, (u * 0.22 if i % 2 else -u * 0.22))
+				draw_arc(cc, u * 0.34, 0, TAU, 20, col, w)
+			_diamond(c + Vector2(0, -u * 0.72), u * 0.18, AMBER)
+		"janji":
+			draw_arc(c + Vector2(-u * 0.34, 0), u * 0.5, PI * 0.5, PI * 1.5, 20, col, w)
+			draw_arc(c + Vector2(u * 0.34, 0), u * 0.5, -PI * 0.5, PI * 0.5, 20, AMBER, w)
+			_diamond(c, u * 0.2, col)
+		"dokumen":
+			draw_polyline(PackedVector2Array([c + Vector2(-u * 0.62, -u * 0.85), c + Vector2(u * 0.3, -u * 0.85), c + Vector2(u * 0.68, -u * 0.45), c + Vector2(u * 0.62, u * 0.85), c + Vector2(-u * 0.62, u * 0.85), c + Vector2(-u * 0.62, -u * 0.85)]), col, w)
+			draw_line(c + Vector2(-u * 0.34, -u * 0.3), c + Vector2(u * 0.34, -u * 0.3), col, w)
+			draw_line(c + Vector2(-u * 0.34, u * 0.05), c + Vector2(u * 0.2, u * 0.05), col, w)
+			draw_circle(c + Vector2(u * 0.3, u * 0.52), u * 0.2, BLOOD_LT)
 		_:
 			_diamond(c, u * 0.7, col)
 
@@ -2987,7 +3254,7 @@ func _dialog_data() -> Dictionary:
 					["diamond|Renggut characteristic", "choice_take", false],
 					["footprints|Pergi dulu (cari roti)", "dlg:leave", false]]}
 		"bram":
-			return {"name": "Bram, penjaga tua", "sprite": "guard", "icon": "key",
+			return {"name": "Bram, penjaga tua", "sprite": "bram", "icon": "key",
 				"lines": ["Bram tidak mengangkat senapannya. Tangannya gemetar.", "\"Aku sudah 20 tahun di sini. Aku tahu semua dinding.", "Dua perak, atau sepotong roti, dan aku bicara.", "Atau pancing aku, Provoker — kalau kau sudah sejauh itu.\""],
 				"options": [["silver|Suap 2 perak (punya " + str(items["perak"]) + ")", "dlg:bram_bribe", items["perak"] < 2],
 					["bread|Beri roti", "dlg:bram_help", items["roti"] <= 0],
@@ -2995,22 +3262,35 @@ func _dialog_data() -> Dictionary:
 					["incite|Hasut Bram · Seq.6", "dlg:bram_incite", sequence > 6 or not beyonder],
 					["footprints|Pergi", "dlg:leave", false]]}
 		"pemuja":
-			return {"name": "Pemuja api sekarat", "sprite": "cultist", "icon": "candle",
+			return {"name": "Pemuja api sekarat", "sprite": "pemuja", "icon": "candle",
 				"lines": ["Ia berlutut di depan lilin yang sudah padam.", "\"Penenang... tolong. Aku ajarkan cara mencerna potion", "dengan benar. Atau ambil characteristic-ku.", "Api belum menjawabku. Mungkin menjawabmu.\""],
 				"options": [["sedative|Beri penenang — belajar acting", "dlg:cult_sedative", items["penenang"] <= 0],
 					["diamond|Ambil characteristic-nya", "dlg:cult_take", false],
 					["footprints|Pergi", "dlg:leave", false]]}
 		"petugas":
-			return {"name": "Petugas sita", "sprite": "guard", "icon": "scale",
+			return {"name": "Petugas sita", "sprite": "petugas", "icon": "scale",
 				"lines": ["\"Barang sitaan tidak pernah hilang di ruangan ini.", "Yang hilang selalu orang yang menanyakannya.\"", "Tangannya tetap di dekat gelang kunci.", "Ia menunggu jawabanmu."],
-				"options": [["silver|Suap 1 perak (punya " + str(items["perak"]) + ")", "dlg:petugas_bribe", items["perak"] < 1],
+				"options": [["silver|Suap " + str(_petugas_cost()) + " perak (punya " + str(items["perak"]) + ")", "dlg:petugas_bribe", items["perak"] < _petugas_cost()],
 					["provoke|Provoke · Seq.8", "dlg:petugas_provoke", sequence > 8 or not beyonder],
 					["footprints|Pergi", "dlg:leave", false]]}
 		"tahanan2":
-			return {"name": "Tahanan sel baru", "sprite": "prisoner", "icon": "speech",
+			return {"name": "Tahanan sel baru", "sprite": "tahanan2", "icon": "speech",
 				"lines": ["Ia duduk membelakangi jeruji, seperti sudah", "menghafal semua dinding di sini.", "\"Sel baru, orang lama. Beri aku roti,", "aku beri jalan labirin selatan.\""],
 				"options": [["bread|Beri roti", "dlg:tahanan2_food", items["roti"] <= 0],
 					["diamond|Renggut characteristic", "dlg:tahanan2_take", false],
+					["footprints|Pergi", "dlg:leave", false]]}
+		"sela_party":
+			var need := "Sela menatap lentera, bukan gelapnya."
+			if sela_hunger < 25.0: need = "\"Aku lapar. Tanganku gemetar — seranganku melemah.\""
+			elif sela_mind < 25.0: need = "\"Bisikannya keras. Rantaiku bisa meleset. Penenang?\""
+			elif companion_hp < 14.0: need = "\"Aku masih berdiri. Jangan buat aku membuktikannya.\""
+			return {"name": "Sela · party", "sprite": "sela", "icon": "companion",
+				"lines": [need, "Tubuh " + str(int(companion_hp)) + "/34 · lapar " + str(int(sela_hunger)) + " · pikiran " + str(int(sela_mind)) + " · rantai " + ("siap" if sela_cd <= 0 else str(sela_cd) + " giliran"),
+					"Perintah: " + sela_order + ". Di battle kau yang memerintahnya."],
+				"options": [["bread|Beri roti (lapar+42)", "dlg:sela_roti", items["roti"] <= 0],
+					["meat|Beri daging (lapar+60)", "dlg:sela_daging", items["daging"] <= 0],
+					["sedative|Beri penenang (pikiran+34)", "dlg:sela_penenang", items["penenang"] <= 0],
+					["speech|Bicara", "dlg:sela_bicara", false],
 					["footprints|Pergi", "dlg:leave", false]]}
 		"panji":
 			var plines := ["Panji hangus berlumuran darah. Uniqueness Red Priest.", "Yang mengangkatnya dengan pikiran utuh akan memimpin.", "Yang mengangkatnya dengan pikiran retak akan dipimpin.", "Madness-mu sekarang: " + str(int(madness)) + (". Terlalu retak." if madness >= 60.0 else ". Masih utuh.")]
@@ -3041,8 +3321,9 @@ func _draw_dialog(vp: Vector2) -> void:
 	_icon_chip(d["icon"], r.position + Vector2(52, 46), 26, AMBER)
 	_txt(d["name"], r.position + Vector2(94, 58), 33, CREAM)
 	var lines: Array = d["lines"]
+	var lstep := 32.0 if (d["options"] as Array).size() >= 5 else 38.0
 	for i in lines.size():
-		_txt(lines[i], r.position + Vector2(34, 122 + i * 38), 24, Color(0.80, 0.76, 0.67))
+		_txt(lines[i], r.position + Vector2(34, (108.0 if lstep < 38.0 else 122.0) + i * lstep), 24, Color(0.80, 0.76, 0.67))
 	var opts: Array = d["options"]
 	var oy := r.end.y - 24.0 - float(opts.size()) * 66.0
 	for i in opts.size():
@@ -3465,8 +3746,10 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 						_icon_chip("candle", sp + Vector2(0, -126), 18, AMBER)
 						_txt("pemuja", sp + Vector2(-50, -94), 17, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 100)
 					"dokumen":
-						_icon_chip("doc", sp + Vector2(0, -16), 21, Color(0.78, 0.72, 0.58))
-						_txt("dokumen", sp + Vector2(-50, -48), 16, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 100)
+						_draw_actor_shadow(sp + Vector2(0, 4), 22)
+						_draw_item_model("item_dokumen", sp + Vector2(0, -24), 58.0)
+						_icon_chip("dokumen", sp + Vector2(28, -52), 15, AMBER)
+						_txt("dokumen", sp + Vector2(-50, -66), 16, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 100)
 					"retak":
 						draw_polyline(PackedVector2Array([sp + Vector2(-6, -78), sp + Vector2(10, -44), sp + Vector2(-12, -14), sp + Vector2(6, 18)]), Color(0.85, 0.55, 0.20, 0.55 + 0.3 * sin(time * 2.6)), 3.0)
 						_icon_chip("crack", sp + Vector2(0, -96), 18, AMBER)
@@ -3480,8 +3763,10 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 						_icon_chip("scale", sp + Vector2(56, -72), 18, AMBER)
 						_txt("meja timbang", sp + Vector2(-4, -92), 17, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 120)
 					"lemari":
-						_icon_chip("cabinet", sp + Vector2(0, -34), 18, AMBER)
-						_txt("lemari arsip", sp + Vector2(-60, -58), 17, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 120)
+						_draw_actor_shadow(sp + Vector2(0, 6), 34)
+						if tex.has("rak_arsip"): draw_texture_rect(tex["rak_arsip"], Rect2(sp - Vector2(42, 92), Vector2(84, 96)), false, Color(0.9, 0.87, 0.82))
+						_icon_chip("cabinet", sp + Vector2(38, -96), 16, AMBER)
+						_txt("lemari arsip", sp + Vector2(-60, -104), 17, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 120)
 					"minyak":
 						_draw_item_model("item_minyak", sp + Vector2(0, -24), 56.0)
 					"penenang":
@@ -3587,20 +3872,26 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 		var hpos := vp * 0.5 + Vector2(cos(ha), sin(ha) * 0.6) * vp.x * 0.20
 		_draw_frame("sela_wraith_explore_sheet", 0, int(time * 2.2) % 4, Rect2(hpos - Vector2(41, 110), Vector2(82, 110)), Color(0.75, 0.78, 0.95, 0.20 + 0.08 * sin(time * 3.0)))
 	if companion:
-		var cr := Rect2(vp.x - 226, 14, 212, 52)
+		var cr := Rect2(vp.x - 226, 14, 212, 78)
 		_panel_rect(cr, 0.78)
 		if tex.has("sela_portrait"):
 			draw_texture_rect(tex["sela_portrait"], Rect2(cr.position + Vector2(5, 4), Vector2(36, 44)), false)
 		else:
 			_icon("companion", cr.position + Vector2(28, 26), 34, AMBER)
 		_txt("Sela" + (" · KAMU" if control_sela else " · " + sela_order), cr.position + Vector2(52, 24), 18, AMBER if control_sela else CREAM)
-		_bar(Rect2(cr.position.x + 52, cr.position.y + 32, 140, 10), companion_hp / 34.0, Color(0.62, 0.82, 0.55))
+		_bar(Rect2(cr.position.x + 52, cr.position.y + 30, 140, 9), companion_hp / 34.0, Color(0.62, 0.82, 0.55))
+		_icon("hunger", cr.position + Vector2(58, 52), 17, BLOOD_LT if sela_hunger < 25.0 else HUNGER_COL)
+		_bar(Rect2(cr.position.x + 70, cr.position.y + 47, 54, 8), sela_hunger / 100.0, BLOOD_LT if sela_hunger < 25.0 else HUNGER_COL)
+		_icon("mind", cr.position + Vector2(134, 52), 17, BLOOD_LT if sela_mind < 25.0 else MIND_COL)
+		_bar(Rect2(cr.position.x + 146, cr.position.y + 47, 54, 8), sela_mind / 100.0, BLOOD_LT if sela_mind < 25.0 else MIND_COL)
+		_icon("rantai_sela", cr.position + Vector2(58, 68), 16, AMBER if sela_cd <= 0 else CREAM_DIM)
+		_txt("rantai siap" if sela_cd <= 0 else "rantai " + str(sela_cd), cr.position + Vector2(70, 73), 15, AMBER if sela_cd <= 0 else CREAM_DIM)
 		# v16: ganti kontrol + perintah party (tombol kanan, besar untuk jempol)
 		var pb := [["companion|TUKAR", "party_switch"],
 			["footprints|IKUT", "sela_order:ikut"], ["hand|TUNGGU", "sela_order:tunggu"], ["sword|SERANG", "sela_order:serang"]]
 		for i in pb.size():
 			var active_o: bool = (i == 0 and control_sela) or (i > 0 and not control_sela and sela_order == ["ikut", "tunggu", "serang"][i - 1])
-			_btn(Rect2(vp.x - 226, 76 + i * 56, 212, 50), ("primary:" if active_o else "menu:") + pb[i][0], pb[i][1])
+			_btn(Rect2(vp.x - 226, 102 + i * 56, 212, 50), ("primary:" if active_o else "menu:") + pb[i][0], pb[i][1])
 	if msg_t > 0.0 and msg != "":
 		var r := Rect2(vp.x * 0.19, vp.y - 104, vp.x * 0.52, 58)
 		_panel_rect(r, 0.82)
@@ -3841,13 +4132,17 @@ func _draw_battle(vp: Vector2) -> void:
 	_ellipse(hero_c + Vector2(0, 6), 52, 12, Color(0, 0, 0, 0.6))
 	var htint := Color(1, 1, 1)
 	if hero_flash > 0.3: htint = Color(1.4, 0.55, 0.5)
-	if companion and tex.has("sela_battle_sheet"):
+	if sela_in_battle and companion and tex.has("sela_battle_sheet"):
 		var comp_c := Vector2(vp.x * 0.30, vp.y * 0.74)
 		_ellipse(comp_c + Vector2(0, 6), 44, 11, Color(0, 0, 0, 0.6))
 		var src2 := _battle_row_col("sela")
 		_draw_frame("sela_battle_sheet", int(src2[0]), int(src2[1]), Rect2(comp_c - Vector2(hero_h * 0.345, hero_h * 0.92), Vector2(hero_h * 0.69, hero_h * 0.92)), Color(0.97, 0.94, 0.89))
 		_icon_chip("companion", comp_c + Vector2(0, -hero_h * 0.92 - 24), 17, AMBER)
 		_bar(Rect2(comp_c.x - 42, comp_c.y + 14, 84, 9), companion_hp / 34.0, Color(0.62, 0.82, 0.55))
+		_bar(Rect2(comp_c.x - 42, comp_c.y - hero_h * 0.92 - 88, 40, 7), sela_hunger / 100.0, BLOOD_LT if sela_hunger < 25.0 else HUNGER_COL)
+		_bar(Rect2(comp_c.x + 2, comp_c.y - hero_h * 0.92 - 88, 40, 7), sela_mind / 100.0, BLOOD_LT if sela_mind < 25.0 else MIND_COL)
+		if battle_sub == "sela":
+			draw_arc(comp_c + Vector2(0, -hero_h * 0.46), 52.0 + sin(time * 5.0) * 4.0, 0, TAU, 36, Color(1.0, 0.72, 0.30, 0.85), 3.0)
 		for pi in 3:
 			_diamond(comp_c + Vector2(-18 + pi * 18, -hero_h * 0.92 - 48), 5.5, AMBER if pi >= sela_cd else Color(0.4, 0.38, 0.34))
 	if tex.has("hero_battle_sheet"):
@@ -3968,11 +4263,11 @@ func _draw_battle(vp: Vector2) -> void:
 			# Tanpa tombol anggota tubuh: geser analog / tombol arah / ketuk badan.
 			_ensure_selected_limb()
 			_icon("objective", Vector2(cx + 16, cy + 16), 28, AMBER)
-			_txt("Geser analog / arah / ketuk badan musuh", Vector2(cx + 40, cy + 26), 21, CREAM_DIM)
+			_txt(("Sela menyasar " if sela_targeting else "") + "Geser analog / arah / ketuk badan musuh", Vector2(cx + 40, cy + 26), 21, AMBER if sela_targeting else CREAM_DIM)
 			var dpad := [["up", "▲", 1, 0], ["left", "◀", 0, 1], ["down", "▼", 1, 1], ["right", "▶", 2, 1]]
 			for dp in dpad:
 				_btn(Rect2(cx + 30 + int(dp[2]) * 74, cy + 34 + int(dp[3]) * 62, 66, 56), str(dp[1]), "target_move:" + str(dp[0]))
-			_btn(Rect2(cx + 262, cy + 34, 238, 118), "primary:sword|SERANG", "target_confirm")
+			_btn(Rect2(cx + 262, cy + 34, 238, 118), "primary:sword|" + ("SELA SERANG" if sela_targeting else "SERANG"), "target_confirm")
 			_btn(Rect2(cx + 512, cy + 34, 128, 118), "menu:footprints|BALIK", "back")
 			# analog target di kiri bawah
 			var joy_c2 := joy_origin if joy_active else Vector2(104, vp.y * 0.58)
@@ -3996,6 +4291,17 @@ func _draw_battle(vp: Vector2) -> void:
 			]
 			for i in skills.size():
 				_btn(Rect2(cx + (i % 4) * bw4, cy + (i / 4) * 68, bw4 - 10, 58), "cmd:" + skills[i][0], skills[i][1], skills[i][2])
+		"sela":
+			_icon("companion", Vector2(cx + 16, cy + 16), 28, AMBER)
+			_txt("Perintah Sela · lapar " + str(int(sela_hunger)) + " · pikiran " + str(int(sela_mind)), Vector2(cx + 40, cy + 26), 21, AMBER)
+			var scmds := [["objective|SASAR", "sela_cmd:sasar", false],
+				["rantai_sela|RANTAI" + ("" if sela_cd <= 0 else " (" + str(sela_cd) + ")"), "sela_cmd:rantai", sela_cd > 0],
+				["guard|JAGA HERO", "sela_cmd:jaga", false],
+				["bread|ROTI x" + str(items["roti"]), "sela_cmd:roti", items["roti"] <= 0],
+				["sedative|TENANG x" + str(items["penenang"]), "sela_cmd:penenang", items["penenang"] <= 0],
+				["hand|TUNGGU", "sela_cmd:tunggu", false]]
+			for i in scmds.size():
+				_btn(Rect2(cx + (i % 3) * bw, cy + 34 + (i / 3) * 62, bw - 12, 54), "cmd:" + scmds[i][0], scmds[i][1], scmds[i][2])
 		"item":
 			var kinds := ["roti", "daging", "penenang", "kain", "minyak"]
 			for i in kinds.size():
@@ -4076,7 +4382,8 @@ func _draw_menu(vp: Vector2) -> void:
 			["", "Catatan Tudor", "Api Seq.7 · Hasutan/Konspirasi Seq.6.", "scroll"],
 			["", "Resep penenang", "Diketahui." if meta["recipes"].has("penenang") else "Belum diketahui.", "sedative"],
 			["", "Characteristic", str(characteristic) + " terkumpul. Ritual naik Seq. memakai 1.", "diamond"],
-			["", "Dokumen Tudor", str(docs_read) + "/5 terbaca di run ini.", "doc"],
+			["", "Dokumen Tudor", str(docs_read) + "/9 terbaca di run ini.", "dokumen"],
+			["", "Jejak pilihan", _choices_summary(), "janji"],
 			["", "Akhir ditemukan", str(meta["endings"].size()) + "/9 · tidur tersisa " + str(sleep_left) + "/3", "objective"],
 			["", "Keilahian Seq.0", "Butuh Uniqueness + 3 characteristic Seq.1 + ritual. Bukan tangga saja.", "seq"],
 		]
@@ -4247,6 +4554,9 @@ func _draw_profile(vp: Vector2, r: Rect2) -> void:
 			draw_texture_rect(tex[eq_models[i]], Rect2(eqx, r.position.y + 500, 44, 44), false, Color(1, 1, 1, 0.45 if str(eq[i]).contains("belum") else 1.0))
 		_txt(eq[i], Vector2(eqx + 48, r.position.y + 528), 19, CREAM_DIM)
 		eqx += 50.0 + font.get_string_size(str(eq[i]), HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x + 22.0
+	if companion:
+		_icon("companion", Vector2(sx + 15, r.position.y + 562), 27, AMBER)
+		_txt("Sela · tubuh " + str(int(companion_hp)) + "/34 · lapar " + str(int(sela_hunger)) + " · pikiran " + str(int(sela_mind)) + " · " + sela_order, Vector2(sx + 40, r.position.y + 570), 20, CREAM)
 	_btn(Rect2(r.position.x + r.size.x - 560, r.position.y + r.size.y - 74, 360, 56), "menu:gear|PENGATURAN", "open_settings")
 	_btn(Rect2(r.position.x + r.size.x - 184, r.position.y + r.size.y - 74, 160, 56), "primary:check|TUTUP", "close_menu")
 
@@ -4380,11 +4690,12 @@ func _draw_end(vp: Vector2) -> void:
 	_icon_chip("boss" if state == "dead" else ("fire" if ending_id == "panji_dibakar" else ("conspiracy" if ending_id == "conspirer" else ("banner" if ending_id.begins_with("panji") else ("companion" if ending_id == "berdua" else ("madness" if ending_id == "gila" else "key"))))), Vector2(vp.x * 0.5, er.position.y + 74), 34, BLOOD_LT if state == "dead" else AMBER)
 	_txt(end_title, Vector2(0, vp.y * 0.40), 72, BLOOD_LT if state == "dead" else CREAM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
 	var elines := end_text.split("\n")
+	var estep := 34.0 if elines.size() <= 5 else 27.0
 	for i in elines.size():
-		_txt(elines[i], Vector2(0, vp.y * 0.40 + 54 + i * 34), 25, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+		_txt(elines[i], Vector2(0, vp.y * 0.40 + 54 + i * estep), 25 if elines.size() <= 5 else 22, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
 	var mins := int(run_time) / 60
 	var secs := int(run_time) % 60
-	_txt(("Seq." + str(sequence) + " " + _pathway_name() if beyonder else "Manusia biasa") + " · bukti " + str(evidence_stage) + "/6 · dokumen " + str(docs_read) + "/5 · bunuh " + str(kills) + " · madness " + str(int(madness)) + " · " + str(mins) + ":" + ("%02d" % secs) + (" · akhir " + str(meta["endings"].size()) + "/9" if state == "win" else ""), Vector2(0, vp.y * 0.40 + 54 + elines.size() * 34 + 10), 21, AMBER, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+	_txt(("Seq." + str(sequence) + " " + _pathway_name() if beyonder else "Manusia biasa") + " · bukti " + str(evidence_stage) + "/6 · dokumen " + str(docs_read) + "/9 · bunuh " + str(kills) + " · madness " + str(int(madness)) + " · " + str(mins) + ":" + ("%02d" % secs) + (" · akhir " + str(meta["endings"].size()) + "/9" if state == "win" else ""), Vector2(0, vp.y * 0.40 + 54 + elines.size() * estep + 10), 21, AMBER, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
 	_btn(Rect2(vp.x * 0.5 - 170, vp.y * 0.76, 340, 56), "menu:lantern|Kembali", "to_title")
 
 func _setup_shot(mode: String) -> void:
@@ -4581,11 +4892,37 @@ func _setup_shot(mode: String) -> void:
 		"ending":
 			companion = true; beyonder = true; sequence = 8; _set_evidence(6); docs_read = 3; kills = 7; run_time = 754.0
 			_finish_ending("berdua", "DUA ORANG KELUAR", "Kau dan Sela keluar sebelum fajar.\nDua nama yang gagal dihapus penjara Tudor.\nDi luar, kalian mulai lagi dari roti yang dibagi dua.")
+		"selabattle":
+			state = "explore"; companion = true; companion_pos = pos + Vector2(-64, 34)
+			sela_hunger = 18.0; sela_mind = 64.0; sela_cd = 0; items["roti"] = 2; items["penenang"] = 1
+			_start_battle(enemies[0])
+			battle_sub = "sela"
+			battle_msg = "Torso-nya terkoyak. Giliran Sela — beri perintah."
+		"selatarget":
+			state = "explore"; companion = true; companion_pos = pos + Vector2(-64, 34)
+			_start_battle(enemies[0])
+			sela_targeting = true; battle_sub = "target"; selected_limb = "tangan_kanan"
+			battle_msg = "Sela menyasar: geser analog / arah / ketuk badan musuh."
+		"selaparty":
+			state = "dialog"; dialog_id = "sela_party"; companion = true
+			sela_hunger = 16.0; sela_mind = 58.0; companion_hp = 27.0; sela_cd = 0
+			items["roti"] = 2; items["daging"] = 1; items["penenang"] = 1
+		"pemuja":
+			state = "dialog"; dialog_id = "pemuja"; items["penenang"] = 1
+		"dokumen19":
+			state = "explore"; companion = true; _set_evidence(3)
+			pos = Vector2(4.5 * TILE, 29.5 * TILE); companion_pos = pos + Vector2(-64, 34)
+			zone_t = 0.5; zone_name = "Labirin Selatan"
+		"ending19":
+			companion = true; sela_hunger = 54.0; sela_mind = 71.0
+			choices = {"sela": "party", "bram": "roti", "pemuja": "penenang"}
+			beyonder = true; sequence = 8; _set_evidence(6); docs_read = 9; kills = 7; run_time = 754.0
+			_finish_ending("berdua", "DUA ORANG KELUAR", "Kau dan Sela keluar sebelum fajar.\nDua nama yang gagal dihapus penjara Tudor.\nDi luar, kalian mulai lagi dari roti yang dibagi dua.")
 
 func _capture_shot() -> void:
 	await get_tree().create_timer(1.2).timeout
 	var img := get_viewport().get_texture().get_image()
-	img.save_png("res://build/shot-v18-" + shot_mode + ".png")
+	img.save_png("res://build/shot-v19-" + shot_mode + ".png")
 	print("SHOT SAVED ", shot_mode)
 	get_tree().quit()
 
@@ -4759,7 +5096,7 @@ func _run_autotest() -> void:
 	_check(_lantern_radius(Vector2(1280, 720)) < 1280.0 * 0.15, "radius padam sangat sempit")
 	lantern = 100.0
 	# v7: loading bertahap, ikon, border, save lama aman
-	_check(load_total == 90 and load_done == load_total, "preload 90 aset selesai " + str(load_done) + "/" + str(load_total))
+	_check(load_total == 96 and load_done == load_total, "preload 96 aset selesai " + str(load_done) + "/" + str(load_total))
 	_check(absf(_load_fraction() - 1.0) < 0.001, "progres loading jujur 100%")
 	_check(ICON_KINDS.size() >= 40, "ikon sistem " + str(ICON_KINDS.size()))
 	for k in ["evidence", "hunger", "mind", "madness", "head", "arm", "leg", "torso", "key", "boss", "save", "objective", "fire", "lock", "ritual", "journal", "profile"]:
@@ -4901,13 +5238,16 @@ func _run_autotest() -> void:
 	foe["limbs"]["torso"]["hp"] = 0.0; _foe_died()
 	_check(items["perak"] == 2 and characteristic == 1, "sipir: 2 perak + characteristic")
 	# skill Rantai Sela: tiap 3 giliran mengikat musuh 1 giliran
-	_reset_run(); state = "explore"; companion = true; sela_cd = 1
+	_reset_run(); state = "explore"; companion = true; sela_cd = 0; sela_mind = 90.0
+	companion_pos = pos + Vector2(-64, 34)
 	_start_battle(enemies[0])
 	var hp_before: float = body
 	_foe_turn()
-	_check(int(foe.get("bound", 0)) == 0 and battle_msg.contains("rantai Sela"), "Rantai Sela mengikat musuh")
+	_check(battle_sub == "sela", "fase perintah Sela sebelum musuh jalan")
+	_sela_battle_action("rantai")
+	_check(int(foe.get("bound", 0)) == 0 and battle_msg.contains("terikat"), "Rantai Sela mengikat musuh")
 	_check(body == hp_before, "musuh terikat tidak menyerang")
-	_check(sela_cd == 3, "cooldown Rantai Sela reset 3")
+	_check(sela_cd == 2, "cooldown Rantai Sela berjalan 3->2")
 	# checkpoint v9: HP musuh + posisi pulih persis
 	_reset_run(); state = "explore"
 	enemies[0]["limbs"]["torso"]["hp"] = 11.0
@@ -5039,7 +5379,7 @@ func _run_autotest() -> void:
 	_reset_run(); state = "explore"; beyonder = true; sequence = 6; digestion = 55.0; banner_burned = true
 	enemies[0]["incited"] = 2
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 10, "checkpoint versi 10")
+	_check(int(meta["checkpoint"].get("v", 0)) == 19, "checkpoint versi 19")
 	_reset_run()
 	_check(_load_checkpoint() and sequence == 6 and banner_burned and int(enemies[0].get("incited", 0)) == 2, "checkpoint v10 muat utuh")
 	meta["checkpoint"] = {"v": 9, "x": pos.x, "y": pos.y, "evidence": 6, "sequence": 7, "beyonder": true, "items": {"roti": 2}, "dead": [], "taken": [], "foes": [{"kind": "guard", "name": "Penjaga Tudor", "x": pos.x, "y": pos.y, "alive": true, "limbs": {"torso": 20.0}}]}
@@ -5440,6 +5780,124 @@ func _run_autotest() -> void:
 		if str(e["name"]) == "Pemuja Bawah":
 			bawah_ok = absf(float(e["dmg"]) - 7.0 * 1.2) < 0.01 and absf(float(e["limbs"]["torso"]["hp"]) - 20.0) < 0.01
 	_check(bawah_ok, "checkpoint skala Pemuja Bawah persis")
+	meta["checkpoint"] = {}; _save_meta()
+	# ===== v19: kebutuhan Sela, perintah party battle, NPC, lore, jejak =====
+	_reset_run(); state = "explore"; rng.seed = 19
+	items["roti"] = 2; _choice(true)
+	_check(companion and sela_hunger == 74.0 and sela_mind == 68.0 and str(choices.get("sela", "")) == "party", "Sela party: lapar/pikiran sendiri + jejak")
+	var sh0 := sela_hunger; var sm0 := sela_mind
+	_update_explore(10.0)
+	_check(sela_hunger < sh0 and sela_mind < sm0, "kebutuhan Sela berjalan terpisah di eksplorasi")
+	companion_pos = pos + Vector2(40, 10)
+	_interact()
+	_check(state == "dialog" and dialog_id == "sela_party", "AKSI dekat Sela membuka dialog party")
+	sela_hunger = 20.0; var roti19 := int(items["roti"])
+	_dialog_action("dlg:sela_roti")
+	_check(sela_hunger == 62.0 and int(items["roti"]) == roti19 - 1, "beri roti ke Sela lapar+42")
+	_dialog_action("dlg:sela_bicara")
+	_check(state == "doc" and sela_talk == 1 and doc_title == "Sela bicara", "bicara Sela: lore + pikiran pulih")
+	_action("doc_close")
+	# battle: fase perintah Sela, sasar anggota pilihan pemain
+	companion_pos = pos + Vector2(-64, 34); sela_mind = 90.0; sela_hunger = 80.0; sela_cd = 0
+	_start_battle(enemies[0])
+	_check(sela_in_battle, "Sela hadir di battle bila dekat")
+	_attack_limb("torso", 1.0, true)
+	_check(battle_sub == "sela" and turn == 1, "setelah hero: fase perintah Sela, musuh belum jalan")
+	var arm19: float = foe["limbs"]["tangan_kanan"]["hp"]
+	_action("sela_cmd:sasar")
+	_check(battle_sub == "target" and sela_targeting, "perintah SASAR masuk target badan")
+	selected_limb = "tangan_kanan"; _confirm_target()
+	_check(foe["limbs"]["tangan_kanan"]["hp"] < arm19 and turn == 2 and battle_sub == "attack", "Sela menusuk anggota pilihan pemain lalu musuh jalan")
+	_do_guard()
+	_check(battle_sub == "sela", "JAGA hero juga memberi giliran Sela")
+	_action("sela_cmd:rantai")
+	_check(sela_cd == 2 and battle_msg.contains("terikat"), "RANTAI Sela dikendalikan pemain (cd berjalan)")
+	_attack_limb("torso", 1.0, true)
+	_action("sela_cmd:jaga")
+	_check(not sela_guard and turn >= 4, "JAGA HERO Sela terpakai di giliran musuh")
+	_end_battle(); _start_battle(enemies[2])
+	_attack_limb("torso", 1.0, true)
+	sela_hunger = 10.0; items["roti"] = 1
+	_action("sela_cmd:roti")
+	_check(sela_hunger > 50.0 and int(items["roti"]) == 0, "item roti untuk Sela di battle")
+	_end_battle()
+	# lapar melemahkan tusukan Sela
+	_start_battle(enemies[1]); sela_hunger = 10.0; sela_mind = 95.0
+	var leg19: float = foe["limbs"]["kaki_kanan"]["hp"]
+	_sela_strike("kaki_kanan")
+	_check(leg19 - foe["limbs"]["kaki_kanan"]["hp"] <= 5.5 and leg19 > foe["limbs"]["kaki_kanan"]["hp"], "Sela lapar: damage tusukan setengah")
+	_end_battle()
+	# perintah TUNGGU jauh: Sela tidak ikut battle
+	sela_order = "tunggu"; companion_pos = pos + Vector2(900, 0)
+	_start_battle(enemies[3])
+	_check(not sela_in_battle, "Sela TUNGGU jauh tidak hadir di battle")
+	_attack_limb("torso", 1.0, true)
+	_check(battle_sub == "attack" and turn == 2, "tanpa Sela musuh langsung jalan")
+	_end_battle(); sela_order = "ikut"; companion_pos = pos + Vector2(-64, 34)
+	# jejak pilihan + konsekuensi jangka panjang
+	_reset_run(); state = "explore"; items["roti"] = 1; _choice(true)
+	sela_mind = 80.0
+	_dialog_action("dlg:cult_take"); _dialog_action("dlg:tahanan2_take")
+	_check(renggut_count == 2 and sela_mind == 56.0 and _petugas_cost() == 2, "renggut x2: pikiran Sela turun + suap petugas naik")
+	items["roti"] = 1; var sleep19 := sleep_left
+	_dialog_action("dlg:bram_help")
+	_check(str(choices.get("bram", "")) == "roti" and sleep_left == sleep19 + 1, "Bram diberi roti: tidur ekstra terjaga")
+	items["penenang"] = 1; _dialog_action("dlg:cult_sedative")
+	_check(pemuja_ajar, "pemuja diberi penenang: ajaran acting permanen")
+	beyonder = true; sequence = 9; digestion = 0.0; _acting(10.0, 9, "")
+	_check(absf(digestion - 11.0) < 0.01, "ajaran pemuja: digestion +10%")
+	_check(_choices_summary().contains("renggut x2"), "ringkasan jejak pilihan terbaca")
+	# dokumen lore bebas 9 total
+	_reset_run(); state = "explore"
+	_check(DOCS.size() == 9, "9 dokumen Tudor")
+	for doc_i in [8, 5, 7, 6]:
+		for pk in pickups:
+			if pk["kind"] == "dokumen" and int(pk["doc"]) == doc_i: pos = pk["pos"]
+		_interact(); state = "explore"
+	_check(docs_read == 4, "4 dokumen lore baru ditemukan bebas urutan")
+	# portrait khas semua NPC dialog
+	for k19 in ["bram_portrait", "petugas_portrait", "tahanan2_portrait", "pemuja_portrait", "item_dokumen", "rak_arsip"]:
+		_check(tex.has(k19), "aset v19 termuat " + k19)
+	for dlg19 in ["bram", "petugas", "tahanan2", "pemuja"]:
+		dialog_id = dlg19
+		_check(tex.has(str(_dialog_data()["sprite"]) + "_portrait"), "dialog " + dlg19 + " portrait tinta khas")
+	# save/load v19 + migrasi checkpoint lama + sanitasi rusak
+	_reset_run(); state = "explore"; companion = true
+	sela_hunger = 33.0; sela_mind = 44.0; sela_talk = 2
+	choices = {"sela": "party", "bram": "roti"}; renggut_count = 1; pemuja_ajar = true
+	_save_checkpoint(); _reset_run()
+	_check(_load_checkpoint() and sela_hunger == 33.0 and sela_mind == 44.0 and sela_talk == 2 and str(choices.get("bram", "")) == "roti" and renggut_count == 1 and pemuja_ajar, "checkpoint v19 kebutuhan+jejak pulih")
+	var cp19: Dictionary = meta["checkpoint"]
+	for kk in ["sela_hunger", "sela_mind", "sela_talk", "choices", "renggut", "pemuja_ajar"]:
+		cp19.erase(kk)
+	meta["checkpoint"] = cp19; _save_meta()
+	_check(_load_checkpoint() and sela_hunger == 62.0 and choices.is_empty(), "checkpoint lama termigrasi kebutuhan Sela wajar")
+	cp19 = meta["checkpoint"]
+	cp19["companion"] = true; cp19["companion_hp"] = 0.0; cp19["taken"] = [-1, 9999]; cp19["x"] = 10.0; cp19["y"] = 10.0
+	meta["checkpoint"] = cp19; _save_meta()
+	_check(_load_checkpoint() and not companion and sela_dead and _can_stand(pos), "checkpoint rusak tersanitasi (Sela mati, posisi dinding, indeks)")
+	meta["checkpoint"] = {}; _save_meta()
+	# Sela mati kelaparan di eksplorasi
+	_reset_run(); state = "explore"; companion = true; companion_hp = 1.0; sela_hunger = 0.0
+	_update_explore(10.0)
+	_check(not companion and sela_dead, "Sela bisa mati kelaparan bila diabaikan")
+	# death/ending semua jalur + anti ganda + epilog jejak
+	_reset_run(); state = "explore"
+	var deaths19 := int(meta["deaths"])
+	_die("uji"); _die("uji lagi")
+	_check(state == "dead" and int(meta["deaths"]) == deaths19 + 1 and (meta["checkpoint"] as Dictionary).is_empty(), "mati sekali tercatat, checkpoint bersih")
+	var esc19 := int(meta["escapes"])
+	state = "explore"; companion = true; sela_hunger = 50.0; sela_mind = 60.0
+	choices = {"sela": "party", "bram": "roti"}; docs_read = 9
+	_win(); var end19 := ending_id
+	_finish_ending("kabur", "X", "Y")
+	_check(end19 == "berdua" and ending_id == "berdua" and int(meta["escapes"]) == esc19 + 1, "ending tidak tercatat ganda")
+	_check(end_text.contains("Sela keluar bersamamu") and end_text.contains("Sembilan dokumen"), "epilog ending dari jejak+dokumen")
+	for spec19 in [["manusia", false, 0, 0.0, false, false], ["kabur", true, 9, 0.0, false, false], ["pyromaniac", true, 7, 0.0, false, false], ["conspirer", true, 6, 0.0, false, false], ["gila", true, 8, 80.0, false, false], ["panji", true, 8, 10.0, false, true]]:
+		_reset_run(); state = "explore"
+		beyonder = spec19[1]; sequence = int(spec19[2]); madness = float(spec19[3]); companion = spec19[4]; has_banner = spec19[5]
+		_win()
+		_check(ending_id == spec19[0], "jalur ending " + str(spec19[0]))
 	meta["checkpoint"] = {}; _save_meta()
 	# performa headless: 90 frame explore
 	state = "explore"; pos = _marker("S")
