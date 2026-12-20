@@ -1,5 +1,5 @@
 extends Node2D
-# PENJARA TUDOR v12 — pixel dibuat ulang jelas (tools/redraw_pixels_v12.py, proyek assets/piskel/): lantai/tembok/props digambar baru, karakter outline+detail ditegaskan, skala aktor diperbesar. LDtk level v11, save tetap format v10.
+# PENJARA TUDOR v17 siklus 2: roster sisa + portrait tinta + labirin/ruang sita (56x34, area lama persis, save aman). v12 — pixel dibuat ulang jelas (tools/redraw_pixels_v12.py, proyek assets/piskel/): lantai/tembok/props digambar baru, karakter outline+detail ditegaskan, skala aktor diperbesar. LDtk level v11, save tetap format v10.
 # LOTM fan non-komersial: Hunter Seq.9 -> Provoker Seq.8 -> Pyromaniac Seq.7 (api hanya Seq.7) -> Conspirer Seq.6. Ritual formal baru wajib Seq.5 (Reaper).
 # Bahasa visual/komposisi mengikuti riset genre dungeon-horror; semua aset/teks/audio orisinal.
 
@@ -12,34 +12,46 @@ const BLOOD_LT := Color(0.62, 0.16, 0.15)
 const AMBER := Color(0.85, 0.55, 0.20)
 const MIND_COL := Color(0.45, 0.52, 0.62)
 const HUNGER_COL := Color(0.62, 0.42, 0.20)
-const PANEL := Color(0.02, 0.02, 0.025, 0.88)
+const PANEL := Color(0.125, 0.106, 0.141, 0.92)  # arang keunguan #201B24
+const SEL_GREEN := Color(0.204, 0.314, 0.302)  # pilihan aktif hijau kelabu #34504D
+const IVORY := Color(0.89, 0.843, 0.733)  # gading #E3D7BB
 const PANEL_LINE := Color(0.62, 0.58, 0.50, 0.55)
 
 const MAP := [
-	"########################################",
-	"#S....#......#........#.......#........#",
-	"#.....#..b...#...G....#...c...#...A....#",
-	"#..T..+......+........+.......#........#",
-	"###.#######.######.#########.####.######",
-	"#......#.......#......#........#.......#",
-	"#..o...#...P...+..D...+...C....+...b...#",
-	"#......#.......#......#........#.......#",
-	"###.########.#######.#####.########.####",
-	"#.......#........#.......#......#......#",
-	"#...F...#...c....#...K...+..G...+..a...#",
-	"#.......#........#.......#......#......#",
-	"####.#########.######.########.#####.###",
-	"#........#........#.......#.....#......#",
-	"#...b....+...o....+...G...+..T..+..B.X.#",
-	"#........#........#.......#.....#......#",
-	"########################################",
-	"########################################",
-	"#......................................#",
-	"#..r...........U...........W...........#",
-	"#......................................#",
-	"#.....o..........T...........c.........#",
-	"#......................................#",
-	"########################################",
+	"########################################################",
+	"#S....#......#........#.......#........##.J....L.L.#.T.#",
+	"#.....#..b...#...G....#...c...#...A....++...MM.....+...#",
+	"#..T..+......+........+.......#........##...MM.....#...#",
+	"###.#######.######.#########.####.#######T.........#...#",
+	"#......#.......#......#........#.......#####+###########",
+	"#..o...#...P...+..D...+...C....+...b...++....#....#....#",
+	"#......#.......#......#........#.......##T..#.......#..#",
+	"###.########.#######.#####.########.#####.##..#.#.#.##.#",
+	"#.......#........#.......#......#......##...#...#.....o#",
+	"#...F...#...c....#...K...+..G...+..a...++......#.......#",
+	"#.......#........#.......#......#......####+#####+#J#J##",
+	"####.#########.######.########.#####.####T.....#......o#",
+	"#........#........#.......#.....#......##......#.......#",
+	"#...b....+...o....+...G...+..T..+..B.X.##..#...#.......#",
+	"#........#........#.......#.....#......##......#.......#",
+	"############################################+######+####",
+	"#########################################......#......T#",
+	"#......................................##...#..#.#.#.#.#",
+	"#..r...........U...........W...........##......#.......#",
+	"#......................................##o.....#...#...#",
+	"#.....o..........T...........c.........####+########+###",
+	"#......................................##...T..#.......#",
+	"#########################################......#.......#",
+	"################################################+#######",
+	"#..J...###...L...###...T...###...L...####.............T#",
+	"#.................#.....................#....#.....#...#",
+	"#o.....###.......###.......###.......####..............#",
+	"####+########+#########+#########+############+#########",
+	"#.......#.......#...............#.......#.......#.....o#",
+	"#...#.......#...#...#...#...#...#...#.......#...#...#..#",
+	"#.......#.......#.......#...............#.......#......#",
+	"#T....#.#.....#.......#.#.....#.#.....#.#.....#........#",
+	"########################################################",
 ]
 
 const EVIDENCE := [
@@ -64,8 +76,10 @@ const PROLOG := [
 ]
 # Semua ikon digambar vektor orisinal (tanpa emoji/aset luar): terbaca di HP,
 # satu bahasa garis krem/amber/darah dengan border popup Tudor.
-const ICON_KINDS := ["evidence","footprints","scroll","speech","candle","leaf","diamond","hunger","body","mind","madness","spirituality","digestion","lantern","key","objective","interact","boss","save","head","arm","leg","torso","bread","sedative","cloth","oil","bullet","trap","senses","provoke","fire","lock","guard","attack","flee","bag","journal","profile","settings","coin","ritual","check","warning","bleeding","infection","seq","sword","book","gear","rotate","hand","eye","stairs","banner","companion","crack","portal","meat","silver","armor","dog","conspiracy","incite","flame_jump"]
+const ICON_KINDS := ["evidence","footprints","scroll","speech","candle","leaf","diamond","hunger","body","mind","madness","spirituality","digestion","lantern","key","objective","interact","boss","save","head","arm","leg","torso","bread","sedative","cloth","oil","bullet","trap","senses","provoke","fire","lock","guard","attack","flee","bag","journal","profile","settings","coin","ritual","check","warning","bleeding","infection","seq","sword","book","gear","rotate","hand","eye","stairs","banner","companion","crack","portal","meat","silver","armor","dog","conspiracy","incite","flame_jump","scale","cabinet","door","map"]
 
+# v17: papan nama di pintu area baru (entry-exit terbaca, bukan panah bukti).
+const SIGNS := [[40, 2, "RUANG SITA"], [51, 2, "ARSIP"], [44, 6, "LABIRIN"], [43, 11, "GUDANG"], [49, 11, "SEL BARU"], [44, 17, "RUANG JERUJI"], [51, 17, "LABIRIN"], [48, 24, "BAWAH"], [46, 28, "LABIRIN SELATAN"], [4, 28, "SEL BAWAH"], [13, 28, "GUDANG BAWAH"], [23, 28, "RUANG DOA"], [33, 28, "ARSIP BAWAH"]]
 var state := "loading"
 var load_queue: Array = []
 var load_total := 1
@@ -175,6 +189,9 @@ var boss_phase := 0
 var ending_id := ""
 var ritual_mode := "potion"
 var ritual_step := 0
+var petugas_done := false
+var tahanan2_done := false
+var zone_name := ""
 # v16: party bisa dikendalikan, penanda bukti opsional, pacing lambat
 var control_sela := false
 var sela_order := "ikut"  # ikut | tunggu | serang
@@ -252,7 +269,7 @@ func _build_load_queue() -> void:
 	# Layar loading in-game menyambung shell HTML (yang mengunduh wasm+pck),
 	# jadi tidak ada layar hitam kosong di antara unduhan dan title.
 	load_queue.clear()
-	var names := ["title_bg","hero_portrait","floor_stone","wall_stone","hero_explore_sheet","hero_battle_sheet","guard_explore_sheet","guard_battle_sheet","prisoner_explore_sheet","prisoner_battle_sheet","cultist_explore_sheet","cultist_battle_sheet","boss_explore_sheet","boss_battle_sheet","dog_explore_sheet","dog_battle_sheet","sipir_explore_sheet","sipir_battle_sheet","wraith_explore_sheet","wraith_battle_sheet","sela_explore_sheet","sela_battle_sheet","sela_wraith_explore_sheet","sela_wraith_battle_sheet","barrel","crate","bones","chains","bed","altar","torch"]
+	var names := ["title_bg","hero_portrait","floor_stone","wall_stone","hero_explore_sheet","hero_battle_sheet","guard_explore_sheet","guard_battle_sheet","prisoner_explore_sheet","prisoner_battle_sheet","cultist_explore_sheet","cultist_battle_sheet","boss_explore_sheet","boss_battle_sheet","dog_explore_sheet","dog_battle_sheet","sipir_explore_sheet","sipir_battle_sheet","wraith_explore_sheet","wraith_battle_sheet","sela_explore_sheet","sela_battle_sheet","sela_wraith_explore_sheet","sela_wraith_battle_sheet","barrel","crate","bones","chains","bed","altar","torch","meja_sita","lemari_arsip","jendela_jeruji"]
 	for n in names:
 		load_queue.append(["tex", n, "res://assets/art/" + n + ".png", "Menyiapkan penjara"])
 	for n in ["guard_portrait","boss_portrait","cultist_portrait","dog_portrait","sipir_portrait","wraith_portrait","sela_portrait","sela_wraith_portrait","prisoner_portrait","item_roti","item_penenang","item_kain","item_minyak","item_daging","item_peluru","item_perak","item_kunci","item_characteristic","item_senapan","item_perangkap","item_panji","item_artefak"]:
@@ -341,7 +358,8 @@ func _tile(c: int, r: int) -> String:
 	return row[c]
 
 func _solid_at(p: Vector2) -> bool:
-	return _tile(int(floor(p.x / TILE)), int(floor(p.y / TILE))) == "#"
+	# Tembok + furnitur ruang sita (M meja, L lemari, J jendela) tidak bisa diinjak.
+	return _tile(int(floor(p.x / TILE)), int(floor(p.y / TILE))) in ["#", "M", "L", "J"]
 
 # v11 LDtk: level assets/level/penjara_tudor.ldtk (dibangun
 # tools/build_ldtk_level.py, bisa diedit di LDtk 1.5.3) dibaca runtime.
@@ -440,7 +458,7 @@ func _reset_run() -> void:
 	lantern = 100.0; guarding = false; trap_set = false
 	prisoner_done = false; boss_dead = false; saved_once = false
 	companion_trail.clear(); companion = false; control_sela = false; sela_order = "ikut"; sela_atk_cd = 0.0; ritual_step = 0; companion_hp = 34.0; sela_cd = 3; flame_dodge = 0; banner_burned = false; companion_pos = pos + Vector2(-60, 30)
-	sela_wraith = false; bram_done = false; cultist_done = false
+	sela_wraith = false; bram_done = false; cultist_done = false; petugas_done = false; tahanan2_done = false; zone_name = ""
 	docs_read = 0; has_banner = false; secret_found = false; wraith_dead = false
 	kills = 0; run_time = 0.0; sleep_left = 3; boss_phase = 0; ending_id = ""
 	dialog_id = ""; prolog_page = 0
@@ -483,6 +501,38 @@ func _reset_run() -> void:
 	pickups.append({"kind": "panji", "pos": Vector2(16.5 * TILE, 19.5 * TILE), "taken": false})
 	# v10: dokumen ke-5 ditambah paling akhir agar indeks taken checkpoint v9 tidak bergeser.
 	pickups.append({"kind": "dokumen", "doc": 4, "pos": Vector2(24.5 * TILE, 21.5 * TILE), "taken": false})
+	# v17 sayap timur + labirin selatan: pickup/musuh BARU selalu di akhir daftar
+	# agar indeks taken/dead checkpoint lama tidak bergeser (save aman).
+	pickups.append({"kind": "meja_sita", "pos": Vector2(44.0 * TILE, 2.5 * TILE), "taken": false})
+	pickups.append({"kind": "lemari", "pos": Vector2(47.5 * TILE, 1.9 * TILE), "taken": false})
+	pickups.append({"kind": "npc_petugas", "pos": Vector2(48.5 * TILE, 3.5 * TILE), "taken": false})
+	pickups.append({"kind": "peti", "pos": Vector2(53.5 * TILE, 2.5 * TILE), "taken": false})
+	pickups.append({"kind": "roti", "pos": Vector2(52.5 * TILE, 4.5 * TILE), "taken": false})
+	pickups.append({"kind": "tong", "pos": Vector2(42.5 * TILE, 9.5 * TILE), "taken": false})
+	pickups.append({"kind": "minyak", "pos": Vector2(53.5 * TILE, 7.5 * TILE), "taken": false})
+	pickups.append({"kind": "peti", "pos": Vector2(42.5 * TILE, 13.5 * TILE), "taken": false})
+	pickups.append({"kind": "tong", "pos": Vector2(45.5 * TILE, 14.5 * TILE), "taken": false})
+	pickups.append({"kind": "peluru", "pos": Vector2(42.5 * TILE, 15.5 * TILE), "taken": false})
+	pickups.append({"kind": "npc_tahanan2", "pos": Vector2(51.5 * TILE, 14.5 * TILE), "taken": false})
+	pickups.append({"kind": "kasur", "pos": Vector2(53.5 * TILE, 15.5 * TILE), "taken": false})
+	pickups.append({"kind": "penenang", "pos": Vector2(45.5 * TILE, 20.5 * TILE), "taken": false})
+	pickups.append({"kind": "tong", "pos": Vector2(48.5 * TILE, 17.5 * TILE), "taken": false})
+	pickups.append({"kind": "minyak", "pos": Vector2(53.5 * TILE, 23.5 * TILE), "taken": false})
+	pickups.append({"kind": "peti", "pos": Vector2(3.5 * TILE, 26.5 * TILE), "taken": false})
+	pickups.append({"kind": "roti", "pos": Vector2(5.5 * TILE, 25.5 * TILE), "taken": false})
+	pickups.append({"kind": "tong", "pos": Vector2(11.5 * TILE, 26.5 * TILE), "taken": false})
+	pickups.append({"kind": "peluru", "pos": Vector2(15.5 * TILE, 27.5 * TILE), "taken": false})
+	pickups.append({"kind": "penenang", "pos": Vector2(23.5 * TILE, 26.5 * TILE), "taken": false})
+	pickups.append({"kind": "lemari", "pos": Vector2(33.5 * TILE, 26.5 * TILE), "taken": false})
+	pickups.append({"kind": "minyak", "pos": Vector2(7.5 * TILE, 32.5 * TILE), "taken": false})
+	pickups.append({"kind": "roti", "pos": Vector2(23.5 * TILE, 32.5 * TILE), "taken": false})
+	pickups.append({"kind": "penenang", "pos": Vector2(31.5 * TILE, 32.5 * TILE), "taken": false})
+	pickups.append({"kind": "peluru", "pos": Vector2(39.5 * TILE, 32.5 * TILE), "taken": false})
+	pickups.append({"kind": "peti", "pos": Vector2(54.5 * TILE, 31.5 * TILE), "taken": false})
+	enemies.append(_make_foe("Penjaga Labirin", "guard", Vector2(49.5 * TILE, 8.5 * TILE), 1.05))
+	enemies.append(_make_foe("Penjaga Jeruji", "guard", Vector2(43.5 * TILE, 18.5 * TILE), 1.1))
+	enemies.append(_make_foe("Anjing Labirin", "dog", Vector2(53.5 * TILE, 19.5 * TILE), 0.68))
+	enemies.append(_make_foe("Pemuja Bawah", "cultist", Vector2(44.5 * TILE, 26.5 * TILE), 1.2))
 
 
 # ---------- v13: anggota tubuh musuh (tangan/kaki kanan-kiri + bagian khusus) ----------
@@ -805,6 +855,11 @@ func _update_explore(delta: float) -> void:
 			step_t = 0.46
 			_sfx("step_stone", -20.0)
 	run_time += delta
+	var z := _zone_at(_active_pos())
+	if z != "" and z != zone_name:
+		zone_name = z  # label zona HUD saja, tanpa toast rangkap
+	elif z == "":
+		zone_name = ""
 	hunger = maxf(0.0, hunger - delta * 0.11)
 	lantern = maxf(0.0, lantern - delta * 0.26)
 	if beyonder:
@@ -943,6 +998,26 @@ func _update_companion(delta: float) -> void:
 		var pushed := pos + sep.normalized() * 46.0
 		if _can_stand(pushed):
 			companion_pos = pushed
+
+func _zone_at(p: Vector2) -> String:
+	# Nama area dari petak: toast masuk ruangan + papan pintu (entry-exit jelas).
+	var c := int(floor(p.x / TILE)); var r := int(floor(p.y / TILE))
+	if c >= 41 and c <= 50 and r >= 1 and r <= 4: return "Ruang Sita"
+	if c >= 52 and r >= 1 and r <= 4: return "Arsip Sitaan"
+	if c >= 40 and r >= 6 and r <= 10: return "Lorong Labirin"
+	if c >= 41 and c <= 46 and r >= 12 and r <= 15: return "Gudang Timur"
+	if c >= 48 and r >= 12 and r <= 15: return "Sel Baru"
+	if c >= 41 and c <= 46 and r >= 17 and r <= 20: return "Ruang Jeruji"
+	if c >= 48 and r >= 17 and r <= 20: return "Labirin Jeruji"
+	if c >= 41 and r >= 22 and r <= 23: return "Lorong Bawah"
+	if r >= 25 and r <= 27 and c >= 41: return "Ruang Bawah Timur"
+	if r >= 25 and r <= 27 and c <= 6: return "Sel Bawah"
+	if r >= 25 and r <= 27 and c >= 10 and c <= 16: return "Gudang Bawah"
+	if r >= 25 and r <= 27 and c >= 20 and c <= 26: return "Ruang Doa Bawah"
+	if r >= 25 and r <= 27 and c >= 30 and c <= 36: return "Arsip Bawah"
+	if r >= 29: return "Labirin Selatan"
+	if r >= 18 and r <= 22 and c <= 38: return "Ruang Tanpa Denah"
+	return ""
 
 func _active_pos() -> Vector2:
 	return companion_pos if (control_sela and companion) else pos
@@ -1114,6 +1189,34 @@ func _interact() -> void:
 			if companion: companion_pos = pos + Vector2(-54, 26)
 			_say("Kembali ke ruang altar.")
 			_sfx("door_creak", -8.0)
+		"meja_sita":
+			p["taken"] = true; items["perak"] += 1
+			_show_doc("Daftar sitaan", "scale", ["Barang sitaan tidak pernah hilang di ruangan ini.", "Yang hilang selalu orang yang menanyakannya.", "Di laci meja: satu perak yang tidak tercatat.", "Nama-nama di daftar dicoret. Baris terakhir kosong."])
+		"lemari":
+			p["taken"] = true
+			_coin_flip("loot")
+		"minyak":
+			p["taken"] = true; items["minyak"] += 1
+			_say("Minyak lentera sitaan. Masih penuh.")
+			_sfx("ui_confirm")
+		"penenang":
+			p["taken"] = true; items["penenang"] += 1
+			_say("Penenang dari gudang bawah. Pahitnya dikenal lidahmu.")
+			_sfx("ui_confirm")
+		"peluru":
+			p["taken"] = true; items["peluru"] += 2
+			_say("Dua peluru, dibungkus kain berminyak.")
+			_sfx("ui_confirm")
+		"npc_petugas":
+			if not petugas_done:
+				dialog_id = "petugas"
+				state = "dialog"
+				_sfx("ui_move")
+		"npc_tahanan2":
+			if not tahanan2_done:
+				dialog_id = "tahanan2"
+				state = "dialog"
+				_sfx("ui_move")
 		"panji":
 			dialog_id = "panji"
 			state = "dialog"
@@ -1236,7 +1339,7 @@ func _save_checkpoint() -> void:
 		"items": items.duplicate(), "key": has_key, "artifact": has_artifact, "char": characteristic,
 		"lantern": lantern, "prisoner": prisoner_done, "boss": boss_dead, "companion": companion,
 		"companion_hp": companion_hp, "control_sela": control_sela, "sela_order": sela_order, "companion_x": companion_pos.x, "companion_y": companion_pos.y, "banner": has_banner, "docs": docs_read, "kills": kills,
-		"sleep": sleep_left, "bram": bram_done, "cultist": cultist_done, "secret": secret_found,
+		"sleep": sleep_left, "bram": bram_done, "cultist": cultist_done, "petugas": petugas_done, "tahanan2": tahanan2_done, "secret": secret_found,
 		"wraith": wraith_dead, "sela_wraith": sela_wraith, "taken": taken_idx, "dead": dead_idx,
 		"bleeding": bleeding, "infected": infected, "run_time": run_time}
 	_save_meta()
@@ -1268,6 +1371,7 @@ func _load_checkpoint() -> bool:
 	has_banner = bool(cp.get("banner", false)); docs_read = int(cp.get("docs", 0))
 	kills = int(cp.get("kills", 0)); sleep_left = int(cp.get("sleep", 3))
 	bram_done = bool(cp.get("bram", false)); cultist_done = bool(cp.get("cultist", false))
+	petugas_done = bool(cp.get("petugas", false)); tahanan2_done = bool(cp.get("tahanan2", false))
 	secret_found = bool(cp.get("secret", false)); wraith_dead = bool(cp.get("wraith", false))
 	sela_wraith = bool(cp.get("sela_wraith", false)); banner_burned = bool(cp.get("banner_burned", false))
 	bleeding = bool(cp.get("bleeding", false)); infected = bool(cp.get("infected", false))
@@ -1312,6 +1416,13 @@ func _load_checkpoint() -> bool:
 			if int(i) < enemies.size(): enemies[int(i)]["alive"] = false
 	if sela_wraith and not companion:
 		_spawn_sela_wraith()
+	# Checkpoint lama (sebelum v17) tidak punya musuh sayap timur/labirin:
+	# tambahkan yang belum ada agar area baru tidak kosong, tanpa duplikat.
+	var have_names := {}
+	for e in enemies: have_names[str(e["name"])] = true
+	for spec in [["Penjaga Labirin", "guard", 49.5, 8.5, 1.05], ["Penjaga Jeruji", "guard", 43.5, 18.5, 1.1], ["Anjing Labirin", "dog", 53.5, 19.5, 0.68], ["Pemuja Bawah", "cultist", 44.5, 26.5, 1.2]]:
+		if not have_names.has(spec[0]):
+			enemies.append(_make_foe(spec[0], spec[1], Vector2(float(spec[2]) * TILE, float(spec[3]) * TILE), float(spec[4])))
 	return true
 
 func _spawn_sela_wraith() -> void:
@@ -1434,6 +1545,42 @@ func _dialog_action(a: String) -> void:
 				madness = maxf(0.0, madness - 20.0); mind = minf(100.0, mind + 15.0)
 				_acting(16.0, 6, "")
 				_finish_ending("panji_dibakar", "PANJI DIBAKAR", "Kau membaca konspirasi Alista, lalu membakar umpannya.\nUniqueness Red Priest jadi abu di ruang tanpa denah.\nTidak ada yang memimpin. Tidak ada yang dipimpin.")
+		"dlg:petugas_bribe":
+			if items["perak"] >= 1:
+				items["perak"] -= 1; petugas_done = true
+				items["minyak"] += 1
+				for p in pickups:
+					if p["kind"] == "npc_petugas": p["taken"] = true
+				_say("Petugas menimbang perakmu, lalu mencatatnya sebagai \"hilang\". \"Labirin di selatan gudang. Jangan ikuti dinding yang sama dua kali.\"")
+			else:
+				_say("Petugas mengetuk timbangan. \"Satu perak. Semua barang ada harganya, termasuk jalan.\"")
+			state = "explore"
+		"dlg:petugas_provoke":
+			petugas_done = true
+			items["perak"] += 2
+			for p in pickups:
+				if p["kind"] == "npc_petugas": p["taken"] = true
+			_acting(14.0, 8, "Provokasi bekerja. Petugas kabur meninggalkan laci terbuka.")
+			state = "explore"
+		"dlg:tahanan2_food":
+			if items["roti"] > 0:
+				items["roti"] -= 1; tahanan2_done = true
+				items["penenang"] += 1; mind = minf(100.0, mind + 8.0)
+				for p in pickups:
+					if p["kind"] == "npc_tahanan2": p["taken"] = true
+				_say("Ia makan perlahan. \"Labirin selatan: ikuti obor, bukan dinding. Jalan buntu selalu menyimpan sesuatu.\"")
+			else:
+				_say("Ia menatap tangan kosongmu dan diam.")
+			state = "explore"
+		"dlg:tahanan2_take":
+			tahanan2_done = true
+			characteristic += 1
+			mind = maxf(0.0, mind - 18.0)
+			madness = minf(100.0, madness + 22.0)
+			for p in pickups:
+				if p["kind"] == "npc_tahanan2": p["taken"] = true
+			_say("Characteristic kedua yang kau renggut. Penjara mencatatnya, walau daftar sitaan tidak.")
+			state = "explore"
 		"dlg:panji_leave":
 			state = "explore"
 
@@ -2217,7 +2364,7 @@ func _panel_rect(r: Rect2, alpha := 0.88) -> void:
 	# Border popup satu bahasa Tudor: bayangan, isi gelap, garis ganda tulang,
 	# berlian amber di sudut + segel kecil di tengah tepi atas.
 	draw_rect(Rect2(r.position + Vector2(0, 6), r.size), Color(0, 0, 0, 0.55))
-	draw_rect(r, Color(0.025, 0.022, 0.028, alpha))
+	draw_rect(r, Color(PANEL, alpha))
 	draw_rect(r, Color(0.72, 0.67, 0.56, 0.85), false, 2.0)
 	if r.size.x > 70.0 and r.size.y > 44.0:
 		draw_rect(Rect2(r.position + Vector2(5, 5), r.size - Vector2(10, 10)), Color(0.72, 0.67, 0.56, 0.22), false, 1.0)
@@ -2227,8 +2374,13 @@ func _panel_rect(r: Rect2, alpha := 0.88) -> void:
 		_diamond(Vector2(r.get_center().x, r.position.y), 2.6, Color(1.0, 0.78, 0.42))
 
 func _bar(r: Rect2, frac: float, col: Color) -> void:
-	draw_rect(r, Color(0.08, 0.07, 0.07, 0.9))
+	# Bar satu bahasa: rel gelap, isi, ruas tiap 25%, bingkai tulang tipis.
+	draw_rect(r, Color(0.05, 0.045, 0.06, 0.92))
 	draw_rect(Rect2(r.position, Vector2(r.size.x * clampf(frac, 0.0, 1.0), r.size.y)), col)
+	draw_rect(Rect2(r.position, Vector2(r.size.x * clampf(frac, 0.0, 1.0), maxf(2.0, r.size.y * 0.32))), Color(1, 1, 1, 0.18))
+	for i in range(1, 4):
+		var tx := r.position.x + r.size.x * float(i) * 0.25
+		draw_line(Vector2(tx, r.position.y + 1), Vector2(tx, r.end.y - 1), Color(0, 0, 0, 0.55), 1.5)
 	draw_rect(r, PANEL_LINE, false, 1.0)
 
 
@@ -2429,13 +2581,46 @@ func _icon(kind: String, c: Vector2, s: float, col := CREAM) -> void:
 			_ellipse(c + Vector2(0, u * 0.35), u * 0.55, u * 0.45, col)
 			for off in [Vector2(-u * 0.62, -u * 0.25), Vector2(-u * 0.22, -u * 0.5), Vector2(u * 0.22, -u * 0.5), Vector2(u * 0.62, -u * 0.25)]:
 				_ellipse(c + off, u * 0.2, u * 0.3, col)
+		"scale":
+			draw_line(c + Vector2(0, -u * 0.9), c + Vector2(0, u * 0.55), col, w)
+			draw_line(c + Vector2(-u * 0.85, -u * 0.62), c + Vector2(u * 0.85, -u * 0.78), col, w)
+			for sx in [-0.85, 0.85]:
+				var top := c + Vector2(sx * u, (-0.62 if sx < 0 else -0.78) * u)
+				draw_line(top, top + Vector2(-u * 0.3, u * 0.42), col, w * 0.8)
+				draw_line(top, top + Vector2(u * 0.3, u * 0.42), col, w * 0.8)
+				draw_arc(top + Vector2(0, u * 0.30), u * 0.32, 0, PI, 16, col, w)
+			draw_circle(c + Vector2(0, -u * 0.9), w * 0.9, AMBER)
+			draw_line(c + Vector2(-u * 0.5, u * 0.85), c + Vector2(u * 0.5, u * 0.85), col, w)
+		"cabinet":
+			draw_rect(Rect2(c - Vector2(u * 0.62, u * 0.9), Vector2(u * 1.24, u * 1.8)), col, false, w)
+			for i in 3:
+				var yy := c.y - u * 0.3 + float(i) * u * 0.55
+				draw_line(Vector2(c.x - u * 0.62, yy), Vector2(c.x + u * 0.62, yy), col, w * 0.8)
+				draw_circle(Vector2(c.x, yy + u * 0.26), w * 0.8, AMBER)
+		"door":
+			draw_rect(Rect2(c - Vector2(u * 0.55, u * 0.9), Vector2(u * 1.1, u * 1.8)), col, false, w)
+			for i in 3:
+				var xx := c.x - u * 0.28 + float(i) * u * 0.28
+				draw_line(Vector2(xx, c.y - u * 0.9), Vector2(xx, c.y + u * 0.9), col, w * 0.8)
+			draw_circle(c + Vector2(u * 0.34, 0), w * 0.9, AMBER)
+		"map":
+			draw_polyline(PackedVector2Array([c + Vector2(-u * 0.85, -u * 0.6), c + Vector2(-u * 0.3, -u * 0.85), c + Vector2(u * 0.3, -u * 0.6), c + Vector2(u * 0.85, -u * 0.85), c + Vector2(u * 0.85, u * 0.6), c + Vector2(u * 0.3, u * 0.85), c + Vector2(-u * 0.3, u * 0.6), c + Vector2(-u * 0.85, u * 0.85), c + Vector2(-u * 0.85, -u * 0.6)]), col, w)
+			draw_line(c + Vector2(-u * 0.3, -u * 0.85), c + Vector2(-u * 0.3, u * 0.6), col, w * 0.8)
+			draw_line(c + Vector2(u * 0.3, -u * 0.6), c + Vector2(u * 0.3, u * 0.85), col, w * 0.8)
+			_diamond(c, u * 0.2, AMBER)
 		_:
 			_diamond(c, u * 0.7, col)
 
 func _icon_chip(kind: String, c: Vector2, rad: float, col := CREAM) -> void:
-	draw_circle(c, rad, Color(0.03, 0.03, 0.035, 0.82))
-	draw_arc(c, rad - 1.0, 0, TAU, 36, Color(col, 0.75), 1.8)
-	_icon(kind, c, rad * 1.15, col)
+	# Chip ikon seragam: lingkaran arang keunguan, cincin ganda, 4 berlian kecil.
+	draw_circle(c + Vector2(0, 2), rad, Color(0, 0, 0, 0.5))
+	draw_circle(c, rad, Color(PANEL, 0.88))
+	draw_arc(c, rad - 1.0, 0, TAU, 36, Color(col, 0.8), 1.8)
+	draw_arc(c, rad - 4.5, 0, TAU, 36, Color(col, 0.25), 1.0)
+	for k in 4:
+		var a := PI * 0.25 + TAU * float(k) / 4.0
+		_diamond(c + Vector2(cos(a), sin(a)) * (rad - 1.0), 2.6, Color(col, 0.85))
+	_icon(kind, c, rad * 1.12, col)
 
 func _btn_style(b: Dictionary) -> Dictionary:
 	var r: Rect2 = b["rect"]
@@ -2478,13 +2663,13 @@ func _draw_buttons() -> void:
 			var kind := label.get_slice(":", 0)
 			var txt := label.trim_prefix(kind + ":")
 			var rr := Rect2(r.position + off, r.size)
-			var fill := Color(0.10, 0.09, 0.08, 0.94)
+			var fill := Color(PANEL, 0.94)
 			var edge := Color(0.85, 0.81, 0.72, 0.55)
 			var tcol := CREAM
 			if kind == "primary":
-				fill = Color(0.72, 0.46, 0.14, 0.97)
-				edge = Color(0.98, 0.80, 0.45)
-				tcol = Color(0.08, 0.05, 0.02)
+				fill = Color(SEL_GREEN, 0.97)
+				edge = Color(0.55, 0.72, 0.66)
+				tcol = IVORY
 			elif kind == "danger":
 				fill = Color(0.34, 0.07, 0.08, 0.96)
 				edge = BLOOD_LT
@@ -2686,6 +2871,18 @@ func _dialog_data() -> Dictionary:
 				"lines": ["Ia berlutut di depan lilin yang sudah padam.", "\"Penenang... tolong. Aku ajarkan cara mencerna potion", "dengan benar. Atau ambil characteristic-ku.", "Api belum menjawabku. Mungkin menjawabmu.\""],
 				"options": [["sedative|Beri penenang — belajar acting", "dlg:cult_sedative", items["penenang"] <= 0],
 					["diamond|Ambil characteristic-nya", "dlg:cult_take", false],
+					["footprints|Pergi", "dlg:leave", false]]}
+		"petugas":
+			return {"name": "Petugas sita", "sprite": "guard", "icon": "scale",
+				"lines": ["\"Barang sitaan tidak pernah hilang di ruangan ini.", "Yang hilang selalu orang yang menanyakannya.\"", "Tangannya tetap di dekat gelang kunci.", "Ia menunggu jawabanmu."],
+				"options": [["silver|Suap 1 perak (punya " + str(items["perak"]) + ")", "dlg:petugas_bribe", items["perak"] < 1],
+					["provoke|Provoke · Seq.8", "dlg:petugas_provoke", sequence > 8 or not beyonder],
+					["footprints|Pergi", "dlg:leave", false]]}
+		"tahanan2":
+			return {"name": "Tahanan sel baru", "sprite": "prisoner", "icon": "speech",
+				"lines": ["Ia duduk membelakangi jeruji, seperti sudah", "menghafal semua dinding di sini.", "\"Sel baru, orang lama. Beri aku roti,", "aku beri jalan labirin selatan.\""],
+				"options": [["bread|Beri roti", "dlg:tahanan2_food", items["roti"] <= 0],
+					["diamond|Renggut characteristic", "dlg:tahanan2_take", false],
 					["footprints|Pergi", "dlg:leave", false]]}
 		"panji":
 			var plines := ["Panji hangus berlumuran darah. Uniqueness Red Priest.", "Yang mengangkatnya dengan pikiran utuh akan memimpin.", "Yang mengangkatnya dengan pikiran retak akan dipimpin.", "Madness-mu sekarang: " + str(int(madness)) + (". Terlalu retak." if madness >= 60.0 else ". Masih utuh.")]
@@ -3021,7 +3218,7 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 		var row: String = MAP[r]
 		for c in row.length():
 			var ch := row[c]
-			if ch in ["T", "o", "a", "X", "U", "r"]:
+			if ch in ["T", "o", "a", "X", "U", "r", "+", "M", "L", "J"]:
 				drawables.append({"y": float(r + 1) * TILE - 4.0, "kind": "prop", "ch": ch, "c": c, "r": r})
 	for p in pickups:
 		if not p["taken"]:
@@ -3062,6 +3259,23 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 						draw_colored_polygon(PackedVector2Array([sp + Vector2(40, -68), sp + Vector2(118, -52 + wave), sp + Vector2(88, -18), sp + Vector2(118, 14 + wave), sp + Vector2(40, 2)]), Color(0.42, 0.08, 0.09, 0.96))
 						_diamond(sp + Vector2(68, -34 + wave * 0.5), 11.0, AMBER)
 						_icon_chip("banner", sp + Vector2(40, -96), 19, BLOOD_LT)
+					"+":
+						# Pintu berbingkai: ambang terang, kusen, palang atas + berlian.
+						draw_rect(Rect2(sp + Vector2(6, 58), Vector2(68, 16)), Color(0.42, 0.38, 0.30, 0.9))
+						draw_rect(Rect2(sp + Vector2(4, -34), Vector2(10, 108)), Color(0.30, 0.25, 0.19))
+						draw_rect(Rect2(sp + Vector2(66, -34), Vector2(10, 108)), Color(0.20, 0.17, 0.13))
+						draw_rect(Rect2(sp + Vector2(0, -44), Vector2(80, 13)), Color(0.36, 0.30, 0.22))
+						draw_rect(Rect2(sp + Vector2(0, -44), Vector2(80, 3)), Color(0.58, 0.52, 0.42, 0.8))
+						_diamond(sp + Vector2(40, -38), 6.0, AMBER)
+						for sx in [16.0, 40.0, 64.0]:
+							draw_rect(Rect2(sp + Vector2(sx, -31), Vector2(4, 34)), Color(0.16, 0.15, 0.15, 0.85))
+					"M":
+						pass  # meja digambar sekali di pickup meja_sita (2x2 petak)
+					"L":
+						_draw_actor_shadow(sp + Vector2(40, 76), 32)
+						if tex.has("lemari_arsip"): draw_texture_rect(tex["lemari_arsip"], Rect2(sp + Vector2(2, -30), Vector2(76, 106)), false, Color(0.88, 0.85, 0.80))
+					"J":
+						if tex.has("jendela_jeruji"): draw_texture_rect(tex["jendela_jeruji"], Rect2(sp + Vector2(10, -42), Vector2(60, 112)), false, Color(0.72, 0.70, 0.64))
 					"r":
 						draw_circle(sp + Vector2(40, 20), 30.0 + sin(time * 3.0) * 4.0, Color(0.45, 0.52, 0.62, 0.18))
 						_icon_chip("portal", sp + Vector2(40, 20), 22, MIND_COL)
@@ -3132,6 +3346,30 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 					"portal":
 						_icon_chip("portal", sp + Vector2(0, -20), 22, MIND_COL)
 						_txt("kembali", sp + Vector2(-50, -54), 16, MIND_COL, HORIZONTAL_ALIGNMENT_CENTER, 100)
+					"meja_sita":
+						_draw_actor_shadow(sp + Vector2(56, 66), 62)
+						if tex.has("meja_sita"): draw_texture_rect(tex["meja_sita"], Rect2(sp + Vector2(-16, -58), Vector2(168, 132)), false, Color(0.92, 0.89, 0.84))
+						_icon_chip("scale", sp + Vector2(56, -72), 18, AMBER)
+						_txt("meja timbang", sp + Vector2(-4, -92), 17, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 120)
+					"lemari":
+						_icon_chip("cabinet", sp + Vector2(0, -34), 18, AMBER)
+						_txt("lemari arsip", sp + Vector2(-60, -58), 17, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 120)
+					"minyak":
+						_draw_item_model("item_minyak", sp + Vector2(0, -24), 56.0)
+					"penenang":
+						_draw_item_model("item_penenang", sp + Vector2(0, -24), 56.0)
+					"peluru":
+						_draw_item_model("item_peluru", sp + Vector2(0, -22), 54.0)
+					"npc_petugas":
+						_draw_actor_shadow(sp, 28)
+						_draw_frame("guard_explore_sheet", 0, int(time * 2.0) % 4, Rect2(sp - Vector2(52, 138), Vector2(104, 138)), Color(0.96, 0.94, 0.90))
+						_icon_chip("scale", sp + Vector2(0, -142), 18, AMBER)
+						_txt("petugas sita", sp + Vector2(-60, -108), 17, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 120)
+					"npc_tahanan2":
+						_draw_actor_shadow(sp, 26)
+						_draw_frame("prisoner_explore_sheet", 0, int(time * 1.8 + 1.0) % 4, Rect2(sp - Vector2(48, 128), Vector2(96, 128)), Color(0.92, 0.90, 0.86))
+						_icon_chip("speech", sp + Vector2(0, -132), 18, AMBER)
+						_txt("tahanan", sp + Vector2(-50, -100), 17, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 100)
 					"panji":
 						pass # prop panji besar sudah jadi penandanya
 			"enemy":
@@ -3170,7 +3408,6 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 				var crc := _walk_row_col(companion_dir, companion_walk, companion_moving)
 				_draw_frame("sela_explore_sheet", int(crc[0]), int(crc[1]), Rect2(cp - Vector2(50, 134), Vector2(100, 134)), Color(0.97, 0.95, 0.91), bool(crc[2]))
 				_icon_chip("companion", cp + Vector2(0, -146), 16, AMBER)
-				_txt("Sela", cp + Vector2(-40, -124), 16, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 80)
 			"hero":
 				var hp := pos - cam
 				var bob := 0.0  # v14: gerak dari frame, bukan bob prosedural
@@ -3185,6 +3422,17 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 					draw_rect(Rect2(hp - Vector2(20, 96), Vector2(40, 96)), Color(0.11, 0.10, 0.13))
 				draw_circle(hp + Vector2(30 * face, -52 + bob), 5, Color(1.0, 0.72, 0.32))
 				draw_arc(hp + Vector2(30 * face, -52 + bob), 10, 0, TAU, 20, Color(1.0, 0.72, 0.32, 0.5), 2.0)
+	for sg in SIGNS:
+		var spp := Vector2(float(sg[0]) * TILE + 40, float(sg[1]) * TILE - 58) - cam
+		if spp.x < -140 or spp.y < -80 or spp.x > vp.x + 140 or spp.y > vp.y + 80:
+			continue
+		var sw2 := font.get_string_size(str(sg[2]), HORIZONTAL_ALIGNMENT_LEFT, -1, 18).x + 34.0
+		var srr := Rect2(spp - Vector2(sw2 * 0.5, 17), Vector2(sw2, 34))
+		draw_rect(Rect2(srr.position + Vector2(0, 4), srr.size), Color(0, 0, 0, 0.55))
+		draw_rect(srr, Color(PANEL, 0.94))
+		draw_rect(srr, Color(0.72, 0.67, 0.56, 0.8), false, 1.5)
+		_diamond(srr.position + Vector2(13, 17), 4.5, AMBER)
+		_txt(str(sg[2]), srr.position + Vector2(24, 24), 18, IVORY)
 	# kegelapan + lentera (di atas dunia, di bawah UI)
 	_draw_darkness(vp, _active_pos() - cam, cam)
 	_draw_pixel_fx(vp, cam)
@@ -3247,6 +3495,12 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 			_diamond(pip, 5.0, Color(0.45, 0.42, 0.38, 0.7))
 	_icon("objective" if guide_on else "journal", orr.position + Vector2(ow - 34, 29), 32, AMBER if guide_on else CREAM_DIM)
 	_btn(Rect2(orr.end.x - 64, orr.position.y, 64, 58), "", "guide_toggle")
+	if zone_name != "":
+		var zw := font.get_string_size(zone_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x + 52.0
+		var zr := Rect2(vp.x * 0.5 - zw * 0.5, 82, zw, 36)
+		_panel_rect(zr, 0.78)
+		_icon("map", zr.position + Vector2(24, 18), 26, AMBER)
+		_txt(zone_name, zr.position + Vector2(42, 25), 19, IVORY)
 	var opos := _objective_pos() - cam
 	if guide_on and (opos.x < 30 or opos.x > vp.x - 30 or opos.y < 70 or opos.y > vp.y - 30):
 		var dir := (opos - vp * 0.5).normalized()
@@ -3284,6 +3538,13 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 			"portal": act_label = "circle:portal|KEMBALI|altar"
 			"panji": act_label = "circle:banner|PANJI|hangus"
 			"artefak": act_label = "circle:diamond|AMBIL|artefak"
+			"meja_sita": act_label = "circle:scale|PERIKSA|meja timbang"
+			"lemari": act_label = "circle:cabinet|BUKA|lemari arsip"
+			"minyak": act_label = "circle:lantern|AMBIL|minyak"
+			"penenang": act_label = "circle:sedative|AMBIL|penenang"
+			"peluru": act_label = "circle:bullet|AMBIL|peluru"
+			"npc_petugas": act_label = "circle:scale|BICARA|petugas sita"
+			"npc_tahanan2": act_label = "circle:speech|BICARA|tahanan"
 			_: act_label = "circle:eye|LIHAT|ketuk"
 	elif pos.distance_to(_marker("X")) < 110.0:
 		act_label = "circle:key|KELUAR|gerbang"
@@ -4146,6 +4407,34 @@ func _setup_shot(mode: String) -> void:
 		"items":
 			state = "menu"; menu_tab = "item"
 			items["penenang"] = 2; items["daging"] = 1; items["peluru"] = 5; items["perak"] = 3
+		"sita":
+			state = "explore"; companion = true; evidence_stage = 3
+			pos = Vector2(42.5 * TILE, 3.5 * TILE); companion_pos = pos + Vector2(-64, 34)
+			zone_name = "Ruang Sita"
+		"labirin":
+			state = "explore"; companion = true; evidence_stage = 3
+			pos = Vector2(45.5 * TILE, 8.5 * TILE); companion_pos = pos + Vector2(-64, 34)
+			zone_name = "Lorong Labirin"
+		"selbaru":
+			state = "explore"; companion = true; evidence_stage = 3
+			pos = Vector2(49.5 * TILE, 14.5 * TILE); companion_pos = pos + Vector2(-64, 34)
+			zone_name = "Sel Baru"
+		"bawah":
+			state = "explore"; companion = true; evidence_stage = 3
+			pos = Vector2(25.5 * TILE, 30.5 * TILE); companion_pos = pos + Vector2(-64, 34)
+			zone_name = "Labirin Selatan"
+		"petugas":
+			state = "dialog"; dialog_id = "petugas"; items["perak"] = 2
+		"tahanan2":
+			state = "dialog"; dialog_id = "tahanan2"; items["roti"] = 1
+		"bossbattle", "cultistbattle", "wraithbattle":
+			state = "explore"; companion = true
+			var want3: String = {"bossbattle": "boss", "cultistbattle": "cultist", "wraithbattle": "wraith"}[mode]
+			for e in enemies:
+				if e["kind"] == want3:
+					_start_battle(e)
+			battle_sub = "target"; selected_limb = "tangan_kanan"
+			battle_msg = "Sasar anggota tubuhnya langsung di badan."
 		"ending":
 			companion = true; beyonder = true; sequence = 8; evidence_stage = 6; docs_read = 3; kills = 7; run_time = 754.0
 			_finish_ending("berdua", "DUA ORANG KELUAR", "Kau dan Sela keluar sebelum fajar.\nDua nama yang gagal dihapus penjara Tudor.\nDi luar, kalian mulai lagi dari roti yang dibagi dua.")
@@ -4153,7 +4442,7 @@ func _setup_shot(mode: String) -> void:
 func _capture_shot() -> void:
 	await get_tree().create_timer(1.2).timeout
 	var img := get_viewport().get_texture().get_image()
-	img.save_png("res://build/shot-v16-" + shot_mode + ".png")
+	img.save_png("res://build/shot-v17-" + shot_mode + ".png")
 	print("SHOT SAVED ", shot_mode)
 	get_tree().quit()
 
@@ -4327,7 +4616,7 @@ func _run_autotest() -> void:
 	_check(_lantern_radius(Vector2(1280, 720)) < 1280.0 * 0.15, "radius padam sangat sempit")
 	lantern = 100.0
 	# v7: loading bertahap, ikon, border, save lama aman
-	_check(load_total == 80 and load_done == load_total, "preload 80 aset selesai " + str(load_done) + "/" + str(load_total))
+	_check(load_total == 83 and load_done == load_total, "preload 83 aset selesai " + str(load_done) + "/" + str(load_total))
 	_check(absf(_load_fraction() - 1.0) < 0.001, "progres loading jujur 100%")
 	_check(ICON_KINDS.size() >= 40, "ikon sistem " + str(ICON_KINDS.size()))
 	for k in ["evidence", "hunger", "mind", "madness", "head", "arm", "leg", "torso", "key", "boss", "save", "objective", "fire", "lock", "ritual", "journal", "profile"]:
@@ -4775,6 +5064,104 @@ func _run_autotest() -> void:
 	_save_checkpoint()
 	control_sela = false; sela_order = "ikut"
 	_check(_load_checkpoint() and control_sela and sela_order == "tunggu", "checkpoint simpan kontrol+perintah Sela")
+	# ===== v17: labirin/ruang sita, roster sisa, portrait tinta, UI, save =====
+	_reset_run(); state = "explore"
+	_check(MAP.size() == 34 and MAP[0].length() == 56, "map v17 56x34")
+	_check(_tile(1, 1) == "S" and _tile(37, 14) == "X", "area lama persis di koordinat sama")
+	_check(not _solid_at(Vector2(40.5 * TILE, 2.5 * TILE)), "pintu ruang sita bisa dilewati")
+	_check(_solid_at(Vector2(44.5 * TILE, 2.5 * TILE)), "meja timbang solid tidak diinjak")
+	_check(_solid_at(Vector2(47.5 * TILE, 1.5 * TILE)), "lemari arsip solid")
+	_check(_solid_at(Vector2(42.5 * TILE, 1.5 * TILE)), "jendela jeruji solid")
+	# BFS rute playthrough: spawn -> sita -> arsip -> labirin -> gudang/sel ->
+	# jeruji -> bawah -> labirin selatan -> sel bawah -> gerbang keluar.
+	var seen := {}
+	var queue: Array = [[1, 1]]
+	seen["1,1"] = true
+	var qhead := 0
+	while qhead < queue.size():
+		var cur: Array = queue[qhead]; qhead += 1
+		for dxy in [[1, 0], [-1, 0], [0, 1], [0, -1]]:
+			var nc: int = int(cur[0]) + int(dxy[0]); var nr: int = int(cur[1]) + int(dxy[1])
+			var key2 := str(nc) + "," + str(nr)
+			if seen.has(key2): continue
+			if _tile(nc, nr) in ["#", "M", "L", "J"]: continue
+			seen[key2] = true
+			queue.append([nc, nr])
+	for target in [[45, 4], [53, 3], [49, 8], [43, 13], [51, 14], [43, 18], [53, 19], [48, 25], [25, 30], [3, 26], [7, 32], [54, 31], [37, 14]]:
+		_check(seen.has(str(target[0]) + "," + str(target[1])), "rute terjangkau petak " + str(target))
+	var unreachable := 0
+	for r in MAP.size():
+		for c in MAP[r].length():
+			if _tile(c, r) in ["#", "M", "L", "J"]: continue
+			if r >= 18 and r <= 22 and c <= 38: continue  # ruang panji via dinding retak
+			if not seen.has(str(c) + "," + str(r)): unreachable += 1
+		_check(unreachable == 0, "semua lantai non-rahasia terjangkau: sisa " + str(unreachable))
+	for p in pickups:
+		var pc := int(floor((p["pos"] as Vector2).x / TILE)); var pr2 := int(floor((p["pos"] as Vector2).y / TILE))
+		var near_ok := seen.has(str(pc) + "," + str(pr2))
+		for dxy in [[1, 0], [-1, 0], [0, 1], [0, -1]]:
+			if seen.has(str(pc + int(dxy[0])) + "," + str(pr2 + int(dxy[1]))): near_ok = true
+		if pr2 >= 18 and pr2 <= 22 and pc <= 38: near_ok = true
+		_check(near_ok, "pickup terjangkau " + str(p["kind"]))
+	# jalan nyata menyusuri pintu sita dengan _try_move (kaki di lantai)
+	pos = Vector2(38.5 * TILE, 2.5 * TILE)
+	for i in 90:
+		pos = _try_move(pos, Vector2(4.0, 0))
+	_check(pos.x > 41.0 * TILE and _can_stand(pos), "jalan masuk ruang sita lewat pintu")
+	_check(_zone_at(Vector2(45.5 * TILE, 3.5 * TILE)) == "Ruang Sita", "zona ruang sita")
+	_check(_zone_at(Vector2(51.5 * TILE, 14.5 * TILE)) == "Sel Baru", "zona sel baru")
+	_check(_zone_at(Vector2(24.5 * TILE, 30.5 * TILE)) == "Labirin Selatan", "zona labirin selatan")
+	# interaksi meja/lemari/barang baru
+	var perak0 := int(items["perak"])
+	for p in pickups:
+		if p["kind"] == "meja_sita": pos = Vector2(43.5 * TILE, 2.5 * TILE)
+	_interact()
+	_check(state == "doc" and int(items["perak"]) == perak0 + 1, "meja sita: daftar + 1 perak")
+	state = "explore"
+	for p in pickups:
+		if p["kind"] == "npc_petugas" and not p["taken"]: pos = p["pos"]
+	_interact()
+	_check(state == "dialog" and dialog_id == "petugas", "dialog petugas sita")
+	items["perak"] = 1
+	_dialog_action("dlg:petugas_bribe")
+	_check(petugas_done and int(items["minyak"]) >= 1, "suap petugas: minyak + info labirin")
+	for p in pickups:
+		if p["kind"] == "npc_tahanan2" and not p["taken"]: pos = p["pos"]
+	state = "explore"; _interact()
+	_check(state == "dialog" and dialog_id == "tahanan2", "dialog tahanan sel baru")
+	items["roti"] = 1
+	_dialog_action("dlg:tahanan2_food")
+	_check(tahanan2_done and int(items["penenang"]) >= 1, "beri roti tahanan2: penenang")
+	for kind17 in ["minyak", "penenang", "peluru"]:
+		var before17 := int(items[kind17])
+		for p in pickups:
+			if p["kind"] == kind17 and not p["taken"]:
+				pos = p["pos"]; state = "explore"; _interact(); break
+		_check(int(items[kind17]) > before17, "pickup baru " + kind17)
+	# musuh baru + target limb tetap
+	var new_foes := 0
+	for e in enemies:
+		if str(e["name"]) in ["Penjaga Labirin", "Penjaga Jeruji", "Anjing Labirin", "Pemuja Bawah"]:
+			new_foes += 1
+			_check(e["limbs"].size() >= 6, "limb musuh baru " + str(e["name"]))
+	_check(new_foes == 4, "4 musuh area baru")
+	for k in ["meja_sita", "lemari_arsip", "jendela_jeruji", "sela_portrait", "prisoner_portrait", "cultist_portrait", "boss_portrait", "wraith_portrait", "sela_wraith_portrait", "dog_portrait"]:
+		_check(tex.has(k), "aset v17 termuat " + k)
+	# checkpoint lama tanpa musuh v17: termigrasi, tidak duplikat, flag baru aman
+	_reset_run(); state = "explore"; petugas_done = true
+	_save_checkpoint()
+	var cp17: Dictionary = meta["checkpoint"]
+	var foes17: Array = cp17["foes"]
+	cp17["foes"] = foes17.slice(0, foes17.size() - 4)
+	meta["checkpoint"] = cp17; _save_meta()
+	_check(_load_checkpoint() and petugas_done, "checkpoint v17 flag petugas pulih")
+	var names17 := {}
+	for e in enemies: names17[str(e["name"])] = int(names17.get(str(e["name"]), 0)) + 1
+	_check(int(names17.get("Penjaga Labirin", 0)) == 1 and int(names17.get("Pemuja Bawah", 0)) == 1, "musuh v17 ditambah sekali di checkpoint lama")
+	# kanon api tetap: Seq.8 tidak ada api
+	beyonder = true; sequence = 8; spirituality = 30.0
+	_start_battle(enemies[0]); _act_skill("fire")
+	_check(battle_msg.contains("terkunci"), "api tetap terkunci Seq8 v17")
 	# performa headless: 90 frame explore
 	state = "explore"; pos = _marker("S")
 	var t0 := Time.get_ticks_msec()

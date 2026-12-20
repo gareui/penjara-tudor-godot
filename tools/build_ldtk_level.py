@@ -27,6 +27,7 @@ ENTITY_CHARS = {
     "K": "Kunci", "F": "Roti", "D": "Kasur", "P": "Tahanan",
     "T": "Obor", "a": "Altar", "X": "GerbangKeluar", "U": "PanjiHangus",
     "r": "Portal", "b": "Tong", "c": "Peti", "o": "Tulang", "A": "Artefak",
+    "M": "MejaSita", "L": "LemariArsip", "J": "JendelaJeruji", "+": "Pintu",
 }
 
 
