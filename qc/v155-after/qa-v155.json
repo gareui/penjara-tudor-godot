@@ -1,0 +1,562 @@
+{
+ "sheets": {
+  "guard": {
+   "pose_diff28_vs_v154": 299,
+   "pose_diff29_vs_v154": 498,
+   "battle_hashes12": [
+    "9c0df6713c49",
+    "ceaf82581787",
+    "c33ad29e64a4",
+    "24f403577e22",
+    "3ac968ad2fc9",
+    "7c9b69b3359d",
+    "627faf9de588",
+    "32fffb24652d",
+    "dd5ecd4cd055",
+    "dbcec576e534",
+    "2701c30e2a22",
+    "aafbb8b29e10"
+   ]
+  },
+  "cultist": {
+   "pose_diff28_vs_v154": 289,
+   "pose_diff29_vs_v154": 404,
+   "battle_hashes12": [
+    "a179724eff69",
+    "849b41d4eefa",
+    "859d93d2e0df",
+    "be4094469422",
+    "dc6d1ef20638",
+    "c8662e8124ea",
+    "521c274340a6",
+    "0aca7a703e62",
+    "236c39683006",
+    "f73c63fee270",
+    "6581aa5cf4b1",
+    "344e192f8016"
+   ]
+  },
+  "boss": {
+   "pose_diff28_vs_v154": 267,
+   "pose_diff29_vs_v154": 500,
+   "battle_hashes12": [
+    "17194fa00f7c",
+    "238feba27f3f",
+    "2e6f7a06bcbe",
+    "a2deabc8eb83",
+    "468000f20729",
+    "45f7a76c2327",
+    "50df49e1f533",
+    "97bc985ee616",
+    "98131fbba91f",
+    "ff56c0506e82",
+    "b8f2e10fc963",
+    "0a173ec5fa40"
+   ]
+  },
+  "wraith": {
+   "pose_diff28_vs_v154": 266,
+   "pose_diff29_vs_v154": 435,
+   "battle_hashes12": [
+    "620b9b9c6d7c",
+    "78ae22ef388f",
+    "c0b7f7cb191d",
+    "4b105f2a1d67",
+    "dbad924590e6",
+    "fa740bb6ca55",
+    "6f8656cb93e9",
+    "ad60956a1335",
+    "56bab4751f46",
+    "e0aef898f5cb",
+    "625eb504ab2c",
+    "0d5d7485e031"
+   ]
+  },
+  "sela_wraith": {
+   "pose_diff28_vs_v154": 351,
+   "pose_diff29_vs_v154": 421,
+   "battle_hashes12": [
+    "a1d7c375d7c6",
+    "8a558eb20cf1",
+    "26ec7473717d",
+    "d4c162c0add1",
+    "ff66bb180917",
+    "d000f5423fa1",
+    "a1558f03a41d",
+    "8822a9ebff15",
+    "aab0f79101e1",
+    "bfbd79c4ca3c",
+    "4f1e63d8fc89",
+    "b216e113eaf7"
+   ]
+  },
+  "sipir": {
+   "pose_diff28_vs_v154": 240,
+   "pose_diff29_vs_v154": 433,
+   "battle_hashes12": [
+    "ed4f37c66eba",
+    "c0c56e0ad821",
+    "0b3bc101f3fe",
+    "5768b321bdd0",
+    "6eaec25bccc8",
+    "30ff70fb81b6",
+    "313d4bfa1b0d",
+    "1dcd21154fb9",
+    "58c7bb7b048c",
+    "e69ea2389520",
+    "b798d1406a4c",
+    "666bc44e1422"
+   ]
+  },
+  "sipir_isolasi": {
+   "pose_diff28_vs_v154": 232,
+   "pose_diff29_vs_v154": 552,
+   "battle_hashes12": [
+    "a30b606afdea",
+    "c0bf11b36544",
+    "ad498e3faf3d",
+    "5a76f8058551",
+    "b851150b384b",
+    "be14c28bc395",
+    "1a4ffa354885",
+    "4b8367d54ab7",
+    "87fdac79e4d2",
+    "4a4f40e31159",
+    "794dc4d1edca",
+    "f25ecba7cfc6"
+   ]
+  },
+  "sipir_sumur": {
+   "pose_diff28_vs_v154": 264,
+   "pose_diff29_vs_v154": 385,
+   "battle_hashes12": [
+    "9f39e810a312",
+    "10e63edc8ec0",
+    "dc7104340b7a",
+    "413316671839",
+    "e38656e22e85",
+    "a0206453a4c1",
+    "83e5f14ed8d1",
+    "7ba36a82a56b",
+    "a448c7960f53",
+    "d529144abf94",
+    "f783698816da",
+    "8acd5f12a94f"
+   ]
+  },
+  "penakar": {
+   "pose_diff28_vs_v154": 257,
+   "pose_diff29_vs_v154": 475,
+   "battle_hashes12": [
+    "15731e8e6d17",
+    "1e29c0dbb8f7",
+    "fee05ebac0f9",
+    "a2247898520d",
+    "4df6840a7ad0",
+    "5d1cc3c36338",
+    "1702bdaa6b1d",
+    "d855db91511a",
+    "5574344cbcf8",
+    "ac62af3c626c",
+    "a73edc181cf9",
+    "aa1dc2b40759"
+   ]
+  },
+  "prisoner": {
+   "pose_diff28_vs_v154": 279,
+   "pose_diff29_vs_v154": 540,
+   "battle_hashes12": [
+    "20a8a210e0fc",
+    "69d910174677",
+    "0cca8e782524",
+    "3200fb12efc5",
+    "2b1ba94fd268",
+    "a01ede12cae5",
+    "ee6fded95e15",
+    "e12b1a49862e",
+    "4dc84255449b",
+    "c259895d7c0f",
+    "175fc850bb69",
+    "07e64990942c"
+   ]
+  },
+  "petugas": {
+   "pose_diff28_vs_v154": 300,
+   "pose_diff29_vs_v154": 533,
+   "battle_hashes12": [
+    "d9bd56dbf4f8",
+    "cb226e0626a9",
+    "99558321fd33",
+    "459fd196b0cb",
+    "7eb3817997db",
+    "0677a7f25af3",
+    "b7a37c33286a",
+    "472dbb1ad955",
+    "1f6ab88df51a",
+    "b0a4eb744eed",
+    "d3dc43fbe474",
+    "83aafa9b9c40"
+   ]
+  },
+  "pemuja": {
+   "pose_diff28_vs_v154": 310,
+   "pose_diff29_vs_v154": 552,
+   "battle_hashes12": [
+    "7e4cd184bb43",
+    "b3ebf900e6e1",
+    "195623b50bb3",
+    "98e309995537",
+    "9d736a8e4185",
+    "ecb8da3badca",
+    "339c4ac20912",
+    "b2965fbc7fa0",
+    "8c71c1f655db",
+    "2cd4bc25a3b1",
+    "7a9596653621",
+    "c7c3fc7d766b"
+   ]
+  },
+  "tahanan2": {
+   "pose_diff28_vs_v154": 331,
+   "pose_diff29_vs_v154": 524,
+   "battle_hashes12": [
+    "b329c538b715",
+    "0b6bb2166e2f",
+    "1c490d3e1562",
+    "ccaeb6875d22",
+    "5e9892e4f2ac",
+    "ca2b84295c9b",
+    "6455883e515d",
+    "1bf3fcbaa365",
+    "15af15cd2008",
+    "21c0c0d4805a",
+    "5260eb253c0e",
+    "d41a8ef32e27"
+   ]
+  },
+  "pendengar": {
+   "pose_diff28_vs_v154": 319,
+   "pose_diff29_vs_v154": 486,
+   "battle_hashes12": [
+    "1cbdce6ec6f6",
+    "c48c35a6b8ef",
+    "b3a9c1591eb9",
+    "ac23de1e1749",
+    "d5ae91414433",
+    "db7a39a2bf7b",
+    "31ea35fdce49",
+    "3db7d85d999b",
+    "936ffc38fed9",
+    "262e7255858a",
+    "89231fa674c8",
+    "11aa28327b5c"
+   ]
+  },
+  "dog": {
+   "pose_diff28_vs_v154": 306,
+   "pose_diff29_vs_v154": 307,
+   "battle_hashes12": [
+    "c2f693fdb3cd",
+    "ed4fd71ff662",
+    "034da9cbcf33",
+    "e883faf3365c",
+    "7147ca24cbac",
+    "3fb56130bf44",
+    "d0759ed9023c",
+    "722598426fba",
+    "0c03d441358b",
+    "b605dd1b80c2",
+    "355e343569e3",
+    "7fa1a6ec8d11"
+   ]
+  }
+ },
+ "mask": {
+  "guard": {
+   "frame28": {
+    "covered": 5473,
+    "total": 5473,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "pose_arm_px": 510,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 4813,
+    "total": 4813,
+    "cover_pct": 100.0,
+    "special_px": 240,
+    "pose_arm_px": 552,
+    "special_id": "gelang_kunci"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "cultist": {
+   "frame28": {
+    "covered": 6168,
+    "total": 6168,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "pose_arm_px": 510,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 4942,
+    "total": 4942,
+    "cover_pct": 100.0,
+    "special_px": 449,
+    "pose_arm_px": 552,
+    "special_id": "lentera_lilin"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "boss": {
+   "frame28": {
+    "covered": 7845,
+    "total": 7845,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "pose_arm_px": 510,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 6602,
+    "total": 6602,
+    "cover_pct": 100.0,
+    "special_px": 463,
+    "pose_arm_px": 552,
+    "special_id": "topeng"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "sipir": {
+   "frame28": {
+    "covered": 6311,
+    "total": 6311,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "pose_arm_px": 510,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 5232,
+    "total": 5232,
+    "cover_pct": 100.0,
+    "special_px": 911,
+    "pose_arm_px": 552,
+    "special_id": "perisai"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "sipir_isolasi": {
+   "frame28": {
+    "covered": 6387,
+    "total": 6387,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "pose_arm_px": 510,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 5344,
+    "total": 5344,
+    "cover_pct": 100.0,
+    "special_px": 915,
+    "pose_arm_px": 552,
+    "special_id": "perisai"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "wraith": {
+   "frame28": {
+    "covered": 6200,
+    "total": 6200,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "pose_arm_px": 510,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 4853,
+    "total": 4853,
+    "cover_pct": 100.0,
+    "special_px": 627,
+    "pose_arm_px": 552,
+    "special_id": "panji"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "sela_wraith": {
+   "frame28": {
+    "covered": 6138,
+    "total": 6138,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "pose_arm_px": 510,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 4815,
+    "total": 4815,
+    "cover_pct": 100.0,
+    "special_px": 261,
+    "pose_arm_px": 552,
+    "special_id": "rantai"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "sipir_sumur": {
+   "frame28": {
+    "covered": 6205,
+    "total": 6205,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "pose_arm_px": 510,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 5078,
+    "total": 5078,
+    "cover_pct": 100.0,
+    "special_px": 491,
+    "pose_arm_px": 552,
+    "special_id": "ember_sumur"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "penakar": {
+   "frame28": {
+    "covered": 5453,
+    "total": 5453,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "pose_arm_px": 510,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 4972,
+    "total": 4972,
+    "cover_pct": 100.0,
+    "special_px": 256,
+    "pose_arm_px": 552,
+    "special_id": "rahang_ukur"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "dog": {
+   "frame28": {
+    "covered": 4801,
+    "total": 4801,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "pose_arm_px": 346,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 4337,
+    "total": 4337,
+    "cover_pct": 100.0,
+    "special_px": 397,
+    "pose_arm_px": 307,
+    "special_id": "rahang"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "guard_elite": {
+   "frame28": {
+    "covered": 5473,
+    "total": 5473,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "pose_arm_px": 510,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 4813,
+    "total": 4813,
+    "cover_pct": 100.0,
+    "special_px": 240,
+    "pose_arm_px": 552,
+    "special_id": "gelang_kunci"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "cultist_elite": {
+   "frame28": {
+    "covered": 6168,
+    "total": 6168,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "pose_arm_px": 510,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 4942,
+    "total": 4942,
+    "cover_pct": 100.0,
+    "special_px": 449,
+    "pose_arm_px": 552,
+    "special_id": "lentera_lilin"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "dog_elite": {
+   "frame28": {
+    "covered": 4801,
+    "total": 4801,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "pose_arm_px": 346,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 4337,
+    "total": 4337,
+    "cover_pct": 100.0,
+    "special_px": 397,
+    "pose_arm_px": 307,
+    "special_id": "rahang"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  }
+ }
+}
