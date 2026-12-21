@@ -1,0 +1,604 @@
+{
+ "sheets": {
+  "guard": {
+   "size": [
+    2880,
+    128
+   ],
+   "alpha28": 5758,
+   "alpha29": 5369,
+   "diff_recover2_vs_recover": 3368,
+   "diff_death2_vs_death": 5379,
+   "battle_hashes12": [
+    "9c0df6713c49",
+    "ceaf82581787",
+    "c33ad29e64a4",
+    "24f403577e22",
+    "3ac968ad2fc9",
+    "7c9b69b3359d",
+    "a8be870047c5",
+    "32fffb24652d",
+    "dd5ecd4cd055",
+    "dbcec576e534",
+    "3ffdcbb548d0",
+    "aafbb8b29e10"
+   ]
+  },
+  "cultist": {
+   "size": [
+    2880,
+    128
+   ],
+   "alpha28": 6510,
+   "alpha29": 5565,
+   "diff_recover2_vs_recover": 3197,
+   "diff_death2_vs_death": 4857,
+   "battle_hashes12": [
+    "a179724eff69",
+    "849b41d4eefa",
+    "859d93d2e0df",
+    "be4094469422",
+    "dc6d1ef20638",
+    "c8662e8124ea",
+    "27d37e7c84a1",
+    "0aca7a703e62",
+    "236c39683006",
+    "f73c63fee270",
+    "cafa2a1a6925",
+    "344e192f8016"
+   ]
+  },
+  "boss": {
+   "size": [
+    2880,
+    128
+   ],
+   "alpha28": 8209,
+   "alpha29": 7185,
+   "diff_recover2_vs_recover": 4128,
+   "diff_death2_vs_death": 6143,
+   "battle_hashes12": [
+    "17194fa00f7c",
+    "238feba27f3f",
+    "2e6f7a06bcbe",
+    "a2deabc8eb83",
+    "468000f20729",
+    "45f7a76c2327",
+    "0a1f075f3ec0",
+    "97bc985ee616",
+    "98131fbba91f",
+    "ff56c0506e82",
+    "04c7dfab8b30",
+    "0a173ec5fa40"
+   ]
+  },
+  "wraith": {
+   "size": [
+    2880,
+    128
+   ],
+   "alpha28": 6560,
+   "alpha29": 5528,
+   "diff_recover2_vs_recover": 3449,
+   "diff_death2_vs_death": 5000,
+   "battle_hashes12": [
+    "620b9b9c6d7c",
+    "78ae22ef388f",
+    "c0b7f7cb191d",
+    "4b105f2a1d67",
+    "dbad924590e6",
+    "fa740bb6ca55",
+    "85dc0fb64114",
+    "ad60956a1335",
+    "56bab4751f46",
+    "e0aef898f5cb",
+    "8afed7217438",
+    "0d5d7485e031"
+   ]
+  },
+  "sela_wraith": {
+   "size": [
+    2880,
+    128
+   ],
+   "alpha28": 6418,
+   "alpha29": 5458,
+   "diff_recover2_vs_recover": 3258,
+   "diff_death2_vs_death": 4637,
+   "battle_hashes12": [
+    "a1d7c375d7c6",
+    "8a558eb20cf1",
+    "26ec7473717d",
+    "d4c162c0add1",
+    "ff66bb180917",
+    "d000f5423fa1",
+    "96ccbb11e481",
+    "8822a9ebff15",
+    "aab0f79101e1",
+    "bfbd79c4ca3c",
+    "7396e039db1d",
+    "b216e113eaf7"
+   ]
+  },
+  "sipir": {
+   "size": [
+    2880,
+    128
+   ],
+   "alpha28": 6665,
+   "alpha29": 5800,
+   "diff_recover2_vs_recover": 3571,
+   "diff_death2_vs_death": 5461,
+   "battle_hashes12": [
+    "ed4f37c66eba",
+    "c0c56e0ad821",
+    "0b3bc101f3fe",
+    "5768b321bdd0",
+    "6eaec25bccc8",
+    "30ff70fb81b6",
+    "d8a5990aad83",
+    "1dcd21154fb9",
+    "58c7bb7b048c",
+    "e69ea2389520",
+    "63cbf6f3f68f",
+    "666bc44e1422"
+   ]
+  },
+  "sipir_isolasi": {
+   "size": [
+    2880,
+    128
+   ],
+   "alpha28": 6753,
+   "alpha29": 5980,
+   "diff_recover2_vs_recover": 3449,
+   "diff_death2_vs_death": 6208,
+   "battle_hashes12": [
+    "a30b606afdea",
+    "c0bf11b36544",
+    "ad498e3faf3d",
+    "5a76f8058551",
+    "b851150b384b",
+    "be14c28bc395",
+    "7bdfec92b28b",
+    "4b8367d54ab7",
+    "87fdac79e4d2",
+    "4a4f40e31159",
+    "64a298c552cc",
+    "f25ecba7cfc6"
+   ]
+  },
+  "sipir_sumur": {
+   "size": [
+    2880,
+    128
+   ],
+   "alpha28": 6571,
+   "alpha29": 5618,
+   "diff_recover2_vs_recover": 3417,
+   "diff_death2_vs_death": 5146,
+   "battle_hashes12": [
+    "9f39e810a312",
+    "10e63edc8ec0",
+    "dc7104340b7a",
+    "413316671839",
+    "e38656e22e85",
+    "a0206453a4c1",
+    "18bef6e1f7bf",
+    "7ba36a82a56b",
+    "a448c7960f53",
+    "d529144abf94",
+    "7d321dcbf99f",
+    "8acd5f12a94f"
+   ]
+  },
+  "penakar": {
+   "size": [
+    2880,
+    128
+   ],
+   "alpha28": 5763,
+   "alpha29": 5468,
+   "diff_recover2_vs_recover": 3819,
+   "diff_death2_vs_death": 5540,
+   "battle_hashes12": [
+    "15731e8e6d17",
+    "1e29c0dbb8f7",
+    "fee05ebac0f9",
+    "a2247898520d",
+    "4df6840a7ad0",
+    "5d1cc3c36338",
+    "2f3d4f72a163",
+    "d855db91511a",
+    "5574344cbcf8",
+    "ac62af3c626c",
+    "41d400d2d6f9",
+    "aa1dc2b40759"
+   ]
+  },
+  "prisoner": {
+   "size": [
+    2880,
+    128
+   ],
+   "alpha28": 5616,
+   "alpha29": 4661,
+   "diff_recover2_vs_recover": 2843,
+   "diff_death2_vs_death": 4715,
+   "battle_hashes12": [
+    "20a8a210e0fc",
+    "69d910174677",
+    "0cca8e782524",
+    "3200fb12efc5",
+    "2b1ba94fd268",
+    "a01ede12cae5",
+    "42afbbbeedae",
+    "e12b1a49862e",
+    "4dc84255449b",
+    "c259895d7c0f",
+    "073f2ef39772",
+    "07e64990942c"
+   ]
+  },
+  "petugas": {
+   "size": [
+    2880,
+    128
+   ],
+   "alpha28": 5805,
+   "alpha29": 5103,
+   "diff_recover2_vs_recover": 3836,
+   "diff_death2_vs_death": 5491,
+   "battle_hashes12": [
+    "d9bd56dbf4f8",
+    "cb226e0626a9",
+    "99558321fd33",
+    "459fd196b0cb",
+    "7eb3817997db",
+    "0677a7f25af3",
+    "11be7d60e7bc",
+    "472dbb1ad955",
+    "1f6ab88df51a",
+    "b0a4eb744eed",
+    "4473c2d28afb",
+    "83aafa9b9c40"
+   ]
+  },
+  "pemuja": {
+   "size": [
+    2880,
+    128
+   ],
+   "alpha28": 5954,
+   "alpha29": 5061,
+   "diff_recover2_vs_recover": 2824,
+   "diff_death2_vs_death": 5268,
+   "battle_hashes12": [
+    "7e4cd184bb43",
+    "b3ebf900e6e1",
+    "195623b50bb3",
+    "98e309995537",
+    "9d736a8e4185",
+    "ecb8da3badca",
+    "147a0f668d43",
+    "b2965fbc7fa0",
+    "8c71c1f655db",
+    "2cd4bc25a3b1",
+    "7a648012b047",
+    "c7c3fc7d766b"
+   ]
+  },
+  "tahanan2": {
+   "size": [
+    2880,
+    128
+   ],
+   "alpha28": 5255,
+   "alpha29": 4698,
+   "diff_recover2_vs_recover": 3674,
+   "diff_death2_vs_death": 4806,
+   "battle_hashes12": [
+    "b329c538b715",
+    "0b6bb2166e2f",
+    "1c490d3e1562",
+    "ccaeb6875d22",
+    "5e9892e4f2ac",
+    "ca2b84295c9b",
+    "00d347adbf6d",
+    "1bf3fcbaa365",
+    "15af15cd2008",
+    "21c0c0d4805a",
+    "23350c8d4483",
+    "d41a8ef32e27"
+   ]
+  },
+  "pendengar": {
+   "size": [
+    2880,
+    128
+   ],
+   "alpha28": 6368,
+   "alpha29": 5798,
+   "diff_recover2_vs_recover": 3559,
+   "diff_death2_vs_death": 5348,
+   "battle_hashes12": [
+    "1cbdce6ec6f6",
+    "c48c35a6b8ef",
+    "b3a9c1591eb9",
+    "ac23de1e1749",
+    "d5ae91414433",
+    "db7a39a2bf7b",
+    "c36ade3b1496",
+    "3db7d85d999b",
+    "936ffc38fed9",
+    "262e7255858a",
+    "6c003f9a42c0",
+    "11aa28327b5c"
+   ]
+  },
+  "dog": {
+   "size": [
+    2880,
+    128
+   ],
+   "alpha28": 5129,
+   "alpha29": 4872,
+   "diff_recover2_vs_recover": 2815,
+   "diff_death2_vs_death": 5028,
+   "battle_hashes12": [
+    "c2f693fdb3cd",
+    "ed4fd71ff662",
+    "034da9cbcf33",
+    "e883faf3365c",
+    "7147ca24cbac",
+    "3fb56130bf44",
+    "d73320ff015c",
+    "722598426fba",
+    "0c03d441358b",
+    "b605dd1b80c2",
+    "7f1a862adce6",
+    "7fa1a6ec8d11"
+   ]
+  }
+ },
+ "mask": {
+  "guard": {
+   "frame28": {
+    "covered": 5394,
+    "total": 5394,
+    "cover_pct": 100.0
+   },
+   "frame29": {
+    "covered": 4723,
+    "total": 4723,
+    "cover_pct": 100.0
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "cultist": {
+   "frame28": {
+    "covered": 6146,
+    "total": 6146,
+    "cover_pct": 100.0
+   },
+   "frame29": {
+    "covered": 4942,
+    "total": 4942,
+    "cover_pct": 100.0
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "boss": {
+   "frame28": {
+    "covered": 7845,
+    "total": 7845,
+    "cover_pct": 100.0
+   },
+   "frame29": {
+    "covered": 6590,
+    "total": 6590,
+    "cover_pct": 100.0
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "sipir": {
+   "frame28": {
+    "covered": 6301,
+    "total": 6301,
+    "cover_pct": 100.0
+   },
+   "frame29": {
+    "covered": 5180,
+    "total": 5180,
+    "cover_pct": 100.0
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "sipir_isolasi": {
+   "frame28": {
+    "covered": 6387,
+    "total": 6387,
+    "cover_pct": 100.0
+   },
+   "frame29": {
+    "covered": 5341,
+    "total": 5341,
+    "cover_pct": 100.0
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "wraith": {
+   "frame28": {
+    "covered": 6192,
+    "total": 6192,
+    "cover_pct": 100.0
+   },
+   "frame29": {
+    "covered": 4844,
+    "total": 4844,
+    "cover_pct": 100.0
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "sela_wraith": {
+   "frame28": {
+    "covered": 6054,
+    "total": 6054,
+    "cover_pct": 100.0
+   },
+   "frame29": {
+    "covered": 4800,
+    "total": 4800,
+    "cover_pct": 100.0
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "sipir_sumur": {
+   "frame28": {
+    "covered": 6205,
+    "total": 6205,
+    "cover_pct": 100.0
+   },
+   "frame29": {
+    "covered": 4995,
+    "total": 4995,
+    "cover_pct": 100.0
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "penakar": {
+   "frame28": {
+    "covered": 5399,
+    "total": 5399,
+    "cover_pct": 100.0
+   },
+   "frame29": {
+    "covered": 4839,
+    "total": 4839,
+    "cover_pct": 100.0
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "dog": {
+   "frame28": {
+    "covered": 4714,
+    "total": 4714,
+    "cover_pct": 100.0
+   },
+   "frame29": {
+    "covered": 4208,
+    "total": 4208,
+    "cover_pct": 100.0
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "guard_elite": {
+   "frame28": {
+    "covered": 5394,
+    "total": 5394,
+    "cover_pct": 100.0
+   },
+   "frame29": {
+    "covered": 4723,
+    "total": 4723,
+    "cover_pct": 100.0
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "cultist_elite": {
+   "frame28": {
+    "covered": 6146,
+    "total": 6146,
+    "cover_pct": 100.0
+   },
+   "frame29": {
+    "covered": 4942,
+    "total": 4942,
+    "cover_pct": 100.0
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "dog_elite": {
+   "frame28": {
+    "covered": 4714,
+    "total": 4714,
+    "cover_pct": 100.0
+   },
+   "frame29": {
+    "covered": 4208,
+    "total": 4208,
+    "cover_pct": 100.0
+   },
+   "size": [
+    2880,
+    128
+   ]
+  }
+ },
+ "party": {
+  "hero": [
+   "77d77a43d140",
+   "08d6f90cf4bb",
+   "52582ee0dad8",
+   "403dca1acb0a",
+   "7bde96784b51"
+  ],
+  "sela": [
+   "32852044ba45",
+   "62911f988ee3",
+   "7d0e5c5d6971",
+   "28ffdef47d91",
+   "1699c862b7ac"
+  ],
+  "bram": [
+   "ce25a263ba6c",
+   "c483f68505e2",
+   "9aae8a34d931",
+   "92bb392ff135",
+   "55c3f5514033"
+  ],
+  "garam": [
+   "97320a6f3d94",
+   "77286da74c3b",
+   "34f42d490e42",
+   "3fa328c154db",
+   "30c368b5958d"
+  ]
+ }
+}
