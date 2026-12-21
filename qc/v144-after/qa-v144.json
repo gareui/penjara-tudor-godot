@@ -1,0 +1,146 @@
+{
+  "hero_idle": {
+    "status": "pass",
+    "colors": 89,
+    "semi": 0,
+    "orphans": null
+  },
+  "hero_walk": {
+    "status": "pass",
+    "colors": 88,
+    "semi": 0,
+    "orphans": null
+  },
+  "hero_down": {
+    "status": "pass",
+    "colors": 95,
+    "semi": 0,
+    "orphans": null
+  },
+  "hero_up": {
+    "status": "pass",
+    "colors": 81,
+    "semi": 0,
+    "orphans": null
+  },
+  "hero_contact": {
+    "status": "pass",
+    "colors": 89,
+    "semi": 0,
+    "orphans": null
+  },
+  "hero_death": {
+    "status": "pass",
+    "colors": 87,
+    "semi": 0,
+    "orphans": null
+  },
+  "sela_idle": {
+    "status": "pass",
+    "colors": 97,
+    "semi": 0,
+    "orphans": null
+  },
+  "sela_walk": {
+    "status": "pass",
+    "colors": 74,
+    "semi": 0,
+    "orphans": null
+  },
+  "sela_down": {
+    "status": "pass",
+    "colors": 77,
+    "semi": 0,
+    "orphans": null
+  },
+  "sela_up": {
+    "status": "pass",
+    "colors": 65,
+    "semi": 0,
+    "orphans": null
+  },
+  "sela_contact": {
+    "status": "pass",
+    "colors": 85,
+    "semi": 0,
+    "orphans": null
+  },
+  "sela_death": {
+    "status": "pass",
+    "colors": 81,
+    "semi": 0,
+    "orphans": null
+  },
+  "bram_idle": {
+    "status": "pass",
+    "colors": 92,
+    "semi": 0,
+    "orphans": null
+  },
+  "bram_walk": {
+    "status": "pass",
+    "colors": 89,
+    "semi": 0,
+    "orphans": null
+  },
+  "bram_down": {
+    "status": "pass",
+    "colors": 93,
+    "semi": 0,
+    "orphans": null
+  },
+  "bram_up": {
+    "status": "pass",
+    "colors": 84,
+    "semi": 0,
+    "orphans": null
+  },
+  "bram_contact": {
+    "status": "pass",
+    "colors": 93,
+    "semi": 0,
+    "orphans": null
+  },
+  "bram_death": {
+    "status": "pass",
+    "colors": 82,
+    "semi": 0,
+    "orphans": null
+  },
+  "garam_idle": {
+    "status": "pass",
+    "colors": 83,
+    "semi": 0,
+    "orphans": null
+  },
+  "garam_walk": {
+    "status": "pass",
+    "colors": 79,
+    "semi": 0,
+    "orphans": null
+  },
+  "garam_down": {
+    "status": "pass",
+    "colors": 86,
+    "semi": 0,
+    "orphans": null
+  },
+  "garam_up": {
+    "status": "pass",
+    "colors": 65,
+    "semi": 0,
+    "orphans": null
+  },
+  "garam_contact": {
+    "status": "pass",
+    "colors": 88,
+    "semi": 0,
+    "orphans": null
+  },
+  "garam_death": {
+    "status": "pass",
+    "colors": 82,
+    "semi": 0,
+    "orphans": null
+  }
+}
