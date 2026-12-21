@@ -1,0 +1,31 @@
+{
+ "interior_changed": {
+  "guard": 367,
+  "cultist": 1716,
+  "boss": 34,
+  "wraith": 1069,
+  "sela_wraith": 876,
+  "sipir": 1228,
+  "sipir_isolasi": 1608,
+  "sipir_sumur": 921,
+  "penakar": 22,
+  "prisoner": 158,
+  "petugas": 692,
+  "pemuja": 62,
+  "tahanan2": 413,
+  "pendengar": 610,
+  "dog": 53,
+  "hero": 283,
+  "sela": 37,
+  "bram": 0,
+  "garam": 181
+ },
+ "face_cells_alpha": {
+  "MARAH": 241,
+  "LUKA": 180,
+  "TAKUT": 231,
+  "dog_MARAH": 178,
+  "dog_LUKA": 152,
+  "dog_TAKUT": 129
+ }
+}
