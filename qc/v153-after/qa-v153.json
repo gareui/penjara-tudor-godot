@@ -1,0 +1,481 @@
+{
+ "changed": {
+  "guard": {
+   "first": 11707,
+   "second": 0,
+   "alpha_before": {
+    "1": 5019,
+    "9": 5291,
+    "18": 5395
+   },
+   "alpha_after": {
+    "1": 5517,
+    "9": 5512,
+    "18": 5395
+   },
+   "new_alpha_side": 498,
+   "new_alpha_back": 221,
+   "sha": "c49d42bc3a110389"
+  },
+  "cultist": {
+   "first": 16778,
+   "second": 0,
+   "alpha_before": {
+    "1": 5540,
+    "9": 5789,
+    "18": 6162
+   },
+   "alpha_after": {
+    "1": 6197,
+    "9": 6276,
+    "18": 6162
+   },
+   "new_alpha_side": 657,
+   "new_alpha_back": 487,
+   "sha": "1c292be7d25669f5"
+  },
+  "boss": {
+   "first": 17221,
+   "second": 0,
+   "alpha_before": {
+    "1": 7676,
+    "9": 8197,
+    "18": 7842
+   },
+   "alpha_after": {
+    "1": 8231,
+    "9": 8713,
+    "18": 7842
+   },
+   "new_alpha_side": 555,
+   "new_alpha_back": 516,
+   "sha": "7498151798396d8d"
+  },
+  "wraith": {
+   "first": 17769,
+   "second": 0,
+   "alpha_before": {
+    "1": 5532,
+    "9": 5667,
+    "18": 5759
+   },
+   "alpha_after": {
+    "1": 6055,
+    "9": 6381,
+    "18": 5759
+   },
+   "new_alpha_side": 523,
+   "new_alpha_back": 714,
+   "sha": "429112a4ea5359e0"
+  },
+  "sela_wraith": {
+   "first": 18153,
+   "second": 0,
+   "alpha_before": {
+    "1": 5484,
+    "9": 6001,
+    "18": 5683
+   },
+   "alpha_after": {
+    "1": 6235,
+    "9": 6841,
+    "18": 5683
+   },
+   "new_alpha_side": 751,
+   "new_alpha_back": 840,
+   "sha": "9d35ceaf2808fd8a"
+  },
+  "sipir": {
+   "first": 19392,
+   "second": 0,
+   "alpha_before": {
+    "1": 6572,
+    "9": 6867,
+    "18": 6237
+   },
+   "alpha_after": {
+    "1": 7433,
+    "9": 7735,
+    "18": 6237
+   },
+   "new_alpha_side": 861,
+   "new_alpha_back": 868,
+   "sha": "9bb737fb7a430551"
+  },
+  "sipir_isolasi": {
+   "first": 12763,
+   "second": 0,
+   "alpha_before": {
+    "1": 6138,
+    "9": 6824,
+    "18": 6227
+   },
+   "alpha_after": {
+    "1": 6521,
+    "9": 7530,
+    "18": 6227
+   },
+   "new_alpha_side": 383,
+   "new_alpha_back": 706,
+   "sha": "884fdf79e4c350fc"
+  },
+  "sipir_sumur": {
+   "first": 17707,
+   "second": 0,
+   "alpha_before": {
+    "1": 5817,
+    "9": 6663,
+    "18": 6012
+   },
+   "alpha_after": {
+    "1": 6470,
+    "9": 7379,
+    "18": 6012
+   },
+   "new_alpha_side": 653,
+   "new_alpha_back": 716,
+   "sha": "633d9471e9ff7954"
+  },
+  "penakar": {
+   "first": 10482,
+   "second": 0,
+   "alpha_before": {
+    "1": 5301,
+    "9": 5626,
+    "18": 5106
+   },
+   "alpha_after": {
+    "1": 5826,
+    "9": 5786,
+    "18": 5106
+   },
+   "new_alpha_side": 525,
+   "new_alpha_back": 160,
+   "sha": "2e498fb4b2ba327e"
+  },
+  "prisoner": {
+   "first": 13595,
+   "second": 0,
+   "alpha_before": {
+    "1": 5006,
+    "9": 5271,
+    "18": 4971
+   },
+   "alpha_after": {
+    "1": 5667,
+    "9": 5684,
+    "18": 4971
+   },
+   "new_alpha_side": 661,
+   "new_alpha_back": 413,
+   "sha": "ac3bc5ce09d28329"
+  },
+  "petugas": {
+   "first": 14398,
+   "second": 0,
+   "alpha_before": {
+    "1": 5137,
+    "9": 5730,
+    "18": 5008
+   },
+   "alpha_after": {
+    "1": 5729,
+    "9": 6509,
+    "18": 5008
+   },
+   "new_alpha_side": 592,
+   "new_alpha_back": 779,
+   "sha": "c04fb87380e333b7"
+  },
+  "pemuja": {
+   "first": 24423,
+   "second": 0,
+   "alpha_before": {
+    "1": 4984,
+    "9": 5295,
+    "18": 5402
+   },
+   "alpha_after": {
+    "1": 5740,
+    "9": 6217,
+    "18": 5402
+   },
+   "new_alpha_side": 756,
+   "new_alpha_back": 922,
+   "sha": "a81080641392066e"
+  },
+  "tahanan2": {
+   "first": 18140,
+   "second": 0,
+   "alpha_before": {
+    "1": 4636,
+    "9": 5255,
+    "18": 4529
+   },
+   "alpha_after": {
+    "1": 5123,
+    "9": 5797,
+    "18": 4529
+   },
+   "new_alpha_side": 487,
+   "new_alpha_back": 542,
+   "sha": "9d00f6add575d5ff"
+  },
+  "pendengar": {
+   "first": 17329,
+   "second": 0,
+   "alpha_before": {
+    "1": 5920,
+    "9": 6897,
+    "18": 5783
+   },
+   "alpha_after": {
+    "1": 6421,
+    "9": 7642,
+    "18": 5783
+   },
+   "new_alpha_side": 501,
+   "new_alpha_back": 745,
+   "sha": "9b2b76736a6a8610"
+  },
+  "dog": {
+   "first": 10533,
+   "second": 0,
+   "alpha_before": {
+    "1": 5291,
+    "9": 5414,
+    "18": 5038
+   },
+   "alpha_after": {
+    "1": 5581,
+    "9": 5634,
+    "18": 5038
+   },
+   "new_alpha_side": 290,
+   "new_alpha_back": 220,
+   "sha": "85ddc2b60bf0bdcb"
+  },
+  "hero": {
+   "first": 14818,
+   "second": 0,
+   "alpha_before": {
+    "36": 3263,
+    "23": 4324,
+    "48": 4087
+   },
+   "alpha_after": {
+    "36": 3592,
+    "23": 4719,
+    "48": 4087
+   },
+   "new_alpha_side": 329,
+   "new_alpha_back": 395,
+   "sha": "27e9ff09f0af6a14"
+  },
+  "sela": {
+   "first": 21587,
+   "second": 0,
+   "alpha_before": {
+    "36": 3225,
+    "23": 4164,
+    "48": 4366
+   },
+   "alpha_after": {
+    "36": 3777,
+    "23": 4918,
+    "48": 4366
+   },
+   "new_alpha_side": 552,
+   "new_alpha_back": 754,
+   "sha": "bb0e6ff239025fa7"
+  },
+  "bram": {
+   "first": 11162,
+   "second": 0,
+   "alpha_before": {
+    "36": 3394,
+    "23": 4880,
+    "48": 5083
+   },
+   "alpha_after": {
+    "36": 3673,
+    "23": 5160,
+    "48": 5083
+   },
+   "new_alpha_side": 279,
+   "new_alpha_back": 280,
+   "sha": "50bf13924770148e"
+  },
+  "garam": {
+   "first": 15508,
+   "second": 0,
+   "alpha_before": {
+    "36": 3193,
+    "23": 3903,
+    "48": 4016
+   },
+   "alpha_after": {
+    "36": 3563,
+    "23": 4229,
+    "48": 4016
+   },
+   "new_alpha_side": 370,
+   "new_alpha_back": 326,
+   "sha": "0c8235a45cbf8aec"
+  }
+ },
+ "mask": {
+  "guard": {
+   "mask_added": 6252,
+   "battle_covered": 52259,
+   "battle_uncovered_shadow": 3312,
+   "cover_pct": 94.04
+  },
+  "cultist": {
+   "mask_added": 8627,
+   "battle_covered": 59306,
+   "battle_uncovered_shadow": 3408,
+   "cover_pct": 94.57
+  },
+  "boss": {
+   "mask_added": 8735,
+   "battle_covered": 74941,
+   "battle_uncovered_shadow": 3281,
+   "cover_pct": 95.81
+  },
+  "sipir": {
+   "mask_added": 14301,
+   "battle_covered": 62497,
+   "battle_uncovered_shadow": 3114,
+   "cover_pct": 95.25
+  },
+  "sipir_isolasi": {
+   "mask_added": 8212,
+   "battle_covered": 60743,
+   "battle_uncovered_shadow": 3062,
+   "cover_pct": 95.2
+  },
+  "wraith": {
+   "mask_added": 9815,
+   "battle_covered": 55737,
+   "battle_uncovered_shadow": 3122,
+   "cover_pct": 94.7
+  },
+  "sela_wraith": {
+   "mask_added": 12649,
+   "battle_covered": 56175,
+   "battle_uncovered_shadow": 3165,
+   "cover_pct": 94.67
+  },
+  "sipir_sumur": {
+   "mask_added": 11651,
+   "battle_covered": 60264,
+   "battle_uncovered_shadow": 3007,
+   "cover_pct": 95.25
+  },
+  "penakar": {
+   "mask_added": 6406,
+   "battle_covered": 53261,
+   "battle_uncovered_shadow": 3225,
+   "cover_pct": 94.29
+  },
+  "dog": {
+   "mask_added": 4583,
+   "battle_covered": 44740,
+   "battle_uncovered_shadow": 7078,
+   "cover_pct": 86.34
+  },
+  "guard_elite": {
+   "mask_added": 6252,
+   "battle_covered": 52259,
+   "battle_uncovered_shadow": 3312,
+   "cover_pct": 94.04
+  },
+  "cultist_elite": {
+   "mask_added": 8627,
+   "battle_covered": 59306,
+   "battle_uncovered_shadow": 3408,
+   "cover_pct": 94.57
+  },
+  "dog_elite": {
+   "mask_added": 4583,
+   "battle_covered": 44740,
+   "battle_uncovered_shadow": 7078,
+   "cover_pct": 86.34
+  }
+ },
+ "face_hashes": {
+  "bipedstanceMARAH": "412cdf1d247a",
+  "bipedstanceLUKA": "0f04a61d3880",
+  "bipedstanceTAKUT": "9141d613407a",
+  "bipedwindupMARAH": "70cb0270ab5c",
+  "bipedwindupLUKA": "bb8659e97efa",
+  "bipedwindupTAKUT": "315c94c8a626",
+  "bipedwindup2MARAH": "bdadc3f853fd",
+  "bipedwindup2LUKA": "5e2a000c2fa2",
+  "bipedwindup2TAKUT": "29d92743563c",
+  "bipedcontactMARAH": "8a9bde5e1c5e",
+  "bipedcontactLUKA": "8ca06d8ff837",
+  "bipedcontactTAKUT": "d583292e8b27",
+  "bipedcontact2MARAH": "3708572277e2",
+  "bipedcontact2LUKA": "93e338acdeb9",
+  "bipedcontact2TAKUT": "f89daba0fa68",
+  "bipedrecoverMARAH": "01b28bb47ecf",
+  "bipedrecoverLUKA": "08a8fb267457",
+  "bipedrecoverTAKUT": "e75979962a8b",
+  "bipedrecover2MARAH": "d8bb815d4741",
+  "bipedrecover2LUKA": "6ea12d93c22d",
+  "bipedrecover2TAKUT": "bf1d9a500ae5",
+  "bipedhitMARAH": "f7445f5fca53",
+  "bipedhitLUKA": "5d7cb5b77316",
+  "bipedhitTAKUT": "c03f0a0070e1",
+  "bipedhit2MARAH": "ba22ebdff2cc",
+  "bipedhit2LUKA": "688e211f05c5",
+  "bipedhit2TAKUT": "d3b62da73d1a",
+  "bipeddeathMARAH": "a4a5635f0fff",
+  "bipeddeathLUKA": "62b799f16c8c",
+  "bipeddeathTAKUT": "28a56ede5669",
+  "bipeddeath2MARAH": "493a6f7d0df8",
+  "bipeddeath2LUKA": "9a6127a22ced",
+  "bipeddeath2TAKUT": "0496ffc3ba2b",
+  "bipeddeath3MARAH": "dbf1369e53d1",
+  "bipeddeath3LUKA": "41da99e9f115",
+  "bipeddeath3TAKUT": "f3c8767f0411",
+  "anjingstanceMARAH": "c9732c6752f7",
+  "anjingstanceLUKA": "eb28485de144",
+  "anjingstanceTAKUT": "1b06538ba40a",
+  "anjingwindupMARAH": "43358bb35b3e",
+  "anjingwindupLUKA": "1bdf8e6ad0b3",
+  "anjingwindupTAKUT": "71b13a9ef62e",
+  "anjingwindup2MARAH": "a9e5ceb31938",
+  "anjingwindup2LUKA": "ad46644fd733",
+  "anjingwindup2TAKUT": "79c8b9f71407",
+  "anjingcontactMARAH": "d8c224b9b531",
+  "anjingcontactLUKA": "110e4199433d",
+  "anjingcontactTAKUT": "f4c958345918",
+  "anjingcontact2MARAH": "537fcd9066c3",
+  "anjingcontact2LUKA": "a59d8965c57f",
+  "anjingcontact2TAKUT": "23d7e01e3eca",
+  "anjingrecoverMARAH": "6d8cf06d6ec3",
+  "anjingrecoverLUKA": "9ccdc25bafcd",
+  "anjingrecoverTAKUT": "ad98e532b5fb",
+  "anjingrecover2MARAH": "d1848c24fc86",
+  "anjingrecover2LUKA": "f9acc1eec848",
+  "anjingrecover2TAKUT": "e9e29b1fbe9f",
+  "anjinghitMARAH": "317c11f6e221",
+  "anjinghitLUKA": "5d684ad2af17",
+  "anjinghitTAKUT": "729fc5d43788",
+  "anjinghit2MARAH": "24318cc68286",
+  "anjinghit2LUKA": "0b19f16b86e4",
+  "anjinghit2TAKUT": "1f46f254ea82",
+  "anjingdeathMARAH": "02313a43f7f2",
+  "anjingdeathLUKA": "2272c569a177",
+  "anjingdeathTAKUT": "a7343b5f53c9",
+  "anjingdeath2MARAH": "54ccbc765e5e",
+  "anjingdeath2LUKA": "ff6b7fff6c49",
+  "anjingdeath2TAKUT": "9e65b43ad18b",
+  "anjingdeath3MARAH": "627518d90e4f",
+  "anjingdeath3LUKA": "a63276423b39",
+  "anjingdeath3TAKUT": "8086b4ad5139"
+ }
+}
