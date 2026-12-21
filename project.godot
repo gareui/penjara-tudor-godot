@@ -25,7 +25,10 @@ window/handheld/orientation="landscape"
 
 [input_devices]
 
-pointing/emulate_touch_from_mouse=true
+# v120: input ditangani dua jalur asli (touch + mouse); emulasi
+# silang membuat satu ketuk jadi dua event (tombol/analog ganda).
+pointing/emulate_touch_from_mouse=false
+pointing/emulate_mouse_from_touch=false
 
 [rendering]
 
