@@ -1,0 +1,541 @@
+{
+ "version": "v31",
+ "method": "segmen-per-baris + bidang 3 nilai",
+ "actors": {
+  "hero": {
+   "factor": 1.15,
+   "explore": {
+    "size": [
+     864,
+     1344
+    ],
+    "frames": 37,
+    "idle_fill_after": 48.7
+   },
+   "battle": {
+    "size": [
+     1440,
+     1600
+    ],
+    "frames": 25,
+    "idle_fill_after": 41.0
+   }
+  },
+  "sela": {
+   "factor": 0.95,
+   "explore": {
+    "size": [
+     864,
+     1344
+    ],
+    "frames": 37,
+    "idle_fill_after": 40.7
+   },
+   "battle": {
+    "size": [
+     1440,
+     1600
+    ],
+    "frames": 25,
+    "idle_fill_after": 34.8
+   }
+  },
+  "guard": {
+   "factor": 0.85,
+   "explore": {
+    "size": [
+     864,
+     1344
+    ],
+    "frames": 37,
+    "idle_fill_after": 54.0
+   },
+   "battle": {
+    "size": [
+     1440,
+     1600
+    ],
+    "frames": 25,
+    "idle_fill_after": 46.8
+   }
+  },
+  "sipir": {
+   "factor": 1.0,
+   "explore": {
+    "size": [
+     864,
+     1344
+    ],
+    "frames": 37,
+    "idle_fill_after": 55.8
+   },
+   "battle": {
+    "size": [
+     1440,
+     1600
+    ],
+    "frames": 25,
+    "idle_fill_after": 48.6
+   }
+  },
+  "prisoner": {
+   "factor": 1.1,
+   "explore": {
+    "size": [
+     864,
+     1344
+    ],
+    "frames": 37,
+    "idle_fill_after": 42.9
+   },
+   "battle": {
+    "size": [
+     1440,
+     1600
+    ],
+    "frames": 25,
+    "idle_fill_after": 36.8
+   }
+  },
+  "cultist": {
+   "factor": 0.95,
+   "explore": {
+    "size": [
+     864,
+     1344
+    ],
+    "frames": 37,
+    "idle_fill_after": 45.0
+   },
+   "battle": {
+    "size": [
+     1440,
+     1600
+    ],
+    "frames": 25,
+    "idle_fill_after": 38.3
+   }
+  },
+  "boss": {
+   "factor": 0.72,
+   "explore": {
+    "size": [
+     864,
+     1344
+    ],
+    "frames": 37,
+    "idle_fill_after": 67.3
+   },
+   "battle": {
+    "size": [
+     1440,
+     1600
+    ],
+    "frames": 25,
+    "idle_fill_after": 62.1
+   }
+  },
+  "wraith": {
+   "factor": 0.8,
+   "explore": {
+    "size": [
+     864,
+     1344
+    ],
+    "frames": 37,
+    "idle_fill_after": 63.9
+   },
+   "battle": {
+    "size": [
+     1440,
+     1600
+    ],
+    "frames": 25,
+    "idle_fill_after": 56.3
+   }
+  },
+  "sela_wraith": {
+   "factor": 0.9,
+   "explore": {
+    "size": [
+     864,
+     1344
+    ],
+    "frames": 37,
+    "idle_fill_after": 38.0
+   },
+   "battle": {
+    "size": [
+     1440,
+     1600
+    ],
+    "frames": 25,
+    "idle_fill_after": 33.6
+   }
+  },
+  "dog": {
+   "factor": 1.1,
+   "explore": {
+    "size": [
+     1152,
+     1008
+    ],
+    "frames": 37,
+    "idle_fill_after": 54.5
+   },
+   "battle": {
+    "size": [
+     1920,
+     1200
+    ],
+    "frames": 25,
+    "idle_fill_after": 45.7
+   }
+  },
+  "guard_elite": {
+   "factor": 0.8,
+   "explore": {
+    "size": [
+     864,
+     1344
+    ],
+    "frames": 37,
+    "idle_fill_after": 60.1
+   },
+   "battle": {
+    "size": [
+     1440,
+     1600
+    ],
+    "frames": 25,
+    "idle_fill_after": 52.2
+   }
+  },
+  "cultist_elite": {
+   "factor": 0.95,
+   "explore": {
+    "size": [
+     864,
+     1344
+    ],
+    "frames": 37,
+    "idle_fill_after": 45.9
+   },
+   "battle": {
+    "size": [
+     1440,
+     1600
+    ],
+    "frames": 25,
+    "idle_fill_after": 39.0
+   }
+  },
+  "dog_elite": {
+   "factor": 1.1,
+   "explore": {
+    "size": [
+     1152,
+     1008
+    ],
+    "frames": 37,
+    "idle_fill_after": 54.9
+   },
+   "battle": {
+    "size": [
+     1920,
+     1200
+    ],
+    "frames": 25,
+    "idle_fill_after": 46.8
+   }
+  },
+  "sipir_sumur": {
+   "factor": 0.9,
+   "explore": {
+    "size": [
+     864,
+     1344
+    ],
+    "frames": 37,
+    "idle_fill_after": 57.9
+   },
+   "battle": {
+    "size": [
+     1440,
+     1600
+    ],
+    "frames": 25,
+    "idle_fill_after": 49.9
+   }
+  },
+  "penakar": {
+   "factor": 0.78,
+   "explore": {
+    "size": [
+     864,
+     1344
+    ],
+    "frames": 37,
+    "idle_fill_after": 61.6
+   },
+   "battle": {
+    "size": [
+     1440,
+     1600
+    ],
+    "frames": 25,
+    "idle_fill_after": 53.5
+   }
+  }
+ },
+ "files": {
+  "assets/art/hero_explore_sheet.png": {
+   "before": "7b0a3459069b9314d46547c4e1b653b5c1dda3867e5f2895d260364f6786fd65",
+   "after": "d232ffcfccdbbeb1a6e900945c40e32e1f9efe6b94bb0fd654491b3a56711b37"
+  },
+  "assets/art/hero_battle_sheet.png": {
+   "before": "e1ac4ce10f1c54912837120c40c28d0dcdbb2cd46ad589427fccddfebf2f32a0",
+   "after": "bba5daa351a3879e263cf4f97b160dbb585f789b818917c4f4bbf521784477a8"
+  },
+  "assets/art/sela_explore_sheet.png": {
+   "before": "165053477973ea61137fbc37cf5d7e15e8f87a1721f9f746c4404756b335fd5e",
+   "after": "9a7268b1934c361ef73a888834a518396ed095e374771e086baa9a31e312c2b3"
+  },
+  "assets/art/sela_battle_sheet.png": {
+   "before": "bd91532a9516880eb55f876ff165c23bc8930c432d069311f40502cfa283cd1f",
+   "after": "930e68ea95e5233c48747707531a3ff28ccefbc10b1de35f6d9a04ce44ab4fde"
+  },
+  "assets/art/guard_explore_sheet.png": {
+   "before": "e593494113a3b0323e5b8758dc6a21b7181f2fd69c8972fb4d4ed3c9e651f3c6",
+   "after": "564f0bcaa2b515c622ff5fe9cafc9cf4f876c55c003bab633671bf4f4b4eb19d"
+  },
+  "assets/art/guard_battle_sheet.png": {
+   "before": "e1e7d3b7937a3f110625579f6be742def8ddcec87d1107bd26702ed1c47482b5",
+   "after": "948d89f6e769736aebaae110bc691f96e1f4ce0de5c418b02237ce864391f23a"
+  },
+  "assets/mask/guard_battle_mask.png": {
+   "before": "7b34ef41d8ae320270c6c89c4a3dde84802d281979ce8dfaadf9ba0196f10f27",
+   "after": "f3770b9b17b6b86fe81ce760b0931a096c442bc943f8555a74fa5031d4c1f6ce"
+  },
+  "assets/art/sipir_explore_sheet.png": {
+   "before": "44dba0ac14f79b73ad0e579e5ad17f282212d911aaff0a5c943ccb2173acb148",
+   "after": "f377615c496530d6132c6ba38441065c73104fc6c26fd964e5876246c5589927"
+  },
+  "assets/art/sipir_battle_sheet.png": {
+   "before": "91289f220b22ee3b791a2ae1fc6ab7bb0d96e85f0dc243347f19a5663697c3cb",
+   "after": "9caaa9363044903a76600966e35b8160995f2cda8087eab6ee8adb8b276424e1"
+  },
+  "assets/mask/sipir_battle_mask.png": {
+   "before": "270b0c262987c72af66c2a560a9ba2b900118bd36fae2d34fe73681f75cb1901",
+   "after": "66c14f335a6e08dcee1ebfad6dfa56e0895a6f4bea753a609d44c65319a3b37d"
+  },
+  "assets/art/prisoner_explore_sheet.png": {
+   "before": "192575ce9f0b0aac24d39838193733d5b2e90d1c2d5bfcf7088c302f2f09b939",
+   "after": "e0233c1520ba931cc811fa1f66abd1285f1135fc21a585f29792ef2710edc391"
+  },
+  "assets/art/prisoner_battle_sheet.png": {
+   "before": "f8b53674fa728de887b93c7b67f82cbb9e593a7618f530d2947cb13347fd25ff",
+   "after": "404a221e554ca4f13b85fb96440b0e88e80d62bb3c0073d091016c19db2e6ed3"
+  },
+  "assets/art/cultist_explore_sheet.png": {
+   "before": "5f5131bdc9c9e35eecc3bfebba9e804d7825e2ccb7446bbfd0bae4221ec0b098",
+   "after": "a5b391e522c567335576b41f53581691fb78c0529748e87b0ccca6d06acd0ecf"
+  },
+  "assets/art/cultist_battle_sheet.png": {
+   "before": "4965ccb467d18f9d84d1563f98d8e8c3e831afd9c13fdd9b5edcc371d0b0947d",
+   "after": "68dd8c78cf594d992fc82bea81687a4afccbc1fbf2f82f6c9055715227330b61"
+  },
+  "assets/mask/cultist_battle_mask.png": {
+   "before": "65684b69a88c6bcb2dd54fe6d2307d8e01a1ba1e852e59ac552f111c2a8c040d",
+   "after": "2c6880ef524bd66ad76dad2b74de6a7b5a6ddc8d6052d41f152af902aa977b30"
+  },
+  "assets/art/boss_explore_sheet.png": {
+   "before": "9448f31eb02f27af58f7bb4c3e24531a5b7e506848c80940a1f9a27b958a94f2",
+   "after": "f8134d90916aa46f57555ae941b23831433c24a90ffcbcde09f3e7ed7e63ecbc"
+  },
+  "assets/art/boss_battle_sheet.png": {
+   "before": "01526fe4171ddffaa7028c81f3fc67ab1126003fd1e30bc4dd8672657004c17c",
+   "after": "777cf01fac834892eb6dbded0f4356198ce7d953873bb12356a716c3301a909c"
+  },
+  "assets/mask/boss_battle_mask.png": {
+   "before": "72c9a0ae7805d767f84b27428eafd74de319d4a51bee79e0b9c72d17ebfddbc1",
+   "after": "3965d747af15a28fcf8f45801070addb2bbc229f62148da41b73b4c53b3e1cb5"
+  },
+  "assets/art/wraith_explore_sheet.png": {
+   "before": "b1def4bcdb999263eae292df678ecec6329caef2b0a85e4f2fe1657f48dd6db2",
+   "after": "9c5b2a769fe36183c6026b5c00257d7f8d3ebcdad891a0b4003350378e2be367"
+  },
+  "assets/art/wraith_battle_sheet.png": {
+   "before": "18544266dffb3abc4a0a42500e32999062301810ff24a1f01095df47d30e4be7",
+   "after": "7ea6ff5ff7e690f09da6877ccab7cf3f958954a2512c97405f247b29593f9cf8"
+  },
+  "assets/mask/wraith_battle_mask.png": {
+   "before": "e302324109ed7b31a64dc714cfcfadaa0cb6e548d8d738ed17fba73752ff5bae",
+   "after": "1fc7a4070221a78eb5310af0ecb0cbe9de0f8c94805ad597dce7a0615e395819"
+  },
+  "assets/art/sela_wraith_explore_sheet.png": {
+   "before": "2d4b2bccdead6b839cc20801a18beacb7cd747e24c1080069120a0aadbb30f9b",
+   "after": "4cceb2ed79fb20125e49420f47579dbbbf8402e5af7887a8cab2b342d1bafb73"
+  },
+  "assets/art/sela_wraith_battle_sheet.png": {
+   "before": "8de09ca91dc41b0e4210ddaa136de9ccbb85bf38299ab33b415b4fb0c7ffe841",
+   "after": "b5024f32a227fa3b70e39e1a95a7c08eb6b421b226d7b71acc26931b8600c9e2"
+  },
+  "assets/mask/sela_wraith_battle_mask.png": {
+   "before": "edd4eedc25c1730eb09cc8bee05d24797e6788ebea00e1d67a21e4144998a87f",
+   "after": "69a0a482c1e47d2c35f748f466fe10d571edb4130bddf4bf1a0e9346dfeb93bf"
+  },
+  "assets/art/dog_explore_sheet.png": {
+   "before": "a3eb7fa1e81e167bcf2d3132604fe5019d210d33f06fbb7ea995bf598b9e5b61",
+   "after": "5867286ae2fdc542040d707f030631381ff9de60d2a90a519e8f3a4f159ceae4"
+  },
+  "assets/art/dog_battle_sheet.png": {
+   "before": "c656e83a7abaee80fc76a04c1acd46f1ba8c4861668334d14b16ccd5187d6df9",
+   "after": "116b09b40e6698d74650a4b240a75522d7a0a7aee3241ab8336b1e38f26bcc90"
+  },
+  "assets/mask/dog_battle_mask.png": {
+   "before": "352e6ac58e34ea4c3696ef8bdeda87b872afd78f21935a311e7d0d273c57236d",
+   "after": "bef223730c03110f66290df47e41717b2970dc2083aa39e91db115fcc13b8409"
+  },
+  "assets/art/guard_elite_explore_sheet.png": {
+   "before": "b6ea62e9044b7e584d88a18fe18043709f9894c5a5094df3bb55b4b4a04dd171",
+   "after": "3d560771d4faf2e38b209573537563abca22671028307d7d00f65dd00022003a"
+  },
+  "assets/art/guard_elite_battle_sheet.png": {
+   "before": "2a4ebbb1765bde8bbb278e143e96f540cab5887fad6adc8e0d0c935c894509d9",
+   "after": "0ca6db3a0355a176a455695ce235f4fc480daaa0882444b9113e7aad923d5d39"
+  },
+  "assets/mask/guard_elite_battle_mask.png": {
+   "before": "2de6ad6fbd04e3181550274a3d29c3f5d22499867c7d5ea38ed16e0ed3a6eab1",
+   "after": "440a1ac50f02db4fce3c0ede745d7ee98225aa589b7a84c0b117233c9749f3da"
+  },
+  "assets/art/cultist_elite_explore_sheet.png": {
+   "before": "bbe2adb5a5272dba3eeecfd9c5193fe9d5c2cfabf075a83e086896200062f2f7",
+   "after": "8f3ce1350642661cf3f20de887478ee36c95311ea42b107a7b3681837b28db13"
+  },
+  "assets/art/cultist_elite_battle_sheet.png": {
+   "before": "8ca31e36f2fce1e60346760d1a605bd2c3ed5d977a85baadba73409108ce3ba7",
+   "after": "d3482712df7890ed470dfaa77ddda4cc7b3b3bedd97b95eebf7d8a06550eeaf2"
+  },
+  "assets/mask/cultist_elite_battle_mask.png": {
+   "before": "07123953c571a2b7443573887bd8bed88d31d04d72f5f37ad4ee3965155b6937",
+   "after": "0008ff866f893b29de081e4e73fb9f479544f77dbfee9ba639bc5937c1effb6f"
+  },
+  "assets/art/dog_elite_explore_sheet.png": {
+   "before": "40de9d171b1e38092894e44939d13d6f69f69d310c4ceab0c35c69498d6ec49f",
+   "after": "4d44b904579b8a671b9353321d6435ceaee31f4e2373ed00362f923476054710"
+  },
+  "assets/art/dog_elite_battle_sheet.png": {
+   "before": "8fda3e93728b607bd122d2523f899244d5413ebaf1e50ac14562b337e2dce209",
+   "after": "573a096e120457c116d47eb3de3dab3161d748a425a3da891f224b38cb4e9eb9"
+  },
+  "assets/mask/dog_elite_battle_mask.png": {
+   "before": "eb0b638337fcd8c3ce143e43101bbdd65ed0f9b30bbbd346f010f9d97ad1ebe3",
+   "after": "b0ac035683cba773bf525ccf5b500a457e1ca414a64c4687f678b5872054ea14"
+  },
+  "assets/art/sipir_sumur_explore_sheet.png": {
+   "before": "2296ec968c524f5c243110102989fb8338ddbe9890b21c04bd3f739fbf61cb12",
+   "after": "8ead59b2b00f5e4ba644e9bacbb381fd4298f39a39c8094d674a6783d2768005"
+  },
+  "assets/art/sipir_sumur_battle_sheet.png": {
+   "before": "767a02d9efbf1b921cdbd7d29b8d7f50102b976fdb8490de856ac45183655f6e",
+   "after": "e9b7f2c12f0cc0dae5de6aa4aa2fa9b89f05c833f19b5239e23619dcbe8dbb23"
+  },
+  "assets/mask/sipir_sumur_battle_mask.png": {
+   "before": "be834c3c8e9142e16081806f2dc869f443b6b1b542c7d61e6f898c648b01858c",
+   "after": "3d58c4c69ccd633141b6dfe495bf765174b7a9c315aaf0b54fb3c976df666e97"
+  },
+  "assets/art/penakar_explore_sheet.png": {
+   "before": "46876eafebca8f6445dc8dfce65fff924b3c5bdb5c87e83bd86053582b4e253a",
+   "after": "125503e60e541a812e45350d51d2fdd10732a985b4df2fd430044cd7b3002969"
+  },
+  "assets/art/penakar_battle_sheet.png": {
+   "before": "40fdcf02c106176eae06f134a7893ec5f8e51aafbf565862482fc25c4a76887f",
+   "after": "6c0756825150879ca720241f6d711432f8c2eb6024c7ec49268e52ef587d3b64"
+  },
+  "assets/mask/penakar_battle_mask.png": {
+   "before": "8777a442fc6201bf47976f2fb3ee1cf77ac6c837084f5cf9c39809346e24eff2",
+   "after": "652b9b9ad3a84babe81260153c68669a0f7749271c3910a6d03a141ba7fd4ab2"
+  },
+  "assets/art/hero_portrait.png": {
+   "before": "1f0a3d246f371ea9a47802add4bd034f886066eb584b2b39e07cb5f2a4c3f53a",
+   "after": "336730797eb2c293292dcd806ee3b52108b751db0340cf009b3108dfc287e12d"
+  },
+  "assets/art/sela_portrait.png": {
+   "before": "1f17dd9e1b634fd6da0016e2b0752f2072a3162eb8fad11c3d3e776df5f6849d",
+   "after": "079ad98d518d362aeb426056e3fab1ec78da0ed2a4be1c4f3e6ef27f71829f20"
+  },
+  "assets/art/guard_portrait.png": {
+   "before": "92175b91d8e70862e7a8c72deb86a5d9c7cd535ef9b587d66cea2bcd41ce0b97",
+   "after": "fe6c8812a208ee002c79e71e22d091c65309019659fb47032cb2d1e1d2cb31e9"
+  },
+  "assets/art/sipir_portrait.png": {
+   "before": "8f134cd3aec7cec88cd429802e8dcd670227456a68bfc22fa465c4bb0823f53a",
+   "after": "6229ca6e94c143848f65e17e7101396a269edadf14e6a013157dfd44f1c1e193"
+  },
+  "assets/art/prisoner_portrait.png": {
+   "before": "dc3851c2ed755828e8e91347c6fe5d2675ba7aa24b8164c34691f79ad0ce3369",
+   "after": "3c1cfa32b84ffb13e5cfdb3213046851566ee28abd778312ea11ff2d57a2255a"
+  },
+  "assets/art/cultist_portrait.png": {
+   "before": "8272788f3ecec569656f05164e2747dbcbaac8b6e1e4e5601bda3734f56348be",
+   "after": "1d86c5d3095bf85d50f8a2cbf5dfad79938f4808e7d4aab08e917238b533dad2"
+  },
+  "assets/art/boss_portrait.png": {
+   "before": "185c9c2624c8d841db0410d1374cf1e15232b1850134ee1c23ae2f1d77b57c5c",
+   "after": "446dd3b6e4450a7cff7d1389f837b7b52e99351abd2421bb6cab07ef952fb887"
+  },
+  "assets/art/wraith_portrait.png": {
+   "before": "553990adbcd353dfdc6540ba8f1a3cd6cfb868433d928b7bcd0ea1560d901be0",
+   "after": "51ee6f8d127ee21c53926434daeb1d7cff7d988de625bc20e4928fefea78d5e1"
+  },
+  "assets/art/sela_wraith_portrait.png": {
+   "before": "d170b1dcc981a612904bc87b91b665bdd290a38da9a0da0a7e95d1de7357f57e",
+   "after": "47b351fef51f6db64f32e70d73604bd3aa8181d4dfd534d88833e84031aebcec"
+  },
+  "assets/art/dog_portrait.png": {
+   "before": "9364a11c56612c52b101accd0c7dd1d78a80e3239e38fe835542365abf9d233a",
+   "after": "5f794cb2a2bc856b0436096e111dab74e63f29a0b39c70101ed1f25ab51f468f"
+  },
+  "assets/art/guard_elite_portrait.png": {
+   "before": "40ecda3ad2b9021ad3987c90d900476747e3610f4d5a1fa38b8cf153fac3f453",
+   "after": "c86484f50129380403e4dd79165df7cf31a393d0042f40ef617ce8b0bbacca7d"
+  },
+  "assets/art/cultist_elite_portrait.png": {
+   "before": "b40d880dac2a5747cb63d83bd7c4bc381aa947dfecad90d5bcc9b7cfb1cc7d66",
+   "after": "f4259b417ab65033b7b8549959a8b3679b847ff837faf815c8a8e5c774a477cd"
+  },
+  "assets/art/dog_elite_portrait.png": {
+   "before": "a33f0bdb41f386dfefb5209a0c03446378917d982de97cfeb096f8d3f139683f",
+   "after": "325fefb80aade850d69058671c9acf28cbd8ff6f09e265e71badafe8b76f2457"
+  },
+  "assets/art/sipir_sumur_portrait.png": {
+   "before": "767e958560eca268617e5ebc64c4decaff04bd465f768dfec2d364c128caa3bc",
+   "after": "b06f7959ded706d49121833f1400f051e53bb1a1259ad253e8357f2e2a8739e8"
+  },
+  "assets/art/penakar_portrait.png": {
+   "before": "db393a3432527eae14ea4dff4aa38b3a7cbeed2eb9945f589632e83f7b3f043e",
+   "after": "e988b599c847b5a596cc1de6534df767b070a9fa313eb00d5ad8267d6a7ce6a3"
+  },
+  "assets/art/bram_portrait.png": {
+   "before": "5613888215a4232e993d60a86b29d85837c05ff27b91b6b97aa90f54539438a5",
+   "after": "487fdd1e22b8839bf0e7fb953c71053ca94ca9cca0f6fd309bb9cc08dc4dd19d"
+  },
+  "assets/art/petugas_portrait.png": {
+   "before": "5f338eaa138a5ea97dd20a3b379e2a566d37e87fc7ae73830c7fe7e35f229ebc",
+   "after": "935dbadf8c14a68330e1c3ac5d9a59d1bff46a26517212770b3d0f01395385fe"
+  },
+  "assets/art/tahanan2_portrait.png": {
+   "before": "789539ff10c7d8d4bc63793c27d993f9f4ea287b7f6fa2b459a2ddc138e6a8a1",
+   "after": "113814d34a7927e52249921c646640bae231503c490ae779ffcc2296622dc96c"
+  },
+  "assets/art/pemuja_portrait.png": {
+   "before": "fc20fab5e39ae2287ca6a9ea1f0dce043b6dd9b26a08626868887db9df7125d0",
+   "after": "227c51718f0aa19e0f8ebf9a1b13f598f41b580b2c9d5c9c8cfb6f072b9442cb"
+  },
+  "assets/art/garam_portrait.png": {
+   "before": "a7067f9fcde2e398595480aef508c0890bb9d9d55c04599744b8fed7ececc31f",
+   "after": "2ea392cc569e62751d37e38dc7c73e5f60920ad51b3a1a2f2df73d5af093ee91"
+  }
+ }
+}

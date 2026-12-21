@@ -1,5 +1,5 @@
 extends Node2D
-# PENJARA TUDOR v30 (revisi screenshot Klein: sprite sinkron posisi aktual, dialog geser kiri, tembok tinggi, ritual portabel, acting non-tempur, skill bervariasi, Gagak Api berbentuk gagak). v29 siklus 15 (penutup mandat: bug hunt multi-touch tombol basi/Sequence loncat, mati eksplorasi hidup lagi, musuh menempel Sela, hero pengikut tersangkut+ending berdua jarak, SERANG tersangkut, patroli membeku, item penuh terbuang, softlock bahan potion, sanitasi save boss/wraith hilang; UI KENDALIKAN SELA/HERO+penanda KAMU, label target bergaris penghubung, chip status berteks, toggle penanda berlabel, title RUN BARU/NG+ jelas). v28 siklus 14 (riset v27 diterapkan: JAGA hero+Sela mencegah koin potong anggota + status anggota tembus-jaga ditutup, Provoker digestion tepat sasaran, Pyromaniac api deterensi+jebakan; bug hunt elite-coin/foe-kosong/pesan Sela jauh; poles chip status vertikal/label target/perisai JAGA persisten). v27 siklus 13 (bug hunt acak seed/kesulitan/NG+ koin jujur + poles sublabel lingkaran/equipment profil + sanitasi bool save sisa). v26 siklus 12 (audit final): playthrough penuh fresh->ending + audit gerbang QC skill & semua isu Klein + poles 844x390 teks kecil + bug hunt terakhir. v25 siklus 10: sheet/portrait/mask KHUSUS 3 elite (guard_elite tegak pauldron+crest+gelang kunci besar, dog_elite plat armor+kalung duri+rahang besi, cultist_elite tudung runcing+emblem matahari+lentera sangkar; tools/draw_v25.py, tint elite dihapus), 3 stasiun crafting fisik (Bengkel Besi gudang: jebakan/peluru perak hanya di sana + peluru bonus; Meja Racik doa: penenang hasil 3; Batu Asah sita: asah pisau; konteks stasiun gugur saat menu tutup/jauh/battle), quest samping bebas Pengikis Garam 3 tahap (daun->besi->elite, hadiah sekali, tidak menuntun bukti), cuaca+suara per zona (tetes sumur/debu cahaya/kabut lumut/bara lilin/angin jeruji: partikel deterministik + SFX zona teredam + label di pill zona & latar battle), props stasiun/NPC digambar fisik, bug hunt crafting/elite/acting (craft di battle & cap 99 ditolak, migrasi kind elite checkpoint lama + elite mati lama dihitung quest, acting penuh tidak meracuni streak, craft acting anti-grind), keseimbangan elite anjing/pemuja diturunkan skala. v24 siklus 9: pola serangan Run Baru+ (telegraf kedua bergantian per jenis + serangan pola berkala khas kind, elite pola tiap 3 giliran), 3 musuh elite labirin (Penjaga Elite Labirin/Anjing Elite Jeruji/Pemuja Elite Bawah, nameplate+loot besi), senjata Pisau Sita (+asah) + alat Jebakan Besi + bahan Besi Rongsok (model+ikon baru tools/draw_v24.py), crafting sederhana di tab Senjata (peluru/jebakan/penenang resep/asah), latar battle per zona (sita-arsip/gudang/jeruji/doa/sumur-timbang/labirin/tanpa denah), acting Red Priest riset v24 (anti-grind pengulangan, digestion dari umpan balik kena/hasutan/konspirasi/provoke, Hunter memakai lingkungan), bug hunt NG+/kesulitan/peta/props (checkpoint NG5 HANGUS tidak lagi terpotong clamp dmg/skala, run baru membersihkan checkpoint lama, hapus peta tidak menembus cap coretan, cooldown props disanitasi terhadap run_time, dokumen resep mengajarkan resep penenang). v23 siklus 8: New Game+/pengetahuan meta (siklus NG musuh mengeras, ingatan bukti+resep+dokumen, peta gambar pemain tersimpan antar-run), kesulitan SANTAI/TUDOR/HANGUS dipilih di bekal, peta jurnal digambar pemain sendiri (tinta/hapus/cap X-lentera-tengkorak, tanpa penanda tuntun/posisi), 14 pencapaian + Buku pengetahuan, variasi lantai per zona labirin + 6 props interaktif (cermin/lilin doa/timba/rak cari/rantai latih/tong minyak), aksesibilitas ukuran teks 3 tingkat + getar HP, bug hunt ending/Seq6/Panji (panji madness 60-69 tidak lagi lolos jadi ending biasa, checkpoint musuh tidak diskala ganda kesulitan/NG). v22 siklus 7: sheet/portrait/mask khusus miniboss Sipir Sumur (kolom basah helm ember+ember air lumut) & Penakar Rantai (bahu segitiga+celemek+rahang ukur), telegraf ember/rahang + bagian khusus rantai basah/gulungan, audio adaptif (boss_loop untuk boss/miniboss/gema, lapisan detak tension saat HP rendah/telegraf, volume musik/suara di Pengaturan, SFX rantai/tetes sumur/patah anggota; audit tanpa static tools/audit_audio_v22.py), keseimbangan sim playthrough (kepala HP24/eva0.45 anti trivial, Penakar 1.45, Sipir Sumur 1.95, Boss 2.2, tusukan Sela 6-9, minyak +40), bug hunt seed/koin/save (sanitasi tipe+clamp checkpoint, migrasi kind miniboss save lama), UI nameplate boss/miniboss. v21 siklus 6: status tubuh bertahap (perdarahan ringan/berat, infeksi per anggota tahap 1-3 + daun pahit obatnya; dulu infeksi = timer mati tanpa obat), tidur/save berisiko terbaca (Sela berjaga, berdarah/infeksi tidak sembuh saat tidur, kasur sama dicatat patroli), koin nasib taruhan dinamis + jebakan peti sumur, telegraf per anggota pemicu semua musuh (hancurkan anggotanya = batal), Danger Intuition Hunter, sumur vertikal selatan + Ruang Timbang Bawah rahasia kedua + rute bukti alternatif (catatan/bahan), miniboss Sipir Sumur + Penakar Rantai, dokumen ke-10, bug hunt ekonomi item/softlock pintu-kunci (BFS semua pickup/pintu). Riset: research/riset-v21-fnh-lotm-status.md. v20 siklus 5: performa HP (cache prop/obor/marker, darkness ringan, musuh jauh tidur, redraw statis 30fps, preload inti+lazy/background, export tanpa piskel/tools), audit layar 844x390+1280x720+portrait terkunci (base adaptif 540, tombol tak potong/tumpang, teks diet), dialog portrait bust kanan+narasi bawah+pilihan kanan & cahaya jendela ruang sita sesuai skill, petunjuk opsional tidak menuntun, bug hunt analog/tombol/ketuk target/party/potion, timing frame skill (idle/walk/attack/skill/hit/death). v19 siklus 4: hunger/mind Sela terpisah + perintah party di battle (sasar anggota/rantai/jaga/item), portrait tinta khas semua NPC, 4 dokumen lore bebas baru (9 total), jejak pilihan konsekuensi jangka panjang, epilog ending diperjelas, bug hunt save/load/checkpoint/death/ending. v18 siklus 3: evidence bebas urutan, mask ID limb per frame, bug hunt playthrough, poles punggung boss/kerudung wraith/jendela, UI anti-duplikat, balance pacing. v17 labirin/ruang sita (56x34, save aman). v12 — pixel dibuat ulang jelas (tools/redraw_pixels_v12.py, proyek assets/piskel/): lantai/tembok/props digambar baru, karakter outline+detail ditegaskan, skala aktor diperbesar. LDtk level v11, save tetap format v10.
+# PENJARA TUDOR v31 (Gagak Api siluet 3 burung 3 hit, Tombak Api, Ular Api menjalar, skill variasi Samar/Tantang, sprite solid bervolume). v30 (revisi screenshot Klein: sprite sinkron posisi aktual, dialog geser kiri, tembok tinggi, ritual portabel, acting non-tempur, skill bervariasi, Gagak Api berbentuk gagak). v29 siklus 15 (penutup mandat: bug hunt multi-touch tombol basi/Sequence loncat, mati eksplorasi hidup lagi, musuh menempel Sela, hero pengikut tersangkut+ending berdua jarak, SERANG tersangkut, patroli membeku, item penuh terbuang, softlock bahan potion, sanitasi save boss/wraith hilang; UI KENDALIKAN SELA/HERO+penanda KAMU, label target bergaris penghubung, chip status berteks, toggle penanda berlabel, title RUN BARU/NG+ jelas). v28 siklus 14 (riset v27 diterapkan: JAGA hero+Sela mencegah koin potong anggota + status anggota tembus-jaga ditutup, Provoker digestion tepat sasaran, Pyromaniac api deterensi+jebakan; bug hunt elite-coin/foe-kosong/pesan Sela jauh; poles chip status vertikal/label target/perisai JAGA persisten). v27 siklus 13 (bug hunt acak seed/kesulitan/NG+ koin jujur + poles sublabel lingkaran/equipment profil + sanitasi bool save sisa). v26 siklus 12 (audit final): playthrough penuh fresh->ending + audit gerbang QC skill & semua isu Klein + poles 844x390 teks kecil + bug hunt terakhir. v25 siklus 10: sheet/portrait/mask KHUSUS 3 elite (guard_elite tegak pauldron+crest+gelang kunci besar, dog_elite plat armor+kalung duri+rahang besi, cultist_elite tudung runcing+emblem matahari+lentera sangkar; tools/draw_v25.py, tint elite dihapus), 3 stasiun crafting fisik (Bengkel Besi gudang: jebakan/peluru perak hanya di sana + peluru bonus; Meja Racik doa: penenang hasil 3; Batu Asah sita: asah pisau; konteks stasiun gugur saat menu tutup/jauh/battle), quest samping bebas Pengikis Garam 3 tahap (daun->besi->elite, hadiah sekali, tidak menuntun bukti), cuaca+suara per zona (tetes sumur/debu cahaya/kabut lumut/bara lilin/angin jeruji: partikel deterministik + SFX zona teredam + label di pill zona & latar battle), props stasiun/NPC digambar fisik, bug hunt crafting/elite/acting (craft di battle & cap 99 ditolak, migrasi kind elite checkpoint lama + elite mati lama dihitung quest, acting penuh tidak meracuni streak, craft acting anti-grind), keseimbangan elite anjing/pemuja diturunkan skala. v24 siklus 9: pola serangan Run Baru+ (telegraf kedua bergantian per jenis + serangan pola berkala khas kind, elite pola tiap 3 giliran), 3 musuh elite labirin (Penjaga Elite Labirin/Anjing Elite Jeruji/Pemuja Elite Bawah, nameplate+loot besi), senjata Pisau Sita (+asah) + alat Jebakan Besi + bahan Besi Rongsok (model+ikon baru tools/draw_v24.py), crafting sederhana di tab Senjata (peluru/jebakan/penenang resep/asah), latar battle per zona (sita-arsip/gudang/jeruji/doa/sumur-timbang/labirin/tanpa denah), acting Red Priest riset v24 (anti-grind pengulangan, digestion dari umpan balik kena/hasutan/konspirasi/provoke, Hunter memakai lingkungan), bug hunt NG+/kesulitan/peta/props (checkpoint NG5 HANGUS tidak lagi terpotong clamp dmg/skala, run baru membersihkan checkpoint lama, hapus peta tidak menembus cap coretan, cooldown props disanitasi terhadap run_time, dokumen resep mengajarkan resep penenang). v23 siklus 8: New Game+/pengetahuan meta (siklus NG musuh mengeras, ingatan bukti+resep+dokumen, peta gambar pemain tersimpan antar-run), kesulitan SANTAI/TUDOR/HANGUS dipilih di bekal, peta jurnal digambar pemain sendiri (tinta/hapus/cap X-lentera-tengkorak, tanpa penanda tuntun/posisi), 14 pencapaian + Buku pengetahuan, variasi lantai per zona labirin + 6 props interaktif (cermin/lilin doa/timba/rak cari/rantai latih/tong minyak), aksesibilitas ukuran teks 3 tingkat + getar HP, bug hunt ending/Seq6/Panji (panji madness 60-69 tidak lagi lolos jadi ending biasa, checkpoint musuh tidak diskala ganda kesulitan/NG). v22 siklus 7: sheet/portrait/mask khusus miniboss Sipir Sumur (kolom basah helm ember+ember air lumut) & Penakar Rantai (bahu segitiga+celemek+rahang ukur), telegraf ember/rahang + bagian khusus rantai basah/gulungan, audio adaptif (boss_loop untuk boss/miniboss/gema, lapisan detak tension saat HP rendah/telegraf, volume musik/suara di Pengaturan, SFX rantai/tetes sumur/patah anggota; audit tanpa static tools/audit_audio_v22.py), keseimbangan sim playthrough (kepala HP24/eva0.45 anti trivial, Penakar 1.45, Sipir Sumur 1.95, Boss 2.2, tusukan Sela 6-9, minyak +40), bug hunt seed/koin/save (sanitasi tipe+clamp checkpoint, migrasi kind miniboss save lama), UI nameplate boss/miniboss. v21 siklus 6: status tubuh bertahap (perdarahan ringan/berat, infeksi per anggota tahap 1-3 + daun pahit obatnya; dulu infeksi = timer mati tanpa obat), tidur/save berisiko terbaca (Sela berjaga, berdarah/infeksi tidak sembuh saat tidur, kasur sama dicatat patroli), koin nasib taruhan dinamis + jebakan peti sumur, telegraf per anggota pemicu semua musuh (hancurkan anggotanya = batal), Danger Intuition Hunter, sumur vertikal selatan + Ruang Timbang Bawah rahasia kedua + rute bukti alternatif (catatan/bahan), miniboss Sipir Sumur + Penakar Rantai, dokumen ke-10, bug hunt ekonomi item/softlock pintu-kunci (BFS semua pickup/pintu). Riset: research/riset-v21-fnh-lotm-status.md. v20 siklus 5: performa HP (cache prop/obor/marker, darkness ringan, musuh jauh tidur, redraw statis 30fps, preload inti+lazy/background, export tanpa piskel/tools), audit layar 844x390+1280x720+portrait terkunci (base adaptif 540, tombol tak potong/tumpang, teks diet), dialog portrait bust kanan+narasi bawah+pilihan kanan & cahaya jendela ruang sita sesuai skill, petunjuk opsional tidak menuntun, bug hunt analog/tombol/ketuk target/party/potion, timing frame skill (idle/walk/attack/skill/hit/death). v19 siklus 4: hunger/mind Sela terpisah + perintah party di battle (sasar anggota/rantai/jaga/item), portrait tinta khas semua NPC, 4 dokumen lore bebas baru (9 total), jejak pilihan konsekuensi jangka panjang, epilog ending diperjelas, bug hunt save/load/checkpoint/death/ending. v18 siklus 3: evidence bebas urutan, mask ID limb per frame, bug hunt playthrough, poles punggung boss/kerudung wraith/jendela, UI anti-duplikat, balance pacing. v17 labirin/ruang sita (56x34, save aman). v12 — pixel dibuat ulang jelas (tools/redraw_pixels_v12.py, proyek assets/piskel/): lantai/tembok/props digambar baru, karakter outline+detail ditegaskan, skala aktor diperbesar. LDtk level v11, save tetap format v10.
 # LOTM fan non-komersial: Hunter Seq.9 -> Provoker Seq.8 -> Pyromaniac Seq.7 (api hanya Seq.7) -> Conspirer Seq.6. Ritual formal baru wajib Seq.5 (Reaper).
 # Bahasa visual/komposisi mengikuti riset genre dungeon-horror; semua aset/teks/audio orisinal.
 
@@ -1195,6 +1195,10 @@ func _confirm_target() -> void:
 		_attack_limb(selected_limb, 1.9, true)
 	elif pending_skill == "padat":
 		_attack_limb(selected_limb, 2.4, false)
+	elif pending_skill == "tombak":
+		_attack_limb(selected_limb, 2.2, true)
+	elif pending_skill == "ular":
+		_attack_limb(selected_limb, 1.5, true)
 	elif pending_skill == "jejak":
 		_attack_limb(selected_limb, 1.25, true)
 	else:
@@ -1317,7 +1321,7 @@ func _ensure_orientation_scale() -> void:
 
 func _process(delta: float) -> void:
 	_ensure_orientation_scale()
-	if shot_mode in ["anim", "deathanim", "gagak30", "f30_gagak30"] or shot_hold:
+	if shot_mode in ["anim", "deathanim", "gagak30", "f30_gagak30", "burung31", "tombak31", "ular31", "skill31"] or shot_hold:
 		queue_redraw()
 		return
 	time += delta
@@ -3086,8 +3090,8 @@ func _attack_limb(limb: String, mult := 1.0, sure := false) -> void:
 		battle_msg = label + "nya sudah hancur."
 		return
 	_trigger_anim("hero", "attack")
-	if pending_skill in ["fire", "padat", "jejak"]:
-		skill_fx = pending_skill; skill_fx_t = 0.62
+	if pending_skill in ["fire", "padat", "jejak", "tombak", "ular"]:
+		skill_fx = pending_skill; skill_fx_t = 0.95 if pending_skill in ["fire", "tombak", "ular"] else 0.62
 	var hit_chance := float(fl["eva"])
 	if _legs_alive(foe) == 0 and limb == "kepala":
 		hit_chance = 0.92
@@ -3106,8 +3110,8 @@ func _attack_limb(limb: String, mult := 1.0, sure := false) -> void:
 		var dmg := _player_damage() * mult * rng.randf_range(0.85, 1.2)
 		var fire_trap: bool = pending_skill == "fire" and bool(foe.get("trapped", false))
 		if fire_trap: dmg *= 1.3  # v28 api + jebakan: sasaran tak bisa mundur dari nyala
-		if _part_hp(foe, "perisai") > 0.0 and limb != "perisai":
-			dmg *= 0.72
+		if pending_skill != "tombak" and _part_hp(foe, "perisai") > 0.0 and limb != "perisai":
+			dmg *= 0.72  # v31 Tombak Api menembus perisai
 		if _part_hp(foe, "rantai_basah") > 0.0 and limb != "rantai_basah":
 			dmg *= 0.88  # gulungan rantai basah = armor bahu Sipir Sumur
 		if items["peluru"] > 0 and pending_skill == "" and limb in ["kepala", "torso"]:
@@ -3117,7 +3121,12 @@ func _attack_limb(limb: String, mult := 1.0, sure := false) -> void:
 			_sfx("hit_metal", -4.0)
 		else:
 			_sfx("hit_flesh", -6.0)
-		fl["hp"] = maxf(0.0, float(fl["hp"]) - dmg)
+		if pending_skill == "fire":
+			# v31: tiga siluet burung api lewat berurutan = 3 hit nyata.
+			for bi in 3:
+				fl["hp"] = maxf(0.0, float(fl["hp"]) - dmg / 3.0)
+		else:
+			fl["hp"] = maxf(0.0, float(fl["hp"]) - dmg)
 		foe_flash = 1.0
 		shake = 5.0
 		_trigger_anim("foe", "hurt")
@@ -3126,13 +3135,25 @@ func _attack_limb(limb: String, mult := 1.0, sure := false) -> void:
 		_spawn_fx("hit_spark", Vector2(at.x / vp.x, at.y / vp.y), 0.34)
 		if pending_skill == "padat":
 			_spawn_fx("hit_spark", Vector2(at.x / vp.x, at.y / vp.y), 0.55)
-		_float_dmg(str(int(dmg)), at + Vector2(-45, -54), CREAM)
+		if pending_skill == "fire":
+			for bi in 3:
+				_float_dmg(str(int(dmg / 3.0)), at + Vector2(-90 + bi * 52, -54 - bi * 26), Color(1.0, 0.72, 0.30))
+		else:
+			_float_dmg(str(int(dmg)), at + Vector2(-45, -54), CREAM)
 		# v24 acting dari umpan balik: Indra/Gagak hanya tercerna bila kena.
 		if pending_skill == "senses": _acting(6.0, 9, "", "indra_kena")
 		if pending_skill == "jejak":
 			_acting(7.0, 9, "", "jejak_kena")
 		if pending_skill == "padat":
 			_acting(10.0, 7, "", "padat_kena")
+			foe["deterred"] = maxi(int(foe.get("deterred", 0)), 1)
+		if pending_skill == "tombak":
+			_acting(11.0, 7, "", "tombak_kena")
+			foe["deterred"] = maxi(int(foe.get("deterred", 0)), 1)
+		if pending_skill == "ular":
+			_acting(11.0, 7, "", "ular_kena")
+			foe["bleed_stage"] = clampi(int(foe.get("bleed_stage", 0)) + 1, 0, 2)
+			foe["bleeding"] = int(foe["bleed_stage"]) > 0
 			foe["deterred"] = maxi(int(foe.get("deterred", 0)), 1)
 		if pending_skill == "fire":
 			_acting(12.0, 7, "", "gagak_kena")
@@ -3164,7 +3185,7 @@ func _attack_limb(limb: String, mult := 1.0, sure := false) -> void:
 				battle_msg += " Ia mundur dari apimu. Serangan nasibnya urung — deterensi bekerja."
 				_acting(4.0, 7, "", "gagak_deterensi")
 			else:
-				battle_msg += " Api membuatnya ragu mendekat."
+				battle_msg += " Tiga burung api lewat — api membuatnya ragu mendekat."
 		if foe["kind"] == "boss" and boss_phase == 0:
 			var frac: float = (foe["limbs"]["kepala"]["hp"] + foe["limbs"]["torso"]["hp"]) / (foe["limbs"]["kepala"]["max"] + foe["limbs"]["torso"]["max"])
 			if frac < 0.5 or limb == "topeng" and fl["hp"] <= 0.0:
@@ -3755,6 +3776,54 @@ func _act_skill(skill: String) -> void:
 			pending_skill = "padat"
 			battle_msg = "Api dipadatkan jadi bola sekepal tangan. Pilih sasarannya."
 			battle_sub = "target"
+		"tombak":
+			if sequence > 7:
+				battle_msg = "Tombak Api terkunci. Pyromaniac Sequence 7 belum tercapai."
+				return
+			if spirituality < 10.0:
+				battle_msg = "Spirituality tidak cukup."
+				return
+			spirituality -= 10.0
+			_sfx("fire", -5.0)
+			pending_skill = "tombak"
+			battle_msg = "Api memanjang jadi tombak. Pilih sasarannya — perisai tidak menahannya."
+			battle_sub = "target"
+		"ular":
+			if sequence > 7:
+				battle_msg = "Ular Api terkunci. Pyromaniac Sequence 7 belum tercapai."
+				return
+			if spirituality < 11.0:
+				battle_msg = "Spirituality tidak cukup."
+				return
+			spirituality -= 11.0
+			_sfx("fire", -5.0)
+			pending_skill = "ular"
+			battle_msg = "Api menjalar di lantai jadi ular. Pilih sasarannya."
+			battle_sub = "target"
+		"samar":
+			if spirituality < 6.0:
+				battle_msg = "Spirituality tidak cukup."
+				return
+			spirituality -= 6.0
+			flame_dodge = 1
+			_acting(7.0, 9, "", "samar")
+			battle_msg = "Hunter menyatu dengan bayang dinding. Serangan berikutnya kehilanganmu."
+			_sfx("trap", -8.0)
+			_foe_turn()
+		"tantang":
+			if sequence > 8:
+				battle_msg = "Tantang terkunci. Provoker Sequence 8 belum tercapai."
+				return
+			if spirituality < 6.0:
+				battle_msg = "Spirituality tidak cukup."
+				return
+			spirituality -= 6.0
+			foe["provoked"] = maxi(int(foe.get("provoked", 0)), 3)
+			guarding = true
+			_acting(9.0, 8, "", "tantang")
+			battle_msg = "Kau menantangnya terang-terangan sambil berjaga. Ia hanya melihatmu."
+			_sfx("provoke", -6.0)
+			_foe_turn()
 		"flame_jump":
 			if sequence > 6:
 				battle_msg = "Transformasi Api terkunci. Conspirer Sequence 6 belum tercapai."
@@ -4234,6 +4303,8 @@ func _action(a: String) -> void:
 		else:
 			if pending_skill == "fire": spirituality = minf(_sp_max(), spirituality + 9.0)
 			elif pending_skill == "padat": spirituality = minf(_sp_max(), spirituality + 12.0)
+			elif pending_skill == "tombak": spirituality = minf(_sp_max(), spirituality + 10.0)
+			elif pending_skill == "ular": spirituality = minf(_sp_max(), spirituality + 11.0)
 			elif pending_skill == "jejak": spirituality = minf(_sp_max(), spirituality + 5.0)
 			elif pending_skill == "senses": spirituality = minf(_sp_max(), spirituality + 4.0)
 			battle_sub = "attack"; pending_skill = ""
@@ -6082,24 +6153,84 @@ func _draw_battle_bg(vp: Vector2) -> void:
 	if battle_zone != "":
 		_txt(battle_zone.to_upper() + " · " + str(_zone_weather(battle_zone)["label"]).to_upper(), Vector2(vp.x * 0.08 + 6.0, vp.y * 0.035 + 84.0), 16, Color(0.72, 0.67, 0.56, 0.80))
 
+func _draw_fire_bird(p: Vector2, flap: float, sc: float, alpha: float) -> void:
+	# Siluet burung api: sayap lebar mengepak di atas+bawah badan ramping,
+	# ekor bara bercabang, paruh api. Dibaca dari siluetnya.
+	var up := -58.0 - flap
+	var dn := 52.0 + flap * 0.8
+	# sayap atas (segitiga lebar menyapu ke belakang-atas)
+	draw_colored_polygon(PackedVector2Array([p + Vector2(16, -6) * sc, p + Vector2(-64, up) * sc, p + Vector2(-30, -14) * sc]), Color(1.0, 0.58, 0.17, 0.97 * alpha))
+	draw_colored_polygon(PackedVector2Array([p + Vector2(2, -8) * sc, p + Vector2(-44, up + 22.0) * sc, p + Vector2(-18, -10) * sc]), Color(1.0, 0.74, 0.30, 0.95 * alpha))
+	# sayap bawah
+	draw_colored_polygon(PackedVector2Array([p + Vector2(14, 8) * sc, p + Vector2(-56, dn) * sc, p + Vector2(-26, 14) * sc]), Color(0.94, 0.44, 0.12, 0.95 * alpha))
+	draw_colored_polygon(PackedVector2Array([p + Vector2(0, 10) * sc, p + Vector2(-38, dn - 18.0) * sc, p + Vector2(-14, 12) * sc]), Color(1.0, 0.64, 0.22, 0.92 * alpha))
+	# ekor bercabang
+	draw_colored_polygon(PackedVector2Array([p + Vector2(-34, 2) * sc, p + Vector2(-76, -16) * sc, p + Vector2(-62, 4) * sc, p + Vector2(-78, 20) * sc, p + Vector2(-36, 12) * sc]), Color(1.0, 0.62, 0.20, 0.92 * alpha))
+	# badan gelap ramping + kepala + paruh
+	draw_colored_polygon(PackedVector2Array([p + Vector2(-38, 4) * sc, p + Vector2(-10, -12) * sc, p + Vector2(28, -10) * sc, p + Vector2(48, 0) * sc, p + Vector2(26, 13) * sc, p + Vector2(-12, 15) * sc]), Color(0.20, 0.09, 0.04, 0.98 * alpha))
+	draw_circle(p + Vector2(38, -4) * sc, 13.0 * sc, Color(0.20, 0.09, 0.04, 0.98 * alpha))
+	draw_colored_polygon(PackedVector2Array([p + Vector2(46, -8) * sc, p + Vector2(76, 0) * sc, p + Vector2(46, 6) * sc]), Color(1.0, 0.80, 0.36, alpha))
+	draw_circle(p + Vector2(40, -6) * sc, 4.0 * sc, Color(1.0, 0.92, 0.58, alpha))
+	draw_arc(p + Vector2(-4, 0) * sc, 34.0 * sc, PI * 0.65, PI * 1.45, 18, Color(1.0, 0.72, 0.30, 0.55 * alpha), 3.0)
+
 func _draw_fire_crow(from_p: Vector2, to_p: Vector2, prog: float) -> void:
-	# Gagak api orisinal: badan, paruh, ekor, sayap mengepak, bara ekor.
-	var p := from_p.lerp(to_p, prog) + Vector2(0, -sin(prog * PI) * 90.0)
-	var flap := sin(prog * TAU * 5.0) * 34.0
-	for i in 7:
-		var t := float(i) / 7.0
-		var tp := from_p.lerp(to_p, maxf(0.0, prog - t * 0.16)) + Vector2(0, -sin(maxf(0.0, prog - t * 0.16) * PI) * 90.0 + sin(time * 9.0 + float(i)) * 6.0)
-		draw_circle(tp, 9.0 - t * 5.0, Color(1.0, 0.58, 0.20, 0.55 * (1.0 - t)))
-	var body := PackedVector2Array([p + Vector2(-34, 6) * 1.55, p + Vector2(-8, -12) * 1.55, p + Vector2(24, -10) * 1.55, p + Vector2(44, 2) * 1.55, p + Vector2(22, 14) * 1.55, p + Vector2(-12, 16) * 1.55])
-	draw_colored_polygon(body, Color(0.16, 0.08, 0.05, 0.98))
-	draw_colored_polygon(PackedVector2Array([p + Vector2(-30, 4) * 1.55, p + Vector2(-62, -8 - flap * 0.4) * 1.55, p + Vector2(-52, 14) * 1.55, p + Vector2(-64, 22) * 1.55, p + Vector2(-28, 14) * 1.55]), Color(0.95, 0.48, 0.14, 0.95))
-	draw_colored_polygon(PackedVector2Array([p + Vector2(-6, -8) * 1.55, p + Vector2(-34, -44 - flap) * 1.55, p + Vector2(8, -34 - flap) * 1.55, p + Vector2(22, -8) * 1.55]), Color(1.0, 0.62, 0.20, 0.97))
-	draw_colored_polygon(PackedVector2Array([p + Vector2(-2, 8) * 1.55, p + Vector2(-28, 38 + flap * 0.7) * 1.55, p + Vector2(14, 30) * 1.55, p + Vector2(20, 8) * 1.55]), Color(0.88, 0.40, 0.12, 0.92))
-	draw_circle(p + Vector2(34, -6) * 1.55, 20.0, Color(0.20, 0.10, 0.06, 0.98))
-	draw_colored_polygon(PackedVector2Array([p + Vector2(44, -10) * 1.55, p + Vector2(68, -2) * 1.55, p + Vector2(44, 4) * 1.55]), Color(1.0, 0.72, 0.28, 1.0))
-	draw_circle(p + Vector2(38, -9) * 1.55, 5.5, Color(1.0, 0.85, 0.40, 1.0))
+	# v31 Gagak Api: TIGA siluet burung api terbang lewat sasaran,
+	# berurutan — tiap burung satu hit (damage dibagi tiga di logika).
+	for bi in 3:
+		var bp := clampf(prog * 1.35 - float(bi) * 0.22, 0.0, 1.15)
+		if bp <= 0.0 or bp >= 1.15:
+			continue
+		var lane := float(bi - 1) * 64.0
+		var p := from_p.lerp(to_p + Vector2(190, lane * 0.4), bp) + Vector2(0, lane - sin(minf(bp, 1.0) * PI) * 70.0)
+		for i in 6:
+			var t := float(i) / 6.0
+			var tp := p - Vector2(40.0 + t * 90.0, sin(time * 10.0 + float(i) + float(bi)) * 8.0)
+			draw_circle(tp, 8.0 - t * 5.0, Color(1.0, 0.58, 0.20, 0.45 * (1.0 - t)))
+		_draw_fire_bird(p, sin(prog * TAU * 6.0 + float(bi) * 2.1) * 26.0, 1.25, 1.0)
+		if bp > 0.72 and bp < 0.95:
+			_txt("HIT " + str(bi + 1), to_p + Vector2(-40, -120 - bi * 34), 24, Color(1.0, 0.78, 0.36), HORIZONTAL_ALIGNMENT_CENTER, 110)
+
+func _draw_fire_spear(from_p: Vector2, to_p: Vector2, prog: float) -> void:
+	# Tombak api dilempar lurus menembus sasaran, ekor nyala tertinggal.
+	var tip := from_p.lerp(to_p + Vector2(230, 26), prog)
+	var dir := (to_p - from_p).normalized()
+	var tail := tip - dir * 300.0
+	for i in 9:
+		var t := float(i) / 9.0
+		var fp := tail.lerp(tip, t) + Vector2(0, sin(time * 13.0 + float(i) * 1.7) * 7.0 * (1.0 - t))
+		draw_circle(fp, 5.0 + t * 13.0, Color(1.0, 0.52 + t * 0.2, 0.16, 0.35 + t * 0.5))
+	draw_line(tail, tip - dir * 54.0, Color(0.30, 0.14, 0.06), 11.0)
+	draw_line(tail, tip - dir * 54.0, Color(1.0, 0.66, 0.24), 5.0)
+	var perp := Vector2(-dir.y, dir.x)
+	draw_colored_polygon(PackedVector2Array([tip, tip - dir * 78.0 + perp * 25.0, tip - dir * 52.0, tip - dir * 78.0 - perp * 25.0]), Color(1.0, 0.82, 0.42))
+	draw_colored_polygon(PackedVector2Array([tip - dir * 30.0, tip - dir * 66.0 + perp * 13.0, tip - dir * 66.0 - perp * 13.0]), Color(1.0, 0.96, 0.78))
 	for i in 5:
-		draw_line(p + Vector2(-20 + i * 11, 12) * 1.55, p + Vector2(-28 + i * 12, 30 + sin(time * 11.0 + float(i) * 1.55) * 5.0), Color(1.0, 0.60, 0.20, 0.85), 4.0)
+		var bp2 := tail + dir * float(i) * 34.0
+		draw_line(bp2, bp2 - dir * 30.0 + perp * (26.0 if i % 2 == 0 else -26.0), Color(1.0, 0.60, 0.20, 0.85), 5.0)
+
+func _draw_fire_snake(from_p: Vector2, to_p: Vector2, prog: float) -> void:
+	# Ular api menjalar di tanah: badan berkelok menyambar sasaran.
+	var ground := to_p.y + 120.0
+	var head_x := lerpf(from_p.x, to_p.x + 60.0, prog)
+	var pts: Array = []
+	for i in 26:
+		var t := float(i) / 25.0
+		var x := lerpf(from_p.x - 60.0, head_x, t)
+		var y := ground + sin(t * 14.0 - prog * 18.0) * 20.0 * t - pow(t, 6.0) * 110.0
+		pts.append(Vector2(x, y))
+	for i in range(pts.size() - 1):
+		var t2 := float(i) / float(pts.size())
+		draw_line(pts[i], pts[i + 1], Color(0.85, 0.36, 0.10, 0.95), 9.0 + t2 * 15.0)
+		draw_line(pts[i], pts[i + 1], Color(1.0, 0.68, 0.24, 0.95), 4.0 + t2 * 7.0)
+		if i % 3 == 0:
+			draw_circle(pts[i] + Vector2(0, -14.0 - t2 * 16.0), 6.0 + t2 * 6.0, Color(1.0, 0.60, 0.20, 0.65))
+	var hp3: Vector2 = pts[pts.size() - 1]
+	draw_colored_polygon(PackedVector2Array([hp3 + Vector2(-26, 12), hp3 + Vector2(-4, -20), hp3 + Vector2(34, -12), hp3 + Vector2(52, 4), hp3 + Vector2(26, 18), hp3 + Vector2(-8, 20)]), Color(0.22, 0.09, 0.04))
+	draw_colored_polygon(PackedVector2Array([hp3 + Vector2(-16, -8), hp3 + Vector2(-34, -38), hp3 + Vector2(2, -26)]), Color(1.0, 0.58, 0.18))
+	draw_circle(hp3 + Vector2(24, -4), 5.5, Color(1.0, 0.90, 0.55))
+	draw_line(hp3 + Vector2(50, 4), hp3 + Vector2(84, -4), Color(1.0, 0.72, 0.30), 4.0)
+	draw_line(hp3 + Vector2(84, -4), hp3 + Vector2(98, -16), Color(1.0, 0.72, 0.30), 3.5)
+	draw_line(hp3 + Vector2(84, -4), hp3 + Vector2(100, 6), Color(1.0, 0.72, 0.30), 3.5)
 
 func _draw_battle(vp: Vector2) -> void:
 	_draw_battle_bg(vp)
@@ -6263,7 +6394,7 @@ func _draw_battle(vp: Vector2) -> void:
 		_draw_fx("curse", hero_c + Vector2(0, -hero_h * 0.15), 400.0, 0.75 + 0.20 * sin(time * 2.2), 0.0, true)
 	# Efek jurus: tiap skill punya bahasa visualnya, standar api kuning.
 	if skill_fx_t > 0.0:
-		var sf := 1.0 - skill_fx_t / 0.62
+		var sf := 1.0 - skill_fx_t / (0.95 if skill_fx in ["fire", "tombak", "ular"] else 0.62)
 		var sa := sin(sf * PI)
 		match skill_fx:
 			"trap", "chain":
@@ -6288,6 +6419,18 @@ func _draw_battle(vp: Vector2) -> void:
 			"fire":
 				# v30 Gagak Api = gagak api terbang menyambar, bukan semburan.
 				_draw_fire_crow(hero_c + Vector2(30, -hero_h * 0.72), foe_c + Vector2(0, -foe_h * 0.55), sf)
+			"tombak":
+				_draw_fire_spear(hero_c + Vector2(30, -hero_h * 0.72), foe_c + Vector2(0, -foe_h * 0.55), sf)
+			"ular":
+				_draw_fire_snake(hero_c + Vector2(30, 0), foe_c + Vector2(0, -foe_h * 0.55), sf)
+			"samar":
+				_draw_frame("hero_battle_sheet", 0, _idle_col(), Rect2(hero_c - Vector2(hero_h * 0.375, hero_h), Vector2(hero_h * 0.75, hero_h)), Color(0.35, 0.38, 0.42, 0.55 * sa))
+				for i in 4:
+					_icon("footprints", hero_c + Vector2(-70 + i * 34, 16), 26, Color(0.72, 0.68, 0.58, sa * (0.4 + 0.15 * float(i))))
+			"tantang":
+				for i in 3:
+					draw_arc(hero_c + Vector2(0, -hero_h * 0.55), 44.0 + sf * 60.0 + float(i) * 20.0, 0, TAU, 36, Color(0.85, 0.30, 0.20, 0.65 * sa), 4.0)
+				_icon_chip("provoke", hero_c + Vector2(0, -hero_h - 28), 26, BLOOD_LT)
 			"padat":
 				var orb := hero_c.lerp(foe_c + Vector2(0, -foe_h * 0.5), sf) + Vector2(0, -sin(sf * PI) * 60.0)
 				draw_circle(orb, 30.0, Color(1.0, 0.55, 0.16, 0.35 * sa))
@@ -6392,7 +6535,7 @@ func _draw_battle(vp: Vector2) -> void:
 			draw_circle(joy_c2 + joy_vec * 38.0, 26, Color(0.20, 0.16, 0.11, 0.96))
 			draw_arc(joy_c2 + joy_vec * 38.0, 24, 0, TAU, 36, AMBER, 3.0)
 		"skill":
-			var bw4 := (vp.x - cx - 24.0) / 4.0
+			var bw4 := (vp.x - cx - 24.0) / 5.0  # v31: 15 skill, 5 kolom x 3 baris
 			var skills := [
 				[("trap|Jebak" if beyonder else "lock|Jebak·9"), "skill:trap", not beyonder],
 				[("senses|Indra" if beyonder else "lock|Indra·9"), "skill:senses", not beyonder],
@@ -6404,11 +6547,15 @@ func _draw_battle(vp: Vector2) -> void:
 				[("footprints|Jejak" if beyonder else "lock|Jejak·9"), "skill:jejak", not beyonder],
 				[("lock|Ejek·8" if sequence > 8 or not beyonder else "provoke|Ejek"), "skill:ejek", sequence > 8 or not beyonder],
 				[("lock|Padat·7" if sequence > 7 or not beyonder else "fire|Padat"), "skill:padat", sequence > 7 or not beyonder],
+				[("lock|Tombak·7" if sequence > 7 or not beyonder else "fire|Tombak"), "skill:tombak", sequence > 7 or not beyonder],
+				[("lock|Ular·7" if sequence > 7 or not beyonder else "fire|Ular"), "skill:ular", sequence > 7 or not beyonder],
+				[("senses|Samar" if beyonder else "lock|Samar·9"), "skill:samar", not beyonder],
+				[("lock|Tantang·8" if sequence > 8 or not beyonder else "provoke|Tantang"), "skill:tantang", sequence > 8 or not beyonder],
 				["footprints|KEMBALI", "back", false],
 			]
 			var bh3 := bh * 0.72
 			for i in skills.size():
-				_btn(Rect2(cx + (i % 4) * bw4, cy + (i / 4) * (bh3 + 6.0), bw4 - 10, bh3), "cmd:" + skills[i][0], skills[i][1], skills[i][2])
+				_btn(Rect2(cx + (i % 5) * bw4, cy + (i / 5) * (bh3 + 6.0), bw4 - 8, bh3), "cmd:" + skills[i][0], skills[i][1], skills[i][2])
 		"sela":
 			_icon("companion", Vector2(cx + 16, cy + 16), 28, AMBER)
 			_txt("Perintah Sela · lapar " + str(int(sela_hunger)) + " · pikiran " + str(int(sela_mind)), Vector2(cx + 40, cy + 20), 18, AMBER)
@@ -7085,6 +7232,25 @@ func _setup_shot(mode: String) -> void:
 			_start_battle(enemies[0])
 			skill_fx = "fire"; skill_fx_t = 0.31
 			battle_msg = "Gagak api terbang menyambar — bukan semburan api."
+		"burung31":
+			state = "explore"; beyonder = true; sequence = 7; companion = true
+			_start_battle(enemies[0])
+			skill_fx = "fire"; skill_fx_t = 0.45
+			battle_msg = "Gagak Api: tiga siluet burung api lewat — tiga hit."
+		"tombak31":
+			state = "explore"; beyonder = true; sequence = 7; companion = true
+			_start_battle(enemies[0])
+			skill_fx = "tombak"; skill_fx_t = 0.40
+			battle_msg = "Tombak Api menembus perisainya."
+		"ular31":
+			state = "explore"; beyonder = true; sequence = 7; companion = true
+			_start_battle(enemies[0])
+			skill_fx = "ular"; skill_fx_t = 0.35
+			battle_msg = "Ular Api menjalar di lantai batu."
+		"skill31":
+			state = "explore"; beyonder = true; sequence = 6; spirituality = 54.0; companion = true
+			_start_battle(enemies[0]); battle_sub = "skill"
+			battle_msg = "Skill: Gagak 3 burung, Tombak, Ular, Samar, Tantang."
 		"skill30":
 			state = "explore"; beyonder = true; sequence = 6; spirituality = 54.0; companion = true
 			_start_battle(enemies[0]); battle_sub = "skill"
@@ -7389,7 +7555,7 @@ func _capture_shot() -> void:
 				print("AUDIT OVERLAP ", shot_mode, " ", buttons[i]["action"], " x ", buttons[j]["action"])
 	print("AUDIT ", shot_mode, " vp=", vp, " buttons=", buttons.size(), " oob=", oob, " overlap=", ovl)
 	var img := get_viewport().get_texture().get_image()
-	img.save_png("res://build/shot-v30-" + shot_mode + ".png")
+	img.save_png("res://build/shot-v31-" + shot_mode + ".png")
 	print("SHOT SAVED ", shot_mode)
 	get_tree().quit()
 
@@ -9720,6 +9886,25 @@ func _run_autotest() -> void:
 	pending_skill = ""; _act_skill("fire")
 	_check(pending_skill == "fire" and skill_fx == "fire", "v30 Gagak Api skill gagak Seq.7")
 	_check(_acting_guide().contains("gagak"), "v30 panduan acting Pyromaniac terbaca")
+	_end_battle()
+	# v31 skill api siluet + variasi.
+	_reset_run(); state = "explore"; beyonder = true; sequence = 9; spirituality = 60.0
+	_start_battle(enemies[0]); var sp31 := spirituality; _act_skill("samar")
+	_check(spirituality < sp31, "v31 Samar Hunter Seq.9 menghindar tanpa api")
+	sequence = 8; spirituality = 60.0; battle_sub = "attack"; _act_skill("tantang")
+	_check(int(foe.get("provoked", 0)) >= 2, "v31 Tantang Provoker Seq.8 + berjaga")
+	sequence = 8; spirituality = 60.0; battle_sub = "attack"; _act_skill("tombak")
+	_check(pending_skill != "tombak", "v31 Tombak Api terkunci Seq.8")
+	sequence = 7; spirituality = 60.0; _act_skill("tombak")
+	_check(pending_skill == "tombak" and battle_sub == "target", "v31 Tombak Api terbuka Seq.7")
+	pending_skill = ""; battle_sub = "attack"; _act_skill("ular")
+	_check(pending_skill == "ular", "v31 Ular Api terbuka Seq.7")
+	pending_skill = ""; battle_sub = "attack"; _act_skill("fire")
+	_check(pending_skill == "fire", "v31 Gagak Api 3 burung terbuka Seq.7")
+	var hp31: float = float(foe["limbs"]["torso"]["hp"])
+	dmg_floats.clear()
+	_attack_limb("torso", 1.9, true)
+	_check(float(foe["limbs"]["torso"]["hp"]) < hp31 and dmg_floats.size() >= 3, "v31 Gagak Api 3 hit nyata (3 angka damage)")
 	_end_battle()
 	_reset_run(); state = "explore"
 	# performa headless: 90 frame explore
