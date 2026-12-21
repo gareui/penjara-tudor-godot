@@ -1,0 +1,198 @@
+{
+ "barrel": [
+  96,
+  96
+ ],
+ "crate": [
+  96,
+  96
+ ],
+ "bed": [
+  96,
+  96
+ ],
+ "altar": [
+  96,
+  96
+ ],
+ "bones": [
+  96,
+  96
+ ],
+ "chains": [
+  96,
+  96
+ ],
+ "torch": [
+  96,
+  96
+ ],
+ "meja_sita": [
+  96,
+  96
+ ],
+ "lemari_arsip": [
+  96,
+  96
+ ],
+ "rak_arsip": [
+  96,
+  96
+ ],
+ "jendela_jeruji": [
+  96,
+  96
+ ],
+ "sumur": [
+  128,
+  128
+ ],
+ "item_roti": [
+  128,
+  128
+ ],
+ "item_penenang": [
+  128,
+  128
+ ],
+ "item_kain": [
+  128,
+  128
+ ],
+ "item_minyak": [
+  128,
+  128
+ ],
+ "item_daging": [
+  128,
+  128
+ ],
+ "item_daun": [
+  128,
+  128
+ ],
+ "item_peluru": [
+  128,
+  128
+ ],
+ "item_perak": [
+  128,
+  128
+ ],
+ "item_kunci": [
+  128,
+  128
+ ],
+ "item_characteristic": [
+  128,
+  128
+ ],
+ "item_senapan": [
+  128,
+  128
+ ],
+ "item_perangkap": [
+  128,
+  128
+ ],
+ "item_jebakan_besi": [
+  128,
+  128
+ ],
+ "item_panji": [
+  128,
+  128
+ ],
+ "item_artefak": [
+  128,
+  128
+ ],
+ "item_dokumen": [
+  128,
+  128
+ ],
+ "item_pisau": [
+  128,
+  128
+ ],
+ "item_besi": [
+  128,
+  128
+ ],
+ "bram_explore_sheet": [
+  864,
+  1344
+ ],
+ "petugas_explore_sheet": [
+  864,
+  1344
+ ],
+ "garam_explore_sheet": [
+  864,
+  1344
+ ],
+ "tahanan2_explore_sheet": [
+  864,
+  1344
+ ],
+ "pemuja_explore_sheet": [
+  864,
+  1344
+ ],
+ "hero_portrait_waspada": [
+  288,
+  360
+ ],
+ "hero_portrait_lelah": [
+  288,
+  360
+ ],
+ "sela_portrait_waspada": [
+  288,
+  360
+ ],
+ "sela_portrait_lelah": [
+  288,
+  360
+ ],
+ "bram_portrait_waspada": [
+  288,
+  360
+ ],
+ "bram_portrait_lelah": [
+  288,
+  360
+ ],
+ "petugas_portrait_waspada": [
+  288,
+  360
+ ],
+ "petugas_portrait_lelah": [
+  288,
+  360
+ ],
+ "tahanan2_portrait_waspada": [
+  288,
+  360
+ ],
+ "tahanan2_portrait_lelah": [
+  288,
+  360
+ ],
+ "pemuja_portrait_waspada": [
+  288,
+  360
+ ],
+ "pemuja_portrait_lelah": [
+  288,
+  360
+ ],
+ "garam_portrait_waspada": [
+  288,
+  360
+ ],
+ "garam_portrait_lelah": [
+  288,
+  360
+ ]
+}
