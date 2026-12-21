@@ -1,0 +1,218 @@
+{
+ "hero_idle": {
+  "status": "pass",
+  "colors": 14,
+  "semi": 0,
+  "orphans": null
+ },
+ "hero_idle_samping": {
+  "status": "pass",
+  "colors": 12,
+  "semi": 0,
+  "orphans": null
+ },
+ "hero_walk": {
+  "status": "pass",
+  "colors": 12,
+  "semi": 0,
+  "orphans": null
+ },
+ "hero_windup2": {
+  "status": "pass",
+  "colors": 14,
+  "semi": 0,
+  "orphans": null
+ },
+ "hero_contact2": {
+  "status": "pass",
+  "colors": 13,
+  "semi": 0,
+  "orphans": null
+ },
+ "hero_recover": {
+  "status": "pass",
+  "colors": 15,
+  "semi": 0,
+  "orphans": null
+ },
+ "hero_hit2": {
+  "status": "pass",
+  "colors": 15,
+  "semi": 0,
+  "orphans": null
+ },
+ "hero_death3": {
+  "status": "pass",
+  "colors": 12,
+  "semi": 0,
+  "orphans": null
+ },
+ "hero_stance": {
+  "status": "pass",
+  "colors": 14,
+  "semi": 0,
+  "orphans": null
+ },
+ "sela_idle": {
+  "status": "pass",
+  "colors": 13,
+  "semi": 0,
+  "orphans": null
+ },
+ "sela_idle_samping": {
+  "status": "pass",
+  "colors": 12,
+  "semi": 0,
+  "orphans": null
+ },
+ "sela_walk": {
+  "status": "pass",
+  "colors": 12,
+  "semi": 0,
+  "orphans": null
+ },
+ "sela_windup2": {
+  "status": "pass",
+  "colors": 13,
+  "semi": 0,
+  "orphans": null
+ },
+ "sela_contact2": {
+  "status": "pass",
+  "colors": 13,
+  "semi": 0,
+  "orphans": null
+ },
+ "sela_recover": {
+  "status": "pass",
+  "colors": 13,
+  "semi": 0,
+  "orphans": null
+ },
+ "sela_hit2": {
+  "status": "pass",
+  "colors": 13,
+  "semi": 0,
+  "orphans": null
+ },
+ "sela_death3": {
+  "status": "pass",
+  "colors": 12,
+  "semi": 0,
+  "orphans": null
+ },
+ "sela_stance": {
+  "status": "pass",
+  "colors": 13,
+  "semi": 0,
+  "orphans": null
+ },
+ "bram_idle": {
+  "status": "pass",
+  "colors": 12,
+  "semi": 0,
+  "orphans": null
+ },
+ "bram_idle_samping": {
+  "status": "pass",
+  "colors": 13,
+  "semi": 0,
+  "orphans": null
+ },
+ "bram_walk": {
+  "status": "pass",
+  "colors": 13,
+  "semi": 0,
+  "orphans": null
+ },
+ "bram_windup2": {
+  "status": "pass",
+  "colors": 11,
+  "semi": 0,
+  "orphans": null
+ },
+ "bram_contact2": {
+  "status": "pass",
+  "colors": 11,
+  "semi": 0,
+  "orphans": null
+ },
+ "bram_recover": {
+  "status": "pass",
+  "colors": 11,
+  "semi": 0,
+  "orphans": null
+ },
+ "bram_hit2": {
+  "status": "pass",
+  "colors": 12,
+  "semi": 0,
+  "orphans": null
+ },
+ "bram_death3": {
+  "status": "pass",
+  "colors": 12,
+  "semi": 0,
+  "orphans": null
+ },
+ "bram_stance": {
+  "status": "pass",
+  "colors": 11,
+  "semi": 0,
+  "orphans": null
+ },
+ "garam_idle": {
+  "status": "pass",
+  "colors": 12,
+  "semi": 0,
+  "orphans": null
+ },
+ "garam_idle_samping": {
+  "status": "pass",
+  "colors": 12,
+  "semi": 0,
+  "orphans": null
+ },
+ "garam_walk": {
+  "status": "pass",
+  "colors": 12,
+  "semi": 0,
+  "orphans": null
+ },
+ "garam_windup2": {
+  "status": "pass",
+  "colors": 12,
+  "semi": 0,
+  "orphans": null
+ },
+ "garam_contact2": {
+  "status": "pass",
+  "colors": 12,
+  "semi": 0,
+  "orphans": null
+ },
+ "garam_recover": {
+  "status": "pass",
+  "colors": 12,
+  "semi": 0,
+  "orphans": null
+ },
+ "garam_hit2": {
+  "status": "pass",
+  "colors": 13,
+  "semi": 0,
+  "orphans": null
+ },
+ "garam_death3": {
+  "status": "pass",
+  "colors": 12,
+  "semi": 0,
+  "orphans": null
+ },
+ "garam_stance": {
+  "status": "pass",
+  "colors": 12,
+  "semi": 0,
+  "orphans": null
+ }
+}
