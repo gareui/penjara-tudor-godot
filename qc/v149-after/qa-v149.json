@@ -1,0 +1,207 @@
+{
+ "stance_alpha": {
+  "guard": [
+   5395,
+   5395
+  ],
+  "cultist": [
+   5517,
+   6162
+  ],
+  "boss": [
+   7842,
+   7842
+  ],
+  "wraith": [
+   5759,
+   5759
+  ],
+  "sela_wraith": [
+   5683,
+   5683
+  ],
+  "sipir": [
+   6237,
+   6237
+  ],
+  "sipir_isolasi": [
+   6227,
+   6227
+  ],
+  "sipir_sumur": [
+   6012,
+   6012
+  ],
+  "penakar": [
+   5106,
+   5106
+  ],
+  "prisoner": [
+   4971,
+   4971
+  ],
+  "petugas": [
+   5008,
+   5008
+  ],
+  "pemuja": [
+   5200,
+   5402
+  ],
+  "tahanan2": [
+   4529,
+   4529
+  ],
+  "pendengar": [
+   5783,
+   5783
+  ],
+  "dog": [
+   5038,
+   5038
+  ],
+  "hero_kombo": [
+   4087,
+   4087
+  ],
+  "sela_kombo": [
+   4366,
+   4366
+  ],
+  "bram_kombo": [
+   5083,
+   5083
+  ],
+  "garam_kombo": [
+   4016,
+   4016
+  ]
+ },
+ "mask_added": {
+  "guard": 0,
+  "cultist": 17752,
+  "boss": 0,
+  "sipir": 0,
+  "sipir_isolasi": 0,
+  "wraith": 0,
+  "sela_wraith": 0,
+  "sipir_sumur": 0,
+  "penakar": 0,
+  "dog": 0,
+  "guard_elite": 0,
+  "cultist_elite": 17752,
+  "dog_elite": 0
+ },
+ "iou_stance": {
+  "max_pair": [
+   0.802,
+   "cultist",
+   "pemuja"
+  ],
+  "top5": [
+   [
+    0.802,
+    "cultist",
+    "pemuja"
+   ],
+   [
+    0.778,
+    "wraith",
+    "sipir_isolasi"
+   ],
+   [
+    0.773,
+    "sipir_isolasi",
+    "sipir_sumur"
+   ],
+   [
+    0.772,
+    "cultist",
+    "sipir_isolasi"
+   ],
+   [
+    0.768,
+    "sipir_isolasi",
+    "pemuja"
+   ]
+  ]
+ },
+ "stance_alpha_vs_v148": {
+  "guard": [
+   4429,
+   5395
+  ],
+  "cultist": [
+   5054,
+   6162
+  ],
+  "boss": [
+   5984,
+   7842
+  ],
+  "wraith": [
+   5346,
+   5759
+  ],
+  "sela_wraith": [
+   4664,
+   5683
+  ],
+  "sipir": [
+   4882,
+   6237
+  ],
+  "sipir_isolasi": [
+   4912,
+   6227
+  ],
+  "sipir_sumur": [
+   4878,
+   6012
+  ],
+  "penakar": [
+   4402,
+   5106
+  ],
+  "prisoner": [
+   4133,
+   4971
+  ],
+  "petugas": [
+   4128,
+   5008
+  ],
+  "pemuja": [
+   4015,
+   5402
+  ],
+  "tahanan2": [
+   3708,
+   4529
+  ],
+  "pendengar": [
+   4217,
+   5783
+  ],
+  "dog": [
+   4530,
+   5038
+  ],
+  "hero_kombo": [
+   3865,
+   4087
+  ],
+  "sela_kombo": [
+   3396,
+   4366
+  ],
+  "bram_kombo": [
+   4386,
+   5083
+  ],
+  "garam_kombo": [
+   3740,
+   4016
+  ]
+ }
+}
