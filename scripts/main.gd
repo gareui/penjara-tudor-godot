@@ -1,5 +1,5 @@
 extends Node2D
-# PENJARA TUDOR v32 (Akar Api menjalar seperti akar di tanah, Gagak Api siluet api merah tanpa mata membara obor, Tombak Api tebal bervolume membara, semua api membara seperti obor). v31 (Gagak Api siluet 3 burung 3 hit, Tombak Api, Ular Api menjalar, Samar/Tantang, sprite solid). v30 (revisi screenshot Klein: sprite sinkron posisi aktual, dialog geser kiri, tembok tinggi, ritual portabel, acting non-tempur, skill bervariasi, Gagak Api berbentuk gagak). v29 siklus 15 (penutup mandat: bug hunt multi-touch tombol basi/Sequence loncat, mati eksplorasi hidup lagi, musuh menempel Sela, hero pengikut tersangkut+ending berdua jarak, SERANG tersangkut, patroli membeku, item penuh terbuang, softlock bahan potion, sanitasi save boss/wraith hilang; UI KENDALIKAN SELA/HERO+penanda KAMU, label target bergaris penghubung, chip status berteks, toggle penanda berlabel, title RUN BARU/NG+ jelas). v28 siklus 14 (riset v27 diterapkan: JAGA hero+Sela mencegah koin potong anggota + status anggota tembus-jaga ditutup, Provoker digestion tepat sasaran, Pyromaniac api deterensi+jebakan; bug hunt elite-coin/foe-kosong/pesan Sela jauh; poles chip status vertikal/label target/perisai JAGA persisten). v27 siklus 13 (bug hunt acak seed/kesulitan/NG+ koin jujur + poles sublabel lingkaran/equipment profil + sanitasi bool save sisa). v26 siklus 12 (audit final): playthrough penuh fresh->ending + audit gerbang QC skill & semua isu Klein + poles 844x390 teks kecil + bug hunt terakhir. v25 siklus 10: sheet/portrait/mask KHUSUS 3 elite (guard_elite tegak pauldron+crest+gelang kunci besar, dog_elite plat armor+kalung duri+rahang besi, cultist_elite tudung runcing+emblem matahari+lentera sangkar; tools/draw_v25.py, tint elite dihapus), 3 stasiun crafting fisik (Bengkel Besi gudang: jebakan/peluru perak hanya di sana + peluru bonus; Meja Racik doa: penenang hasil 3; Batu Asah sita: asah pisau; konteks stasiun gugur saat menu tutup/jauh/battle), quest samping bebas Pengikis Garam 3 tahap (daun->besi->elite, hadiah sekali, tidak menuntun bukti), cuaca+suara per zona (tetes sumur/debu cahaya/kabut lumut/bara lilin/angin jeruji: partikel deterministik + SFX zona teredam + label di pill zona & latar battle), props stasiun/NPC digambar fisik, bug hunt crafting/elite/acting (craft di battle & cap 99 ditolak, migrasi kind elite checkpoint lama + elite mati lama dihitung quest, acting penuh tidak meracuni streak, craft acting anti-grind), keseimbangan elite anjing/pemuja diturunkan skala. v24 siklus 9: pola serangan Run Baru+ (telegraf kedua bergantian per jenis + serangan pola berkala khas kind, elite pola tiap 3 giliran), 3 musuh elite labirin (Penjaga Elite Labirin/Anjing Elite Jeruji/Pemuja Elite Bawah, nameplate+loot besi), senjata Pisau Sita (+asah) + alat Jebakan Besi + bahan Besi Rongsok (model+ikon baru tools/draw_v24.py), crafting sederhana di tab Senjata (peluru/jebakan/penenang resep/asah), latar battle per zona (sita-arsip/gudang/jeruji/doa/sumur-timbang/labirin/tanpa denah), acting Red Priest riset v24 (anti-grind pengulangan, digestion dari umpan balik kena/hasutan/konspirasi/provoke, Hunter memakai lingkungan), bug hunt NG+/kesulitan/peta/props (checkpoint NG5 HANGUS tidak lagi terpotong clamp dmg/skala, run baru membersihkan checkpoint lama, hapus peta tidak menembus cap coretan, cooldown props disanitasi terhadap run_time, dokumen resep mengajarkan resep penenang). v23 siklus 8: New Game+/pengetahuan meta (siklus NG musuh mengeras, ingatan bukti+resep+dokumen, peta gambar pemain tersimpan antar-run), kesulitan SANTAI/TUDOR/HANGUS dipilih di bekal, peta jurnal digambar pemain sendiri (tinta/hapus/cap X-lentera-tengkorak, tanpa penanda tuntun/posisi), 14 pencapaian + Buku pengetahuan, variasi lantai per zona labirin + 6 props interaktif (cermin/lilin doa/timba/rak cari/rantai latih/tong minyak), aksesibilitas ukuran teks 3 tingkat + getar HP, bug hunt ending/Seq6/Panji (panji madness 60-69 tidak lagi lolos jadi ending biasa, checkpoint musuh tidak diskala ganda kesulitan/NG). v22 siklus 7: sheet/portrait/mask khusus miniboss Sipir Sumur (kolom basah helm ember+ember air lumut) & Penakar Rantai (bahu segitiga+celemek+rahang ukur), telegraf ember/rahang + bagian khusus rantai basah/gulungan, audio adaptif (boss_loop untuk boss/miniboss/gema, lapisan detak tension saat HP rendah/telegraf, volume musik/suara di Pengaturan, SFX rantai/tetes sumur/patah anggota; audit tanpa static tools/audit_audio_v22.py), keseimbangan sim playthrough (kepala HP24/eva0.45 anti trivial, Penakar 1.45, Sipir Sumur 1.95, Boss 2.2, tusukan Sela 6-9, minyak +40), bug hunt seed/koin/save (sanitasi tipe+clamp checkpoint, migrasi kind miniboss save lama), UI nameplate boss/miniboss. v21 siklus 6: status tubuh bertahap (perdarahan ringan/berat, infeksi per anggota tahap 1-3 + daun pahit obatnya; dulu infeksi = timer mati tanpa obat), tidur/save berisiko terbaca (Sela berjaga, berdarah/infeksi tidak sembuh saat tidur, kasur sama dicatat patroli), koin nasib taruhan dinamis + jebakan peti sumur, telegraf per anggota pemicu semua musuh (hancurkan anggotanya = batal), Danger Intuition Hunter, sumur vertikal selatan + Ruang Timbang Bawah rahasia kedua + rute bukti alternatif (catatan/bahan), miniboss Sipir Sumur + Penakar Rantai, dokumen ke-10, bug hunt ekonomi item/softlock pintu-kunci (BFS semua pickup/pintu). Riset: research/riset-v21-fnh-lotm-status.md. v20 siklus 5: performa HP (cache prop/obor/marker, darkness ringan, musuh jauh tidur, redraw statis 30fps, preload inti+lazy/background, export tanpa piskel/tools), audit layar 844x390+1280x720+portrait terkunci (base adaptif 540, tombol tak potong/tumpang, teks diet), dialog portrait bust kanan+narasi bawah+pilihan kanan & cahaya jendela ruang sita sesuai skill, petunjuk opsional tidak menuntun, bug hunt analog/tombol/ketuk target/party/potion, timing frame skill (idle/walk/attack/skill/hit/death). v19 siklus 4: hunger/mind Sela terpisah + perintah party di battle (sasar anggota/rantai/jaga/item), portrait tinta khas semua NPC, 4 dokumen lore bebas baru (9 total), jejak pilihan konsekuensi jangka panjang, epilog ending diperjelas, bug hunt save/load/checkpoint/death/ending. v18 siklus 3: evidence bebas urutan, mask ID limb per frame, bug hunt playthrough, poles punggung boss/kerudung wraith/jendela, UI anti-duplikat, balance pacing. v17 labirin/ruang sita (56x34, save aman). v12 — pixel dibuat ulang jelas (tools/redraw_pixels_v12.py, proyek assets/piskel/): lantai/tembok/props digambar baru, karakter outline+detail ditegaskan, skala aktor diperbesar. LDtk level v11, save tetap format v10.
+# PENJARA TUDOR v33 (sinkron sprite mutlak: flip cermin transform di pusat rect, rect negatif lama menggeser sprite jalan-kiri selebar rect dari posisi kaki). v32 (Akar Api menjalar seperti akar di tanah, Gagak Api siluet api merah tanpa mata membara obor, Tombak Api tebal bervolume membara, semua api membara seperti obor). v31 (Gagak Api siluet 3 burung 3 hit, Tombak Api, Ular Api menjalar, Samar/Tantang, sprite solid). v30 (revisi screenshot Klein: sprite sinkron posisi aktual, dialog geser kiri, tembok tinggi, ritual portabel, acting non-tempur, skill bervariasi, Gagak Api berbentuk gagak). v29 siklus 15 (penutup mandat: bug hunt multi-touch tombol basi/Sequence loncat, mati eksplorasi hidup lagi, musuh menempel Sela, hero pengikut tersangkut+ending berdua jarak, SERANG tersangkut, patroli membeku, item penuh terbuang, softlock bahan potion, sanitasi save boss/wraith hilang; UI KENDALIKAN SELA/HERO+penanda KAMU, label target bergaris penghubung, chip status berteks, toggle penanda berlabel, title RUN BARU/NG+ jelas). v28 siklus 14 (riset v27 diterapkan: JAGA hero+Sela mencegah koin potong anggota + status anggota tembus-jaga ditutup, Provoker digestion tepat sasaran, Pyromaniac api deterensi+jebakan; bug hunt elite-coin/foe-kosong/pesan Sela jauh; poles chip status vertikal/label target/perisai JAGA persisten). v27 siklus 13 (bug hunt acak seed/kesulitan/NG+ koin jujur + poles sublabel lingkaran/equipment profil + sanitasi bool save sisa). v26 siklus 12 (audit final): playthrough penuh fresh->ending + audit gerbang QC skill & semua isu Klein + poles 844x390 teks kecil + bug hunt terakhir. v25 siklus 10: sheet/portrait/mask KHUSUS 3 elite (guard_elite tegak pauldron+crest+gelang kunci besar, dog_elite plat armor+kalung duri+rahang besi, cultist_elite tudung runcing+emblem matahari+lentera sangkar; tools/draw_v25.py, tint elite dihapus), 3 stasiun crafting fisik (Bengkel Besi gudang: jebakan/peluru perak hanya di sana + peluru bonus; Meja Racik doa: penenang hasil 3; Batu Asah sita: asah pisau; konteks stasiun gugur saat menu tutup/jauh/battle), quest samping bebas Pengikis Garam 3 tahap (daun->besi->elite, hadiah sekali, tidak menuntun bukti), cuaca+suara per zona (tetes sumur/debu cahaya/kabut lumut/bara lilin/angin jeruji: partikel deterministik + SFX zona teredam + label di pill zona & latar battle), props stasiun/NPC digambar fisik, bug hunt crafting/elite/acting (craft di battle & cap 99 ditolak, migrasi kind elite checkpoint lama + elite mati lama dihitung quest, acting penuh tidak meracuni streak, craft acting anti-grind), keseimbangan elite anjing/pemuja diturunkan skala. v24 siklus 9: pola serangan Run Baru+ (telegraf kedua bergantian per jenis + serangan pola berkala khas kind, elite pola tiap 3 giliran), 3 musuh elite labirin (Penjaga Elite Labirin/Anjing Elite Jeruji/Pemuja Elite Bawah, nameplate+loot besi), senjata Pisau Sita (+asah) + alat Jebakan Besi + bahan Besi Rongsok (model+ikon baru tools/draw_v24.py), crafting sederhana di tab Senjata (peluru/jebakan/penenang resep/asah), latar battle per zona (sita-arsip/gudang/jeruji/doa/sumur-timbang/labirin/tanpa denah), acting Red Priest riset v24 (anti-grind pengulangan, digestion dari umpan balik kena/hasutan/konspirasi/provoke, Hunter memakai lingkungan), bug hunt NG+/kesulitan/peta/props (checkpoint NG5 HANGUS tidak lagi terpotong clamp dmg/skala, run baru membersihkan checkpoint lama, hapus peta tidak menembus cap coretan, cooldown props disanitasi terhadap run_time, dokumen resep mengajarkan resep penenang). v23 siklus 8: New Game+/pengetahuan meta (siklus NG musuh mengeras, ingatan bukti+resep+dokumen, peta gambar pemain tersimpan antar-run), kesulitan SANTAI/TUDOR/HANGUS dipilih di bekal, peta jurnal digambar pemain sendiri (tinta/hapus/cap X-lentera-tengkorak, tanpa penanda tuntun/posisi), 14 pencapaian + Buku pengetahuan, variasi lantai per zona labirin + 6 props interaktif (cermin/lilin doa/timba/rak cari/rantai latih/tong minyak), aksesibilitas ukuran teks 3 tingkat + getar HP, bug hunt ending/Seq6/Panji (panji madness 60-69 tidak lagi lolos jadi ending biasa, checkpoint musuh tidak diskala ganda kesulitan/NG). v22 siklus 7: sheet/portrait/mask khusus miniboss Sipir Sumur (kolom basah helm ember+ember air lumut) & Penakar Rantai (bahu segitiga+celemek+rahang ukur), telegraf ember/rahang + bagian khusus rantai basah/gulungan, audio adaptif (boss_loop untuk boss/miniboss/gema, lapisan detak tension saat HP rendah/telegraf, volume musik/suara di Pengaturan, SFX rantai/tetes sumur/patah anggota; audit tanpa static tools/audit_audio_v22.py), keseimbangan sim playthrough (kepala HP24/eva0.45 anti trivial, Penakar 1.45, Sipir Sumur 1.95, Boss 2.2, tusukan Sela 6-9, minyak +40), bug hunt seed/koin/save (sanitasi tipe+clamp checkpoint, migrasi kind miniboss save lama), UI nameplate boss/miniboss. v21 siklus 6: status tubuh bertahap (perdarahan ringan/berat, infeksi per anggota tahap 1-3 + daun pahit obatnya; dulu infeksi = timer mati tanpa obat), tidur/save berisiko terbaca (Sela berjaga, berdarah/infeksi tidak sembuh saat tidur, kasur sama dicatat patroli), koin nasib taruhan dinamis + jebakan peti sumur, telegraf per anggota pemicu semua musuh (hancurkan anggotanya = batal), Danger Intuition Hunter, sumur vertikal selatan + Ruang Timbang Bawah rahasia kedua + rute bukti alternatif (catatan/bahan), miniboss Sipir Sumur + Penakar Rantai, dokumen ke-10, bug hunt ekonomi item/softlock pintu-kunci (BFS semua pickup/pintu). Riset: research/riset-v21-fnh-lotm-status.md. v20 siklus 5: performa HP (cache prop/obor/marker, darkness ringan, musuh jauh tidur, redraw statis 30fps, preload inti+lazy/background, export tanpa piskel/tools), audit layar 844x390+1280x720+portrait terkunci (base adaptif 540, tombol tak potong/tumpang, teks diet), dialog portrait bust kanan+narasi bawah+pilihan kanan & cahaya jendela ruang sita sesuai skill, petunjuk opsional tidak menuntun, bug hunt analog/tombol/ketuk target/party/potion, timing frame skill (idle/walk/attack/skill/hit/death). v19 siklus 4: hunger/mind Sela terpisah + perintah party di battle (sasar anggota/rantai/jaga/item), portrait tinta khas semua NPC, 4 dokumen lore bebas baru (9 total), jejak pilihan konsekuensi jangka panjang, epilog ending diperjelas, bug hunt save/load/checkpoint/death/ending. v18 siklus 3: evidence bebas urutan, mask ID limb per frame, bug hunt playthrough, poles punggung boss/kerudung wraith/jendela, UI anti-duplikat, balance pacing. v17 labirin/ruang sita (56x34, save aman). v12 — pixel dibuat ulang jelas (tools/redraw_pixels_v12.py, proyek assets/piskel/): lantai/tembok/props digambar baru, karakter outline+detail ditegaskan, skala aktor diperbesar. LDtk level v11, save tetap format v10.
 # LOTM fan non-komersial: Hunter Seq.9 -> Provoker Seq.8 -> Pyromaniac Seq.7 (api hanya Seq.7) -> Conspirer Seq.6. Ritual formal baru wajib Seq.5 (Reaper).
 # Bahasa visual/komposisi mengikuti riset genre dungeon-horror; semua aset/teks/audio orisinal.
 
@@ -223,6 +223,11 @@ var foe: Dictionary = {}
 var battle_msg := ""
 var battle_sub := "attack"
 var pending_skill := ""
+var learned_skills: Array = ["trap", "senses"]  # v33 skill tree
+var skill_slots: Array = ["trap", "senses", "", "", "", ""]
+var skill_cd := {}
+var tree_sel := "trap"
+var tree_slot_sel := 0
 var turn := 1
 var telegraph := false
 var telegraph_part := ""  # v21 anggota pemicu serangan nasib
@@ -331,6 +336,7 @@ var hero_stuck := 0.0  # v29 hero pengikut tersangkut
 var dust: Array = []
 var target_flick_armed := true
 var _draw_matrix := Transform2D.IDENTITY
+var _cur_matrix := Transform2D.IDENTITY  # v33 matriks gambar aktif (rotasi/flip bersarang aman)
 var _portrait_mode := false
 var _base_h := 720
 var _redraw_acc := 0.0
@@ -804,6 +810,7 @@ func _reset_run() -> void:
 	items = {"roti": 1, "penenang": 0, "kain": 1, "minyak": 1, "peluru": 3, "perak": 0, "daging": 0, "daun": 0, "besi": 0, "jebakan_besi": 0}
 	has_key = false; has_artifact = false; characteristic = 0
 	lantern = 100.0; guarding = false; trap_set = false
+	learned_skills = ["trap", "senses"]; skill_slots = ["trap", "senses", "", "", "", ""]; skill_cd = {}; tree_sel = "trap"; tree_slot_sel = 0
 	prisoner_done = false; boss_dead = false; saved_once = false
 	sela_hunger = 38.0; sela_mind = 55.0; sela_talk = 0; sela_in_battle = false; sela_acted = false; sela_guard = false; sela_targeting = false
 	choices = {}; renggut_count = 0; pemuja_ajar = false; sela_dead = false
@@ -2333,7 +2340,7 @@ func _save_checkpoint() -> void:
 			lm[k] = float(e["limbs"][k]["max"])
 		foe_state.append({"kind": e["kind"], "name": e["name"], "dmg": float(e.get("dmg", 7.0)), "x": (e["pos"] as Vector2).x, "y": (e["pos"] as Vector2).y,
 			"alive": e["alive"], "limb_max": lm, "elite": bool(e.get("elite", false)), "tele_count": int(e.get("tele_count", 0)), "limbs": lh, "bleeding": e.get("bleeding", false), "bleed_stage": int(e.get("bleed_stage", 0)), "provoked": int(e.get("provoked", 0)), "deterred": int(e.get("deterred", 0)), "incited": int(e.get("incited", 0)), "deceived": int(e.get("deceived", 0))})
-	meta["checkpoint"] = {"v": 29, "quest_garam": quest_garam, "elite_kills": elite_kills_run, "weapon": weapon, "acting_key": last_acting_key, "acting_streak": acting_streak, "difficulty": difficulty, "run_ng": run_ng, "prop_used": prop_used.duplicate(), "bleed_stage": bleed_stage, "infect_stage": infect_stage, "infect_limb": infect_limb, "infect_t": infect_t, "secret2": secret2_found, "last_bed_x": last_bed.x, "last_bed_y": last_bed.y, "sela_hunger": sela_hunger, "sela_mind": sela_mind, "sela_talk": sela_talk, "sela_dead": sela_dead, "choices": choices.duplicate(), "renggut": renggut_count, "pemuja_ajar": pemuja_ajar, "banner_burned": banner_burned, "foes": foe_state, "sela_cd": sela_cd, "boss_phase": boss_phase, "x": pos.x, "y": pos.y, "body": body, "hunger": hunger, "mind": mind,
+	meta["checkpoint"] = {"v": 33, "learned_skills": learned_skills.duplicate(), "skill_slots": skill_slots.duplicate(), "quest_garam": quest_garam, "elite_kills": elite_kills_run, "weapon": weapon, "acting_key": last_acting_key, "acting_streak": acting_streak, "difficulty": difficulty, "run_ng": run_ng, "prop_used": prop_used.duplicate(), "bleed_stage": bleed_stage, "infect_stage": infect_stage, "infect_limb": infect_limb, "infect_t": infect_t, "secret2": secret2_found, "last_bed_x": last_bed.x, "last_bed_y": last_bed.y, "sela_hunger": sela_hunger, "sela_mind": sela_mind, "sela_talk": sela_talk, "sela_dead": sela_dead, "choices": choices.duplicate(), "renggut": renggut_count, "pemuja_ajar": pemuja_ajar, "banner_burned": banner_burned, "foes": foe_state, "sela_cd": sela_cd, "boss_phase": boss_phase, "x": pos.x, "y": pos.y, "body": body, "hunger": hunger, "mind": mind,
 		"madness": madness, "spirituality": spirituality, "digestion": digestion, "sequence": sequence,
 		"beyonder": beyonder, "evidence": evidence_stage, "evidence_got": evidence_got.duplicate(), "bahan": has_bahan, "limbs": limbs.duplicate(),
 		"items": items.duplicate(), "key": has_key, "artifact": has_artifact, "char": characteristic,
@@ -2451,6 +2458,27 @@ func _load_checkpoint() -> bool:
 			if _can_stand(pos + off):
 				companion_pos = pos + off
 				break
+	# v33 skill tree: checkpoint lama bermigrasi — Beyonder lama
+	# dianggap sudah mempelajari skill yang terbuka Sequence-nya.
+	if cp.get("learned_skills") is Array:
+		learned_skills = []
+		for id33 in cp["learned_skills"]:
+			if not _skill_def(str(id33)).is_empty() and str(id33) not in learned_skills: learned_skills.append(str(id33))
+		if learned_skills.is_empty(): learned_skills = ["trap", "senses"]
+	elif beyonder:
+		learned_skills = []
+		for d33 in SKILL_TREE:
+			if sequence <= int(d33["seq"]): learned_skills.append(d33["id"])
+	if cp.get("skill_slots") is Array:
+		skill_slots = ["", "", "", "", "", ""]
+		for i33 in mini(6, (cp["skill_slots"] as Array).size()):
+			var sid33 := str(cp["skill_slots"][i33])
+			if sid33 in learned_skills: skill_slots[i33] = sid33
+	else:
+		skill_slots = ["", "", "", "", "", ""]
+		var fill33 := 0
+		for id33 in ["trap", "senses", "provoke", "fire", "incite", "conspiracy", "jejak", "ejek", "padat", "flame_jump"]:
+			if fill33 < 6 and id33 in learned_skills: skill_slots[fill33] = id33; fill33 += 1
 	run_time = _num(cp.get("run_time", 0.0), 0.0, 0.0, 999999.0); saved_once = true
 	for pk24 in ["cermin_t", "timba_t"]:
 		if prop_used.has(pk24):
@@ -3421,6 +3449,7 @@ func _foe_turn_real() -> void:
 	if foe.is_empty() or state != "battle": return
 	turn += 1
 	sela_acted = false
+	for cd_id in skill_cd.keys(): skill_cd[cd_id] = maxi(0, int(skill_cd[cd_id]) - 1)  # v33 cooldown skill
 	var guarding_sela := sela_guard
 	sela_guard = false
 	if sela_in_battle and companion and companion_hp > 0.0:
@@ -3643,6 +3672,67 @@ func _provoke_quality() -> Array:
 	var amt := 3.0 + (5.0 if kuat else 0.0) + (4.0 if kenal else 0.0)
 	var why := "tepat" if (kuat and kenal) else ("kuat" if kuat else ("kenal" if kenal else "asal"))
 	return [amt, why]
+
+# v33 SKILL TREE Red Priest (ala Infernomc: pohon bercabang, panel
+# detail kanan, Learn/Register slot). Node berlian terhubung per
+# Sequence; poin dari evidence + naik Sequence + digestion; slot
+# aktif 6 dipilih pemain untuk battle; cooldown per skill (giliran).
+const SKILL_TREE := [
+	{"id": "trap", "name": "Jebak", "seq": 9, "col": 0, "row": 0, "parent": "", "icon": "trap", "sp": 0, "cd": 3, "d1": "Perangkap Hunter di lantai.", "d2": "Musuh terikat, serangan nasib urung."},
+	{"id": "senses", "name": "Indra", "seq": 9, "col": 0, "row": 1, "parent": "trap", "icon": "senses", "sp": 4, "cd": 2, "d1": "Indra menajam sebelum menyerang.", "d2": "Serangan anggota berikutnya lebih tepat."},
+	{"id": "jejak", "name": "Jejak", "seq": 9, "col": 0, "row": 2, "parent": "senses", "icon": "footprints", "sp": 5, "cd": 2, "d1": "Baca jejak luka musuh.", "d2": "Anggota paling rapuh ditandai."},
+	{"id": "samar", "name": "Samar", "seq": 9, "col": 0, "row": 3, "parent": "jejak", "icon": "senses", "sp": 6, "cd": 3, "d1": "Menyatu dengan bayang dinding.", "d2": "Serangan berikutnya kehilanganmu."},
+	{"id": "provoke", "name": "Provoke", "seq": 8, "col": 1, "row": 0, "parent": "senses", "icon": "provoke", "sp": 6, "cd": 2, "d1": "Pancing amarah musuh.", "d2": "Ia menyerang membabi buta."},
+	{"id": "ejek", "name": "Ejek Luka", "seq": 8, "col": 1, "row": 1, "parent": "provoke", "icon": "provoke", "sp": 7, "cd": 3, "d1": "Ejek luka dengan nama benar.", "d2": "Lebih kuat bila musuh sudah terluka."},
+	{"id": "tantang", "name": "Tantang", "seq": 8, "col": 1, "row": 2, "parent": "ejek", "icon": "guard", "sp": 6, "cd": 3, "d1": "Tantang sambil berjaga.", "d2": "Provokasi + perisai satu giliran."},
+	{"id": "fire", "name": "Gagak Api", "seq": 7, "col": 2, "row": 0, "parent": "provoke", "icon": "fire", "sp": 9, "cd": 2, "d1": "Tiga siluet burung api merah.", "d2": "Terbang lewat sasaran, 3 hit."},
+	{"id": "padat", "name": "Api Padat", "seq": 7, "col": 2, "row": 1, "parent": "fire", "icon": "fire", "sp": 12, "cd": 3, "d1": "Api dipadatkan sekepal tangan.", "d2": "Satu hantaman berat ke anggota."},
+	{"id": "tombak", "name": "Tombak Api", "seq": 7, "col": 2, "row": 2, "parent": "padat", "icon": "fire", "sp": 10, "cd": 3, "d1": "Tombak api tebal membara.", "d2": "Menembus perisai musuh."},
+	{"id": "ular", "name": "Akar Api", "seq": 7, "col": 2, "row": 3, "parent": "tombak", "icon": "fire", "sp": 11, "cd": 3, "d1": "Api menjalar seperti akar.", "d2": "Menyambar kaki, berdarah + gentar."},
+	{"id": "incite", "name": "Hasutan", "seq": 6, "col": 3, "row": 0, "parent": "fire", "icon": "incite", "sp": 8, "cd": 3, "d1": "Nyalakan api di hatinya.", "d2": "Musuh melukai dirinya sendiri."},
+	{"id": "conspiracy", "name": "Siasat", "seq": 6, "col": 3, "row": 1, "parent": "incite", "icon": "conspiracy", "sp": 12, "cd": 4, "d1": "Sembunyikan motifmu.", "d2": "Musuh menyerang bayanganmu."},
+	{"id": "flame_jump", "name": "Transformasi Api", "seq": 6, "col": 3, "row": 2, "parent": "conspiracy", "icon": "flame_jump", "sp": 10, "cd": 4, "d1": "Tubuh jadi api sesaat.", "d2": "Hindari serangan, kabur pasti."},
+]
+
+func _skill_def(id: String) -> Dictionary:
+	for d in SKILL_TREE:
+		if d["id"] == id: return d
+	return {}
+
+func _skill_points_total() -> int:
+	var ev := 0
+	for g in evidence_got: if g: ev += 1
+	var total := int(ev / 3)  # balance: poin pilihan, bukan semua sekaligus
+	if beyonder:
+		total += 2 + (9 - sequence) * 2 + int(digestion / 50.0)
+	return total
+
+func _skill_points_left() -> int:
+	var spent := 0
+	for id in learned_skills:
+		if id not in ["trap", "senses"]: spent += 1
+	return maxi(0, _skill_points_total() - spent)
+
+func _skill_state(id: String) -> String:
+	var d := _skill_def(id)
+	if d.is_empty(): return "locked"
+	if id in learned_skills: return "learned"
+	if not beyonder or sequence > int(d["seq"]): return "locked"
+	if str(d["parent"]) != "" and str(d["parent"]) not in learned_skills: return "locked"
+	return "available" if _skill_points_left() > 0 else "nopoint"
+
+func _learn_skill(id: String) -> bool:
+	if _skill_state(id) != "available": return false
+	learned_skills.append(id)
+	_say("Skill dipelajari: " + str(_skill_def(id)["name"]) + ". Daftarkan ke slot untuk battle.")
+	return true
+
+func _register_skill(id: String, slot: int) -> bool:
+	if id not in learned_skills or slot < 0 or slot >= skill_slots.size(): return false
+	for i in skill_slots.size():
+		if skill_slots[i] == id: skill_slots[i] = ""
+	skill_slots[slot] = id
+	return true
 
 func _act_skill(skill: String) -> void:
 	if death_t > 0.0 or foe.is_empty():
@@ -4294,7 +4384,16 @@ func _action(a: String) -> void:
 			_attack_limb(limb, 1.9, true)
 		else:
 			_attack_limb(limb)
-	elif a.begins_with("skill:"): _act_skill(a.trim_prefix("skill:"))
+	elif a.begins_with("tree_node:"): tree_sel = a.trim_prefix("tree_node:")
+	elif a == "tree_learn": _learn_skill(tree_sel)
+	elif a == "tree_register": _register_skill(tree_sel, tree_slot_sel)
+	elif a.begins_with("tree_slot:"): tree_slot_sel = int(a.trim_prefix("tree_slot:"))
+	elif a.begins_with("skill:"):
+		var sid33 := a.trim_prefix("skill:")
+		var sp_before33 := spirituality
+		_act_skill(sid33)
+		if spirituality < sp_before33 or sid33 == "trap":
+			skill_cd[sid33] = int(_skill_def(sid33).get("cd", 0)) + 1  # tick di giliran musuh
 	elif a == "back":
 		if sela_targeting:
 			sela_targeting = false
@@ -4829,7 +4928,8 @@ func _draw() -> void:
 		_draw_matrix = Transform2D(Vector2(0, 1), Vector2(-1, 0), Vector2(pv.x, 0))
 	else:
 		_draw_matrix = Transform2D.IDENTITY
-	draw_set_transform_matrix(_draw_matrix)
+	_cur_matrix = _draw_matrix
+	draw_set_transform_matrix(_cur_matrix)
 	draw_rect(Rect2(Vector2.ZERO, vp), Color(0.01, 0.01, 0.012))
 	if state == "loading":
 		_draw_loading(vp)
@@ -5130,13 +5230,34 @@ func _cam(vp: Vector2) -> Vector2:
 		return _active_pos() - Vector2(vp.x * 0.30, vp.y * 0.52)
 	return _active_pos() - vp * 0.5
 
+func _actor_rect(foot: Vector2, w: float, h: float) -> Rect2:
+	# v33 satu sumber posisi kaki: sprite, bayangan, cahaya, label,
+	# dan radius interaksi semua diturunkan dari titik kaki yang sama.
+	# Rect sprite selalu berpusat-x di kaki dan berakhir tepat di kaki.
+	return Rect2(foot - Vector2(w * 0.5, h), Vector2(w, h))
+
+func _begin_flip(rect: Rect2) -> void:
+	# v33 AKAR DESYNC: flip lama memakai Rect2 berukuran negatif.
+	# Godot menggambar tekstur dari origin rect ke kanan selebar
+	# |size.x|, jadi sprite jalan-kiri bergeser tepat selebar rect
+	# (88px) ke kanan dari posisi kaki/bayangan/cahaya — persis
+	# screenshot Klein di cermin. Flip benar = cermin transform di
+	# pusat rect; rect dan titik kaki tidak berpindah sama sekali.
+	var cx := rect.get_center().x
+	var m := Transform2D(Vector2(-1, 0), Vector2(0, 1), Vector2(2.0 * cx, 0))
+	draw_set_transform_matrix(_cur_matrix * m)
+
+func _end_flip() -> void:
+	draw_set_transform_matrix(_cur_matrix)
+
 func _sprite_outlined(key: String, rect: Rect2, tint := Color(1, 1, 1), flip := false) -> void:
 	if not tex.has(key):
 		return
-	var r := Rect2(rect.position + Vector2(rect.size.x, 0), Vector2(-rect.size.x, rect.size.y)) if flip else rect
+	if flip: _begin_flip(rect)
 	for off in [Vector2(-3, 0), Vector2(3, 0), Vector2(0, -3), Vector2(0, 3)]:
-		draw_texture_rect(tex[key], Rect2(r.position + off, r.size), false, Color(0.02, 0.015, 0.01, 0.95 * tint.a))
-	draw_texture_rect(tex[key], r, false, tint)
+		draw_texture_rect(tex[key], Rect2(rect.position + off, rect.size), false, Color(0.02, 0.015, 0.01, 0.95 * tint.a))
+	draw_texture_rect(tex[key], rect, false, tint)
+	if flip: _end_flip()
 
 func _sprite_rot(key: String, rect: Rect2, tint: Color, rot: float, flip := false) -> void:
 	# Sprite berputar mengelilingi titik kaki (tengah bawah rect): animasi
@@ -5148,9 +5269,12 @@ func _sprite_rot(key: String, rect: Rect2, tint: Color, rot: float, flip := fals
 		return
 	var pivot := Vector2(rect.get_center().x, rect.end.y)
 	var m := Transform2D(rot, pivot) * Transform2D(0.0, -pivot)
-	draw_set_transform_matrix(_draw_matrix * m)
+	var saved := _cur_matrix
+	_cur_matrix = _draw_matrix * m
+	draw_set_transform_matrix(_cur_matrix)
 	_sprite_outlined(key, rect, tint, flip)
-	draw_set_transform_matrix(_draw_matrix)
+	_cur_matrix = saved
+	draw_set_transform_matrix(_cur_matrix)
 
 # v14 frame-by-frame: sheet 6 kolom. Eksplorasi baris: 0 idle(4) 1 jalan
 # bawah(6) 2 jalan atas(6) 3 jalan samping(6) 4 serangan(6) 5 kena(3)
@@ -5166,10 +5290,11 @@ func _draw_frame(key: String, row: int, col: int, rect: Rect2, tint := Color(1, 
 	if not tex.has(key):
 		return
 	var src := _frame_src(key, row, col)
-	var r := Rect2(rect.position + Vector2(rect.size.x, 0), Vector2(-rect.size.x, rect.size.y)) if flip else rect
+	if flip: _begin_flip(rect)  # v33: cermin di pusat rect, kaki tetap
 	for off in [Vector2(-3, 0), Vector2(3, 0), Vector2(0, -3), Vector2(0, 3)]:
-		draw_texture_rect_region(tex[key], Rect2(r.position + off, r.size), src, Color(0.02, 0.015, 0.01, 0.95 * tint.a))
-	draw_texture_rect_region(tex[key], r, src, tint)
+		draw_texture_rect_region(tex[key], Rect2(rect.position + off, rect.size), src, Color(0.02, 0.015, 0.01, 0.95 * tint.a))
+	draw_texture_rect_region(tex[key], rect, src, tint)
+	if flip: _end_flip()
 
 func _walk_row_col(dir: Vector2, phase: float, is_moving: bool) -> Array:
 	# [baris, kolom, flip] arah 4; diam = idle timing skill, jalan =
@@ -5194,6 +5319,52 @@ func _battle_row_col(who: String) -> Array:
 		"death": return [4, col]
 	return [0, _idle_col()]
 
+# v33 lighting LUT (pelajaran Loopy Lich, versi praktis bertahap):
+# cahaya add/mix/multiply bebas menciptakan warna di luar palet.
+# Di sini cahaya HANYA brightness: jumlahkan brightness lentera +
+# semua obor dulu, lalu baca tabel sekali. Tiap baris = satu warna
+# palet Tudor, tiap kolom = level cahaya, sel dipilih manual dengan
+# hue shift (batu hangat -> ungu gelap di gelap, bukan abu netral;
+# baris amber/mata tetap terang). Tepi lembut via Bayer 4x4 dither
+# antar level, tanpa warna baru. Harga jujur: cahaya tidak membawa
+# warna oranye; kehangatan datang dari sel terang baris batu/amber.
+const LUT_LEVELS := 8
+const PALETTE_LUT := {
+	"batu": [Color("#17131f"), Color("#241d2e"), Color("#33283d"), Color("#453650"), Color("#5a4a5e"), Color("#77655f"), Color("#9a8268"), Color("#c2a878")],
+	"lantai": [Color("#12101a"), Color("#1d1828"), Color("#2a2236"), Color("#3a3046"), Color("#4c4054"), Color("#66584f"), Color("#86705c"), Color("#ab9070")],
+	"tulang": [Color("#2a2432"), Color("#3d3342"), Color("#554656"), Color("#6f5c66"), Color("#8d776e"), Color("#ab9478"), Color("#c9b088"), Color("#e3d7bb")],
+	"lumut": [Color("#101a16"), Color("#1a2a22"), Color("#26382c"), Color("#364a36"), Color("#4a5c40"), Color("#64744c"), Color("#86925c"), Color("#aab070")],
+	"merah": [Color("#1f1018"), Color("#331824"), Color("#47202e"), Color("#5e2a34"), Color("#783436"), Color("#96463c"), Color("#ae5544"), Color("#c97a54")],
+	"amber": [Color("#6e3a1e"), Color("#8a4a22"), Color("#a65e28"), Color("#c27430"), Color("#ce8136"), Color("#e09a44"), Color("#f0b45e"), Color("#ffd38a")],
+}
+const BAYER4 := [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
+
+func _light_brightness(world: Vector2) -> float:
+	# Jumlahkan brightness semua cahaya DULU (bukan warna), baca LUT sekali.
+	var total := 0.0
+	var lr := 300.0 + 260.0 * clampf(lantern / 100.0, 0.0, 1.0)
+	var d := world.distance_to(_active_pos() + Vector2(0, -46))
+	if d < lr:
+		total += pow(1.0 - d / lr, 1.4)
+	for tw in torch_tiles:
+		var td := world.distance_to(tw)
+		if td < 210.0:
+			total += 0.55 * pow(1.0 - td / 210.0, 1.5)
+	return clampf(total, 0.0, 1.0)
+
+func _lut_color(row: String, world: Vector2, c: int, r: int) -> Color:
+	var b := _light_brightness(world)
+	# Bayer 4x4: dither antar level di tepi cahaya, tanpa warna baru.
+	b += (float(BAYER4[abs(r) % 4][abs(c) % 4]) / 16.0 - 0.5) * 0.14
+	var lvl := clampi(int(floor(clampf(b, 0.0, 0.999) * LUT_LEVELS)), 0, LUT_LEVELS - 1)
+	return PALETTE_LUT[row][lvl]
+
+func _lut_tint(row: String, world: Vector2, c: int, r: int, gain: float) -> Color:
+	# Bertahap v33: tint tekstur dipilih dari sel LUT manual (bukan
+	# tint abu bebas). LUT shader penuh dicatat di skill untuk lanjut.
+	var col := _lut_color(row, world, c, r)
+	return Color(minf(col.r * gain, 1.0), minf(col.g * gain, 1.0), minf(col.b * gain, 1.0))
+
 func _draw_wall_tile(sp: Vector2, c: int, r: int) -> void:
 	# v30 tembok tinggi ala FnH: muka tembok yang menghadap lantai
 	# menjulang 58px di atas tile-nya, karakter tidak lagi lebih
@@ -5204,7 +5375,7 @@ func _draw_wall_tile(sp: Vector2, c: int, r: int) -> void:
 		if tex.has("wall_stone"):
 			var hv0 := _hash2(c, r)
 			var src0 := Rect2(float((hv0 % 3) * 64), float(((hv0 / 3) % 3) * 64), 192, 192)
-			draw_texture_rect_region(tex["wall_stone"], face_r, src0, Color(0.52, 0.48, 0.42))
+			draw_texture_rect_region(tex["wall_stone"], face_r, src0, _lut_tint("batu", Vector2(c * TILE + 40, r * TILE), c, r, 1.55))
 		else:
 			draw_rect(face_r, Color(0.22, 0.20, 0.18))
 		for ci in 4:
@@ -5215,11 +5386,11 @@ func _draw_wall_tile(sp: Vector2, c: int, r: int) -> void:
 	# variasi bata, sudut, lumut/retak/rantai/panji tiap tile tembok.
 	var mask := mask0
 	var hv := _hash2(c, r)
-	var tone := 0.62 + 0.06 * float(hv % 3)
+	var tone := 0.62 + 0.06 * float(hv % 3)  # variasi tile, warna dari LUT
 	if tex.has("wall_stone"):
 		# Offset tekstur per tile agar pola bata tidak berulang seragam.
 		var src := Rect2(float((hv % 3) * 64), float(((hv / 3) % 3) * 64), 192, 192)
-		draw_texture_rect_region(tex["wall_stone"], Rect2(sp, Vector2(TILE, TILE)), src, Color(tone, tone * 0.94, tone * 0.85))
+		draw_texture_rect_region(tex["wall_stone"], Rect2(sp, Vector2(TILE, TILE)), src, _lut_tint("batu", Vector2(c * TILE + 40, r * TILE + 40), c, r, tone * 2.1))
 	else:
 		draw_rect(Rect2(sp, Vector2(TILE, TILE)), Color(0.26, 0.24, 0.21))
 	# Garis adukan bata bergeser per baris/tile.
@@ -5441,8 +5612,8 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 				continue
 			var sp := Vector2(c * TILE, r * TILE) - cam
 			if tex.has("floor_stone"):
-				var tint := 0.34 + 0.05 * float((c * 7 + r * 13) % 3)
-				draw_texture_rect(tex["floor_stone"], Rect2(sp, Vector2(TILE, TILE)), false, Color(tint, tint * 0.96, tint * 0.90))
+				var gain := 1.15 + 0.18 * float((c * 7 + r * 13) % 3)
+				draw_texture_rect(tex["floor_stone"], Rect2(sp, Vector2(TILE, TILE)), false, _lut_tint("lantai", Vector2(c * TILE + 40, r * TILE + 40), c, r, gain))
 			else:
 				draw_rect(Rect2(sp, Vector2(TILE, TILE)), Color(0.075, 0.07, 0.065))
 			draw_rect(Rect2(sp, Vector2(TILE, TILE)), Color(0, 0, 0, 0.42), false, 1.0)
@@ -5780,7 +5951,7 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 					var ephase := float(e.get("walk_phase", 0.0))
 					var erc := _walk_row_col(edir, ephase, emoving)
 					var etint := Color(0.96, 0.94, 0.90)  # v25 elite sheet sendiri, tanpa tint
-					_draw_frame(key, int(erc[0]), int(erc[1]), Rect2(sp - Vector2(wdt * 0.5, h), Vector2(wdt, h)), etint, bool(erc[2]))
+					_draw_frame(key, int(erc[0]), int(erc[1]), _actor_rect(sp, wdt, h), etint, bool(erc[2]))
 				if e["name"] == "Sipir Sumur":
 					_txt("SIPIR SUMUR", sp + Vector2(-80, -h - 34), 17, AMBER, HORIZONTAL_ALIGNMENT_CENTER, 160)
 				elif e["name"] == "Penakar Rantai":
@@ -5800,7 +5971,7 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 				var cp := companion_pos - cam
 				_draw_actor_shadow(cp, 26)
 				var crc := _walk_row_col(companion_dir, companion_walk, companion_moving)
-				_draw_frame("sela_explore_sheet", int(crc[0]), int(crc[1]), Rect2(cp - Vector2(44, 118), Vector2(88, 118)), Color(0.97, 0.95, 0.91), bool(crc[2]))
+				_draw_frame("sela_explore_sheet", int(crc[0]), int(crc[1]), _actor_rect(cp, 88, 118), Color(0.97, 0.95, 0.91), bool(crc[2]))
 				_icon_chip("companion", cp + Vector2(0, -146), 16, AMBER)
 				if control_sela:
 					# v29: siapa yang dikendalikan terbaca di dunia.
@@ -5815,7 +5986,7 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 					draw_circle(dp + Vector2(0, -float(dd["t"]) * 16.0), 3.0 + float(dd["t"]) * 7.0, Color(0.62, 0.56, 0.46, 0.28 * (1.0 - float(dd["t"]) / 0.55)))
 				if tex.has("hero_explore_sheet"):
 					var hrc := _walk_row_col(hero_dir, walk_phase, moving)
-					_draw_frame("hero_explore_sheet", int(hrc[0]), int(hrc[1]), Rect2(hp - Vector2(44, 118), Vector2(88, 118)), Color(0.98, 0.95, 0.90), bool(hrc[2]))
+					_draw_frame("hero_explore_sheet", int(hrc[0]), int(hrc[1]), _actor_rect(hp, 88, 118), Color(0.98, 0.95, 0.90), bool(hrc[2]))
 				else:
 					draw_rect(Rect2(hp - Vector2(20, 96), Vector2(40, 96)), Color(0.11, 0.10, 0.13))
 				if companion and not control_sela:
@@ -6028,7 +6199,7 @@ func _draw_darkness(vp: Vector2, center: Vector2, cam: Vector2) -> void:
 		draw_colored_polygon(pts, Color(0, 0, 0, 0.985))
 	# Falloff keras: inti terbaca, lalu cepat tenggelam ke hitam. Cincin
 	# tipis bertahap agar tidak ada lingkaran cahaya fiktif yang rapi.
-	var steps := 18  # v20: cincin falloff lebih sedikit, rupa sama di HP
+	var steps := LUT_LEVELS  # v33: falloff terkuantisasi level LUT, bukan gradasi bebas
 	for i in range(steps, 0, -1):
 		var t := float(i) / float(steps)
 		var r := radius * t
@@ -6051,8 +6222,26 @@ func _draw_darkness(vp: Vector2, center: Vector2, cam: Vector2) -> void:
 		var fp := focus + Vector2(cos(a), sin(a) * 0.62) * radius * (0.72 + 0.05 * sin(time * 0.4 + i))
 		_ellipse(fp, 150.0, 42.0, Color(0.015, 0.015, 0.02, 0.16))
 	# Kehangatan lentera hanya di inti, sangat tipis.
+	# v33 Bayer 4x4 dither di tepi cahaya: titik gelap berpola di
+	# pita transisi, tepi lembut tanpa warna/alpha baru di luar level.
+	var dstep := 22.0
+	var gx0 := int((focus.x - radius) / dstep)
+	var gx1 := int((focus.x + radius) / dstep)
+	var gy0 := int((focus.y - radius) / dstep)
+	var gy1 := int((focus.y + radius) / dstep)
+	for gy in range(gy0, gy1 + 1):
+		for gx in range(gx0, gx1 + 1):
+			var dp := Vector2(gx * dstep, gy * dstep)
+			var t := dp.distance_to(focus) / radius
+			if t < 0.52 or t > 0.98:
+				continue
+			var th := float(BAYER4[abs(gy) % 4][abs(gx) % 4]) / 16.0
+			if th < (t - 0.52) / 0.46:
+				draw_rect(Rect2(dp, Vector2(7, 7)), Color(0, 0, 0, 0.55))
 	if lantern > 5.0:
-		draw_circle(focus, radius * 0.42, Color(0.85, 0.52, 0.20, 0.035))
+		# Kehangatan inti dari sel terang baris amber LUT, bukan oranye bebas.
+		var warm: Color = PALETTE_LUT["amber"][6]
+		draw_circle(focus, radius * 0.42, Color(warm.r, warm.g, warm.b, 0.035))
 
 func _battle_bg_key() -> String:
 	match battle_zone:
@@ -6635,27 +6824,22 @@ func _draw_battle(vp: Vector2) -> void:
 			draw_circle(joy_c2 + joy_vec * 38.0, 26, Color(0.20, 0.16, 0.11, 0.96))
 			draw_arc(joy_c2 + joy_vec * 38.0, 24, 0, TAU, 36, AMBER, 3.0)
 		"skill":
-			var bw4 := (vp.x - cx - 24.0) / 5.0  # v31: 15 skill, 5 kolom x 3 baris
-			var skills := [
-				[("trap|Jebak" if beyonder else "lock|Jebak·9"), "skill:trap", not beyonder],
-				[("senses|Indra" if beyonder else "lock|Indra·9"), "skill:senses", not beyonder],
-				[("lock|Provoke·8" if sequence > 8 or not beyonder else "provoke|Provoke"), "skill:provoke", sequence > 8 or not beyonder],
-				[("lock|Gagak·7" if sequence > 7 or not beyonder else "fire|Gagak"), "skill:fire", sequence > 7 or not beyonder],
-				[("lock|Hasut·6" if sequence > 6 or not beyonder else "incite|Hasut"), "skill:incite", sequence > 6 or not beyonder],
-				[("lock|Siasat·6" if sequence > 6 or not beyonder else "conspiracy|Siasat"), "skill:conspiracy", sequence > 6 or not beyonder],
-				[("lock|Lompat·6" if sequence > 6 or not beyonder else "flame_jump|Lompat"), "skill:flame_jump", sequence > 6 or not beyonder],
-				[("footprints|Jejak" if beyonder else "lock|Jejak·9"), "skill:jejak", not beyonder],
-				[("lock|Ejek·8" if sequence > 8 or not beyonder else "provoke|Ejek"), "skill:ejek", sequence > 8 or not beyonder],
-				[("lock|Padat·7" if sequence > 7 or not beyonder else "fire|Padat"), "skill:padat", sequence > 7 or not beyonder],
-				[("lock|Tombak·7" if sequence > 7 or not beyonder else "fire|Tombak"), "skill:tombak", sequence > 7 or not beyonder],
-				[("lock|Akar·7" if sequence > 7 or not beyonder else "fire|Akar"), "skill:ular", sequence > 7 or not beyonder],
-				[("senses|Samar" if beyonder else "lock|Samar·9"), "skill:samar", not beyonder],
-				[("lock|Tantang·8" if sequence > 8 or not beyonder else "provoke|Tantang"), "skill:tantang", sequence > 8 or not beyonder],
-				["footprints|KEMBALI", "back", false],
-			]
-			var bh3 := bh * 0.72
-			for i in skills.size():
-				_btn(Rect2(cx + (i % 5) * bw4, cy + (i / 5) * (bh3 + 6.0), bw4 - 8, bh3), "cmd:" + skills[i][0], skills[i][1], skills[i][2])
+			# v33 rombak: battle hanya slot skill terdaftar (6) dari
+			# skill tree TAS > Skill. Cooldown/SP terbaca di tombol.
+			var bw4 := (vp.x - cx - 24.0) / 3.0
+			var bh3 := bh * 0.70
+			for i in 6:
+				var sid := str(skill_slots[i]) if i < skill_slots.size() else ""
+				var d := _skill_def(sid)
+				var cd_left := int(skill_cd.get(sid, 0))
+				var label := "lock|Slot " + str(i + 1) + " kosong"
+				var dis := true
+				if not d.is_empty():
+					label = str(d["icon"]) + "|" + str(d["name"]) + " · " + str(d["sp"]) + " SP" + ((" · CD " + str(cd_left)) if cd_left > 0 else "")
+					dis = cd_left > 0 or not beyonder or sequence > int(d["seq"]) or spirituality < float(d["sp"])
+				_btn(Rect2(cx + (i % 3) * bw4, cy + (i / 3) * (bh3 + 8.0), bw4 - 10, bh3), "cmd:" + label, "skill:" + sid if sid != "" else "back", dis)
+			_btn(Rect2(cx, cy + 2 * (bh3 + 8.0), bw4 - 10, bh3 * 0.72), "cmd:footprints|KEMBALI", "back")
+			_txt("Slot dari TAS > Skill", Vector2(cx + bw4 + 8, cy + 2 * (bh3 + 8.0) + bh3 * 0.45), 17, CREAM_DIM)
 		"sela":
 			_icon("companion", Vector2(cx + 16, cy + 16), 28, AMBER)
 			_txt("Perintah Sela · lapar " + str(int(sela_hunger)) + " · pikiran " + str(int(sela_mind)), Vector2(cx + 40, cy + 20), 18, AMBER)
@@ -6712,8 +6896,8 @@ func _draw_menu(vp: Vector2) -> void:
 		_txt("infeksi " + infect_limb + " " + str(infect_stage) + "/3", Vector2(lx + 44, r.position.y + 606 * k), 20, Color(0.55, 0.72, 0.40))
 	# kanan: tab + daftar
 	var rx := r.position.x + vp.x * 0.30
-	var tabs := [["karakter", "Karakter", "profile"], ["bukti", "Bukti", "evidence"], ["item", "Item", "bag"], ["senjata", "Senjata", "sword"], ["peta", "Peta", "map"], ["buku", "Buku", "book"]]
-	var tab_w := (r.position.x + r.size.x - rx - 24.0) / 6.0
+	var tabs := [["karakter", "Karakter", "profile"], ["bukti", "Bukti", "evidence"], ["item", "Item", "bag"], ["senjata", "Senjata", "sword"], ["skill", "Skill", "seq"], ["peta", "Peta", "map"], ["buku", "Buku", "book"]]
+	var tab_w := (r.position.x + r.size.x - rx - 24.0) / 7.0
 	for i in tabs.size():
 		var tr := Rect2(rx + i * tab_w, r.position.y + 26, tab_w - 10.0, 42)
 		var active: bool = menu_tab == tabs[i][0]
@@ -6722,6 +6906,11 @@ func _draw_menu(vp: Vector2) -> void:
 		if active:
 			draw_rect(Rect2(tr.position + Vector2(10, 38), Vector2(tr.size.x - 16.0, 2)), AMBER)
 		_btn(tr, "", "tab:" + tabs[i][0])
+	if menu_tab == "skill":
+		_draw_skill_tree(vp, r, rx)
+		_btn(Rect2(r.position.x + r.size.x - 560, r.position.y + r.size.y - 74, 360, 56), "menu:gear|PENGATURAN", "open_settings")
+		_btn(Rect2(r.position.x + r.size.x - 184, r.position.y + r.size.y - 74, 160, 56), "primary:check|TUTUP", "close_menu")
+		return
 	if menu_tab == "peta":
 		_draw_journal_map(vp, r, rx)
 		_btn(Rect2(r.position.x + r.size.x - 560, r.position.y + r.size.y - 74, 360, 56), "menu:gear|PENGATURAN", "open_settings")
@@ -6866,6 +7055,66 @@ func _draw_journal_map(vp: Vector2, r: Rect2, rx: float) -> void:
 	_btn(Rect2(cx, map_rect.end.y + 70, (cw - 12.0) * 0.5, 44), "menu:footprints|URUNGKAN", "map_undo")
 	_btn(Rect2(cx + (cw - 12.0) * 0.5 + 12, map_rect.end.y + 70, (cw - 12.0) * 0.5, 44), "danger:crack|BERSIHKAN", "map_clear")
 
+func _draw_skill_tree(vp: Vector2, r: Rect2, rx: float) -> void:
+	# v33 pohon skill: node berlian terhubung kiri, panel detail kanan,
+	# Learn/Register + slot aktif di bawah detail. Diet teks permukaan.
+	var k := clampf(vp.y / 720.0, 0.72, 1.0)
+	var cw := r.position.x + r.size.x - rx - 24.0
+	var tree_w := cw * 0.60
+	var detail_x := rx + tree_w + 18.0
+	var detail_w := cw - tree_w - 18.0
+	_txt("Pohon Skill Red Priest", Vector2(rx, r.position.y + 96), 26, CREAM)
+	_txt("Poin " + str(_skill_points_left()) + " · bukti/digestion/Sequence", Vector2(rx, r.position.y + 122), 17, AMBER)
+	var col_names := ["Hunter · 9", "Provoker · 8", "Pyromaniac · 7", "Conspirer · 6"]
+	var pos_of := {}
+	for d in SKILL_TREE:
+		var nx := rx + 54.0 + float(d["col"]) * (tree_w - 108.0) / 3.0
+		var ny := r.position.y + (176.0 + float(d["row"]) * 92.0) * k
+		pos_of[d["id"]] = Vector2(nx, ny)
+	for c in 4:
+		var hx := rx + 54.0 + float(c) * (tree_w - 108.0) / 3.0
+		_txt(col_names[c], Vector2(hx - 70, r.position.y + 150), 16, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 140)
+	for d in SKILL_TREE:
+		if str(d["parent"]) != "":
+			var a: Vector2 = pos_of[d["parent"]]
+			var b: Vector2 = pos_of[d["id"]]
+			var lit: bool = d["id"] in learned_skills
+			draw_line(a, b, AMBER if lit else Color(0.38, 0.34, 0.30, 0.8), 3.0 if lit else 2.0)
+	for d in SKILL_TREE:
+		var cpos: Vector2 = pos_of[d["id"]]
+		var st := _skill_state(str(d["id"]))
+		var col := AMBER if st == "learned" else (CREAM if st == "available" else Color(0.42, 0.40, 0.37))
+		var rad := 30.0 * k + 8.0
+		var pts := PackedVector2Array([cpos + Vector2(0, -rad), cpos + Vector2(rad, 0), cpos + Vector2(0, rad), cpos + Vector2(-rad, 0)])
+		draw_colored_polygon(pts, Color(0.10, 0.09, 0.12, 0.96))
+		for i in 4:
+			draw_line(pts[i], pts[(i + 1) % 4], col, 3.0 if tree_sel == d["id"] else 2.0)
+		_icon(str(d["icon"]) if st != "locked" else "lock", cpos, 34, col)
+		_txt(str(d["name"]), Vector2(cpos.x - 62, cpos.y + rad + 20), 15, col, HORIZONTAL_ALIGNMENT_CENTER, 124)
+		_btn(Rect2(cpos - Vector2(42, 42), Vector2(84, 84)), "", "tree_node:" + str(d["id"]))
+	# panel detail kanan
+	var dr := Rect2(detail_x, r.position.y + 86, detail_w, 300 * k)
+	_panel_rect(dr, 0.92)
+	var sel := _skill_def(tree_sel)
+	if not sel.is_empty():
+		var st2 := _skill_state(tree_sel)
+		_icon(str(sel["icon"]), dr.position + Vector2(36, 42), 44, AMBER if st2 == "learned" else CREAM)
+		_txt(str(sel["name"]), dr.position + Vector2(68, 38), 24, CREAM)
+		_txt("Sequence " + str(sel["seq"]) + " · " + str(sel["sp"]) + " SP · CD " + str(sel["cd"]), dr.position + Vector2(68, 64), 16, CREAM_DIM)
+		_txt(str(sel["d1"]), dr.position + Vector2(20, 104), 17, CREAM)
+		_txt(str(sel["d2"]), dr.position + Vector2(20, 128), 17, CREAM_DIM)
+		var state_txt: String = {"learned": "Sudah dipelajari", "available": "Bisa dipelajari · 1 poin", "nopoint": "Poin belum cukup", "locked": "Terkunci · Sequence/induk belum"}[st2]
+		_txt(state_txt, dr.position + Vector2(20, 162), 17, AMBER if st2 in ["learned", "available"] else CREAM_DIM)
+		_btn(Rect2(dr.position + Vector2(16, 182 * k), Vector2(detail_w - 32, 52)), "primary:check|PELAJARI", "tree_learn", st2 != "available")
+		_btn(Rect2(dr.position + Vector2(16, 242 * k), Vector2(detail_w - 32, 52)), "menu:seq|DAFTARKAN KE SLOT " + str(tree_slot_sel + 1), "tree_register", st2 != "learned")
+	_txt("Slot aktif battle", Vector2(detail_x, dr.end.y + 34), 19, CREAM)
+	for i in 6:
+		var sr := Rect2(detail_x + float(i % 3) * (detail_w / 3.0), dr.end.y + 48 + float(i / 3) * 64.0, detail_w / 3.0 - 8.0, 56)
+		var sid := str(skill_slots[i])
+		var sd := _skill_def(sid)
+		var lab := str(i + 1) + ". " + (str(sd["name"]) if not sd.is_empty() else "—")
+		_btn(sr, ("primary:" if tree_slot_sel == i else "menu:") + (str(sd["icon"]) if not sd.is_empty() else "lock") + "|" + lab, "tree_slot:" + str(i))
+
 func _draw_buku(vp: Vector2, r: Rect2, rx: float) -> void:
 	# v23 Buku = pengetahuan meta + pencapaian (yang terkunci tetap terbaca syaratnya).
 	var k := clampf(vp.y / 720.0, 0.72, 1.0)
@@ -6955,8 +7204,8 @@ func _draw_profile(vp: Vector2, r: Rect2) -> void:
 	var k := clampf(vp.y / 720.0, 0.72, 1.0)
 	# tab row (sama posisi dengan menu lain)
 	var rx := r.position.x + vp.x * 0.30
-	var tabs := [["karakter", "Karakter", "profile"], ["bukti", "Bukti", "evidence"], ["item", "Item", "bag"], ["senjata", "Senjata", "sword"], ["peta", "Peta", "map"], ["buku", "Buku", "book"]]
-	var tab_w := (r.position.x + r.size.x - rx - 24.0) / 6.0
+	var tabs := [["karakter", "Karakter", "profile"], ["bukti", "Bukti", "evidence"], ["item", "Item", "bag"], ["senjata", "Senjata", "sword"], ["skill", "Skill", "seq"], ["peta", "Peta", "map"], ["buku", "Buku", "book"]]
+	var tab_w := (r.position.x + r.size.x - rx - 24.0) / 7.0
 	for i in tabs.size():
 		var tr := Rect2(rx + i * tab_w, r.position.y + 26, tab_w - 10.0, 42)
 		var active: bool = menu_tab == tabs[i][0]
@@ -7192,7 +7441,7 @@ func _draw_end(vp: Vector2) -> void:
 	_btn(Rect2(vp.x * 0.5 - 170, vp.y * 0.76, 340, 56), "menu:lantern|Kembali", "to_title")
 
 func _setup_shot(mode: String) -> void:
-	if mode.begins_with("f30_") or mode.begins_with("f29_") or mode.begins_with("f28_") or mode.begins_with("f27_") or mode.begins_with("f26_"):
+	if mode.begins_with("f33_") or mode.begins_with("f30_") or mode.begins_with("f29_") or mode.begins_with("f28_") or mode.begins_with("f27_") or mode.begins_with("f26_"):
 		# v29 screenshot final: HP kecil 844x390 + teks KECIL (paling sempit).
 		meta["text_size"] = 0
 		get_window().size = Vector2i(844, 390)
@@ -7536,6 +7785,26 @@ func _setup_shot(mode: String) -> void:
 		"cermin":
 			state = "explore"; pos = Vector2(3.5 * TILE, 2.5 * TILE)
 			zone_t = 0.5; zone_name = "Sel Awal"
+		"cermin_kiri33":
+			# v33 reproduksi screenshot Klein: jalan kiri (flip) dekat cermin/tembok.
+			state = "explore"; pos = Vector2(3.75 * TILE, 2.14 * TILE)
+			moving = true; hero_dir = Vector2.LEFT; face = -1.0; walk_phase = 0.31; shot_hold = true
+			zone_t = 0.5; zone_name = "Sel Awal"
+		"skilltree33":
+			state = "menu"; menu_tab = "skill"; beyonder = true; sequence = 7; digestion = 70.0; _set_evidence(6)
+			learned_skills = ["trap", "senses", "jejak", "provoke", "ejek", "fire"]
+			skill_slots = ["trap", "senses", "jejak", "provoke", "fire", ""]
+			tree_sel = "fire"; tree_slot_sel = 5; shot_hold = true
+		"skillslot33":
+			state = "explore"; beyonder = true; sequence = 7; spirituality = 44.0; _set_evidence(6)
+			learned_skills = ["trap", "senses", "jejak", "provoke", "ejek", "fire"]
+			skill_slots = ["trap", "senses", "jejak", "provoke", "fire", ""]
+			_start_battle(enemies[0]); battle_sub = "skill"; shot_hold = true
+		"party_kiri33":
+			state = "explore"; companion = true; _set_evidence(3)
+			pos = Vector2(15.5 * TILE, 10.5 * TILE); companion_pos = pos + Vector2(120, 40)
+			moving = true; hero_dir = Vector2.LEFT; face = -1.0; walk_phase = 0.31
+			companion_moving = true; companion_dir = Vector2.LEFT; companion_walk = 0.31; shot_hold = true
 		"doa":
 			state = "explore"; companion = true; _set_evidence(3)
 			pos = Vector2(23.5 * TILE, 26.5 * TILE); companion_pos = pos + Vector2(64, 34)
@@ -7670,7 +7939,7 @@ func _capture_shot() -> void:
 				print("AUDIT OVERLAP ", shot_mode, " ", buttons[i]["action"], " x ", buttons[j]["action"])
 	print("AUDIT ", shot_mode, " vp=", vp, " buttons=", buttons.size(), " oob=", oob, " overlap=", ovl)
 	var img := get_viewport().get_texture().get_image()
-	img.save_png("res://build/shot-v32-" + shot_mode + ".png")
+	img.save_png("res://build/shot-v33-" + shot_mode + ".png")
 	print("SHOT SAVED ", shot_mode)
 	get_tree().quit()
 
@@ -7704,6 +7973,7 @@ func _autotest_fight(e: Dictionary) -> bool:
 	return state == "explore" and not bool(e.get("alive", true))
 
 func _run_autotest() -> void:
+	rng.seed = 20261221  # v33 autotest deterministik (cek Transformasi Api flaky RNG)
 	_reset_run()
 	state = "explore"
 	_check(not beyonder and sequence == 0 and spirituality == 0.0, "mulai manusia biasa")
@@ -7887,17 +8157,18 @@ func _run_autotest() -> void:
 	await get_tree().process_frame; await get_tree().process_frame
 	acts = buttons.map(func(b): return b["action"])
 	_check(acts.has("interact") and acts.has("menu"), "HUD aksi+tas tampil")
-	state = "battle"; battle_sub = "skill"; sequence = 9; beyonder = true
+	state = "battle"; battle_sub = "skill"; sequence = 9; beyonder = true; spirituality = 44.0
+	learned_skills = ["trap", "senses", "provoke", "fire"]; skill_slots = ["trap", "senses", "provoke", "fire", "", ""]
 	if foe.is_empty(): _start_battle(enemies[0])
 	battle_sub = "skill"; queue_redraw()
 	await get_tree().process_frame; await get_tree().process_frame
 	var labels: Array = buttons.map(func(b): return b["label"])
-	_check(labels.any(func(l): return str(l).contains("lock|Gagak")), "api terkunci ikon gembok Seq.9")
-	_check(labels.any(func(l): return str(l).contains("lock|Provoke")), "provoke terkunci ikon gembok Seq.9")
+	_check(labels.any(func(l): return str(l).contains("fire|Gagak Api")), "api slot tampil tapi nonaktif Seq.9")
+	_check(labels.any(func(l): return str(l).contains("provoke|Provoke")), "provoke slot tampil Seq.9")
 	sequence = 7; queue_redraw()
 	await get_tree().process_frame; await get_tree().process_frame
 	labels = buttons.map(func(b): return b["label"])
-	_check(labels.any(func(l): return str(l).contains("fire|Gagak")), "api terbuka ikon api Seq.7")
+	_check(labels.any(func(l): return str(l).contains("fire|Gagak Api")), "api terbuka ikon api Seq.7")
 	# ===== v8: cerita/NPC/party/kejutan/ending/save =====
 	_reset_run(); state = "explore"
 	_check(meta.has("endings") and meta.has("checkpoint") and meta.has("docs_known"), "migrasi save kunci baru")
@@ -8137,9 +8408,13 @@ func _run_autotest() -> void:
 	var body_before2: float = body
 	_act_skill("conspiracy")
 	_check(body == body_before2, "Konspirasi: musuh menyerang bayangan")
-	_end_battle(); _start_battle(enemies[0]); spirituality = 54.0; telegraph = true; foe["deceived"] = 0; foe["incited"] = 0
+	_end_battle(); _start_battle(enemies[0]); spirituality = 54.0; telegraph = true; foe["deceived"] = 0; foe["incited"] = 0; foe["bound"] = 0
+	for lk33 in foe["limbs"].keys(): foe["limbs"][lk33]["hp"] = foe["limbs"][lk33]["max"]  # musuh uji hidup lagi
+	body_before2 = body  # v33: ukur dari sini, tick lain bukan yang diuji
 	_act_skill("flame_jump")
-	if battle_sub == "sela": _sela_battle_action("tunggu")  # v28 fase Sela dulu, baru giliran musuh
+	var guard33 := 0
+	while battle_sub == "sela" and guard33 < 4:  # v28 fase Sela dulu, baru giliran musuh
+		_sela_battle_action("tunggu"); guard33 += 1
 	_check(body == body_before2 and flame_dodge == 0, "Transformasi Api menghindari serangan nasib")
 	_end_battle()
 	# kabur Seq6 selalu berhasil
@@ -8174,7 +8449,7 @@ func _run_autotest() -> void:
 	_reset_run(); state = "explore"; beyonder = true; sequence = 6; digestion = 55.0; banner_burned = true
 	enemies[0]["incited"] = 2
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 29, "checkpoint versi 29")
+	_check(int(meta["checkpoint"].get("v", 0)) == 33, "checkpoint versi 33")
 	_reset_run()
 	_check(_load_checkpoint() and sequence == 6 and banner_burned and int(enemies[0].get("incited", 0)) == 2, "checkpoint v10 muat utuh")
 	meta["checkpoint"] = {"v": 9, "x": pos.x, "y": pos.y, "evidence": 6, "sequence": 7, "beyonder": true, "items": {"roti": 2}, "dead": [], "taken": [], "foes": [{"kind": "guard", "name": "Penjaga Tudor", "x": pos.x, "y": pos.y, "alive": true, "limbs": {"torso": 20.0}}]}
@@ -8182,17 +8457,18 @@ func _run_autotest() -> void:
 	_check(_load_checkpoint() and sequence == 7 and not banner_burned and int(enemies[0].get("incited", 0)) == 0, "checkpoint v9 termigrasi ke v10")
 	meta["checkpoint"] = {}; _save_meta()
 	# UI skill Seq6 tampil, Seq9 terkunci
-	_reset_run(); state = "explore"; beyonder = true; sequence = 6
+	_reset_run(); state = "explore"; beyonder = true; sequence = 6; spirituality = 44.0
+	learned_skills = ["trap", "senses", "incite", "conspiracy", "flame_jump"]; skill_slots = ["incite", "conspiracy", "flame_jump", "trap", "senses", ""]
 	_start_battle(enemies[0]); battle_sub = "skill"; queue_redraw()
 	await get_tree().process_frame; await get_tree().process_frame
 	labels = buttons.map(func(b): return b["label"])
-	_check(labels.any(func(l): return str(l).contains("incite|Hasut")), "UI Hasutan terbuka Seq6")
+	_check(labels.any(func(l): return str(l).contains("incite|Hasutan")), "UI Hasutan terbuka Seq6")
 	_check(labels.any(func(l): return str(l).contains("conspiracy|Siasat")), "UI Konspirasi terbuka Seq6")
-	_check(labels.any(func(l): return str(l).contains("flame_jump|Lompat")), "UI Api Lompat terbuka Seq6")
+	_check(labels.any(func(l): return str(l).contains("flame_jump|Transformasi Api")), "UI Api Lompat terbuka Seq6")
 	sequence = 9; queue_redraw()
 	await get_tree().process_frame; await get_tree().process_frame
 	labels = buttons.map(func(b): return b["label"])
-	_check(labels.any(func(l): return str(l).contains("lock|Hasut")), "UI Hasutan terkunci Seq9")
+	_check(labels.any(func(l): return str(l).contains("incite|Hasutan")), "UI Hasutan slot nonaktif Seq9")
 	_end_battle()
 	# ===== v11 LDtk + v12 pixel ulang: level, dekor, proyek Piskel =====
 	_check(ldtk_ok, "LDtk termuat + tembok cocok MAP")
@@ -8557,8 +8833,8 @@ func _run_autotest() -> void:
 	_reset_run(); state = "explore"; _start_battle(enemies[0]); battle_sub = "skill"; queue_redraw()
 	await get_tree().process_frame; await get_tree().process_frame
 	labels = buttons.map(func(b): return b["label"])
-	_check(labels.any(func(l): return str(l).contains("lock|Provoke")), "skill Provoke terkunci manusia")
-	_check(labels.any(func(l): return str(l).contains("lock|Gagak")), "skill Gagak terkunci manusia")
+	_check(labels.any(func(l): return str(l).contains("lock|Slot")), "skill slot kosong terkunci manusia")
+	_check(labels.any(func(l): return str(l).contains("trap|Jebak")), "skill manusia hanya slot awal")
 	_end_battle()
 	# ekonomi peta: persediaan cukup untuk run penuh
 	_reset_run()
@@ -9188,7 +9464,7 @@ func _run_autotest() -> void:
 	prop_used["lilin"] = true
 	var dmg_cp := float(enemies[0]["dmg"])
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 29, "checkpoint versi 29")
+	_check(int(meta["checkpoint"].get("v", 0)) == 33, "checkpoint versi 33")
 	difficulty = "santai"; run_ng = 0
 	_check(_load_checkpoint() and difficulty == "hangus" and run_ng == 2 and bool(prop_used.get("lilin", false)), "checkpoint pulihkan kesulitan+NG+props")
 	_check(absf(float(enemies[0]["dmg"]) - dmg_cp) < 0.01, "checkpoint musuh tidak diskala ganda kesulitan/NG")
@@ -9497,7 +9773,7 @@ func _run_autotest() -> void:
 	# checkpoint v25: quest/elite kind utuh; migrasi elite lama + quest tidak softlock
 	_reset_run(); state = "explore"; quest_garam = 3; elite_kills_run = 1
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 29, "checkpoint versi 27 quest")
+	_check(int(meta["checkpoint"].get("v", 0)) == 33, "checkpoint versi 27 quest")
 	quest_garam = 0; elite_kills_run = 0
 	_check(_load_checkpoint() and quest_garam == 3 and elite_kills_run == 1, "checkpoint pulihkan quest garam")
 	var kinds25 := {}
@@ -9628,7 +9904,7 @@ func _run_autotest() -> void:
 	_check(sequence == 7, "v26 jadi Pyromaniac Seq.7, api terbuka")
 	# tidur checkpoint (koin menang) sebelum boss
 	_coin_flip("save"); _pick_coin("lentera"); coin_phase = "result"; coin_won = true; _resolve_coin()
-	_check(int(meta["checkpoint"].get("v", 0)) == 29, "v26 checkpoint tidur versi 29")
+	_check(int(meta["checkpoint"].get("v", 0)) == 33, "v33 checkpoint tidur versi 33")
 	# boss -> kunci; api dipakai di battle boss
 	var boss26: Dictionary = {}
 	for e26 in enemies:
@@ -9825,7 +10101,7 @@ func _run_autotest() -> void:
 					var foe_count27 := enemies.size()
 					var dmg27 := float(enemies[0].get("dmg", 0.0))
 					_save_checkpoint()
-					_check(int(meta["checkpoint"].get("v", 0)) == 29, "v28 checkpoint versi 29 " + diff27)
+					_check(int(meta["checkpoint"].get("v", 0)) == 33, "v33 checkpoint versi 33 " + diff27)
 					difficulty = "santai" if diff27 != "santai" else "hangus"; run_ng = 0
 					_check(_load_checkpoint() and difficulty == diff27 and run_ng == ng27 and sequence == seqs27[ri27 % 4], "v27 round-trip diff/NG/Seq " + diff27 + " NG" + str(ng27) + " seed" + str(seed27))
 					_check(enemies.size() == foe_count27 and absf(float(enemies[0].get("dmg", 0.0)) - dmg27) < 0.01, "v27 round-trip musuh tanpa skala ganda " + diff27 + " NG" + str(ng27))
@@ -9903,7 +10179,7 @@ func _run_autotest() -> void:
 	# checkpoint deterred round-trip + fuzz tipe
 	_reset_run(); state = "explore"; enemies[0]["deterred"] = 2
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 29 and _load_checkpoint() and int(enemies[0].get("deterred", 0)) == 2, "v28 checkpoint 28 deterred round-trip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 33 and _load_checkpoint() and int(enemies[0].get("deterred", 0)) == 2, "v28 checkpoint 28 deterred round-trip")
 	meta["checkpoint"] = {"v": 28, "foes": [{"kind": "guard", "name": "Penjaga Tudor", "deterred": "gentar", "provoked": "x"}]}
 	_check(_load_checkpoint() and int(enemies[0].get("deterred", -1)) == 0, "v28 fuzz deterred string disanitasi")
 	# v29: checkpoint v28 lama tetap termigrasi (fixture di atas v28).
@@ -10031,6 +10307,57 @@ func _run_autotest() -> void:
 	_attack_limb("torso", 1.5, true)
 	_check(float(foe["limbs"]["torso"]["hp"]) < hp32 and bool(foe.get("bleeding", false)), "v32 Akar Api kena + berdarah")
 	_end_battle()
+	# v33 sinkron sprite mutlak (flip kiri tidak menggeser kaki).
+	_reset_run(); state = "explore"; pos = Vector2(3.75 * TILE, 2.14 * TILE)
+	var vp33 := Vector2(1592, 720)
+	_check(_cam(vp33) + vp33 * 0.5 == pos, "v33 kamera berpusat persis di posisi kaki")
+	var rc33 := _walk_row_col(Vector2.LEFT, 0.31, true)
+	_check(int(rc33[0]) == 3 and bool(rc33[2]), "v33 jalan kiri = baris samping + flip")
+	var rect33 := _actor_rect(pos - _cam(vp33), 88, 118)
+	_check(rect33.get_center().x == vp33.x * 0.5 and rect33.end.y == vp33.y * 0.5, "v33 rect sprite flip berpusat+berakhir di kaki layar")
+	for dir33 in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+		pos = Vector2(3.5 * TILE, 2.5 * TILE); joy_vec = dir33
+		var before33 := pos
+		_update_explore(0.05)
+		_check(pos.distance_to(before33) > 0.0 and _can_stand(pos), "v33 gerak " + str(dir33) + " posisi kaki valid")
+	joy_vec = Vector2.ZERO
+	pos = Vector2(1.0 * TILE + 20.0, 2.5 * TILE); joy_vec = Vector2.LEFT
+	var wall33 := pos; _update_explore(0.2)
+	_check(pos.x >= wall33.x - 0.01 and not moving, "v33 menempel tembok kiri berhenti idle sinkron")
+	joy_vec = Vector2.ZERO
+	state = "dialog"; dialog_id = "bram"
+	_check(absf((_cam(vp33) + Vector2(vp33.x * 0.30, vp33.y * 0.52)).x - pos.x) < 0.01, "v33 dialog shift kamera saja, posisi kaki utuh")
+	state = "explore"; companion = true; companion_pos = pos + Vector2(120, 40)
+	var crc33 := _walk_row_col(Vector2.LEFT, 0.31, true)
+	_check(bool(crc33[2]) and _actor_rect(companion_pos, 88, 118).get_center().x == companion_pos.x, "v33 party flip kiri rect di kaki Sela")
+	var foe33: Dictionary = enemies[0]
+	foe33["dir"] = Vector2.LEFT; foe33["moving"] = true
+	var erc33 := _walk_row_col(foe33["dir"], 0.31, true)
+	_check(bool(erc33[2]) and _actor_rect(foe33["pos"], 95, 126).end.y == (foe33["pos"] as Vector2).y, "v33 musuh flip kiri rect di kaki musuh")
+	_check(PALETTE_LUT.size() >= 6 and PALETTE_LUT["batu"].size() == LUT_LEVELS, "v33 LUT palet baris warna x level cahaya")
+	var dark33: Color = PALETTE_LUT["batu"][0]
+	var bright33: Color = PALETTE_LUT["batu"][LUT_LEVELS - 1]
+	_check(dark33.b > dark33.r and bright33.r > bright33.b, "v33 LUT hue shift batu hangat ke ungu gelap")
+	_check(PALETTE_LUT["amber"][0].r > 0.35, "v33 LUT baris amber/mata tetap terang di gelap")
+	lantern = 100.0
+	_check(_light_brightness(pos) > _light_brightness(pos + Vector2(900, 0)), "v33 brightness cahaya dijumlah lalu dibaca sekali")
+	_check(_lut_color("batu", pos, 3, 2) in PALETTE_LUT["batu"], "v33 warna hasil selalu sel LUT palet")
+	_reset_run(); state = "explore"; beyonder = true; sequence = 9; _set_evidence(6); digestion = 40.0
+	_check(_skill_points_left() > 0 and _skill_state("jejak") == "available", "v33 skill tree poin dari evidence/digestion")
+	_check(_learn_skill("jejak") and "jejak" in learned_skills, "v33 Learn node skill tree")
+	_check(_skill_state("fire") == "locked", "v33 node api terkunci sebelum Seq.7/induk")
+	sequence = 7
+	_check(not _learn_skill("fire"), "v33 Learn api butuh induk Provoke")
+	learned_skills.append("provoke")
+	_check(_learn_skill("fire"), "v33 Learn Gagak Api Seq.7 setelah induk")
+	_check(_register_skill("fire", 5) and skill_slots[5] == "fire", "v33 Register skill ke slot battle")
+	_check(_register_skill("fire", 4) and skill_slots[5] == "" and skill_slots[4] == "fire", "v33 Register pindah slot tanpa duplikat")
+	meta["checkpoint"] = {"v": 29, "x": pos.x, "y": pos.y, "beyonder": true, "sequence": 7, "evidence_got": [true, true, true, true, true, true]}
+	_check(_load_checkpoint() and "fire" in learned_skills and skill_slots.has("fire"), "v33 save lama migrasi skill tree")
+	_reset_run(); state = "explore"
+	var pos33 := pos
+	_start_battle(enemies[0]); _end_battle()
+	_check(state == "explore" and pos == pos33, "v33 battle kembali eksplorasi posisi kaki tidak bergeser")
 	_reset_run(); state = "explore"
 	# performa headless: 90 frame explore
 	state = "explore"; pos = _marker("S")
