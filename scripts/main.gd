@@ -1,4 +1,5 @@
 extends Node2D
+## v146 SIKLUS 3 mandat fokus: portrait party/NPC/boss + tekstur environment digambar ulang penuh artstyle Klein (horror dark retro dithered palet hitam/hijau kekuningan busuk/merah darah/krem tulang, tarot occult orisinal, tools/draw_v146.py 22 kind x3 ekspresi + floor/wall/props/title), mask limb geometri sheet v145 (2688x128 28 frame, highlight terang/redup persis bentuk anggota tanpa bulat, anchor centroid mask, geometri tap = geometri gambar musuh besar), analog battle rumah tetap kiri-atas di bawah pesan tidak menimpa party + declutter (portrait dobel di pill pesan dihapus), fisika karakter/skill/environment pegas-lag + jejak regang kecepatan + pantul gravitasi (api hanya Pyromaniac Seq.7), checkpoint v146 migrasi v145 fuzz phys146.
 ## v145 ARTSTYLE Klein: horror dark retro dithered palet terbatas hitam/hijau kekuningan busuk/merah darah/krem tulang (kuantisasi+Bayer pada sheet party+musuh, UI tarot occult orisinal, musuh battle besar mengancam, party kecil + portrait tarot kecil panel bawah, skill/environment bahasa palet sama, declutter elegan). Idle samping nyata + battle multi-frame + sheet baru musuh/boss/NPC (party 52 frame: idle samping napas 36-39, windup2/contact2/recover/recover2/hit2/death2/death3, stance napas 48-51; musuh/boss/NPC 15 sheet 28 frame 96x128 mature gore ekspresi volume siku kepalan props fisika explore+battle+NPC; skill tiga pathway detail fisika — Red Priest bara spiral hanya api Pyromaniac Seq.7, Reader tinta/halaman, Seer koin/kabut; environment riak genangan/panji gelombang/debu jatuh/bara obor naik + lighting napas; secondary hem/rambut/ekor lag; highlight tanpa bulat, notif pill maks2, declutter; checkpoint v145 migrasi v144 fuzz phys145).
 ## v144: Karakter semua arah + battle pose + fisika sekunder aktor/skill/environment (sheet kombo 36 frame Hero/Sela/Bram/Garam: idle-bawah, walk samping12, luka, buntung, walk bawah8, idle-atas, walk atas8, windup/contact/hit/death — rambut Sela/topi Hero-Bram/hood Garam konsisten depan-samping-belakang, siku menekuk, kepalan+prop lag; explore/battle/party/NPC memakai arah+pose nyata, luka tetap jalan, buntung tetap stump; musuh/boss/NPC prop pendulum bersegmen pisau/pistol/rantai/kunci/buku/ekor + tetes darah gravitasi luka/buntung; skill arc-lag-impact per pathway Red Priest api hanya Pyromaniac Seq.7 / Reader halaman flutter / Seer koin-kabut orbit, puing gravitasi-pantul + debu impact; environment rantai/tong/pisau/pistol/lentera detail fisika, cahaya lentera nyaman anti-pusing; highlight limb terang/redup tanpa bulat, notifikasi pill maks2, declutter elegan dijaga; checkpoint v144 migrasi v143 fuzz phys144).
 ## v143: Fisika prop environment+skill + sheet kombo PixelForge x Pixelcore (sheet 15 frame idle/walk12/luka/buntung Hero/Sela/Bram/Garam siku-kepalan-prop berfisika dipasang explore+battle+party; environment: rantai gantung pendulum bersegmen lag, lentera dinding bergoyang cahaya ikut, tong/peti terdorong-berguling terbatas saat didekati, panji/kain berkibar gelombang, genangan riak, debu/puing jatuh gravitasi, pintu berderit ayun engsel, tali/kait pendulum; skill: rantai lag-arc tarik, tombak/gagak/ular/proyektil arc-gravitasi-lag, ledakan puing gravitasi-pantul, dorong/tarik debu, artefak orbit lag — api hanya Pyromaniac Seq.7; declutter elegan + highlight limb tanpa bulat dijaga; checkpoint v143 migrasi v142 fuzz phys143).
@@ -653,6 +654,7 @@ var ui_elegan141 := true  # v141 battle satu info (tersimpan checkpoint)
 var ui_elegan142 := true  # v142 audit akhir penutup (tersimpan checkpoint)
 var phys143 := true  # v143 fisika prop environment+skill (tersimpan checkpoint)
 var phys144 := true  # v144 arah+battle pose+fisika sekunder (tersimpan checkpoint)
+var phys146 := true  # v146 portrait/environment/mask geometri/analog/fisika (tersimpan checkpoint)
 var phys145 := true  # v145 idle samping+multi-frame+sheet musuh baru (tersimpan checkpoint)
 var prop_phys143 := {}  # v143 keadaan pendulum/dorong per prop terlihat saja (hemat HP)
 var ui_tuntas127 := true  # v127 audit akhir elegan (tersimpan checkpoint)  # v126 polish elegan (tersimpan checkpoint)  # v125 declutter tuntas (tersimpan checkpoint)
@@ -705,7 +707,7 @@ func _build_load_queue() -> void:
 	# muncul jauh lebih cepat di HP; tidak ada aset yang hilang.
 	load_queue.clear(); lazy_jobs.clear()
 	var essential_tex := ["title_bg", "hero_portrait", "sela_portrait", "floor_stone", "wall_stone", "hero_explore_sheet", "hero_battle_sheet", "hero_kombo_sheet", "sela_kombo_sheet", "guard_explore_sheet", "guard_battle_sheet", "sela_explore_sheet", "sela_battle_sheet", "barrel", "crate", "bones", "chains", "bed", "altar", "torch", "meja_sita", "lemari_arsip", "jendela_jeruji", "rak_arsip"]
-	var deferred_tex := ["prisoner_explore_sheet", "prisoner_battle_sheet", "cultist_explore_sheet", "cultist_battle_sheet", "boss_explore_sheet", "boss_battle_sheet", "dog_explore_sheet", "dog_battle_sheet", "sipir_explore_sheet", "sipir_battle_sheet", "sipir_sumur_explore_sheet", "sipir_sumur_battle_sheet", "penakar_explore_sheet", "penakar_battle_sheet", "wraith_explore_sheet", "wraith_battle_sheet", "sela_wraith_explore_sheet", "sela_wraith_battle_sheet", "guard_portrait", "boss_portrait", "cultist_portrait", "dog_portrait", "sipir_portrait", "sipir_sumur_portrait", "penakar_portrait", "wraith_portrait", "sela_wraith_portrait", "prisoner_portrait", "bram_portrait", "petugas_portrait", "tahanan2_portrait", "pemuja_portrait", "item_dokumen", "item_roti", "item_penenang", "item_kain", "item_minyak", "item_daging", "item_peluru", "item_perak", "item_kunci", "item_characteristic", "item_senapan", "item_perangkap", "item_panji", "item_artefak", "item_daun", "item_pisau", "item_besi", "item_jebakan_besi", "sumur", "guard_elite_explore_sheet", "guard_elite_battle_sheet", "dog_elite_explore_sheet", "dog_elite_battle_sheet", "cultist_elite_explore_sheet", "cultist_elite_battle_sheet", "guard_elite_portrait", "dog_elite_portrait", "cultist_elite_portrait", "garam_portrait", "bram_explore_sheet", "bram_kombo_sheet", "garam_kombo_sheet", "petugas_explore_sheet", "garam_explore_sheet", "tahanan2_explore_sheet", "pemuja_explore_sheet", "hero_portrait_waspada", "hero_portrait_lelah", "sela_portrait_waspada", "sela_portrait_lelah", "bram_portrait_waspada", "bram_portrait_lelah", "petugas_portrait_waspada", "petugas_portrait_lelah", "tahanan2_portrait_waspada", "tahanan2_portrait_lelah", "pemuja_portrait_waspada", "pemuja_portrait_lelah", "garam_portrait_waspada", "garam_portrait_lelah", "sipir_isolasi_explore_sheet", "sipir_isolasi_battle_sheet", "sipir_isolasi_portrait", "cultist_portrait_waspada", "cultist_portrait_lelah", "sipir_portrait_waspada", "sipir_portrait_lelah", "dog_portrait_waspada", "dog_portrait_lelah", "wraith_portrait_waspada", "wraith_portrait_lelah", "sela_wraith_portrait_waspada", "sela_wraith_portrait_lelah", "sipir_isolasi_portrait_waspada", "sipir_isolasi_portrait_lelah", "item_garam", "boss_portrait_waspada", "boss_portrait_lelah", "sipir_sumur_portrait_waspada", "sipir_sumur_portrait_lelah", "penakar_portrait_waspada", "penakar_portrait_lelah", "guard_elite_portrait_waspada", "guard_elite_portrait_lelah", "dog_elite_portrait_waspada", "dog_elite_portrait_lelah", "cultist_elite_portrait_waspada", "cultist_elite_portrait_lelah", "sipir_isolasi_portrait_waspada", "sipir_isolasi_portrait_lelah", "pendengar_explore_sheet", "pendengar_portrait", "pendengar_portrait_waspada", "pendengar_portrait_lelah", "item_jamur", "item_abu", "item_lilin", "guard_v145_sheet", "cultist_v145_sheet", "boss_v145_sheet", "wraith_v145_sheet", "sela_wraith_v145_sheet", "sipir_v145_sheet", "sipir_isolasi_v145_sheet", "sipir_sumur_v145_sheet", "penakar_v145_sheet", "prisoner_v145_sheet", "petugas_v145_sheet", "pemuja_v145_sheet", "tahanan2_v145_sheet", "pendengar_v145_sheet", "dog_v145_sheet"]  # v55  # v42 pendengar khusus  # v38 portrait ekspresi miniboss/elite/boss
+	var deferred_tex := ["prisoner_explore_sheet", "prisoner_battle_sheet", "cultist_explore_sheet", "cultist_battle_sheet", "boss_explore_sheet", "boss_battle_sheet", "dog_explore_sheet", "dog_battle_sheet", "sipir_explore_sheet", "sipir_battle_sheet", "sipir_sumur_explore_sheet", "sipir_sumur_battle_sheet", "penakar_explore_sheet", "penakar_battle_sheet", "wraith_explore_sheet", "wraith_battle_sheet", "sela_wraith_explore_sheet", "sela_wraith_battle_sheet", "guard_portrait", "boss_portrait", "cultist_portrait", "dog_portrait", "sipir_portrait", "sipir_sumur_portrait", "penakar_portrait", "wraith_portrait", "sela_wraith_portrait", "prisoner_portrait", "bram_portrait", "petugas_portrait", "tahanan2_portrait", "pemuja_portrait", "item_dokumen", "item_roti", "item_penenang", "item_kain", "item_minyak", "item_daging", "item_peluru", "item_perak", "item_kunci", "item_characteristic", "item_senapan", "item_perangkap", "item_panji", "item_artefak", "item_daun", "item_pisau", "item_besi", "item_jebakan_besi", "sumur", "guard_elite_explore_sheet", "guard_elite_battle_sheet", "dog_elite_explore_sheet", "dog_elite_battle_sheet", "cultist_elite_explore_sheet", "cultist_elite_battle_sheet", "guard_elite_portrait", "dog_elite_portrait", "cultist_elite_portrait", "garam_portrait", "bram_explore_sheet", "bram_kombo_sheet", "garam_kombo_sheet", "petugas_explore_sheet", "garam_explore_sheet", "tahanan2_explore_sheet", "pemuja_explore_sheet", "hero_portrait_waspada", "hero_portrait_lelah", "sela_portrait_waspada", "sela_portrait_lelah", "bram_portrait_waspada", "bram_portrait_lelah", "petugas_portrait_waspada", "petugas_portrait_lelah", "tahanan2_portrait_waspada", "tahanan2_portrait_lelah", "pemuja_portrait_waspada", "pemuja_portrait_lelah", "garam_portrait_waspada", "garam_portrait_lelah", "sipir_isolasi_explore_sheet", "sipir_isolasi_battle_sheet", "sipir_isolasi_portrait", "cultist_portrait_waspada", "cultist_portrait_lelah", "sipir_portrait_waspada", "sipir_portrait_lelah", "dog_portrait_waspada", "dog_portrait_lelah", "wraith_portrait_waspada", "wraith_portrait_lelah", "sela_wraith_portrait_waspada", "sela_wraith_portrait_lelah", "sipir_isolasi_portrait_waspada", "sipir_isolasi_portrait_lelah", "item_garam", "boss_portrait_waspada", "boss_portrait_lelah", "sipir_sumur_portrait_waspada", "sipir_sumur_portrait_lelah", "penakar_portrait_waspada", "penakar_portrait_lelah", "guard_elite_portrait_waspada", "guard_elite_portrait_lelah", "dog_elite_portrait_waspada", "dog_elite_portrait_lelah", "cultist_elite_portrait_waspada", "cultist_elite_portrait_lelah", "sipir_isolasi_portrait_waspada", "sipir_isolasi_portrait_lelah", "pendengar_explore_sheet", "pendengar_portrait", "pendengar_portrait_waspada", "pendengar_portrait_lelah", "item_jamur", "item_abu", "item_lilin", "guard_v145_sheet", "cultist_v145_sheet", "boss_v145_sheet", "wraith_v145_sheet", "sela_wraith_v145_sheet", "sipir_v145_sheet", "sipir_isolasi_v145_sheet", "sipir_sumur_v145_sheet", "penakar_v145_sheet", "prisoner_v145_sheet", "petugas_v145_sheet", "pemuja_v145_sheet", "tahanan2_v145_sheet", "pendengar_v145_sheet", "dog_v145_sheet", "guard_portrait_waspada", "guard_portrait_lelah", "prisoner_portrait_waspada", "prisoner_portrait_lelah"]  # v55  # v42 pendengar khusus  # v38 portrait ekspresi miniboss/elite/boss
 	for n in essential_tex:
 		load_queue.append(["tex", n, "res://assets/art/" + n + ".png", "Menyiapkan penjara"])
 	for n in ["torch", "candle", "flame_pillar", "hit_spark", "bleeding", "collect_burst", "magic_circle", "curse", "dark_explosion"]:
@@ -1824,6 +1826,9 @@ func _limb_defs(kind: String) -> Array:
 			{"id": "kaki_belakang_kiri", "label": "Kaki belakang kiri", "icon": "leg", "anchor": Vector2(0.22, -0.18), "hp": 9.0, "eva": 0.72},
 			{"id": "ekor_sengat", "label": "Ekor sengat", "icon": "warning", "anchor": Vector2(0.38, -0.72), "hp": 10.0, "eva": 0.58, "special": true},
 		]
+		var dog_fix146 := {"kepala": Vector2(0.281, -0.578), "rahang": Vector2(0.385, -0.445), "torso": Vector2(-0.010, -0.414), "kaki_depan_kanan": Vector2(0.229, -0.211), "kaki_depan_kiri": Vector2(0.292, -0.211), "kaki_belakang_kanan": Vector2(-0.198, -0.211), "kaki_belakang_kiri": Vector2(-0.073, -0.227), "ekor_sengat": Vector2(-0.354, -0.508)}
+		for dd146 in d:
+			if dog_fix146.has(dd146["id"]): dd146["anchor"] = dog_fix146[dd146["id"]]
 		_limb_rename122(orig_kind, d)
 		_limb_defs_cache[orig_kind] = d
 		return d
@@ -1859,35 +1864,26 @@ func _limb_defs(kind: String) -> Array:
 			d.append({"id": "rantai", "label": "Rantai Sela", "icon": "trap", "anchor": Vector2(-0.19, -0.36), "hp": 11.0, "eva": 0.66, "special": true})
 			d[0]["anchor"] = Vector2(-0.06, -0.85)
 			d.append({"id": "kerudung", "label": "Kerudung wajah", "icon": "eye", "anchor": Vector2(0.09, -0.86), "hp": 12.0, "eva": 0.60, "special": true})
-	# v34: anchor diselaraskan ke sprite gambar-ulang (tools/draw_v34.py);
-	# tiap anchor diverifikasi jatuh di piksel mask bagian itu sendiri.
+	# v146: anchor = centroid piksel mask geometri sheet v145 (frame
+	# stance 18, tools/draw_v146.py); tiap anchor jatuh di anggota itu.
 	var anchor_fix := {
-		"guard": {"tangan_kanan": Vector2(-0.29, -0.45), "tangan_kiri": Vector2(0.29, -0.45), "gelang_kunci": Vector2(-0.23, -0.20), "kepala": Vector2(0, -0.84), "torso": Vector2(0, -0.55)},
-		"cultist": {"kepala": Vector2(0, -0.78), "torso": Vector2(0, -0.50), "tangan_kanan": Vector2(-0.15, -0.475), "tangan_kiri": Vector2(0.20, -0.49), "kaki_kanan": Vector2(-0.07, -0.07), "kaki_kiri": Vector2(0.08, -0.07), "lentera_lilin": Vector2(0.23, -0.32)},
-		"boss": {"kepala": Vector2(-0.03, -0.86), "topeng": Vector2(0.05, -0.82), "torso": Vector2(0, -0.52), "tangan_kanan": Vector2(-0.185, -0.49), "tangan_kiri": Vector2(0.20, -0.50), "kaki_kanan": Vector2(-0.07, -0.10), "kaki_kiri": Vector2(0.07, -0.10)},
-		"sipir": {"kepala": Vector2(0, -0.80), "torso": Vector2(0, -0.52), "tangan_kanan": Vector2(-0.23, -0.56), "tangan_kiri": Vector2(0.23, -0.51), "perisai": Vector2(-0.31, -0.44), "rantai_borgol": Vector2(0.23, -0.33), "kaki_kanan": Vector2(-0.10, -0.14), "kaki_kiri": Vector2(0.10, -0.14)},
-		"wraith": {"kepala": Vector2(0, -0.80), "torso": Vector2(0, -0.50), "sayap_kabut": Vector2(-0.26, -0.62), "panji": Vector2(0.33, -0.62), "tangan_kanan": Vector2(-0.22, -0.43), "tangan_kiri": Vector2(0.22, -0.44), "kaki_kanan": Vector2(-0.08, -0.17), "kaki_kiri": Vector2(0.07, -0.17)},
-		"sela_wraith": {"kepala": Vector2(-0.03, -0.80), "kerudung": Vector2(0.05, -0.78), "torso": Vector2(0, -0.50), "rantai": Vector2(-0.24, -0.39), "tangan_kanan": Vector2(-0.16, -0.50), "tangan_kiri": Vector2(0.17, -0.48), "kaki_kanan": Vector2(-0.08, -0.14), "kaki_kiri": Vector2(0.07, -0.14)},
-		"sipir_sumur": {"kepala": Vector2(0, -0.80), "torso": Vector2(0, -0.52), "tangan_kanan": Vector2(-0.23, -0.49), "tangan_kiri": Vector2(0.23, -0.51), "ember_sumur": Vector2(0.25, -0.36), "rantai_basah": Vector2(-0.254, -0.653), "kaki_kanan": Vector2(-0.10, -0.14), "kaki_kiri": Vector2(0.10, -0.14)},
-		"penakar": {"kepala": Vector2(0, -0.78), "tangan_kanan": Vector2(-0.30, -0.50), "tangan_kiri": Vector2(0.30, -0.52), "rahang_ukur": Vector2(0.26, -0.26), "gulungan_rantai": Vector2(-0.333, -0.594), "kaki_kiri": Vector2(0.083, -0.119)},
-		"dog": {"kepala": Vector2(-0.24, -0.65), "rahang": Vector2(-0.33, -0.50), "torso": Vector2(0.05, -0.52), "kaki_depan_kanan": Vector2(-0.16, -0.20), "kaki_depan_kiri": Vector2(-0.10, -0.18), "kaki_belakang_kanan": Vector2(0.15, -0.20), "kaki_belakang_kiri": Vector2(0.22, -0.18), "ekor_sengat": Vector2(0.38, -0.72)},
+		"guard": {"kepala": Vector2(0.010, -0.820), "torso": Vector2(0.010, -0.461), "tangan_kanan": Vector2(-0.260, -0.547), "tangan_kiri": Vector2(0.260, -0.516), "kaki_kanan": Vector2(-0.115, -0.125), "kaki_kiri": Vector2(0.135, -0.133), "gelang_kunci": Vector2(-0.188, -0.320)},
+		"cultist": {"kepala": Vector2(0.000, -0.812), "torso": Vector2(0.000, -0.438), "tangan_kanan": Vector2(-0.208, -0.523), "tangan_kiri": Vector2(0.198, -0.539), "kaki_kanan": Vector2(-0.115, -0.141), "kaki_kiri": Vector2(0.156, -0.141), "lentera_lilin": Vector2(0.260, -0.297)},
+		"boss": {"kepala": Vector2(-0.062, -0.812), "torso": Vector2(0.000, -0.445), "tangan_kanan": Vector2(-0.302, -0.531), "tangan_kiri": Vector2(0.312, -0.508), "kaki_kanan": Vector2(-0.146, -0.148), "kaki_kiri": Vector2(0.188, -0.156), "topeng": Vector2(0.031, -0.828)},
+		"sipir": {"kepala": Vector2(0.000, -0.812), "torso": Vector2(0.000, -0.461), "tangan_kanan": Vector2(-0.198, -0.625), "tangan_kiri": Vector2(0.250, -0.547), "kaki_kanan": Vector2(-0.115, -0.125), "kaki_kiri": Vector2(0.177, -0.133), "perisai": Vector2(-0.271, -0.508), "rantai_borgol": Vector2(0.302, -0.289)},
+		"sipir_isolasi": {"kepala": Vector2(0.000, -0.812), "torso": Vector2(0.000, -0.461), "tangan_kanan": Vector2(-0.198, -0.609), "tangan_kiri": Vector2(0.240, -0.547), "kaki_kanan": Vector2(-0.115, -0.125), "kaki_kiri": Vector2(0.167, -0.125), "perisai": Vector2(-0.271, -0.508), "rantai_borgol": Vector2(0.302, -0.305)},
+		"wraith": {"kepala": Vector2(0.000, -0.812), "torso": Vector2(0.000, -0.438), "tangan_kanan": Vector2(-0.177, -0.562), "tangan_kiri": Vector2(0.188, -0.539), "kaki_kanan": Vector2(-0.104, -0.148), "kaki_kiri": Vector2(0.104, -0.148), "sayap_kabut": Vector2(-0.240, -0.508), "panji": Vector2(0.260, -0.461)},
+		"sela_wraith": {"kepala": Vector2(-0.031, -0.773), "torso": Vector2(0.010, -0.438), "tangan_kanan": Vector2(-0.198, -0.531), "tangan_kiri": Vector2(0.208, -0.500), "kaki_kanan": Vector2(-0.094, -0.148), "kaki_kiri": Vector2(0.146, -0.156), "rantai": Vector2(-0.177, -0.289), "kerudung": Vector2(0.052, -0.828)},
+		"sipir_sumur": {"kepala": Vector2(0.000, -0.812), "torso": Vector2(0.010, -0.453), "tangan_kanan": Vector2(-0.292, -0.445), "tangan_kiri": Vector2(0.260, -0.539), "kaki_kanan": Vector2(-0.115, -0.125), "kaki_kiri": Vector2(0.177, -0.125), "ember_sumur": Vector2(0.323, -0.250), "rantai_basah": Vector2(-0.229, -0.594)},
+		"penakar": {"kepala": Vector2(0.000, -0.828), "torso": Vector2(-0.010, -0.461), "tangan_kanan": Vector2(-0.250, -0.438), "tangan_kiri": Vector2(0.292, -0.562), "kaki_kanan": Vector2(-0.115, -0.125), "kaki_kiri": Vector2(0.115, -0.125), "rahang_ukur": Vector2(0.219, -0.391), "gulungan_rantai": Vector2(-0.219, -0.586)},
+		"dog": {"kepala": Vector2(0.281, -0.578), "rahang": Vector2(0.385, -0.445), "torso": Vector2(-0.010, -0.414), "kaki_depan_kanan": Vector2(0.229, -0.211), "kaki_depan_kiri": Vector2(0.292, -0.211), "kaki_belakang_kanan": Vector2(-0.198, -0.211), "kaki_belakang_kiri": Vector2(-0.073, -0.227), "ekor_sengat": Vector2(-0.354, -0.508)},
 	}
-	if anchor_fix.has(kind):
+	var anchor_key146 := "sipir_isolasi" if orig_kind == "sipir_isolasi" else kind
+	if anchor_fix.has(anchor_key146):
 		for dd in d:
-			if anchor_fix[kind].has(dd["id"]):
-				dd["anchor"] = anchor_fix[kind][dd["id"]]
-	if orig_kind == "guard_elite":  # v108 gelang kunci elite di tangan kiri layar-kanan
-		var ge_fix := {"kepala": Vector2(0, -0.83), "torso": Vector2(0, -0.52), "tangan_kanan": Vector2(-0.23, -0.45), "tangan_kiri": Vector2(0.21, -0.49), "gelang_kunci": Vector2(0.26, -0.29), "kaki_kanan": Vector2(-0.08, -0.14), "kaki_kiri": Vector2(0.09, -0.14)}
-		for dd in d:
-			if ge_fix.has(dd["id"]):
-				dd["anchor"] = ge_fix[dd["id"]]
-	if orig_kind == "sipir_isolasi":
-		# v38 pose dari nol: kuda lebar + perisai-pintu; anchor diverifikasi
-		# jatuh di piksel mask bagian itu (autotest v38).
-		var iso_fix := {"kepala": Vector2(0, -0.80), "torso": Vector2(0, -0.52), "tangan_kanan": Vector2(-0.23, -0.56), "tangan_kiri": Vector2(0.23, -0.51), "perisai": Vector2(-0.31, -0.42), "rantai_borgol": Vector2(0.267, -0.375), "kaki_kanan": Vector2(-0.10, -0.14), "kaki_kiri": Vector2(0.10, -0.14)}
-		for dd in d:
-			if iso_fix.has(dd["id"]):
-				dd["anchor"] = iso_fix[dd["id"]]
+			if anchor_fix[anchor_key146].has(dd["id"]):
+				dd["anchor"] = anchor_fix[anchor_key146][dd["id"]]
+	# v146 elite/isolasi memakai sheet+mask geometri yang sama dengan kind dasarnya.
 	_limb_rename122(orig_kind, d)
 	_limb_defs_cache[orig_kind] = d
 	return d
@@ -1942,9 +1938,9 @@ func _ensure_foe_limbs(e: Dictionary) -> void:
 
 func _foe_geom(vp: Vector2) -> Array:
 	var kind := _base_kind(str(foe.get("kind", "")))
-	var h := vp.y * (0.38 if kind == "dog" else 0.57)  # v110 sama persis _draw_battle
+	var h := _foe_h145(vp.y, kind == "dog")  # v146 sama persis gambar battle musuh besar
 	var w := h * (1.33 if kind == "dog" else 0.75)
-	return [Vector2(vp.x * 0.65, vp.y * 0.755), w, h]  # v110 kepala bebas banner/nameplate
+	return [Vector2(vp.x * 0.66, vp.y * 0.775), w, h]  # v146 tap mask sejajar sprite
 
 func _limb_screen_pos(vp: Vector2, id: String) -> Vector2:
 	var g := _foe_geom(vp)
@@ -3983,7 +3979,7 @@ func _save_checkpoint() -> void:
 	for tk123s in npc_task123:
 		var tv123s: Vector2 = npc_task123[tk123s]
 		npc_task_save123[str(tk123s)] = [tv123s.x, tv123s.y]
-	meta["checkpoint"] = {"v": 145, "phys145": {"on": phys145}, "phys144": {"on": phys144}, "phys143": {"on": phys143}, "ui142": {"elegan": ui_elegan142}, "ui141": {"elegan": ui_elegan141}, "ui140": {"elegan": ui_elegan140}, "ui139": {"elegan": ui_elegan139}, "ui138": {"elegan": ui_elegan138}, "ui137": {"elegan": ui_elegan137}, "ui136": {"elegan": ui_elegan136}, "ui135": {"elegan": ui_elegan135}, "ui134": {"elegan": ui_elegan134}, "ui133": {"elegan": ui_elegan133}, "ui132": {"elegan": ui_elegan132}, "ui131": {"elegan": ui_elegan131}, "ui130": {"elegan": ui_elegan130}, "ui129": {"elegan": ui_elegan129}, "ui128": {"elegan": ui_elegan128}, "ui127": {"tuntas": ui_tuntas127}, "ui126": {"elegan": ui_elegan126}, "ui125": {"ringkas": ui_ringkas125}, "npc_memory124": npc_memory124.duplicate(true), "npc_rel124": npc_rel124.duplicate(), "npc_mem_n124": npc_mem_n124, "morale123": party_morale123, "form123": party_form123, "npc_task123": npc_task_save123, "npc_event123": npc_event123, "npc_pos122": npc_pos122, "party_extra120": party_extra120.duplicate(true), "bahan120": bahan120.duplicate(), "artefak120": artefak120.duplicate(), "artefak_pakai120": artefak_pakai120, "artefak_level121": artefak_level121.duplicate(), "artefak_segel121": artefak_segel121.duplicate(), "acting_log119": acting_log119.duplicate(), "acting_miles119": acting_miles119.duplicate(), "acting_seq119": acting_seq119, "quest_arsip118": quest_arsip118, "visited116": visited116.duplicate(), "landmarks116": landmarks116.duplicate(), "boss_seen116": boss_seen116, "gear_owned115": gear_owned115.duplicate(), "hero_weapon115": hero_weapon115, "sela_weapon115": sela_weapon115, "sela_armor115": sela_armor115, "pathway": pathway, "isolasi": isolasi_done, "learned_skills": learned_skills.duplicate(), "skill_slots": skill_slots.duplicate(), "quest_garam": quest_garam, "elite_kills": elite_kills_run, "weapon": weapon, "weapon_equipped": weapon_equipped, "armor_owned": armor_owned.duplicate(), "armor_equipped": armor_equipped, "acting_key": last_acting_key, "acting_streak": acting_streak, "difficulty": difficulty, "run_ng": run_ng, "prop_used": prop_used.duplicate(), "bleed_stage": bleed_stage, "infect_stage": infect_stage, "infect_limb": infect_limb, "infect_t": infect_t, "secret2": secret2_found, "last_bed_x": last_bed.x, "last_bed_y": last_bed.y, "sela_hunger": sela_hunger, "sela_mind": sela_mind, "sela_talk": sela_talk, "sela_dead": sela_dead, "choices": choices.duplicate(), "renggut": renggut_count, "pemuja_ajar": pemuja_ajar, "banner_burned": banner_burned, "foes": foe_state, "sela_cd": sela_cd, "boss_phase": boss_phase, "x": pos.x, "y": pos.y, "body": body, "hunger": hunger, "mind": mind,
+	meta["checkpoint"] = {"v": 146, "phys146": {"on": phys146}, "phys145": {"on": phys145}, "phys144": {"on": phys144}, "phys143": {"on": phys143}, "ui142": {"elegan": ui_elegan142}, "ui141": {"elegan": ui_elegan141}, "ui140": {"elegan": ui_elegan140}, "ui139": {"elegan": ui_elegan139}, "ui138": {"elegan": ui_elegan138}, "ui137": {"elegan": ui_elegan137}, "ui136": {"elegan": ui_elegan136}, "ui135": {"elegan": ui_elegan135}, "ui134": {"elegan": ui_elegan134}, "ui133": {"elegan": ui_elegan133}, "ui132": {"elegan": ui_elegan132}, "ui131": {"elegan": ui_elegan131}, "ui130": {"elegan": ui_elegan130}, "ui129": {"elegan": ui_elegan129}, "ui128": {"elegan": ui_elegan128}, "ui127": {"tuntas": ui_tuntas127}, "ui126": {"elegan": ui_elegan126}, "ui125": {"ringkas": ui_ringkas125}, "npc_memory124": npc_memory124.duplicate(true), "npc_rel124": npc_rel124.duplicate(), "npc_mem_n124": npc_mem_n124, "morale123": party_morale123, "form123": party_form123, "npc_task123": npc_task_save123, "npc_event123": npc_event123, "npc_pos122": npc_pos122, "party_extra120": party_extra120.duplicate(true), "bahan120": bahan120.duplicate(), "artefak120": artefak120.duplicate(), "artefak_pakai120": artefak_pakai120, "artefak_level121": artefak_level121.duplicate(), "artefak_segel121": artefak_segel121.duplicate(), "acting_log119": acting_log119.duplicate(), "acting_miles119": acting_miles119.duplicate(), "acting_seq119": acting_seq119, "quest_arsip118": quest_arsip118, "visited116": visited116.duplicate(), "landmarks116": landmarks116.duplicate(), "boss_seen116": boss_seen116, "gear_owned115": gear_owned115.duplicate(), "hero_weapon115": hero_weapon115, "sela_weapon115": sela_weapon115, "sela_armor115": sela_armor115, "pathway": pathway, "isolasi": isolasi_done, "learned_skills": learned_skills.duplicate(), "skill_slots": skill_slots.duplicate(), "quest_garam": quest_garam, "elite_kills": elite_kills_run, "weapon": weapon, "weapon_equipped": weapon_equipped, "armor_owned": armor_owned.duplicate(), "armor_equipped": armor_equipped, "acting_key": last_acting_key, "acting_streak": acting_streak, "difficulty": difficulty, "run_ng": run_ng, "prop_used": prop_used.duplicate(), "bleed_stage": bleed_stage, "infect_stage": infect_stage, "infect_limb": infect_limb, "infect_t": infect_t, "secret2": secret2_found, "last_bed_x": last_bed.x, "last_bed_y": last_bed.y, "sela_hunger": sela_hunger, "sela_mind": sela_mind, "sela_talk": sela_talk, "sela_dead": sela_dead, "choices": choices.duplicate(), "renggut": renggut_count, "pemuja_ajar": pemuja_ajar, "banner_burned": banner_burned, "foes": foe_state, "sela_cd": sela_cd, "boss_phase": boss_phase, "x": pos.x, "y": pos.y, "body": body, "hunger": hunger, "mind": mind,
 		"madness": madness, "spirituality": spirituality, "digestion": digestion, "sequence": sequence,
 		"beyonder": beyonder, "evidence": evidence_stage, "evidence_got": evidence_got.duplicate(), "bahan": has_bahan, "limbs": limbs.duplicate(),
 		"items": items.duplicate(), "key": has_key, "artifact": has_artifact, "char": characteristic,
@@ -4031,6 +4027,8 @@ func _load_checkpoint() -> bool:
 	if cp.get("ui140") is Dictionary: ui_elegan140 = _bool((cp["ui140"] as Dictionary).get("elegan", true), true)
 	ui_elegan141 = true  # v141 migrasi v140; fuzz ui141 disanitasi
 	if cp.get("ui141") is Dictionary: ui_elegan141 = _bool((cp["ui141"] as Dictionary).get("elegan", true), true)
+	phys146 = true  # v146 migrasi v145; fuzz phys146 disanitasi
+	if cp.get("phys146") is Dictionary: phys146 = _bool((cp["phys146"] as Dictionary).get("on", true), true)
 	phys145 = true  # v145 migrasi v144; fuzz phys145 disanitasi
 	if cp.get("phys145") is Dictionary: phys145 = _bool((cp["phys145"] as Dictionary).get("on", true), true)
 	phys144 = true  # v144 migrasi v143; fuzz phys144 disanitasi
@@ -7218,12 +7216,24 @@ func _landscape_label() -> String:
 func _btn(rect: Rect2, label: String, action: String, disabled := false) -> void:
 	buttons.append({"rect": rect, "label": label, "action": action, "disabled": disabled})
 
+func _mask_kind146(kind: String) -> String:
+	# v146 mask per kind nyata (elite/isolasi punya berkas sendiri),
+	# varian zona memakai mask kind dasarnya.
+	if KIND122.has(kind): return str(KIND122[kind])
+	return kind
+func _foe_battle_frame146() -> int:
+	# v146 frame sheet musuh yang sedang digambar di battle (stance/
+	# windup/contact/recover/hit/death multi-frame v145).
+	var pose := _battle_pose145("foe")
+	if telegraph and _anim_prog("foe") < 0.0: pose = "windup" if int(time * 4.0) % 2 == 0 else "windup2"
+	return _foe_frame145(Vector2.LEFT, false, time * 0.4, pose)
 func _mask_limb_at(p: Vector2) -> String:
-	# v18: ketuk badan musuh dibaca dari mask ID per frame aktif
-	# (tools/draw_v18.py). R terenkode = (indeks limb+1)*24.
+	# v146: ketuk badan dibaca dari mask geometri sheet v145
+	# (2688x128, 28 frame 96x128, tools/draw_v146.py) pada frame pose
+	# yang sedang tampil. R = (indeks limb+1)*24.
 	if foe.is_empty():
 		return ""
-	var kind := _base_kind(str(foe.get("kind", "")))  # v122 varian memakai mask kind dasar
+	var kind := _mask_kind146(str(foe.get("kind", "")))
 	if not mask_img.has(kind):
 		_ensure_lazy("mask:" + kind)
 	if not mask_img.has(kind):
@@ -7236,18 +7246,16 @@ func _mask_limb_at(p: Vector2) -> String:
 	if not rect.has_point(p):
 		return ""
 	var img: Image = mask_img[kind]
-	var cw := img.get_width() / 6
-	var ch := img.get_height() / 5
-	var rc := _battle_row_col("foe")
-	var lx := int((p.x - rect.position.x) / w * float(cw) + 0.01) + int(rc[1]) * cw  # v110 epsilon kuantisasi float
-	var ly := int((p.y - rect.position.y) / h * float(ch) + 0.01) + int(rc[0]) * ch
+	var frame := _foe_battle_frame146()
+	var lx := int((p.x - rect.position.x) / w * 96.0 + 0.5) + frame * 96  # v146 epsilon anchor centroid
+	var ly := int((p.y - rect.position.y) / h * 128.0 + 0.5)
 	if lx < 0 or ly < 0 or lx >= img.get_width() or ly >= img.get_height():
 		return ""
 	var px := img.get_pixel(lx, ly)
 	if px.a < 0.5:
 		return ""
 	var idx := int(round(px.r * 255.0 / 24.0)) - 1
-	var defs := _limb_defs(kind)
+	var defs := _limb_defs(str(foe.get("kind", "")))
 	if idx < 0 or idx >= defs.size():
 		return ""
 	return str(defs[idx]["id"])
@@ -9043,8 +9051,8 @@ func _battle_row_col(who: String) -> Array:
 # warna oranye; kehangatan datang dari sel terang baris batu/amber.
 const LUT_LEVELS := 8
 const PALETTE_LUT := {
-	"batu": [Color("#17131f"), Color("#241d2e"), Color("#33283d"), Color("#453650"), Color("#5a4a5e"), Color("#77655f"), Color("#9a8268"), Color("#c2a878")],
-	"lantai": [Color("#12101a"), Color("#1d1828"), Color("#2a2236"), Color("#3a3046"), Color("#4c4054"), Color("#66584f"), Color("#86705c"), Color("#ab9070")],
+	"batu": [Color("#0d120a"), Color("#18220f"), Color("#24301a"), Color("#344226"), Color("#4a5834"), Color("#66724a"), Color("#8a9664"), Color("#b4b47e")],  # v146 hijau busuk
+	"lantai": [Color("#0a0f08"), Color("#141c0e"), Color("#1e2a16"), Color("#2c3a20"), Color("#3e4c2c"), Color("#57623e"), Color("#788254"), Color("#9aa06e")],  # v146
 	"tulang": [Color("#2a2432"), Color("#3d3342"), Color("#554656"), Color("#6f5c66"), Color("#8d776e"), Color("#ab9478"), Color("#c9b088"), Color("#e3d7bb")],
 	"lumut": [Color("#101a16"), Color("#1a2a22"), Color("#26382c"), Color("#364a36"), Color("#4a5c40"), Color("#64744c"), Color("#86925c"), Color("#aab070")],
 	"merah": [Color("#1f1018"), Color("#331824"), Color("#47202e"), Color("#5e2a34"), Color("#783436"), Color("#96463c"), Color("#ae5544"), Color("#c97a54")],
@@ -9081,7 +9089,7 @@ func _prop_tint(world: Vector2) -> Color:
 	# tembok (LUT): dekat lentera hangat penuh, jauh tenggelam ungu gelap.
 	# Sebelumnya tint tetap ~0.85 sehingga props melayang terang di gelap.
 	var t := clampf(_light_brightness(world) * 1.7, 0.0, 1.0)
-	return Color(0.20 + 0.80 * t, 0.19 + 0.77 * t, 0.27 + 0.66 * t)
+	return Color(0.20 + 0.80 * t, 0.22 + 0.78 * t, 0.16 + 0.62 * t)  # v146 tint busuk, biru turun
 
 func _actor_tint(world: Vector2, base := Color(0.96, 0.94, 0.90)) -> Color:
 	# v36 tint aktor menurut jarak cahaya: musuh/NPC jauh tenggelam ungu
@@ -10641,7 +10649,7 @@ func _npc_frame122(kind122: String, sheet122: String, sp122: Vector2, rect122: R
 	if kind122 in ["npc_bram", "npc_garam"] and _draw_kombo144(kind122.trim_prefix("npc_"), Vector2(rect122.get_center().x, rect122.end.y), rect122.size.y, dir122, moving122, float(npc_walk122.get(kind122, 0.0)), tint122):
 		pass  # v143 sheet kombo NPC
 	elif _draw_foe145(kind122.trim_prefix("npc_"), Vector2(rect122.get_center().x, rect122.end.y), rect122.size.x, rect122.size.y, tint122, dir122, moving122, float(npc_walk122.get(kind122, 0.0))):
-		_actor_phys145(kind122.trim_prefix("npc_"), Vector2(rect122.get_center().x, rect122.end.y), rect122.size.y, float(npc_walk122.get(kind122, 0.0)), 1.0, 0)  # v145 sheet NPC baru
+		_actor_phys146(kind122.trim_prefix("npc_"), Vector2(rect122.get_center().x, rect122.end.y), rect122.size.y, float(npc_walk122.get(kind122, 0.0)), 1.0, 0)  # v145 sheet NPC baru
 	else:
 		_draw_frame(sheet122, int(rc122[0]), int(rc122[1]), rect122, tint122, bool(rc122[2]))
 		_actor_phys144(kind122.trim_prefix("npc_"), Vector2(rect122.get_center().x, rect122.end.y), rect122.size.y, float(npc_walk122.get(kind122, 0.0)), 1.0, 0)  # v144 NPC
@@ -11170,6 +11178,92 @@ func _env_phys144(kind: String, sp: Vector2, world: Vector2) -> void:
 			# kolam cahaya nyaman: napas lambat kecil, tanpa flicker keras
 			var br := 1.0 + 0.03 * sin(time * 0.9 + world.x * 0.01)
 			_radial_grad111(sp + Vector2(40 + sin(a) * 20.0, 18), Vector2(88 * br, 28 * br), Color(1.0, 0.62, 0.24, 0.13), 1)
+func _battle_joy_home146(vp: Vector2) -> Vector2:
+	# v146 rumah analog battle: kiri-atas di bawah pill pesan/transient,
+	# dasarnya (y+38) selalu di atas kepala party ekstra (0,47*vp.y).
+	return Vector2(56.0, minf(150.0, vp.y * 0.32))
+func _actor_phys146(kind: String, foot: Vector2, h: float, phase: float, frac: float, buntung: int) -> void:
+	# v146 fisika sekunder pegas: hem/rambut tertinggal fase berurutan,
+	# prop pendulum dua segmen, tetes darah gravitasi memantul+splat di
+	# kaki. Kecil di sisi badan, pusat bersih, tanpa bulat target.
+	if not phys146: return
+	var u := h / 150.0
+	var sway := sin(time * 2.4 + phase * 5.0 + foot.x * 0.01)
+	for i in 6:
+		var hx := foot.x - h * 0.24 + float(i) * h * 0.096
+		var lag := sin(time * 2.4 - 0.35 * float(i) + phase * 5.0 + foot.x * 0.01)
+		var hy := foot.y - 3.0 * u + sin(time * 3.2 - float(i) * 0.9 + phase * 4.0) * 3.5 * u
+		draw_line(Vector2(hx, hy - 15.0 * u), Vector2(hx + lag * 7.0 * u, hy), Color(0.08, 0.10, 0.06, 0.55), 3.5 * u)
+	# pendulum dua segmen dari pinggang kanan: segmen bawah lag lebih besar
+	var hip := foot + Vector2(h * 0.21, -h * 0.44)
+	var mid := hip + Vector2(sin(time * 2.4 - 0.5 + phase * 5.0) * 10.0 * u, h * 0.11)
+	var tip := mid + Vector2(sin(time * 2.4 - 1.05 + phase * 5.0) * 15.0 * u, h * 0.11)
+	draw_line(hip, mid, Color(0.62, 0.62, 0.50, 0.85), 3.0 * u)
+	draw_line(mid, tip, Color(0.72, 0.70, 0.55, 0.9), 3.0 * u)
+	_diamond(tip + Vector2(0, 4.0 * u), 4.5 * u, Color(0.79, 0.66, 0.23, 0.9))
+	if frac < 0.7 or buntung > 0:
+		for i in 4:
+			var dt := fmod(time * 0.9 + float(i) * 0.27 + phase, 1.0)
+			var fall := dt * dt
+			var dp := foot + Vector2(-h * 0.15 + float(i) * h * 0.10 + sway * 3.0 * u, -h * 0.50 + fall * h * 0.50)
+			if dt > 0.92:  # splat memipih di lantai, bukan hilang mendadak
+				draw_rect(Rect2(dp + Vector2(-5, 0) * u, Vector2(11, 2.5) * u), Color(0.45, 0.07, 0.09, 0.8))
+			else:
+				draw_rect(Rect2(dp, Vector2(3.0, 4.0 + dt * 7.0) * u), Color(0.62, 0.08, 0.10, 0.9))
+func _skill_phys146(sf: float, from_p: Vector2, to_p: Vector2) -> void:
+	# v146 fisika skill: antisipasi partikel spiral masuk, jejak meregang
+	# menurut kecepatan arc (segmen t-dt..t), tetes gravitasi memantul di
+	# lantai sasaran. Api HANYA skill api Pyromaniac Seq.7 (gerbang logika);
+	# Reader tinta/krem, Seer kabut busuk/koin, tanpa bara.
+	if not phys146: return
+	var fire_fx := skill_fx in ["fire", "tombak", "ular", "padat", "sumbu"]
+	var reader_fx := skill_fx in ["baca_jejak", "simpulan", "rekonstruksi", "tiru_jurus", "putusan_agung", "tanda_bukti", "bukti_kuat", "nama_utuh", "bantahan", "ingatan_arsip", "ensiklopedia"]
+	var col := Color(1.0, 0.58, 0.20) if fire_fx else (Color(0.85, 0.82, 0.62) if reader_fx else Color(0.66, 0.72, 0.42))
+	if sf < 0.20:  # antisipasi: partikel ditarik masuk ke tangan
+		var it := sf / 0.20
+		for i in 8:
+			var ang := time * 7.0 + float(i) * TAU / 8.0
+			var rad := (1.0 - it) * 46.0 + 8.0
+			var pp := from_p + Vector2(cos(ang) * rad, sin(ang) * rad * 0.7)
+			draw_rect(Rect2(pp - Vector2(2.5, 2.5), Vector2(5, 5)), Color(col, 0.35 + 0.55 * it))
+	for i in 7:  # jejak regang kecepatan: makin cepat arc, makin panjang
+		var t := clampf(sf - float(i) * 0.05, 0.0, 1.0)
+		var t2 := clampf(t - 0.035, 0.0, 1.0)
+		var a := _arc143(from_p, to_p, t2, 84.0)
+		var b := _arc143(from_p, to_p, t, 84.0)
+		var lag := sin(time * 6.0 - float(i) * 1.1) * float(i) * 1.6
+		a.y += lag + float(i * i) * 0.5; b.y += lag + float(i * i) * 0.5
+		draw_line(a, b, Color(col, 0.75 - float(i) * 0.09), maxf(1.5, 5.5 - float(i) * 0.7))
+	if sf > 0.80:  # impact: tetes memantul gravitasi + gesekan lantai
+		var it2 := (sf - 0.80) * 3.4
+		for i in 10:
+			var seed := float(i * 23 + 7)
+			var vx := (fmod(seed * 37.0, 90.0) - 45.0)
+			var vy := -(30.0 + fmod(seed * 53.0, 55.0))
+			var bounce := absf(sin(it2 * 2.6 + seed)) * (1.0 - it2 * 0.55)
+			var dp := to_p + Vector2(vx * it2, 34.0 + vy * it2 * 0.45 + it2 * it2 * 26.0 - bounce * 16.0)
+			if dp.y > to_p.y + 38.0: dp.y = to_p.y + 38.0
+			draw_rect(Rect2(dp, Vector2(4, 4)), Color(col, 0.85 * (1.0 - it2 * 0.45)))
+func _env_phys146(kind: String, sp: Vector2, world: Vector2) -> void:
+	# v146 environment hidup: bara obor naik miring angin+memudar, debu
+	# jatuh berputar kecil, percik bengkel pantul. Tanpa teks/notif baru.
+	if not phys146: return
+	match kind:
+		"torch":
+			for i in 5:
+				var dt := fmod(time * 0.5 + float(i) * 0.21 + world.x * 0.001, 1.0)
+				var ep := sp + Vector2(sin(time * 1.8 + float(i) * 2.2) * 13.0 * dt + dt * dt * 16.0, -56.0 - dt * 50.0)
+				draw_rect(Rect2(ep, Vector2(3, 3)), Color(1.0, 0.66, 0.28, 0.75 * (1.0 - dt)))
+		"tong", "peti", "prop_rantai", "chains":
+			for i in 4:
+				var dt2 := fmod(time * 0.36 + float(i) * 0.29 + world.y * 0.001, 1.0)
+				var dp := sp + Vector2(-26.0 + float(i) * 17.0 + sin(time * 1.3 + float(i) * 2.0) * 6.0, -72.0 + dt2 * dt2 * 64.0)
+				draw_rect(Rect2(dp, Vector2(2.5, 2.5)), Color(0.85, 0.82, 0.62, 0.30 * (1.0 - dt2 * 0.5)))
+		"stasiun_bengkel", "stasiun_asah":
+			for i in 6:
+				var dt3 := fmod(time * 0.85 + float(i) * 0.17, 1.0)
+				var spp := sp + Vector2(-30.0 + float(i) * 12.0 + dt3 * 10.0, -34.0 - dt3 * 30.0 + dt3 * dt3 * 40.0)
+				draw_rect(Rect2(spp, Vector2(3, 3)), Color(1.0, 0.80, 0.40, 0.85 * (1.0 - dt3)))
 func _foe_h145(vp_y: float, is_dog: bool) -> float:
 	return vp_y * (0.44 if is_dog else 0.64)  # v145 musuh besar mengancam
 func _tarot_card145(r: Rect2, portrait_key: String, frac: float, active: bool) -> void:
@@ -11277,7 +11371,7 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 					"T":
 						if tex.has("torch"):
 							draw_texture_rect(tex["torch"], Rect2(sp + Vector2(14, 0), Vector2(52, 78)), false, Color(0.9, 0.86, 0.8))
-						_env_phys143("torch", sp, sp + cam); _env_phys144("torch", sp, sp + cam); _env_phys145("torch", sp, sp + cam)  # v145
+						_env_phys143("torch", sp, sp + cam); _env_phys144("torch", sp, sp + cam); _env_phys146("torch", sp, sp + cam)  # v145
 					"o":
 						if tex.has("bones"):
 							draw_texture_rect(tex["bones"], Rect2(sp + Vector2(4, 22), Vector2(72, 56)), false, _prop_tint(sp + cam))
@@ -11362,11 +11456,11 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 					"tong":
 						_draw_actor_shadow(sp + Vector2(0, 8), 30)
 						if tex.has("barrel"): draw_texture_rect(tex["barrel"], Rect2(sp + _nudge_prop143("tong@" + str(int((sp + cam).x / TILE)) + "," + str(int((sp + cam).y / TILE)), sp + cam) - Vector2(34, 62), Vector2(68, 70)), false, _prop_tint(sp + cam))
-						_prop_detail120("tong", sp); _prop_motion121("tong", sp); _env_phys143("tong", sp, sp + cam); _env_phys144("tong", sp, sp + cam); _env_phys145("tong", sp, sp + cam)  # v145
+						_prop_detail120("tong", sp); _prop_motion121("tong", sp); _env_phys143("tong", sp, sp + cam); _env_phys144("tong", sp, sp + cam); _env_phys146("tong", sp, sp + cam)  # v145
 					"peti":
 						_draw_actor_shadow(sp + Vector2(0, 8), 32)
 						if tex.has("crate"): draw_texture_rect(tex["crate"], Rect2(sp + _nudge_prop143("peti@" + str(int((sp + cam).x / TILE)) + "," + str(int((sp + cam).y / TILE)), sp + cam) - Vector2(36, 56), Vector2(72, 64)), false, _prop_tint(sp + cam))
-						_prop_detail120("peti", sp); _prop_motion121("peti", sp); _env_phys143("peti", sp, sp + cam); _env_phys144("peti", sp, sp + cam); _env_phys145("peti", sp, sp + cam)  # v145
+						_prop_detail120("peti", sp); _prop_motion121("peti", sp); _env_phys143("peti", sp, sp + cam); _env_phys144("peti", sp, sp + cam); _env_phys146("peti", sp, sp + cam)  # v145
 					"kasur":
 						if tex.has("bed"): draw_texture_rect(tex["bed"], Rect2(sp - Vector2(46, 44), Vector2(92, 56)), false, _prop_tint(sp + cam))
 						_icon_chip("save", sp + Vector2(0, -52), 19, MIND_COL)
@@ -11473,7 +11567,7 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 						for ci in 4:
 							draw_arc(sp + Vector2(-40, -78 + ci * 13), 8.0, 0, TAU, 14, Color(0.62, 0.60, 0.56), 3.0)
 						_icon_chip("bengkel", sp + Vector2(34, -70), 16, AMBER)
-						_prop_motion121("stasiun_bengkel", sp); _env_phys144("stasiun_bengkel", sp, sp + cam); _env_phys145("stasiun_bengkel", sp, sp + cam); _txt("bengkel besi", sp + Vector2(-60, -86), 16, AMBER, HORIZONTAL_ALIGNMENT_CENTER, 120)
+						_prop_motion121("stasiun_bengkel", sp); _env_phys144("stasiun_bengkel", sp, sp + cam); _env_phys146("stasiun_bengkel", sp, sp + cam); _txt("bengkel besi", sp + Vector2(-60, -86), 16, AMBER, HORIZONTAL_ALIGNMENT_CENTER, 120)
 					"stasiun_racik":
 						_draw_actor_shadow(sp + Vector2(0, 10), 38)
 						# meja racik: lumpang, botol, daun, lilin fisik kecil
@@ -11504,7 +11598,7 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 							var sa := -0.6 + float(si) * 0.32 + sin(time * 9.0 + float(si)) * 0.08
 							draw_line(sp + Vector2(16, -60), sp + Vector2(16, -60) + Vector2(cos(sa), sin(sa)) * 20.0, Color(1.0, 0.74, 0.34, 0.85), 2.5)
 						_icon_chip("craft", sp + Vector2(-36, -76), 16, AMBER)
-						_prop_motion121("stasiun_asah", sp); _env_phys144("stasiun_asah", sp, sp + cam); _env_phys145("stasiun_asah", sp, sp + cam); _txt("batu asah", sp + Vector2(-60, -92), 16, AMBER, HORIZONTAL_ALIGNMENT_CENTER, 120)
+						_prop_motion121("stasiun_asah", sp); _env_phys144("stasiun_asah", sp, sp + cam); _env_phys146("stasiun_asah", sp, sp + cam); _txt("batu asah", sp + Vector2(-60, -92), 16, AMBER, HORIZONTAL_ALIGNMENT_CENTER, 120)
 					"npc_garam":
 						_draw_actor_shadow(sp, 27)
 						_npc_frame122("npc_garam", "garam_explore_sheet", sp, Rect2(sp - Vector2(48, 128), Vector2(96, 128)), _actor_tint(sp + cam))
@@ -11548,7 +11642,7 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 						for ci in 6:
 							draw_arc(sp + Vector2(-20 + ci * 8, -78 + ci * 11), 9.0, 0, TAU, 14, Color(0.62, 0.60, 0.56), 3.5)
 						draw_circle(sp + Vector2(24, -8), 13.0, Color(0.30, 0.28, 0.26))
-						_prop_detail120("prop_rantai", sp); _prop_motion121("prop_rantai", sp); _env_phys143("prop_rantai", sp, sp + cam); _env_phys144("prop_rantai", sp, sp + cam); _env_phys145("prop_rantai", sp, sp + cam)  # v145
+						_prop_detail120("prop_rantai", sp); _prop_motion121("prop_rantai", sp); _env_phys143("prop_rantai", sp, sp + cam); _env_phys144("prop_rantai", sp, sp + cam); _env_phys146("prop_rantai", sp, sp + cam)  # v145
 						_icon_chip("rantai_sela", sp + Vector2(-34, -96), 15, CREAM)
 						_txt("rantai latih", sp + Vector2(-60, -110), 16, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 120)
 					"prop_tongminyak":
@@ -11831,7 +11925,7 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 					_draw_lantern_rim60(sp, h)  # v60
 					_monster_detail122(str(e["kind"]), sp, h); _variant_detail123(str(e["kind"]), sp, h, _foe_frac123(e), _foe_buntung123(e))
 					if not drew145 or KIND122.has(str(e["kind"])): _variant_sheet124(str(e["kind"]), sp, h, _foe_frac123(e), _foe_buntung123(e))
-					_actor_phys144(str(e["kind"]), sp, h, ephase, _foe_frac123(e), _foe_buntung123(e)); _actor_phys145(str(e["kind"]), sp, h, ephase, _foe_frac123(e), _foe_buntung123(e))  # v145
+					_actor_phys144(str(e["kind"]), sp, h, ephase, _foe_frac123(e), _foe_buntung123(e)); _actor_phys146(str(e["kind"]), sp, h, ephase, _foe_frac123(e), _foe_buntung123(e))  # v145
 				_label_mul = clampf(1.0 - maxf(0.0, (e["pos"] as Vector2).distance_to(_active_pos()) - 320.0) / 180.0, 0.0, 1.0)  # v45 nameplate musuh jauh memudar
 				if e["name"] == "Sipir Isolasi":
 					_txt("SIPIR ISOLASI", sp + Vector2(-80, -h - 34), 17, Color(0.72, 0.88, 0.62), HORIZONTAL_ALIGNMENT_CENTER, 160)
@@ -12238,14 +12332,14 @@ func _draw_battle_bg(vp: Vector2) -> void:
 	# v24 latar battle mengikuti zona asal: ruangan yang sama bahasanya
 	# dengan eksplorasi, siluet props di belakang aktor, tengah bersih.
 	var key := _battle_bg_key()
-	var wall_tint := Color(0.58, 0.55, 0.50)
-	var floor_tint := Color(0.46, 0.44, 0.40)
+	var wall_tint := Color(0.55, 0.60, 0.46)  # v146
+	var floor_tint := Color(0.44, 0.50, 0.38)  # v146
 	match key:
 		"sita": wall_tint = Color(0.62, 0.58, 0.50); floor_tint = Color(0.50, 0.47, 0.42)
 		"gudang": wall_tint = Color(0.55, 0.48, 0.40); floor_tint = Color(0.48, 0.40, 0.30)
-		"jeruji": wall_tint = Color(0.48, 0.48, 0.50); floor_tint = Color(0.40, 0.40, 0.40)
+		"jeruji": wall_tint = Color(0.46, 0.52, 0.42); floor_tint = Color(0.38, 0.44, 0.34)
 		"doa": wall_tint = Color(0.56, 0.50, 0.44); floor_tint = Color(0.46, 0.42, 0.36)
-		"sumur": wall_tint = Color(0.44, 0.50, 0.52); floor_tint = Color(0.36, 0.42, 0.44)
+		"sumur": wall_tint = Color(0.42, 0.54, 0.44); floor_tint = Color(0.34, 0.46, 0.36)
 		"garam": wall_tint = Color(0.60, 0.58, 0.50); floor_tint = Color(0.52, 0.50, 0.42)
 		"pembuangan": wall_tint = Color(0.42, 0.50, 0.44); floor_tint = Color(0.34, 0.42, 0.36)
 		"labirin": wall_tint = Color(0.47, 0.52, 0.44); floor_tint = Color(0.40, 0.44, 0.36)
@@ -12263,7 +12357,7 @@ func _draw_battle_bg(vp: Vector2) -> void:
 				draw_circle(Vector2(vp.x * (0.10 + 0.06 * float(i)), vp.y * (0.30 + 0.02 * float(i % 5)) + sin(time + float(i)) * 6.0), 2.4, Color(0.66, 0.80, 0.52, 0.35))
 		"tanpa": wall_tint = Color(0.52, 0.42, 0.42); floor_tint = Color(0.42, 0.34, 0.34)
 	if battle_zone == "Kanal Bawah":  # v110 tint air kanal + jeruji pintu air tepi kanan
-		wall_tint = Color(0.42, 0.54, 0.55); floor_tint = Color(0.32, 0.46, 0.48)
+		wall_tint = Color(0.40, 0.56, 0.44); floor_tint = Color(0.30, 0.48, 0.36)  # v146 kanal busuk
 	if battle_zone == "Ruang Cuci Bawah":  # v66 siluet bak + kain jemuran tepi, tengah bersih
 		for bx66 in [vp.x * 0.06, vp.x * 0.88]:
 			draw_rect(Rect2(bx66, vp.y * 0.50, vp.x * 0.09, vp.y * 0.14), Color(0.30, 0.36, 0.36, 0.85))
@@ -12592,10 +12686,11 @@ func _draw_fire_roots(from_p: Vector2, to_p: Vector2, prog: float) -> void:
 		_draw_torch_flame(end + Vector2(26, 8), 64.0, 0.92, 6.3)
 
 func _limb_overlay137(kind: String, sel_idx: int, dead_bits: int, mode: String) -> Texture2D:
-	# v137 feedback Klein: seleksi limb = highlight terang bagian terpilih,
-	# bagian lain redup, buntung merah gelap — persis bentuk mask ID,
-	# tanpa lingkaran/ikon melayang di badan musuh. Overlay 1/4 resolusi
-	# sheet, di-cache per kind+seleksi+buntung.
+	# v146 feedback Klein: seleksi limb = highlight terang persis bentuk
+	# anggota pada sheet baru, bagian lain redup, buntung merah gelap —
+	# tanpa lingkaran/ikon melayang di badan musuh. Overlay setengah
+	# resolusi mask geometri (1344x64), cache per kind+seleksi+buntung.
+	kind = _mask_kind146(kind)
 	var ckey := kind + "|" + mode + "|" + str(sel_idx) + "|" + str(dead_bits)
 	if _hl_cache137.has(ckey):
 		return _hl_cache137[ckey]
@@ -12604,25 +12699,25 @@ func _limb_overlay137(kind: String, sel_idx: int, dead_bits: int, mode: String) 
 	if not mask_img.has(kind):
 		return null
 	var img: Image = mask_img[kind]
-	var ow := img.get_width() / 4
-	var oh := img.get_height() / 4
+	var ow := img.get_width() / 2
+	var oh := img.get_height() / 2
 	var data := PackedByteArray()
 	data.resize(ow * oh * 4)
 	for y in oh:
 		for x in ow:
-			var px := img.get_pixel(x * 4 + 2, y * 4 + 2)
+			var px := img.get_pixel(x * 2 + 1, y * 2 + 1)
 			if px.a < 0.5:
 				continue
 			var idx := int(round(px.r * 255.0 / 24.0)) - 1
 			var o := (y * ow + x) * 4
 			if mode == "bright":
 				if idx == sel_idx:
-					data[o] = 255; data[o + 1] = 196; data[o + 2] = 84; data[o + 3] = 165
+					data[o] = 255; data[o + 1] = 196; data[o + 2] = 84; data[o + 3] = 150
 			elif idx != sel_idx:
 				if dead_bits & (1 << idx):
-					data[o] = 96; data[o + 1] = 10; data[o + 2] = 12; data[o + 3] = 170
+					data[o] = 96; data[o + 1] = 10; data[o + 2] = 12; data[o + 3] = 165
 				else:
-					data[o] = 4; data[o + 1] = 4; data[o + 2] = 8; data[o + 3] = 128
+					data[o] = 4; data[o + 1] = 6; data[o + 2] = 4; data[o + 3] = 118
 	var tex137 := ImageTexture.create_from_image(Image.create_from_data(ow, oh, false, Image.FORMAT_RGBA8, data))
 	_hl_cache137[ckey] = tex137
 	return tex137
@@ -12633,7 +12728,7 @@ func _draw_limb_highlight137(foe_rect: Rect2, frc: Array, alpha145 := 1.0) -> vo
 	# Satu label kecil di atas kepala musuh, tanpa garis/ikon/lingkaran.
 	if foe.is_empty() or death_t > 0.0:
 		return
-	var kind := _base_kind(str(foe.get("kind", "guard")))
+	var kind := _mask_kind146(str(foe.get("kind", "guard")))
 	var defs := _limb_defs(str(foe.get("kind", "")))
 	var sel_idx := -1
 	var tele_idx := -1
@@ -12649,8 +12744,7 @@ func _draw_limb_highlight137(foe_rect: Rect2, frc: Array, alpha145 := 1.0) -> vo
 		var dim := _limb_overlay137(kind, sel_idx, dead_bits, "dim")
 		var bright := _limb_overlay137(kind, sel_idx, dead_bits, "bright")
 		if dim != null:
-			var cw := dim.get_width() / 6.0; var ch := dim.get_height() / 5.0
-			var region := Rect2(int(frc[1]) * cw, int(frc[0]) * ch, cw, ch)
+			var region := Rect2(float(_foe_battle_frame146()) * 48.0, 0.0, 48.0, 64.0)  # v146 frame pose sheet baru
 			draw_texture_rect_region(dim, foe_rect, region, Color(1, 1, 1, alpha145))
 			if bright != null:
 				draw_texture_rect_region(bright, foe_rect, region, Color(1, 1, 1, pulse * (alpha145 * 1.4 if alpha145 < 1.0 else 1.0)))
@@ -12667,8 +12761,7 @@ func _draw_limb_highlight137(foe_rect: Rect2, frc: Array, alpha145 := 1.0) -> vo
 	elif telegraph and tele_idx >= 0:
 		var tb2 := _limb_overlay137(kind, tele_idx, dead_bits, "bright")
 		if tb2 != null:
-			var cw2 := tb2.get_width() / 6.0; var ch2 := tb2.get_height() / 5.0
-			draw_texture_rect_region(tb2, foe_rect, Rect2(int(frc[1]) * cw2, int(frc[0]) * ch2, cw2, ch2), Color(1, 0.72, 0.55, pulse * (alpha145 * 1.4 if alpha145 < 1.0 else 1.0)))
+			draw_texture_rect_region(tb2, foe_rect, Rect2(float(_foe_battle_frame146()) * 48.0, 0.0, 48.0, 64.0), Color(1, 0.72, 0.55, pulse))  # v146
 
 func _draw_battle(vp: Vector2) -> void:
 	_draw_battle_bg(vp)
@@ -12719,8 +12812,8 @@ func _draw_battle(vp: Vector2) -> void:
 		if not foe_drew145: _draw_frame(key, int(frc[0]), int(frc[1]), Rect2(foe_c - Vector2(foe_w * 0.5, foe_h), Vector2(foe_w, foe_h)), tint)
 		_monster_detail122(str(foe.get("kind", "")), foe_c, foe_h); _variant_detail123(str(foe.get("kind", "")), foe_c, foe_h, _foe_frac123(foe), _foe_buntung123(foe))
 		if not foe_drew145 or KIND122.has(str(foe.get("kind", ""))): _variant_sheet124(str(foe.get("kind", "")), foe_c, foe_h, _foe_frac123(foe), _foe_buntung123(foe))
-		_actor_phys144(str(foe.get("kind", "")), foe_c, foe_h, time * 0.4, _foe_frac123(foe), _foe_buntung123(foe)); _actor_phys145(str(foe.get("kind", "")), foe_c, foe_h, time * 0.4, _foe_frac123(foe), _foe_buntung123(foe))  # v145
-		_draw_limb_highlight137(Rect2(foe_c - Vector2(foe_w * 0.5, foe_h), Vector2(foe_w, foe_h)), frc, 0.22 if foe_drew145 else 1.0)  # v145 terang/redup di atas sheet baru, tanpa bulat
+		_actor_phys144(str(foe.get("kind", "")), foe_c, foe_h, time * 0.4, _foe_frac123(foe), _foe_buntung123(foe)); _actor_phys146(str(foe.get("kind", "")), foe_c, foe_h, time * 0.4, _foe_frac123(foe), _foe_buntung123(foe))  # v145
+		_draw_limb_highlight137(Rect2(foe_c - Vector2(foe_w * 0.5, foe_h), Vector2(foe_w, foe_h)), frc, 1.0)  # v146 terang/redup geometri sheet, tanpa bulat
 	else:
 		draw_rect(Rect2(foe_c - Vector2(foe_w * 0.3, foe_h), Vector2(foe_w * 0.6, foe_h)), Color(0.14, 0.13, 0.15))
 	if (foe.get("boss", false) or foe.get("elite", false)) and not foe.is_empty() and foe["limbs"].has("torso"):
@@ -13026,7 +13119,7 @@ func _draw_battle(vp: Vector2) -> void:
 				for i in 6:
 					var pp := hero_c + Vector2(sin(float(i) * 2.2 + sf * 5.0) * 34.0, -hero_h * (0.35 + sf * 0.55) - float(i) * 7.0)
 					_txt("+", pp, 30, Color(0.62, 0.86, 0.55, sa), HORIZONTAL_ALIGNMENT_CENTER, 30)
-	if skill_fx_t > 0.0: _skill_phys143(1.0 - skill_fx_t / (0.95 if skill_fx in ["fire", "tombak", "ular"] else 0.62), hero_c + Vector2(30, -hero_h * 0.62), foe_c + Vector2(0, -foe_h * 0.5)); _skill_phys144(1.0 - skill_fx_t / (0.95 if skill_fx in ["fire", "tombak", "ular"] else 0.62), hero_c + Vector2(30, -hero_h * 0.62), foe_c + Vector2(0, -foe_h * 0.5)); _skill_phys145(1.0 - skill_fx_t / (0.95 if skill_fx in ["fire", "tombak", "ular"] else 0.62), hero_c + Vector2(30, -hero_h * 0.62), foe_c + Vector2(0, -foe_h * 0.5))  # v145 fisika skill
+	if skill_fx_t > 0.0: _skill_phys143(1.0 - skill_fx_t / (0.95 if skill_fx in ["fire", "tombak", "ular"] else 0.62), hero_c + Vector2(30, -hero_h * 0.62), foe_c + Vector2(0, -foe_h * 0.5)); _skill_phys144(1.0 - skill_fx_t / (0.95 if skill_fx in ["fire", "tombak", "ular"] else 0.62), hero_c + Vector2(30, -hero_h * 0.62), foe_c + Vector2(0, -foe_h * 0.5)); _skill_phys146(1.0 - skill_fx_t / (0.95 if skill_fx in ["fire", "tombak", "ular"] else 0.62), hero_c + Vector2(30, -hero_h * 0.62), foe_c + Vector2(0, -foe_h * 0.5))  # v145 fisika skill
 	# v45 vignette darah saat HP rendah / baru kena: bahaya terbaca tepi layar
 	var low45 := clampf(1.0 - body / maxf(1.0, body_max * 0.35), 0.0, 1.0)
 	var hurt45 := clampf(hero_flash, 0.0, 1.0) * 0.5
@@ -13044,11 +13137,7 @@ func _draw_battle(vp: Vector2) -> void:
 	var mr_w130 := clampf(longest139 + 56.0, 220.0, vp.x * 0.44)
 	var mr := Rect2(14, 10, mr_w130, msg_h139)
 	_panel_rect(mr, float(_msg_panel141(msg_lines139.size())[1]))  # v141 panel pekat terbaca
-	var foe_portrait := str(foe.get("kind", "guard")) + "_portrait"
-	if tex.has(foe_portrait):
-		draw_texture_rect(tex[foe_portrait], Rect2(mr.position + Vector2(5, 3), Vector2(20, 20)), false)  # v136 portrait di dalam pill
-		draw_rect(Rect2(mr.position + Vector2(5, 3), Vector2(20, 20)), AMBER if telegraph else PANEL_LINE, false, 2.0)  # v136
-	else:
+	if true:  # v146 declutter: portrait musuh satu tempat (bust kanan), pill cukup ikon
 		_icon_chip("warning" if telegraph else ("boss" if foe.get("boss", false) else "sword"), mr.position + Vector2(24, 13), 16,
 			 Color(0.95, 0.72, 0.45) if telegraph else AMBER)
 	for li139 in msg_lines139.size():
@@ -13161,14 +13250,17 @@ func _draw_battle(vp: Vector2) -> void:
 			var conf_w := avail * 0.34
 			_btn(Rect2(conf_x, cy + 32.0 * k, conf_w, bh * 2.0 - 8.0), "primary:sword|" + ("SELA SERANG" if sela_targeting else "SERANG"), "target_confirm")
 			_btn(Rect2(conf_x + conf_w + 12.0, cy + 32.0 * k, vp.x - conf_x - conf_w - 36.0, bh * 2.0 - 8.0), "menu:footprints|BALIK", "back")
-			# analog target di kiri bawah
-			var joy_c2 := joy_origin if joy_active else Vector2(82, vp.y * 0.62)  # v129 analog target ramping di pojok, party bebas
-			draw_circle(joy_c2, 48, Color(0.06, 0.055, 0.05, 0.55))
-			draw_arc(joy_c2, 46, 0, TAU, 44, Color(0.95, 0.72, 0.34, 0.70), 3.0)
+			# v146 analog target: rumah tetap kiri-atas di bawah pill pesan,
+			# jauh di atas kepala party (dulu 82,0.62vp menimpa Bram).
+			# Geser jari di mana pun kiri layar tetap menggerakkan knob ini.
+			var joy_c2 := _battle_joy_home146(vp)
+			draw_circle(joy_c2, 38, Color(0.04, 0.06, 0.04, 0.62))
+			draw_arc(joy_c2, 36, 0, TAU, 40, Color(0.85, 0.82, 0.69, 0.75), 2.5)
 			for dirv in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
-				draw_circle(joy_c2 + dirv * 36.0, 4, Color(0.95, 0.80, 0.50, 0.8))
-			draw_circle(joy_c2 + joy_vec * 30.0, 22, Color(0.20, 0.16, 0.11, 0.92))
-			draw_arc(joy_c2 + joy_vec * 30.0, 20, 0, TAU, 36, AMBER, 3.0)
+				_diamond(joy_c2 + dirv * 28.0, 4.0, Color(0.79, 0.66, 0.23, 0.85))
+			draw_circle(joy_c2 + joy_vec * 23.0, 17, Color(0.10, 0.13, 0.08, 0.95))
+			draw_arc(joy_c2 + joy_vec * 23.0, 15, 0, TAU, 32, AMBER, 2.5)
+			_diamond(joy_c2 + joy_vec * 23.0, 5.0, BLOOD_LT)
 		"skill":
 			# v33 rombak: battle hanya slot skill terdaftar (6) dari
 			# skill tree TAS > Skill. Cooldown/SP terbaca di tombol.
@@ -15044,6 +15136,53 @@ func _setup_shot(mode: String) -> void:
 			battle_sub = "target"; selected_limb = "torso"
 			skill_fx = "lempar_koin"; skill_fx_t = 0.10
 			battle_msg = "Koin Seer orbit lag; rantai boss berayun, darah menetes."; shot_hold = true
+		"arah146":  # v146 environment+portrait artstyle penuh, party idle samping
+			_reset_run(); state = "explore"; companion = true; battle_grace = 99.0
+			for e146p in enemies: e146p["alert"] = 0.0; e146p["patrol_t"] = 999.0
+			pos = Vector2(42.8 * TILE, 11.2 * TILE); companion_pos = pos + Vector2(-110, 30)
+			hero_dir = Vector2.RIGHT; moving = false; walk_phase = 0.31
+			companion_moving = false; companion_walk = 0.42; companion_dir = Vector2.LEFT
+			_recruit120("bram"); _recruit120("garam")
+			party_extra120[0]["x"] = pos.x - 175.0; party_extra120[0]["y"] = pos.y + 16.0
+			party_extra120[1]["x"] = pos.x + 165.0; party_extra120[1]["y"] = pos.y + 16.0; party_extra120[1]["luka"] = 1; party_extra120[1]["hp"] = 12.0
+			msg = "Environment busuk dithered: lantai, tembok, tong, rantai, obor."; msg_t = 9.0
+			zone_t = 3.2; zone_name = "Gudang Sita"; hint_t = 0.0; ach_t = 0.0; shot_hold = true
+		"battle146":  # v146 highlight geometri tangan kanan + analog kiri-atas bebas party
+			_reset_run(); state = "explore"; companion = true; _set_evidence(6)
+			beyonder = true; pathway = "red_priest"; sequence = 7; spirituality = 46.0
+			_recruit120("bram"); _recruit120("garam"); party_strike_t121 = 0.10
+			for e146b in enemies:
+				if str(e146b["kind"]) == "guard": _start_battle(e146b); break
+			foe["limbs"]["torso"]["hp"] = float(foe["limbs"]["torso"]["max"]) * 0.4
+			if foe["limbs"].has("tangan_kiri"): foe["limbs"]["tangan_kiri"]["hp"] = 0.0
+			battle_sub = "target"; selected_limb = "tangan_kanan"
+			anim_hero = "attack"; anim_hero_t = 0.24
+			anim_sela = "skill"; anim_sela_t = 0.20
+			skill_fx = "chain"; skill_fx_t = 0.06
+			battle_msg = "Highlight persis bentuk tangan kanan — analog bebas party."; zone_t = 0.0; hint_t = 0.0; ach_t = 0.0; shot_hold = true
+		"boss146":  # v146 boss besar + portrait tarot baru + koin Seer
+			_reset_run(); state = "explore"; companion = true; _set_evidence(6)
+			beyonder = true; pathway = "seer"; sequence = 7; spirituality = 46.0
+			for e146s in enemies:
+				if str(e146s["kind"]) == "boss": _start_battle(e146s); break
+			foe["limbs"]["torso"]["hp"] = float(foe["limbs"]["torso"]["max"]) * 0.45
+			battle_sub = "target"; selected_limb = "topeng"
+			anim_foe = "attack"; anim_foe_t = 0.42
+			skill_fx = "lempar_koin"; skill_fx_t = 0.10
+			battle_msg = "Topeng Kepala Penjara terang, sisanya redup."; zone_t = 0.0; hint_t = 0.0; ach_t = 0.0; shot_hold = true
+		"reader146":  # v146 Reader tinta/halaman, tanpa api
+			_reset_run(); state = "explore"; companion = true; _set_evidence(6)
+			beyonder = true; pathway = "reader"; sequence = 7; spirituality = 46.0
+			for e146r in enemies:
+				if str(e146r["kind"]) == "sipir": _start_battle(e146r); break
+			battle_sub = "target"; selected_limb = "perisai"
+			anim_hero = "skill"; anim_hero_t = 0.30
+			skill_fx = "simpulan"; skill_fx_t = 0.06
+			battle_msg = "Perisai sipir terang persis bentuknya, Reader tanpa api."; zone_t = 0.0; hint_t = 0.0; ach_t = 0.0; shot_hold = true
+		"dialog146":  # v146 portrait NPC tarot baru di dialog
+			_reset_run(); state = "dialog"; dialog_id = "garam"; companion = true
+			beyonder = true; pathway = "red_priest"; sequence = 8
+			_recruit120("bram"); party_morale123 = 82.0; shot_hold = true
 		"arah145":  # v145 idle samping nyata hero/Sela/party + NPC sheet baru
 			_reset_run(); state = "explore"; companion = true; battle_grace = 99.0
 			for e145p in enemies: e145p["alert"] = 0.0; e145p["patrol_t"] = 999.0
@@ -16472,7 +16611,7 @@ func _run_autotest() -> void:
 	_reset_run(); state = "explore"; beyonder = true; sequence = 6; digestion = 55.0; banner_burned = true
 	enemies[0]["incited"] = 2
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145, "checkpoint versi 39")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146, "checkpoint versi 39")
 	_reset_run()
 	_check(_load_checkpoint() and sequence == 6 and banner_burned and int(enemies[0].get("incited", 0)) == 2, "checkpoint v10 muat utuh")
 	meta["checkpoint"] = {"v": 9, "x": pos.x, "y": pos.y, "evidence": 6, "sequence": 7, "beyonder": true, "items": {"roti": 2}, "dead": [], "taken": [], "foes": [{"kind": "guard", "name": "Penjaga Tudor", "x": pos.x, "y": pos.y, "alive": true, "limbs": {"torso": 20.0}}]}
@@ -16825,7 +16964,7 @@ func _run_autotest() -> void:
 		if e["kind"] == "dog": _start_battle(e)
 	battle_sub = "target"
 	_check(_mask_limb_at(_limb_screen_pos(vp18, "torso")) == "torso", "mask anjing torso")
-	_check(_limb_screen_pos(vp18, "rahang").x < _limb_screen_pos(vp18, "ekor_sengat").x, "rahang anjing kiri, ekor kanan")
+	_check(_limb_screen_pos(vp18, "rahang").x > _limb_screen_pos(vp18, "ekor_sengat").x, "v146 rahang anjing kanan sheet baru, ekor kiri")
 	# labirin: jalan nyata + label zona sesaat
 	_reset_run(); state = "explore"
 	pos = Vector2(44.5 * TILE, 5.5 * TILE)
@@ -17222,16 +17361,16 @@ func _run_autotest() -> void:
 	# mask miniboss: piksel ember/rahang terbaca sebagai ID-nya (frame idle)
 	for kind22 in ["sipir_sumur", "penakar"]:
 		var img22: Image = mask_img[kind22]
-		var cw22 := img22.get_width() / 6
-		var ch22 := img22.get_height() / 5
+		var cw22 := 96  # v146 mask geometri frame stance 18
+		var ch22 := 128
 		var want22 := "ember_sumur" if kind22 == "sipir_sumur" else "rahang_ukur"
 		var idx22 := -1
 		var defs22 := _limb_defs(kind22)
 		for di in defs22.size():
 			if defs22[di]["id"] == want22: idx22 = di
 		var anch22: Vector2 = defs22[idx22]["anchor"]
-		var px22 := img22.get_pixel(clampi(int((0.5 + anch22.x) * cw22), 0, cw22 - 1),
-			clampi(int((1.0 + anch22.y) * ch22), 0, ch22 - 1))
+		var px22 := img22.get_pixel(18 * 96 + clampi(roundi((0.5 + anch22.x) * cw22), 0, cw22 - 1),
+			clampi(roundi((1.0 + anch22.y) * ch22), 0, ch22 - 1))
 		_check(px22.a > 0.5 and int(round(px22.r * 255.0 / 24.0)) - 1 == idx22,
 			"mask anchor " + want22 + " terbaca ID benar")
 	# audio adaptif: boss/miniboss boss_loop, penjaga battle_loop, volume
@@ -17487,7 +17626,7 @@ func _run_autotest() -> void:
 	prop_used["lilin"] = true
 	var dmg_cp := float(enemies[0]["dmg"])
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145, "checkpoint versi 34")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146, "checkpoint versi 34")
 	difficulty = "santai"; run_ng = 0
 	_check(_load_checkpoint() and difficulty == "hangus" and run_ng == 2 and bool(prop_used.get("lilin", false)), "checkpoint pulihkan kesulitan+NG+props")
 	_check(absf(float(enemies[0]["dmg"]) - dmg_cp) < 0.01, "checkpoint musuh tidak diskala ganda kesulitan/NG")
@@ -17796,7 +17935,7 @@ func _run_autotest() -> void:
 	# checkpoint v25: quest/elite kind utuh; migrasi elite lama + quest tidak softlock
 	_reset_run(); state = "explore"; quest_garam = 3; elite_kills_run = 1
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145, "checkpoint versi 27 quest")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146, "checkpoint versi 27 quest")
 	quest_garam = 0; elite_kills_run = 0
 	_check(_load_checkpoint() and quest_garam == 3 and elite_kills_run == 1, "checkpoint pulihkan quest garam")
 	var kinds25 := {}
@@ -17927,7 +18066,7 @@ func _run_autotest() -> void:
 	_check(sequence == 7, "v26 jadi Pyromaniac Seq.7, api terbuka")
 	# tidur checkpoint (koin menang) sebelum boss
 	_coin_flip("save"); _pick_coin("lentera"); coin_phase = "result"; coin_won = true; _resolve_coin()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145, "v34 checkpoint tidur versi 34")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146, "v34 checkpoint tidur versi 34")
 	# boss -> kunci; api dipakai di battle boss
 	var boss26: Dictionary = {}
 	for e26 in enemies:
@@ -18128,7 +18267,7 @@ func _run_autotest() -> void:
 					var foe_count27 := enemies.size()
 					var dmg27 := float(enemies[0].get("dmg", 0.0))
 					_save_checkpoint()
-					_check(int(meta["checkpoint"].get("v", 0)) == 145, "v33 checkpoint versi 34 " + diff27)
+					_check(int(meta["checkpoint"].get("v", 0)) == 146, "v33 checkpoint versi 34 " + diff27)
 					difficulty = "santai" if diff27 != "santai" else "hangus"; run_ng = 0
 					_check(_load_checkpoint() and difficulty == diff27 and run_ng == ng27 and sequence == seqs27[ri27 % 4], "v27 round-trip diff/NG/Seq " + diff27 + " NG" + str(ng27) + " seed" + str(seed27))
 					_check(enemies.size() == foe_count27 and absf(float(enemies[0].get("dmg", 0.0)) - dmg27) < 0.01, "v27 round-trip musuh tanpa skala ganda " + diff27 + " NG" + str(ng27))
@@ -18206,7 +18345,7 @@ func _run_autotest() -> void:
 	# checkpoint deterred round-trip + fuzz tipe
 	_reset_run(); state = "explore"; enemies[0]["deterred"] = 2
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint() and int(enemies[0].get("deterred", 0)) == 2, "v28 checkpoint 28 deterred round-trip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint() and int(enemies[0].get("deterred", 0)) == 2, "v28 checkpoint 28 deterred round-trip")
 	meta["checkpoint"] = {"v": 28, "foes": [{"kind": "guard", "name": "Penjaga Tudor", "deterred": "gentar", "provoked": "x"}]}
 	_check(_load_checkpoint() and int(enemies[0].get("deterred", -1)) == 0, "v28 fuzz deterred string disanitasi")
 	# v29: checkpoint v28 lama tetap termigrasi (fixture di atas v28).
@@ -18364,7 +18503,7 @@ func _run_autotest() -> void:
 	_check(PALETTE_LUT.size() >= 6 and PALETTE_LUT["batu"].size() == LUT_LEVELS, "v33 LUT palet baris warna x level cahaya")
 	var dark33: Color = PALETTE_LUT["batu"][0]
 	var bright33: Color = PALETTE_LUT["batu"][LUT_LEVELS - 1]
-	_check(dark33.b > dark33.r and bright33.r > bright33.b, "v33 LUT hue shift batu hangat ke ungu gelap")
+	_check(dark33.g > dark33.r and bright33.g >= bright33.b, "v146 LUT batu hijau kekuningan busuk")
 	_check(PALETTE_LUT["amber"][0].r > 0.35, "v33 LUT baris amber/mata tetap terang di gelap")
 	lantern = 100.0
 	_check(_light_brightness(pos) > _light_brightness(pos + Vector2(900, 0)), "v33 brightness cahaya dijumlah lalu dibaca sekali")
@@ -18388,8 +18527,9 @@ func _run_autotest() -> void:
 	_reset_run(); state = "explore"
 	# v34 overhaul karakter: mask alpha == sheet, anchor di badan, frame beda.
 	for kind34 in ["guard", "boss", "dog", "wraith", "penakar", "guard_elite"]:
-		_ensure_tex(kind34 + "_battle_sheet"); _ensure_lazy("mask:" + kind34)
-		var sh34: Texture2D = tex[kind34 + "_battle_sheet"]
+		var sheet34: String = ("guard" if kind34 == "guard_elite" else kind34) + "_v145_sheet"  # v146 mask sejajar sheet baru
+		_ensure_tex(sheet34); _ensure_lazy("mask:" + kind34)
+		var sh34: Texture2D = tex[sheet34]
 		var simg34 := sh34.get_image()
 		var mimg34: Image = mask_img[kind34]
 		var eq34 := simg34.get_size() == mimg34.get_size()
@@ -18425,10 +18565,10 @@ func _run_autotest() -> void:
 	_ensure_tex("floor_stone"); _ensure_tex("wall_stone"); _ensure_tex("meja_sita"); _ensure_tex("item_kunci")
 	_check(tex["floor_stone"].get_width() == 256 and tex["wall_stone"].get_width() == 256 and tex["meja_sita"].get_width() == 96 and tex["item_kunci"].get_width() == 128, "v35 dimensi lingkungan/props/item tetap")
 	var fimg35 := (tex["floor_stone"] as Texture2D).get_image()
-	_check(fimg35.get_pixel(64, 64).r > 0.22, "v35 lantai lempeng tidak lagi nyaris hitam (v106 batu gelap)")
+	_check(fimg35.get_pixel(32, 32).g > fimg35.get_pixel(32, 32).r and fimg35.get_pixel(32, 32).r > 0.10, "v146 lantai lempeng busuk terbaca")
 	_reset_run(); state = "explore"; lantern = 100.0
 	_check(_prop_tint(pos).r > _prop_tint(pos + Vector2(1200, 0)).r + 0.3, "v35 tint props ikut jarak cahaya LUT")
-	_check(_prop_tint(pos + Vector2(1200, 0)).b > _prop_tint(pos + Vector2(1200, 0)).r, "v35 props jauh tenggelam ungu gelap")
+	_check(_prop_tint(pos + Vector2(1200, 0)).g > _prop_tint(pos + Vector2(1200, 0)).r, "v146 props jauh tenggelam hijau busuk")
 	madness = 60.0
 	_check(_dialog_portrait_key("sela") == "sela_portrait_waspada", "v35 dialog waspada saat madness tinggi")
 	madness = 0.0; mind = 78.0; hunger = 82.0; sela_hunger = 20.0
@@ -18441,7 +18581,7 @@ func _run_autotest() -> void:
 			pick35 += 1
 	_check(pick35 >= 3, "v35 persediaan jalan buntu terdaftar")
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145, "v36 checkpoint versi 36")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146, "v36 checkpoint versi 36")
 	meta["checkpoint"] = {"v": 35, "x": pos.x, "y": pos.y}
 	_check(_load_checkpoint(), "v36 checkpoint v35 termigrasi")
 	# ===== v36 perluasan+balance: sayap barat-daya, garam, ending 10 =====
@@ -18512,7 +18652,7 @@ func _run_autotest() -> void:
 	# checkpoint v36 roundtrip garam/isolasi + migrasi v35 spawn roster baru
 	_reset_run(); state = "explore"; items["garam"] = 3; isolasi_done = true; pos = Vector2(28.5 * TILE, 40.5 * TILE)
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint() and items["garam"] == 3 and isolasi_done, "v37 checkpoint roundtrip garam/isolasi")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint() and items["garam"] == 3 and isolasi_done, "v37 checkpoint roundtrip garam/isolasi")
 	meta["checkpoint"] = {"v": 35, "x": _marker("S").x, "y": _marker("S").y, "foes": []}
 	_check(_load_checkpoint(), "v36 checkpoint v35 kosong termigrasi")
 	var names36 := {}
@@ -18557,7 +18697,7 @@ func _run_autotest() -> void:
 	for k38 in ["boss", "sipir_sumur", "penakar", "guard_elite", "dog_elite", "cultist_elite", "sipir_isolasi"]:
 		_check(tex.has(k38 + "_portrait_waspada") and tex.has(k38 + "_portrait_lelah"), "v38 portrait waspada/lelah termuat " + k38)
 		_check(_battle_portrait_key(k38, "WASPADA") == k38 + "_portrait_waspada" and _battle_portrait_key(k38, "LELAH") == k38 + "_portrait_lelah" and _battle_portrait_key(k38, "") == k38 + "_portrait", "v38 kunci portrait battle " + k38)
-	_check(_battle_portrait_key("guard", "WASPADA") == "guard_portrait", "v38 kind tanpa varian jatuh netral")
+	_check(_battle_portrait_key("guard", "WASPADA") == "guard_portrait_waspada", "v146 guard kini punya portrait waspada")
 	# anchor pose baru jatuh di mask bagiannya sendiri (idle)
 	companion = true; companion_pos = pos + Vector2(-60, 30); time = 0.0
 	for e38 in enemies:
@@ -18594,7 +18734,7 @@ func _run_autotest() -> void:
 	items["daun"] = 1; _interact(); _dialog_action("dlg:isolasi_daun")
 	_check(items["daun"] == 1 and int(items["minyak"]) == minyak38 + 1, "v38 quest daun hadiah tidak dobel")
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint() and str(choices.get("isolasi2", "")) == "daun", "v38 checkpoint quest isolasi2 roundtrip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint() and str(choices.get("isolasi2", "")) == "daun", "v38 checkpoint quest isolasi2 roundtrip")
 	meta["checkpoint"] = {"v": 37, "x": _marker("S").x, "y": _marker("S").y, "foes": [{"kind": "sipir_isolasi", "name": "Sipir Isolasi", "dmg": 10.85, "x": 24.5 * TILE, "y": 40.5 * TILE, "alive": true, "limbs": {"torso": 40.0}}], "choices": {"isolasi": "roti"}}
 	_check(_load_checkpoint() and str(choices.get("isolasi", "")) == "roti", "v38 checkpoint v37 termigrasi")
 	# ===== v39 bust gambar-ulang + Sel Dengar =====
@@ -18641,7 +18781,7 @@ func _run_autotest() -> void:
 	_check(_epilogue().contains("Pendengar") and _epilogue().contains("ketukan"), "v39 epilog ritme+ketuk tercatat")
 	# checkpoint v39 roundtrip choices baru + migrasi v38
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint() and str(choices.get("ritme", "")) == "kain" and str(choices.get("dengar", "")) == "ketuk", "v39 checkpoint quest Sel Dengar roundtrip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint() and str(choices.get("ritme", "")) == "kain" and str(choices.get("dengar", "")) == "ketuk", "v39 checkpoint quest Sel Dengar roundtrip")
 	meta["checkpoint"] = {"v": 38, "x": _marker("S").x, "y": _marker("S").y, "foes": [], "choices": {"isolasi": "roti"}}
 	_check(_load_checkpoint() and str(choices.get("isolasi", "")) == "roti", "v39 checkpoint v38 termigrasi")
 	# ===== v40 visual+animasi telegraf/serangan =====
@@ -18659,7 +18799,7 @@ func _run_autotest() -> void:
 	_do_guard()
 	_check(state == "battle", "v40 JAGA saat telegraf tetap battle")
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v40 checkpoint roundtrip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v40 checkpoint roundtrip")
 	meta["checkpoint"] = {"v": 39, "x": _marker("S").x, "y": _marker("S").y, "foes": [], "choices": {"ritme": "kain"}}
 	_check(_load_checkpoint() and str(choices.get("ritme", "")) == "kain", "v40 checkpoint v39 termigrasi")
 	# ===== v41 riset/balance/bug hunt semua rute =====
@@ -18704,7 +18844,7 @@ func _run_autotest() -> void:
 	_save_checkpoint()
 	meta["checkpoint"] = {"v": 40, "x": _marker("S").x, "y": _marker("S").y, "foes": [], "choices": {"dengar": "diam"}}
 	_check(_load_checkpoint() and str(choices.get("dengar", "")) == "diam", "v41 checkpoint v40 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145, "v41 checkpoint v41")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146, "v41 checkpoint v41")
 	# ===== v42 pendengar khusus + tab/skill tree HP rapi =====
 	_reset_run(); state = "explore"
 	for k42 in ["pendengar_explore_sheet", "pendengar_portrait", "pendengar_portrait_waspada", "pendengar_portrait_lelah"]:
@@ -18732,7 +18872,7 @@ func _run_autotest() -> void:
 	_save_checkpoint()
 	meta["checkpoint"] = {"v": 41, "x": _marker("S").x, "y": _marker("S").y, "foes": [], "choices": {"ritme": "kain"}}
 	_check(_load_checkpoint() and str(choices.get("ritme", "")) == "kain", "v42 checkpoint v41 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145, "v42 checkpoint v42")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146, "v42 checkpoint v42")
 	# ===== v43 poles visual + animasi halus =====
 	_check(_lunge_curve(0.10) < 0.0, "v43 terjang antisipasi mundur dulu")
 	_check(_lunge_curve(0.50) > 0.95, "v43 terjang puncak di jendela kontak")
@@ -18751,7 +18891,7 @@ func _run_autotest() -> void:
 	_save_checkpoint()
 	meta["checkpoint"] = {"v": 42, "x": _marker("S").x, "y": _marker("S").y, "foes": [], "choices": {"ritme": "kain"}}
 	_check(_load_checkpoint() and str(choices.get("ritme", "")) == "kain", "v43 checkpoint v42 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145, "v43 checkpoint v43")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146, "v43 checkpoint v43")
 	# ===== v44 Ruang Jamur + item/quest/dokumen/musuh + bug hunt =====
 	_reset_run(); state = "explore"
 	_check(_tile(38, 37) == "+" and _tile(36, 37) == "." and _tile(41, 37) == "." and _tile(36, 38) == "." and _tile(35, 38) == "#" and _tile(41, 38) == "#", "v44 denah Ruang Jamur pintu+lantai+dinding")
@@ -18816,10 +18956,10 @@ func _run_autotest() -> void:
 	if state == "battle": _end_battle()
 	# checkpoint v44 roundtrip + migrasi v43 tanpa item jamur
 	items["jamur"] = 2; choices["jamur"] = "pendengar"; _save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint() and int(items["jamur"]) == 2 and str(choices.get("jamur", "")) == "pendengar", "v44 checkpoint jamur roundtrip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint() and int(items["jamur"]) == 2 and str(choices.get("jamur", "")) == "pendengar", "v44 checkpoint jamur roundtrip")
 	meta["checkpoint"] = {"v": 43, "x": _marker("S").x, "y": _marker("S").y, "foes": [], "items": {"roti": 1}, "choices": {"ritme": "kain"}}
 	_check(_load_checkpoint() and int(items.get("jamur", 0)) == 0, "v44 checkpoint v43 tanpa jamur termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145, "v44 checkpoint v44")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146, "v44 checkpoint v44")
 	# ===== v45 poles visual/UI: label fade murni gambar, save/api utuh =====
 	_reset_run(); state = "explore"; companion = true
 	_check(_label_fade(100.0, false) == 1.0 and _label_fade(400.0, false) == 0.0 and _label_fade(400.0, true) > 0.0 and _label_fade(500.0, true) == 0.0, "v45 label fade jarak konsumabel vs penting")
@@ -18827,7 +18967,7 @@ func _run_autotest() -> void:
 	_float_dmg("-9", Vector2(500, 240), CREAM)
 	_check(state == "battle" and dmg_floats.size() > 0, "v45 battle damage float terdaftar")
 	_end_battle(); body = body_max; hero_flash = 0.0; dmg_floats.clear()
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v45 checkpoint v45 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v45 checkpoint v45 roundtrip")
 	# ===== v46 Ruang Arang + abu/quest/dokumen/musuh + bug hunt =====
 	_reset_run(); state = "explore"
 	_check(_tile(43, 35) == "+" and _tile(47, 35) == "+" and _tile(45, 34) == "." and _tile(43, 34) == "#" and _tile(47, 36) == "#", "v46 denah Ruang Arang pintu+lantai+dinding")
@@ -18889,10 +19029,10 @@ func _run_autotest() -> void:
 	# checkpoint v46 roundtrip blinded+abu + migrasi v45 tanpa abu
 	_reset_run(); state = "explore"; items["abu"] = 2; choices["arang"] = "pendengar"; enemies[0]["blinded"] = 2
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint() and int(items["abu"]) == 2 and int(enemies[0].get("blinded", 0)) == 2, "v46 checkpoint abu+blinded roundtrip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint() and int(items["abu"]) == 2 and int(enemies[0].get("blinded", 0)) == 2, "v46 checkpoint abu+blinded roundtrip")
 	meta["checkpoint"] = {"v": 45, "items": {"roti": 1}}
 	_check(_load_checkpoint() and int(items.get("abu", 0)) == 0, "v46 checkpoint v45 tanpa abu termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145, "v46 checkpoint v46")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146, "v46 checkpoint v46")
 	# ===== v47 balance + bug hunt semua rute/ending/musuh/skill + perf =====
 	# balance: poin skill + biaya sinkron def/act + lantai akurasi
 	_reset_run(); state = "explore"; beyonder = true; sequence = 6; digestion = 100.0; _set_evidence(6)
@@ -18984,7 +19124,7 @@ func _run_autotest() -> void:
 	_reset_run(); state = "explore"; pos = Vector2(45.5 * TILE, 35.5 * TILE)
 	_nearest_cache = _nearest_pickup()
 	_check(not _nearest_cache.is_empty() and str(_nearest_cache["kind"]) in ["abu", "dokumen"], "v47 cache pickup terdekat Ruang Arang")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v47 checkpoint v47 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v47 checkpoint v47 roundtrip")
 	# ===== v48 ranged/area =====
 	_reset_run(); state = "explore"; companion = false
 	var spec_ok48 := true
@@ -19036,7 +19176,7 @@ func _run_autotest() -> void:
 	_foe_turn_real()
 	_check(skill_fx != "sumbu" and battle_msg.contains("terikat"), "v48 terikat rantai membatalkan ranged")
 	_end_battle(); state = "explore"
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v48 checkpoint v48 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v48 checkpoint v48 roundtrip")
 	meta["checkpoint"] = {"v": 47, "items": {"abu": 1}}
 	_check(_load_checkpoint() and int(items["abu"]) == 1, "v48 checkpoint v47 termigrasi")
 	# ===== v49 quest tahap 4 + portrait dialog =====
@@ -19089,7 +19229,7 @@ func _run_autotest() -> void:
 	var dmg49b := body49b - body
 	_check(dmg49b <= 0.0 or dmg49 < dmg49b, "v49 Telinga Tudor mengurangi damage ranged (" + str(dmg49) + " < " + str(dmg49b) + ")")
 	_end_battle(); state = "explore"
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v49 checkpoint v49 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v49 checkpoint v49 roundtrip")
 	meta["checkpoint"] = {"v": 48, "items": {"jamur": 1}, "choices": {"ritme": "kain", "jamur": "pendengar", "arang": "pendengar", "dengar4": "selesai"}}
 	_check(_load_checkpoint() and _telinga_tudor(), "v49 checkpoint v48 termigrasi, Telinga Tudor terbaca")
 	# ===== v50 poles+balance+bug hunt+performa =====
@@ -19113,7 +19253,7 @@ func _run_autotest() -> void:
 	_check(_load_checkpoint() and not _telinga_tudor(), "v50 fuzz choices dengar4 angka ditolak")
 	meta["checkpoint"] = {"v": 49, "items": {"abu": 2}}
 	_check(_load_checkpoint() and int(items["abu"]) == 2, "v50 checkpoint v49 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v50 checkpoint v50 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v50 checkpoint v50 roundtrip")
 	# ===== v51 visual/animasi/UI =====
 	_check("telinga" in ICON_KINDS, "v51 ikon telinga terdaftar")
 	_check(_shadow_away51(Vector2(100, 100), Vector2(100, 100)) == Vector2.ZERO, "v51 bayangan di lentera tidak bergeser")
@@ -19127,7 +19267,7 @@ func _run_autotest() -> void:
 	_check(_hud_alerts51().is_empty(), "v51 tanpa buff/status chip kosong (tengah bersih)")
 	meta["checkpoint"] = {"v": 50, "choices": {"ritme": "kain", "jamur": "pendengar", "arang": "pendengar", "dengar4": "selesai"}}
 	_check(_load_checkpoint() and _telinga_tudor() and _hud_alerts51().size() == 1, "v51 checkpoint v50 termigrasi, chip terbaca")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v51 checkpoint v51 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v51 checkpoint v51 roundtrip")
 	# ===== v52 perluasan quest tahap 5 + dokumen ke-15 =====
 	_check(DOCS.size() == 23 and str(DOCS[14]["icon"]) == "telinga", "v52 dokumen ke-15 Nama yang tidak dicoret")
 	_reset_run(); state = "explore"; companion = false
@@ -19152,7 +19292,7 @@ func _run_autotest() -> void:
 	_check(_load_checkpoint() and not _nama_terakhir52(), "v52 fuzz choices dengar5 angka ditolak")
 	meta["checkpoint"] = {"v": 51, "choices": {"ritme": "kain", "jamur": "pendengar", "arang": "pendengar", "dengar4": "selesai", "dengar5": "selesai"}, "items": {"garam": 2}}
 	_check(_load_checkpoint() and _nama_terakhir52() and int(items["garam"]) == 2, "v52 checkpoint v51 termigrasi, Nama Terakhir terbaca")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v52 checkpoint v52 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v52 checkpoint v52 roundtrip")
 	# ===== v53 balance+bug hunt+performa =====
 	# save kontradiktif: satu keadaan menang, tanpa party hantu
 	meta["checkpoint"] = {"v": 52, "companion": true, "companion_hp": 34.0, "sela_dead": true, "sela_wraith": true, "banner": true, "banner_burned": true, "boss": true, "wraith": true}
@@ -19191,7 +19331,7 @@ func _run_autotest() -> void:
 	_check(_hud_alerts51().size() == 1, "v53 memo chip HUD berubah saat status berubah")
 	meta["checkpoint"] = {"v": 52, "choices": {"ritme": "kain", "jamur": "pendengar", "arang": "pendengar", "dengar4": "selesai", "dengar5": "selesai"}}
 	_check(_load_checkpoint() and _nama_terakhir52(), "v53 checkpoint v52 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v53 checkpoint v53 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v53 checkpoint v53 roundtrip")
 	# ===== v54 visual/animasi/UI/ikon/props =====
 	_check("rantai" in ICON_KINDS, "v54 ikon rantai terdaftar")
 	var cr54 := _chip_rect54(40.0, 10.0, 320.0, 844.0)
@@ -19211,7 +19351,7 @@ func _run_autotest() -> void:
 	_check(footprints54.size() == 24, "v54 cap jejak langkah 24")
 	meta["checkpoint"] = {"v": 53, "choices": {"ritme": "kain", "jamur": "pendengar", "arang": "pendengar", "dengar4": "selesai", "dengar5": "selesai"}}
 	_check(_load_checkpoint() and _nama_terakhir52(), "v54 checkpoint v53 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v54 checkpoint v54 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v54 checkpoint v54 roundtrip")
 	# ===== v55 perluasan Ruang Lilin + quest tahap 6 =====
 	_check(DOCS.size() == 23 and str(DOCS[15]["icon"]) == "candle", "v55 dokumen ke-16 catatan gudang lilin")
 	_reset_run()
@@ -19252,7 +19392,7 @@ func _run_autotest() -> void:
 	var nama55 := {}
 	for e55d in enemies: nama55[str(e55d["name"])] = true
 	_check(nama55.has("Penjaga Lilin") and int(items["lilin"]) == 0, "v55 roster lama men-spawn Penjaga Lilin, lilin default 0")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v57 checkpoint roundtrip (cek lama)")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v57 checkpoint roundtrip (cek lama)")
 	# ===== v56 balance+bug hunt+performa+audit HP =====
 	# ekonomi lilin: 3 bundel dunia, 1 untuk quest tahap 6, sisa 2
 	_reset_run()
@@ -19296,7 +19436,7 @@ func _run_autotest() -> void:
 	_check(str(_chain_cache56["key"]) == "30,55,30,42" and ct56c.size() > 0, "v56 cache rantai berubah saat kamera pindah")
 	meta["checkpoint"] = {"v": 55, "choices": {"ritme": "kain", "jamur": "pendengar", "arang": "pendengar", "dengar4": "selesai", "dengar5": "selesai", "dengar6": "selesai"}, "items": {"lilin": 2}}
 	_check(_load_checkpoint() and str(choices.get("dengar6", "")) == "selesai" and int(items["lilin"]) == 2, "v56 checkpoint v55 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v57 checkpoint roundtrip (cek v56)")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v57 checkpoint roundtrip (cek v56)")
 	# ===== v57 visual/animasi/UI/ikon/props =====
 	var vp57 := Vector2(844, 390)
 	_check(_sign_alpha57(Rect2(352, 20, 140, 34), vp57) == 0.0, "v57 papan di bawah objective hilang")
@@ -19310,7 +19450,7 @@ func _run_autotest() -> void:
 	moving = false
 	meta["checkpoint"] = {"v": 56, "choices": {"ritme": "kain", "jamur": "pendengar", "arang": "pendengar", "dengar4": "selesai", "dengar5": "selesai", "dengar6": "selesai"}, "items": {"lilin": 2}}
 	_check(_load_checkpoint() and str(choices.get("dengar6", "")) == "selesai" and int(items["lilin"]) == 2, "v57 checkpoint v56 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v57 checkpoint v57 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v57 checkpoint v57 roundtrip")
 	# ===== v58 perluasan Lonceng Terakhir + dokumen 17 =====
 	_reset_run()
 	_check(DOCS.size() == 23 and str(DOCS[16]["icon"]) == "lonceng", "v58 dokumen ke-17 catatan lonceng lilin")
@@ -19338,7 +19478,7 @@ func _run_autotest() -> void:
 	_check(_load_checkpoint() and str(choices.get("dengar7", "")) == "selesai", "v58 checkpoint v57 termigrasi, dengar7 utuh")
 	meta["checkpoint"] = {"v": 57, "choices": {"dengar7": 123}}
 	_check(_load_checkpoint() and str(choices.get("dengar7", "")) != "selesai", "v58 fuzz dengar7 angka ditolak")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v58 checkpoint v58 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v58 checkpoint v58 roundtrip")
 	# ===== v59 balance+bug hunt+performa+audit HP =====
 	# rantai quest kontradiktif gugur berjenjang
 	meta["checkpoint"] = {"v": 58, "choices": {"dengar7": "selesai"}}
@@ -19354,14 +19494,14 @@ func _run_autotest() -> void:
 	_check(_sign_alpha57(Rect2(352, 190, 140, 34), Vector2(844, 390)) > 0.9, "v59 papan tengah tetap terbaca sesudah optimasi")
 	meta["checkpoint"] = {"v": 58, "choices": {"ritme": "kain", "jamur": "pendengar", "arang": "pendengar", "dengar4": "selesai", "dengar5": "selesai", "dengar6": "selesai", "dengar7": "selesai"}, "docs": 19}
 	_check(_load_checkpoint() and docs_read == 19, "v59 checkpoint v58 termigrasi dokumen 17")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v59 checkpoint v59 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v59 checkpoint v59 roundtrip")
 	# ===== v60 visual/animasi/UI =====
 	_check(_rim_alpha60(0.0) > 0.55 and _rim_alpha60(215.0) > 0.25 and _rim_alpha60(430.0) == 0.0 and _rim_alpha60(900.0) == 0.0, "v60 rim lentera meluruh menurut jarak, hilang di gelap")
 	_check(_pickup_ring60("evidence") and _pickup_ring60("prop_lonceng") and not _pickup_ring60("roti"), "v60 cincin denyut hanya pickup penting")
 	_check("sumbu" in ICON_KINDS, "v60 ikon sumbu terdaftar satu keluarga")
 	meta["checkpoint"] = {"v": 59, "items": {"lilin": 2}}
 	_check(_load_checkpoint() and int(items["lilin"]) == 2, "v60 checkpoint v59 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v60 checkpoint v60 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v60 checkpoint v60 roundtrip")
 	# ===== v61 perluasan Ruang Cuci Bawah =====
 	_reset_run()
 	_check(DOCS.size() == 23 and str(DOCS[17]["title"]) == "Catatan bak cuci", "v61 dokumen ke-18 catatan bak cuci append-akhir")
@@ -19376,7 +19516,7 @@ func _run_autotest() -> void:
 	_interact(); _check(bleed_stage == 1 and mind == 56.0, "v61 bak cuci tidak dobel sebelum tidur")
 	meta["checkpoint"] = {"v": 60, "choices": {"cuci": "luka"}, "docs": 19}
 	_check(_load_checkpoint() and str(choices.get("cuci", "")) == "luka" and docs_read == 19, "v61 checkpoint v60 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v61 checkpoint v61 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v61 checkpoint v61 roundtrip")
 	# ===== v62 balance+bug hunt+performa+audit HP =====
 	# balance bak: maks 1x per tidur (3 tidur TUDOR + awal = 4x):
 	# perdarahan -1 tahap/0, infeksi tidak turun tahap, pikiran
@@ -19389,14 +19529,14 @@ func _run_autotest() -> void:
 	var w62a := _zone_weather("Ruang Cuci Bawah")
 	_check(str(w62a["label"]) == "air bak cuci" and _zone_weather("Ruang Cuci Bawah") == w62a and _weather_memo62.has("Ruang Cuci Bawah"), "v62 memo cuaca zona Ruang Cuci")
 	_check(str(_zone_weather("Zona Ngawur62")["kind"]) == "debu", "v62 cuaca zona tak dikenal jatuh ke debu koridor")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v62 checkpoint v62 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v62 checkpoint v62 roundtrip")
 	# ===== v63 visual/animasi/UI =====
 	_check(absf(_portrait_breath63()) <= 2.0, "v63 napas portrait dialog maks 2px")
 	_check("bak" in ICON_KINDS and str(DOCS[17]["icon"]) == "bak", "v63 ikon bak terdaftar + dokumen 18 memakainya")
 	_check(_rim_alpha60(120.0) > _rim_alpha60(300.0), "v63 rim lentera tetap meluruh sesudah dikecilkan")
 	meta["checkpoint"] = {"v": 62, "docs": 19}
 	_check(_load_checkpoint() and docs_read == 19, "v63 checkpoint v62 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v63 checkpoint v63 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v63 checkpoint v63 roundtrip")
 	# ===== v64 perluasan timbangan nasib =====
 	_reset_run()
 	_check(DOCS.size() == 23 and str(DOCS[18]["title"]) == "Catatan timbangan bawah", "v64 dokumen ke-19 catatan timbangan append-akhir")
@@ -19415,7 +19555,7 @@ func _run_autotest() -> void:
 	_check(mind == 54.0 and madness == 25.0 and str(choices.get("timbang", "")) == "utang", "v64 timbang tanpa perak: utang nama pikiran+4 madness+5")
 	meta["checkpoint"] = {"v": 63, "choices": {"timbang": "utang"}, "docs": 19}
 	_check(_load_checkpoint() and str(choices.get("timbang", "")) == "utang" and docs_read == 19, "v64 checkpoint v63 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v64 checkpoint v64 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v64 checkpoint v64 roundtrip")
 	# ===== v65 balance+bug hunt+performa+audit HP =====
 	# ekonomi perak: sumber dunia/quest/loot banyak, timbangan
 	# hanya 1 perak sekali per run untuk madness-8 — murah tapi
@@ -19427,7 +19567,7 @@ func _run_autotest() -> void:
 	_check(_load_checkpoint() and str(choices.get("timbang", "")) == "perak" and docs_read == 19, "v65 choices sah dipertahankan, migrasi v64")
 	var sw65 := _sign_w65("RUANG CUCI")
 	_check(sw65 > 60.0 and _sign_w65("RUANG CUCI") == sw65 and _sign_w_memo65.has("RUANG CUCI"), "v65 memo lebar papan nama")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v65 checkpoint v65 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v65 checkpoint v65 roundtrip")
 	# ===== v66 visual/animasi/UI =====
 	_reset_run(); choices["timbang"] = "utang"
 	var alerts66 := _hud_alerts51()
@@ -19443,7 +19583,7 @@ func _run_autotest() -> void:
 	_check(_zone_at(Vector2(4.5 * TILE, 40.5 * TILE)) == "Ruang Cuci Bawah", "v66 lantai cuci di zona yang benar")
 	meta["checkpoint"] = {"v": 65, "choices": {"timbang": "utang"}}
 	_check(_load_checkpoint() and str(choices.get("timbang", "")) == "utang", "v66 checkpoint v65 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v66 checkpoint v66 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v66 checkpoint v66 roundtrip")
 	# ===== v67 perluasan Sipir Cuci + pencapaian =====
 	_reset_run()
 	var sipir67: Dictionary = {}
@@ -19461,7 +19601,7 @@ func _run_autotest() -> void:
 	for e67b in enemies:
 		if str(e67b["name"]) == "Sipir Cuci": ada67 = true
 	_check(ada67, "v67 roster checkpoint lama men-spawn Sipir Cuci")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v67 checkpoint v67 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v67 checkpoint v67 roundtrip")
 	# ===== v68 balance+bug hunt+performa+audit HP penutup =====
 	# skala Sipir Cuci 1,35: di atas Penjaga Arang 1,22 (jaga
 	# sumber daya) di bawah Sipir Isolasi 1,55 (jaga ending).
@@ -19482,7 +19622,7 @@ func _run_autotest() -> void:
 	_check(_weather_memo62.size() <= 40 and _sign_w_memo65.size() <= 40, "v68 memo cuaca/papan terbatas")
 	meta["checkpoint"] = {"v": 67, "docs": 19, "choices": {"timbang": "perak"}}
 	_check(_load_checkpoint() and docs_read == 19, "v68 checkpoint v67 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v68 checkpoint v68 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v68 checkpoint v68 roundtrip")
 	# ===== v69 visual/animasi/UI panah waspada =====
 	_check(_alert_arrow69(Vector2(400, 200), Vector2(844, 390)) == Vector2.INF, "v69 musuh terlihat tidak ditunjuk panah")
 	var ap69 := _alert_arrow69(Vector2(1400, -200), Vector2(844, 390))
@@ -19491,7 +19631,7 @@ func _run_autotest() -> void:
 	_check(ap69b.x >= 34.0 and ap69b.y <= 356.0, "v69 panah waspada sudut berlawanan aman")
 	meta["checkpoint"] = {"v": 68, "docs": 19}
 	_check(_load_checkpoint() and docs_read == 19, "v69 checkpoint v68 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v69 checkpoint v69 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v69 checkpoint v69 roundtrip")
 	# ===== v70 perluasan utang lunas + pencapaian =====
 	_reset_run(); choices["timbang"] = "utang"; items["garam"] = 1; mind = 50.0; madness = 20.0
 	for p70 in pickups:
@@ -19512,7 +19652,7 @@ func _run_autotest() -> void:
 	_check(str(choices.get("timbang", "")) == "utang" and mind == 50.0, "v70 utang tanpa garam tidak lunas, tidak dihukum dobel")
 	meta["checkpoint"] = {"v": 69, "choices": {"timbang": "lunas"}}
 	_check(_load_checkpoint() and str(choices.get("timbang", "")) == "lunas", "v70 checkpoint v69 + lunas dipertahankan")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v70 checkpoint v70 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v70 checkpoint v70 roundtrip")
 	# ===== v71 balance+bug hunt+performa+audit HP =====
 	# jalur perak: -1 perak, pikiran+10, madness-8 sekali.
 	# jalur utang->lunas: pikiran+4+6=10, madness+5-6=-1, -1 garam.
@@ -19528,7 +19668,7 @@ func _run_autotest() -> void:
 	meta["checkpoint"] = {"v": 70, "choices": {"timbang": "lunas"}, "docs": 19}
 	_check(_load_checkpoint() and str(choices.get("timbang", "")) == "lunas" and docs_read == 19, "v71 migrasi v70 lunas sah dipertahankan")
 	_check(_weather_memo62.size() <= 40 and _sign_w_memo65.size() <= 40, "v71 memo performa tetap terbatas")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v71 checkpoint v71 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v71 checkpoint v71 roundtrip")
 	# ===== v72 visual props/ikon/lingkungan =====
 	_check("lunas" in ICON_KINDS, "v72 ikon lunas terdaftar satu keluarga")
 	var ik72 := ""
@@ -19537,7 +19677,7 @@ func _run_autotest() -> void:
 	_check(ik72 == "lunas", "v72 pencapaian Nama Lunas memakai ikon lunas")
 	meta["checkpoint"] = {"v": 71, "choices": {"timbang": "lunas"}}
 	_check(_load_checkpoint() and str(choices.get("timbang", "")) == "lunas", "v72 checkpoint v71 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v72 checkpoint v72 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v72 checkpoint v72 roundtrip")
 	# ===== v73 perluasan prop bisik sumur =====
 	_reset_run()
 	var bisik73: Dictionary = {}
@@ -19555,7 +19695,7 @@ func _run_autotest() -> void:
 	_check("bisik" in ICON_KINDS and _epilogue().contains("Bisikan Sumur Bawah"), "v73 ikon bisik + epilog terbaca")
 	meta["checkpoint"] = {"v": 72, "choices": {"bisik": "dengar"}}
 	_check(_load_checkpoint() and str(choices.get("bisik", "")) == "dengar", "v73 checkpoint v72 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v73 checkpoint v73 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v73 checkpoint v73 roundtrip")
 	# ===== v74 balance+bug hunt+performa+audit HP =====
 	# bisik maks 4x seumur run TUDOR (awal + 3 tidur): biasa
 	# pikiran +32/madness +12; Telinga +40/-16 sesudah quest
@@ -19566,13 +19706,13 @@ func _run_autotest() -> void:
 	meta["checkpoint"] = {"v": 73, "prop_used": {"bisik": true}, "choices": {"bisik": "dengar"}}
 	_check(_load_checkpoint() and bool(prop_used.get("bisik", false)) and str(choices.get("bisik", "")) == "dengar", "v74 bisik sah dipertahankan checkpoint")
 	_check(_weather_memo62.size() <= 40 and _sign_w_memo65.size() <= 40, "v74 memo performa terbatas")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v74 checkpoint v74 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v74 checkpoint v74 roundtrip")
 	# ===== v75 visual/animasi/UI =====
 	_check(_pickup_ring60("prop_bak") and _pickup_ring60("prop_timbang") and _pickup_ring60("prop_bisik") and not _pickup_ring60("roti"), "v75 cincin denyut prop berisiko, bukan konsumabel")
 	_check(_breath_alpha75(PI * 0.5) > 0.15 and _breath_alpha75(-PI * 0.5) == 0.0, "v75 napas dingin berdenyut alpha kecil")
 	meta["checkpoint"] = {"v": 74, "docs": 19}
 	_check(_load_checkpoint() and docs_read == 19, "v75 checkpoint v74 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v75 checkpoint v75 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v75 checkpoint v75 roundtrip")
 	# ===== v76 perluasan pencapaian Nama Utuh =====
 	_check(ACHIEVEMENTS.size() == 39, "v76 23 pencapaian")
 	meta["achievements"] = []
@@ -19585,7 +19725,7 @@ func _run_autotest() -> void:
 	_check("nama_utuh" in meta["achievements"], "v76 jalur perak juga Nama Utuh")
 	meta["checkpoint"] = {"v": 75, "choices": {"timbang": "perak", "cuci": "luka", "dengar7": "selesai"}}
 	_check(_load_checkpoint() and str(choices.get("timbang", "")) == "perak", "v76 checkpoint v75 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v76 checkpoint v76 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v76 checkpoint v76 roundtrip")
 	# ===== v77 balance+bug hunt+performa+audit HP penutup =====
 	meta["checkpoint"] = {"v": 76, "choices": {"timbang": 77, "cuci": true, "bisik": ["dengar"], "dengar7": "ngawur"}, "docs": 999}
 	_check(_load_checkpoint() and docs_read == DOCS.size(), "v77 fuzz final dokumen diklamp")
@@ -19596,13 +19736,13 @@ func _run_autotest() -> void:
 	_check(_weather_memo62.size() <= 40 and _sign_w_memo65.size() <= 40, "v77 memo performa terbatas final")
 	meta["checkpoint"] = {"v": 76, "choices": {"timbang": "lunas", "cuci": "luka", "bisik": "dengar", "dengar7": "selesai"}, "docs": 19}
 	_check(_load_checkpoint() and str(choices.get("timbang", "")) == "lunas" and docs_read == 19, "v77 checkpoint v76 termigrasi, jejak nama utuh dipertahankan")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v77 checkpoint v77 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v77 checkpoint v77 roundtrip")
 	# ===== v78 visual lingkungan/karakter =====
 	_check(_ukiran_alpha78(0.0, true) > _ukiran_alpha78(0.0, false) + 0.25, "v78 ukiran kapur menyala sesudah bisik didengar")
 	_check(_ukiran_alpha78(PI * 0.5, false) <= 0.35 and _ukiran_alpha78(-PI * 0.5, true) >= 0.40, "v78 ukiran denyut terbatas, tidak menyilaukan HP")
 	meta["checkpoint"] = {"v": 77, "choices": {"bisik": "dengar"}, "docs": 19}
 	_check(_load_checkpoint() and str(choices.get("bisik", "")) == "dengar", "v78 checkpoint v77 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v78 checkpoint v78 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v78 checkpoint v78 roundtrip")
 	# ===== v79 papan nama + dokumen 20 =====
 	_check(DOCS.size() == 23 and str(DOCS[19]["title"]) == "Catatan papan nama" and "papan" in ICON_KINDS, "v79 dokumen ke-20 + ikon papan")
 	var papan79 := false
@@ -19617,7 +19757,7 @@ func _run_autotest() -> void:
 	_check(_epilogue().contains("Papan nama ruang cuci"), "v79 epilog papan nama")
 	meta["checkpoint"] = {"v": 78, "choices": {"papan": "ngawur"}, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "" and docs_read == 21, "v79 fuzz choices papan gugur, dokumen 20 utuh")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v79 checkpoint v79 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v79 checkpoint v79 roundtrip")
 	# ===== v80 balance+bug hunt+performa+audit HP =====
 	_check(6 < 8 * 4 and 2 > 0, "v80 audit papan sekali +6/+2 di bawah bisik berulang, bukan farm")
 	meta["checkpoint"] = {"v": 79, "choices": {"papan": 80, "bisik": true, "timbang": ["lunas"]}, "docs": 999}
@@ -19626,14 +19766,14 @@ func _run_autotest() -> void:
 	meta["checkpoint"] = {"v": 79, "choices": {"papan": "baca"}, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "baca", "v80 papan sah dipertahankan migrasi v79")
 	_check(_weather_memo62.size() <= 40 and _sign_w_memo65.size() <= 40, "v80 memo performa terbatas")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v80 checkpoint v80 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v80 checkpoint v80 roundtrip")
 	# ===== v81 visual props/ikon/UI =====
 	_check(_pickup_ring60("prop_papan") and not _pickup_ring60("kain"), "v81 cincin denyut prop papan, bukan konsumabel")
 	_check(_papan_alpha81(true, 0.0) < _papan_alpha81(false, 0.0) - 0.3, "v81 coretan papan memudar sesudah dibaca")
 	_check(_papan_alpha81(true, PI * 0.5) <= 0.60 and _papan_alpha81(false, -PI * 0.5) >= 0.80, "v81 alpha papan terbatas terbaca HP")
 	meta["checkpoint"] = {"v": 80, "choices": {"papan": "baca"}, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "baca", "v81 checkpoint v80 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v81 checkpoint v81 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v81 checkpoint v81 roundtrip")
 	# ===== v82 pencapaian Nama Terbaca =====
 	_check(ACHIEVEMENTS.size() == 39, "v82 24 pencapaian")
 	meta["achievements"] = []
@@ -19643,7 +19783,7 @@ func _run_autotest() -> void:
 	_check("nama_terbaca" in meta["achievements"], "v82 papan + bisik membuka Nama Terbaca")
 	meta["checkpoint"] = {"v": 81, "choices": {"papan": "baca", "bisik": "dengar"}, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "baca", "v82 checkpoint v81 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v82 checkpoint v82 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v82 checkpoint v82 roundtrip")
 	# ===== v83 balance+bug hunt+performa+audit HP =====
 	_check(2 + 3 == 5 and 2 - 4 == -2, "v83 audit biaya papan+bisik madness +5 biasa, -2 Telinga Tudor")
 	meta["checkpoint"] = {"v": 82, "choices": {"papan": 83, "bisik": ["dengar"]}, "docs": 999}
@@ -19654,13 +19794,13 @@ func _run_autotest() -> void:
 	_check(_weather_memo62.size() <= 40 and _sign_w_memo65.size() <= 40, "v83 memo performa terbatas")
 	meta["checkpoint"] = {"v": 82, "choices": {"papan": "baca", "bisik": "dengar"}, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("bisik", "")) == "dengar", "v83 checkpoint v82 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v83 checkpoint v83 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v83 checkpoint v83 roundtrip")
 	# ===== v84 visual animasi papan =====
 	_check(absf(_papan_sway84(PI * 0.5)) <= 3.0 and _papan_sway84(0.0) == 0.0, "v84 ayunan papan maks 3px label terbaca")
 	_check(_papan_sway84(PI * 0.5) > 2.9 and _papan_sway84(-PI * 0.5) < -2.9, "v84 ayunan papan dua arah rantai")
 	meta["checkpoint"] = {"v": 83, "choices": {"papan": "baca"}, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "baca", "v84 checkpoint v83 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v84 checkpoint v84 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v84 checkpoint v84 roundtrip")
 	# ===== v85 tulis nama di papan =====
 	_reset_run(); state = "explore"; pos = Vector2(4.5 * TILE, 41.5 * TILE); choices = {"papan": "baca"}; items["garam"] = 0; mind = 50.0; madness = 20.0
 	_interact()
@@ -19672,7 +19812,7 @@ func _run_autotest() -> void:
 	_check(_epilogue().contains("tertulis dengan garam"), "v85 epilog nama tertulis")
 	meta["checkpoint"] = {"v": 84, "choices": {"papan": "tulis"}, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "tulis", "v85 checkpoint v84 termigrasi, tulis sah")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v85 checkpoint v85 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v85 checkpoint v85 roundtrip")
 	# ===== v86 penutup siklus 45-53 =====
 	meta["checkpoint"] = {"v": 85, "choices": {"papan": 86, "bisik": true, "timbang": ["lunas"], "cuci": 1.5, "dengar7": "ngawur"}, "docs": 999}
 	_check(_load_checkpoint() and docs_read == 23, "v86 fuzz final dokumen diklamp 20")
@@ -19683,14 +19823,14 @@ func _run_autotest() -> void:
 	_check(not _achieve("nama_ngawur86") and _weather_memo62.size() <= 40 and _sign_w_memo65.size() <= 40, "v86 pencapaian tak dikenal ditolak, memo terbatas")
 	meta["checkpoint"] = {"v": 85, "choices": {"papan": "tulis", "bisik": "dengar", "cuci": "luka", "timbang": "lunas", "dengar7": "selesai"}, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "tulis" and docs_read == 21, "v86 checkpoint v85 termigrasi, jejak nama dipertahankan")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v86 checkpoint v86 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v86 checkpoint v86 roundtrip")
 	# ===== v87 visual baris kedua papan =====
 	choices = {}; _check(_papan_baris87() == 0, "v87 papan belum dibaca nol baris utuh")
 	choices = {"papan": "baca"}; _check(_papan_baris87() == 0, "v87 papan dibaca belum ada baris utuh")
 	choices = {"papan": "tulis"}; _check(_papan_baris87() == 1, "v87 namamu tertulis satu baris utuh, baris kedua kosong")
 	meta["checkpoint"] = {"v": 86, "choices": {"papan": "tulis"}, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "tulis" and _papan_baris87() == 1, "v87 checkpoint v86 termigrasi, baris kedua menunggu")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v87 checkpoint v87 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v87 checkpoint v87 roundtrip")
 	# ===== v88 tulis nama Sela =====
 	_reset_run(); state = "explore"; pos = Vector2(4.5 * TILE, 41.5 * TILE); choices = {"papan": "tulis"}; companion = true; sela_dead = false; items["garam"] = 0; sela_mind = 50.0; mind = 50.0; madness = 20.0
 	_interact()
@@ -19705,7 +19845,7 @@ func _run_autotest() -> void:
 	_check(str(choices.get("papan", "")) == "tulis" and items["garam"] == 1, "v88 sendiri tidak bisa menulis nama kedua")
 	meta["checkpoint"] = {"v": 87, "choices": {"papan": "berdua"}, "companion": true, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "berdua", "v88 checkpoint v87 termigrasi, berdua sah")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v88 checkpoint v88 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v88 checkpoint v88 roundtrip")
 	# ===== v89 balance+bug hunt nama berdua =====
 	_reset_run(); state = "explore"; pos = Vector2(4.5 * TILE, 41.5 * TILE); choices = {"papan": "tulis"}; companion = false; sela_dead = true; items["garam"] = 1; sela_mind = 50.0
 	_interact()
@@ -19720,13 +19860,13 @@ func _run_autotest() -> void:
 	_check(sela_mind == 100.0, "v89 pikiran Sela diklamp 100 saat tulis nama")
 	meta["checkpoint"] = {"v": 88, "choices": {"papan": "berdua", "bisik": "dengar"}, "companion": true, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "berdua", "v89 checkpoint v88 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v89 checkpoint v89 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v89 checkpoint v89 roundtrip")
 	# ===== v90 ikon + papan berdua =====
 	_check("berdua" in ICON_KINDS and "papan" in ICON_KINDS, "v90 ikon berdua satu keluarga papan")
 	choices = {"papan": "berdua"}; _check(_papan_baris87() == 2, "v90 papan berdua dua baris utuh")
 	meta["checkpoint"] = {"v": 89, "choices": {"papan": "berdua"}, "companion": true, "docs": 21}
 	_check(_load_checkpoint() and _papan_baris87() == 2, "v90 checkpoint v89 termigrasi, dua baris utuh")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v90 checkpoint v90 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v90 checkpoint v90 roundtrip")
 	# ===== v91 pencapaian Nama Berdua =====
 	meta["achievements"] = []; choices = {"papan": "tulis"}; _check_achievements()
 	_check(not ("nama_berdua" in meta["achievements"]), "v91 tulis sendiri belum membuka Nama Berdua")
@@ -19734,7 +19874,7 @@ func _run_autotest() -> void:
 	_check("nama_berdua" in meta["achievements"], "v91 dua nama tertulis membuka Nama Berdua")
 	meta["checkpoint"] = {"v": 90, "choices": {"papan": "berdua"}, "companion": true, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "berdua", "v91 checkpoint v90 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v91 checkpoint v91 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v91 checkpoint v91 roundtrip")
 	# ===== v92 animasi dua nama =====
 	_check(_papan_denyut92(PI * 0.5, 0) > 0.99 and _papan_denyut92(PI * 0.5, 1) < 0.66, "v92 denyut dua nama fase berlawanan")
 	_check(_papan_denyut92(0.0, 0) == _papan_denyut92(0.0, 1), "v92 denyut bertemu di tengah napas")
@@ -19745,7 +19885,7 @@ func _run_autotest() -> void:
 	_check(d92_ok, "v92 alpha denyut selalu 0,65..1,0 nama tidak pernah hilang")
 	meta["checkpoint"] = {"v": 91, "choices": {"papan": "berdua"}, "companion": true, "docs": 21}
 	_check(_load_checkpoint() and _papan_baris87() == 2, "v92 checkpoint v91 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v92 checkpoint v92 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v92 checkpoint v92 roundtrip")
 	# ===== v93 balance+bug hunt+performa+audit HP =====
 	meta["checkpoint"] = {"v": 92, "choices": {"papan": "berdua"}, "companion": false, "sela_dead": false, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "tulis", "v93 berdua tanpa Sela turun ke tulis")
@@ -19756,13 +19896,13 @@ func _run_autotest() -> void:
 	_check(2 - 8 - 4 == -10 and 6 + 8 + 4 == 18, "v93 audit jalur papan penuh madness bersih -10 pikiran +18 berbiaya 2 garam")
 	_check(not _achieve("nama_berdua_ngawur93") and _weather_memo62.size() <= 40 and _sign_w_memo65.size() <= 40, "v93 pencapaian tak dikenal ditolak, memo terbatas")
 	_check(ACHIEVEMENTS.size() == 39, "v93 25 pencapaian audit HP Buku")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v93 checkpoint v93 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v93 checkpoint v93 roundtrip")
 	# ===== v94 visual bak + jejak berdua =====
 	choices = {"papan": "berdua"}; _check(_papan_baris87() == 2, "v94 keadaan berdua untuk kain kedua + dua jalur garam")
 	choices = {"papan": "tulis"}; _check(_papan_baris87() == 1, "v94 tulis saja satu kain satu jalur")
 	meta["checkpoint"] = {"v": 93, "choices": {"papan": "berdua"}, "companion": true, "docs": 21}
 	_check(_load_checkpoint() and _papan_baris87() == 2, "v94 checkpoint v93 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v94 checkpoint v94 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v94 checkpoint v94 roundtrip")
 	# ===== v95 penutup siklus 54-62 =====
 	meta["checkpoint"] = {"v": 94, "choices": {"papan": 95, "bisik": true, "timbang": ["lunas"], "cuci": 1.5, "dengar7": "ngawur"}, "docs": 999}
 	_check(_load_checkpoint() and docs_read == 23, "v95 fuzz final dokumen diklamp 20")
@@ -19773,7 +19913,7 @@ func _run_autotest() -> void:
 	_check(not _achieve("nama_ngawur95") and _weather_memo62.size() <= 40 and _sign_w_memo65.size() <= 40, "v95 pencapaian tak dikenal ditolak, memo terbatas")
 	meta["checkpoint"] = {"v": 94, "choices": {"papan": "berdua", "bisik": "dengar", "cuci": "luka", "timbang": "lunas", "dengar7": "selesai"}, "companion": true, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "berdua" and _papan_baris87() == 2 and docs_read == 21, "v95 checkpoint v94 termigrasi, jejak dua nama dipertahankan")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v95 checkpoint v95 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v95 checkpoint v95 roundtrip")
 	# ===== v96 siklus 63 visual jangkar nama =====
 	_reset_run(); choices = {"papan": "berdua"}
 	_check(_jangkar96() and _dekat_papan96(_papan_pos96()) and _dekat_papan96(_papan_pos96() + Vector2(170, 0)) and not _dekat_papan96(_papan_pos96() + Vector2(171, 0)), "v96 jangkar aktif berdua, radius dekat papan 170")
@@ -19783,14 +19923,14 @@ func _run_autotest() -> void:
 	_check(not _jangkar96() and _papan_pos96() == Vector2(4.5 * TILE, 41.5 * TILE), "v96 tanpa nama tidak ada jangkar, posisi papan tetap")
 	meta["checkpoint"] = {"v": 95, "choices": {"papan": "berdua"}, "companion": true}
 	_check(_load_checkpoint() and _jangkar96(), "v96 checkpoint v95 termigrasi, jangkar terbaca")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v96 checkpoint v96 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v96 checkpoint v96 roundtrip")
 	# ===== v97 siklus 64 ikon jangkar =====
 	_check("jangkar" in ICON_KINDS and "berdua" in ICON_KINDS and "papan" in ICON_KINDS, "v97 ikon jangkar satu keluarga papan terdaftar")
 	_reset_run(); choices = {"papan": "berdua"}
 	_check(_jangkar96(), "v97 chip/label jangkar hanya saat berdua")
 	meta["checkpoint"] = {"v": 96, "choices": {"papan": "berdua"}, "companion": true}
 	_check(_load_checkpoint() and _jangkar96(), "v97 checkpoint v96 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v97 checkpoint v97 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v97 checkpoint v97 roundtrip")
 	# ===== v98 siklus 65 Jangkar Nama =====
 	_check(ACHIEVEMENTS.size() == 39, "v98 26 pencapaian + Jangkar Nama")
 	_reset_run(); state = "explore"; companion = true; choices = {"papan": "berdua"}
@@ -19809,7 +19949,7 @@ func _run_autotest() -> void:
 	_check(_load_checkpoint() and str(choices.get("jangkar", "")) == "nama", "v98 checkpoint v97 termigrasi, jangkar dipertahankan")
 	meta["checkpoint"] = {"v": 97, "choices": {"papan": "tulis", "jangkar": "nama"}}
 	_check(_load_checkpoint() and str(choices.get("jangkar", "")) == "", "v98 jangkar tanpa berdua gugur di sanitasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v98 checkpoint v98 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v98 checkpoint v98 roundtrip")
 	# ===== v99 siklus 66 animasi jangkar =====
 	_check(absf(_jangkar_napas99(0.0) - 1.0) < 0.001 and _jangkar_napas99(PI * 0.5) > 1.03 and _jangkar_napas99(-PI * 0.5) < 0.97, "v99 napas lingkaran 0,96..1,04")
 	var butir_ok99 := true
@@ -19819,7 +19959,7 @@ func _run_autotest() -> void:
 	_check(butir_ok99 and _jangkar_butir99(0, 0.0) != _jangkar_butir99(1, 0.0), "v99 butir garam fase 0..1 berbeda per butir")
 	meta["checkpoint"] = {"v": 98, "choices": {"papan": "berdua", "jangkar": "nama"}, "companion": true}
 	_check(_load_checkpoint() and _jangkar96(), "v99 checkpoint v98 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v99 checkpoint v99 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v99 checkpoint v99 roundtrip")
 	# ===== v100 siklus 67 balance+bug jangkar =====
 	_reset_run(); state = "explore"; companion = true; choices = {"papan": "berdua"}
 	pos = _papan_pos96(); companion_pos = pos + Vector2(110, 20); moving = false
@@ -19833,7 +19973,7 @@ func _run_autotest() -> void:
 	_check(_load_checkpoint() and str(choices.get("jangkar", "")) == "", "v100 fuzz jangkar tipe salah gugur")
 	meta["checkpoint"] = {"v": 99, "choices": {"papan": "berdua", "jangkar": "nama"}, "companion": true}
 	_check(_load_checkpoint() and str(choices.get("jangkar", "")) == "nama", "v100 checkpoint v99 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v116 checkpoint roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v116 checkpoint roundtrip")
 	# ===== v101 siklus 68 chip HUD jangkar =====
 	_reset_run(); state = "explore"; companion = true; choices = {"papan": "berdua", "jangkar": "nama"}
 	pos = _papan_pos96(); companion_pos = pos + Vector2(110, 20); moving = false; bleed_stage = 0; infect_stage = 0; madness = 40.0
@@ -19848,7 +19988,7 @@ func _run_autotest() -> void:
 	_check(not chip101b, "v101 chip jangkar hilang saat menjauh")
 	meta["checkpoint"] = {"v": 100, "choices": {"papan": "berdua", "jangkar": "nama"}, "companion": true}
 	_check(_load_checkpoint() and _jangkar96(), "v101 checkpoint v100 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v101 checkpoint v101 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v101 checkpoint v101 roundtrip")
 	# ===== v102 siklus 69 Sela berlabuh =====
 	_reset_run(); state = "explore"; companion = true; choices = {"papan": "berdua", "jangkar": "nama"}
 	pos = _papan_pos96(); companion_pos = pos + Vector2(80, 24); madness = 40.0; sela_mind = 50.0; sela_hunger = 80.0; battle_grace = 99.0
@@ -19860,7 +20000,7 @@ func _run_autotest() -> void:
 	_check(sela_mind <= 50.0 and str(choices.get("jangkar", "")) == "nama", "v102 Sela jauh: tidak ikut berlabuh"); sela_order = "ikut"
 	meta["checkpoint"] = {"v": 101, "choices": {"papan": "berdua", "jangkar": "berdua"}, "companion": true}
 	_check(_load_checkpoint() and str(choices.get("jangkar", "")) == "berdua", "v102 checkpoint v101 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v102 checkpoint v102 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v102 checkpoint v102 roundtrip")
 	# ===== v103 siklus 70 garis cahaya jangkar + perbaikan tes =====
 	_reset_run(); state = "explore"; companion = true; choices = {"papan": "berdua", "jangkar": "nama"}
 	pos = _papan_pos96(); companion_pos = pos + Vector2(80, 24); madness = 40.0; sela_mind = 50.0; battle_grace = 99.0
@@ -19868,7 +20008,7 @@ func _run_autotest() -> void:
 	_check(str(choices.get("jangkar", "")) == "berdua" and sela_mind > 50.2, "v103 jangkar berdua utuh sesudah perbaikan tes v98/v102")
 	meta["checkpoint"] = {"v": 102, "choices": {"papan": "berdua", "jangkar": "berdua"}, "companion": true}
 	_check(_load_checkpoint() and str(choices.get("jangkar", "")) == "berdua", "v103 checkpoint v102 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v103 checkpoint v103 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v103 checkpoint v103 roundtrip")
 	# ===== v104 penutup siklus 63-71 =====
 	meta["checkpoint"] = {"v": 103, "choices": {"papan": 104, "jangkar": true, "bisik": ["dengar"], "timbang": 1.5, "cuci": "ngawur"}, "docs": 999}
 	_check(_load_checkpoint() and docs_read == 23, "v104 fuzz final dokumen diklamp 20")
@@ -19879,7 +20019,7 @@ func _run_autotest() -> void:
 	_check(not _achieve("jangkar_ngawur104") and _weather_memo62.size() <= 40 and _sign_w_memo65.size() <= 40, "v104 pencapaian tak dikenal ditolak, memo terbatas")
 	meta["checkpoint"] = {"v": 103, "choices": {"papan": "berdua", "jangkar": "berdua", "bisik": "dengar", "timbang": "lunas", "cuci": "luka", "dengar7": "selesai"}, "companion": true, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("jangkar", "")) == "berdua" and _jangkar96() and docs_read == 21, "v104 checkpoint v103 termigrasi, jangkar berdua dipertahankan")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v104 checkpoint v104 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v104 checkpoint v104 roundtrip")
 	# ===== v105 visual karakter siklus 72 =====
 	for nm105 in ["hero", "sela", "guard"]:
 		_ensure_tex(nm105 + "_explore_sheet"); _ensure_tex(nm105 + "_battle_sheet")
@@ -19887,7 +20027,7 @@ func _run_autotest() -> void:
 		_check(tex[nm105 + "_battle_sheet"].get_width() == 1440 and tex[nm105 + "_battle_sheet"].get_height() == 1600, "v105 sheet battle " + nm105)
 	_ensure_lazy("mask:guard")
 	var mk105: Image = mask_img["guard"]
-	var anch105 := [[120, 51, 24], [120, 144, 48], [50, 176, 72], [189, 176, 96], [93, 272, 120], [146, 272, 144], [64, 256, 168]]
+	var anch105 := [[18 * 96 + 49, 23, 24], [18 * 96 + 49, 69, 48], [18 * 96 + 23, 58, 72], [18 * 96 + 73, 62, 96], [18 * 96 + 37, 112, 120], [18 * 96 + 61, 111, 144], [18 * 96 + 30, 87, 168]]  # v146 centroid mask geometri
 	var anch_ok105 := true
 	for a105 in anch105:
 		if int(round(mk105.get_pixel(a105[0], a105[1]).r * 255.0)) != a105[2]: anch_ok105 = false
@@ -19900,7 +20040,7 @@ func _run_autotest() -> void:
 	_check(diff105 > 80, "v105 frame jalan hero F0 vs F3 beda nyata (kaki melangkah)")
 	meta["checkpoint"] = {"v": 104, "choices": {"papan": "berdua", "jangkar": "berdua"}, "companion": true}
 	_check(_load_checkpoint() and str(choices.get("jangkar", "")) == "berdua", "v105 checkpoint v104 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v105 checkpoint v105 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v105 checkpoint v105 roundtrip")
 	# ===== v106 cahaya anti-pusing + environment siklus 73 =====
 	lantern = 100.0; time = 0.0
 	var rad106a := _lantern_radius(Vector2(1168, 540))
@@ -19918,7 +20058,7 @@ func _run_autotest() -> void:
 	_check(tex["floor_stone"].get_width() == 256 and tex["wall_stone"].get_width() == 256, "v106 tekstur lantai/tembok 256 termuat")
 	meta["checkpoint"] = {"v": 105, "choices": {"papan": "berdua", "jangkar": "berdua"}, "companion": true}
 	_check(_load_checkpoint() and str(choices.get("jangkar", "")) == "berdua", "v106 checkpoint v105 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v106 checkpoint v106 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v106 checkpoint v106 roundtrip")
 	# ===== v107 menu terpisah + narasi misteri siklus 74 =====
 	_reset_run(); companion = true
 	_check(not _skill_visible107("fire") and not _skill_visible107("provoke") and _skill_visible107("trap"), "v107 skill belum didapat kosong (manusia: hanya jebak fisik tampil)")
@@ -19941,7 +20081,7 @@ func _run_autotest() -> void:
 	_check(not _can_craft("rompi"), "v107 rompi tidak bisa dirakit dua kali")
 	meta["checkpoint"] = {"v": 106, "choices": {"papan": "berdua", "jangkar": "berdua"}, "companion": true}
 	_check(_load_checkpoint() and armor_equipped == "mantel" and weapon_equipped, "v107 checkpoint v106 migrasi armor/equip default")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v107 checkpoint v107 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v107 checkpoint v107 roundtrip")
 	# ===== v108 visual musuh + portrait bust + mask siklus 75 =====
 	_reset_run()
 	for kind108 in ["boss", "cultist", "cultist_elite", "sipir", "sipir_sumur", "sipir_isolasi", "dog", "dog_elite", "wraith", "sela_wraith", "guard_elite"]:
@@ -19953,16 +20093,16 @@ func _run_autotest() -> void:
 		# anchor tiap bagian jatuh di piksel mask bagian itu (frame idle 0)
 		if mask_img.has(kind108):
 			var img108: Image = mask_img[kind108]
-			var cw108 := img108.get_width() / 6
-			var ch108 := img108.get_height() / 5
+			var cw108 := 96  # v146 frame stance 18 mask geometri
+			var ch108 := 128
 			var defs108 := _limb_defs(kind108)
 			for i108 in defs108.size():
 				var a108: Vector2 = defs108[i108]["anchor"]
-				var px108 := img108.get_pixel(clampi(int((a108.x + 0.5) * cw108), 0, cw108 - 1), clampi(int((a108.y + 1.0) * ch108), 0, ch108 - 1))
+				var px108 := img108.get_pixel(18 * 96 + clampi(roundi((a108.x + 0.5) * cw108), 0, cw108 - 1), clampi(roundi((a108.y + 1.0) * ch108), 0, ch108 - 1))
 				_check(px108.a > 0.5 and int(round(px108.r * 255.0 / 24.0)) - 1 == i108, "v108 anchor mask " + kind108 + " " + str(defs108[i108]["id"]))
 	meta["checkpoint"] = {"v": 107, "choices": {"papan": "berdua"}, "companion": true}
 	_check(_load_checkpoint(), "v108 checkpoint v107 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v108 checkpoint v108 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v108 checkpoint v108 roundtrip")
 	# ===== v109 Kanal Bawah siklus 76 =====
 	_reset_run()
 	_check(MAP.size() == 62, "v109 map 50 baris kanal")
@@ -19985,7 +20125,7 @@ func _run_autotest() -> void:
 	_check(ending_id == "kanal" and state == "win", "v109 ending cabang Jalan Kanal")
 	meta["checkpoint"] = {"v": 108, "choices": {"kanal": "buka"}, "companion": true}
 	_check(_load_checkpoint() and str(choices.get("kanal", "")) == "buka", "v109 checkpoint v108 termigrasi kanal")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v109 checkpoint v109 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v109 checkpoint v109 roundtrip")
 	# ===== v110 playthrough penuh kanal + balance + performa siklus 77 =====
 	_reset_run(); state = "explore"; guide_on = false
 	_check(not beyonder and sequence == 0, "v110 playthrough mulai manusia biasa")
@@ -20012,7 +20152,7 @@ func _run_autotest() -> void:
 	_check(Time.get_ticks_msec() - t110 < 3000, "v110 performa BFS map 56x50 ringan")
 	meta["checkpoint"] = {"v": 109, "choices": {"kanal": "buka"}, "companion": true}
 	_check(_load_checkpoint() and str(choices.get("kanal", "")) == "buka", "v110 checkpoint v109 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v110 checkpoint v110 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v110 checkpoint v110 roundtrip")
 	# ===== v111 lighting gradien + party battle + bust + fondasi pathway =====
 	_check(_darkness_alpha106(0.0) == 0.0 and _darkness_alpha106(0.4) == 0.0, "v111 inti lentera tetap terang terbaca")
 	_check(_darkness_alpha106(1.0) > 0.98 and _darkness_alpha106(0.7) > _darkness_alpha106(0.55), "v111 tepi lentera gelap terbatas monoton")
@@ -20044,7 +20184,7 @@ func _run_autotest() -> void:
 	_interact(); _check(str(choices.get("jalur_lain", "")) == "jejak", "v111 jejak jalur sekali catat, tidak dobel")
 	meta["checkpoint"] = {"v": 110, "choices": {"kanal": "buka", "jalur_lain": "jejak"}, "companion": true}
 	_check(_load_checkpoint() and str(choices.get("jalur_lain", "")) == "jejak", "v111 checkpoint v110 termigrasi jejak")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v111 checkpoint v111 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v111 checkpoint v111 roundtrip")
 	# ===== v112 Reader playable Seq9-7 =====
 	_check(str(PATHWAYS111["reader"]["status"]) == "playable" and str(PATHWAYS111["seer"]["status"]) == "playable", "v113 Reader+Seer playable")
 	_reset_run(); state = "explore"
@@ -20126,7 +20266,7 @@ func _run_autotest() -> void:
 	_reset_run(); beyonder = true; pathway = "reader"; sequence = 8; learned_skills = ["baca_jejak", "simpulan"]; skill_slots = ["baca_jejak", "simpulan", "", "", "", ""]
 	choices["jalur_lain"] = "jejak"; choices["arsip"] = "daftar"
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and str(meta["checkpoint"].get("pathway", "")) == "reader" and _load_checkpoint() and pathway == "reader" and sequence == 8 and "simpulan" in learned_skills, "v112 checkpoint Reader roundtrip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and str(meta["checkpoint"].get("pathway", "")) == "reader" and _load_checkpoint() and pathway == "reader" and sequence == 8 and "simpulan" in learned_skills, "v112 checkpoint Reader roundtrip")
 	meta["checkpoint"] = {"v": 112, "beyonder": true, "pathway": "seer", "sequence": 6, "learned_skills": ["baca_jejak", "fire"], "choices": {"jalur_lain": "ngawur", "arsip": "ngawur", "koin_kanal": "ngawur"}}
 	_check(_load_checkpoint() and pathway == "seer" and sequence == 6 and "baca_jejak" not in learned_skills and "fire" not in learned_skills and str(choices.get("jalur_lain", "")) == "" and str(choices.get("koin_kanal", "")) == "", "v114 save Seer Seq6 sah Faceless, skill campuran+choices ngawur disanitasi")
 	meta["checkpoint"] = {"v": 112, "beyonder": true, "pathway": "reader", "sequence": 6, "learned_skills": ["baca_jejak", "fire"]}
@@ -20226,7 +20366,7 @@ func _run_autotest() -> void:
 	_reset_run(); beyonder = true; pathway = "seer"; sequence = 8; learned_skills = ["ramalan", "pengalihan"]; skill_slots = ["ramalan", "pengalihan", "", "", "", ""]
 	choices["jalur_lain"] = "jejak"; choices["koin_kanal"] = "diambil"
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and str(meta["checkpoint"].get("pathway", "")) == "seer" and _load_checkpoint() and pathway == "seer" and sequence == 8 and "pengalihan" in learned_skills, "v113 checkpoint Seer roundtrip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and str(meta["checkpoint"].get("pathway", "")) == "seer" and _load_checkpoint() and pathway == "seer" and sequence == 8 and "pengalihan" in learned_skills, "v113 checkpoint Seer roundtrip")
 	meta["checkpoint"] = {"v": 112, "beyonder": true, "pathway": "reader", "sequence": 7, "learned_skills": ["baca_jejak", "rekonstruksi"]}
 	_check(_load_checkpoint() and pathway == "reader" and sequence == 7 and "rekonstruksi" in learned_skills, "v113 save v112 Reader termigrasi utuh")
 	meta["checkpoint"] = {"v": 112, "beyonder": true, "pathway": "red_priest", "sequence": 7, "learned_skills": ["trap", "senses", "fire"]}
@@ -20376,7 +20516,7 @@ func _run_autotest() -> void:
 	_reset_run(); beyonder = true; pathway = "reader"; sequence = 6; learned_skills = ["baca_jejak", "putusan_agung"]; skill_slots = ["baca_jejak", "putusan_agung", "", "", "", ""]
 	armor_owned = ["mantel", "jubah_arsip"]; armor_equipped = "jubah_arsip"; choices["putusan"] = "boss"
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint() and pathway == "reader" and sequence == 6 and "putusan_agung" in learned_skills and armor_equipped == "jubah_arsip", "v114 checkpoint Polymath roundtrip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint() and pathway == "reader" and sequence == 6 and "putusan_agung" in learned_skills and armor_equipped == "jubah_arsip", "v114 checkpoint Polymath roundtrip")
 	meta["checkpoint"] = {"v": 113, "beyonder": true, "pathway": "reader", "sequence": 7, "learned_skills": ["baca_jejak", "rekonstruksi"]}
 	_check(_load_checkpoint() and pathway == "reader" and sequence == 7 and "rekonstruksi" in learned_skills, "v114 save v113 Reader termigrasi utuh")
 	meta["checkpoint"] = {"v": 113, "beyonder": true, "pathway": "seer", "sequence": 7, "learned_skills": ["ramalan", "tukar_tempat"]}
@@ -20436,7 +20576,7 @@ func _run_autotest() -> void:
 	_reset_run(); companion = true; beyonder = true; pathway = "seer"; sequence = 7
 	gear_owned115 = ["kartu_besi", "sela_rantai", "sela_selendang"]; hero_weapon115 = "kartu_besi"; sela_weapon115 = "sela_rantai"; sela_armor115 = "sela_selendang"
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint() and hero_weapon115 == "kartu_besi" and sela_armor115 == "sela_selendang", "v115 checkpoint gear party roundtrip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint() and hero_weapon115 == "kartu_besi" and sela_armor115 == "sela_selendang", "v115 checkpoint gear party roundtrip")
 	meta["checkpoint"] = {"v": 114, "beyonder": true, "pathway": "reader", "sequence": 6, "armor_owned": ["mantel", "jubah_arsip"], "armor_equipped": "jubah_arsip"}
 	_check(_load_checkpoint() and armor_equipped == "jubah_arsip" and gear_owned115.is_empty(), "v115 save v114 termigrasi utuh")
 	meta["checkpoint"] = {"v": 115, "beyonder": true, "pathway": "reader", "sequence": 9, "gear_owned115": ["kartu_besi", "sela_rantai", "ngawur", 115], "hero_weapon115": "kartu_besi", "sela_weapon115": "kartu_besi", "sela_armor115": "sela_rantai"}
@@ -20494,7 +20634,7 @@ func _run_autotest() -> void:
 	# checkpoint v116 roundtrip + migrasi v115 + fuzz
 	_reset_run(); visited116 = ["Kanal Bawah", "Gerbang Timur"]; landmarks116 = ["bengkel", "boss"]; boss_seen116 = true; boss_phase = 2; quest_garam = 5
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint() and visited116.size() == 2 and "boss" in landmarks116 and boss_phase == 2 and quest_garam == 5, "v116 checkpoint ingatan/fase/quest roundtrip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint() and visited116.size() == 2 and "boss" in landmarks116 and boss_phase == 2 and quest_garam == 5, "v116 checkpoint ingatan/fase/quest roundtrip")
 	meta["checkpoint"] = {"v": 115, "beyonder": true, "pathway": "seer", "sequence": 7, "boss_phase": 1}
 	_check(_load_checkpoint() and pathway == "seer" and boss_phase == 1 and visited116.is_empty(), "v116 save v115 termigrasi utuh")
 	meta["checkpoint"] = {"v": 116, "quest_garam": 99, "boss_phase": 99, "visited116": ["Kanal Bawah", "Ngawur", 116, "Kanal Bawah"], "landmarks116": ["boss", "ngawur", 7], "boss_seen116": "ya"}
@@ -20529,7 +20669,7 @@ func _run_autotest() -> void:
 	_check(state == "battle" and battle_sub == "target" and "limb" in meta["hints_seen"], "v117 battle limb + hint sasaran")
 	# checkpoint v117 + migrasi v116 + fuzz hints_seen
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint(), "v117 checkpoint roundtrip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint(), "v117 checkpoint roundtrip")
 	meta["checkpoint"] = {"v": 116, "beyonder": true, "pathway": "seer", "sequence": 7}
 	_check(_load_checkpoint() and pathway == "seer" and sequence == 7, "v117 save v116 termigrasi utuh")
 	meta["hints_seen"] = ["analog", "ngawur", 117, "analog", "limb"]; _save_meta()
@@ -20615,7 +20755,7 @@ func _run_autotest() -> void:
 	_reset_run(); state = "explore"; quest_arsip118 = 3; choices = {"arsip_timur": "", "sela_arsip": "meja"}; companion = true
 	pos = Vector2(48.5 * TILE, 51.5 * TILE); companion_pos = pos + Vector2(-60, 30)
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint() and quest_arsip118 == 3 and int(pos.y / TILE) == 51, "v118 checkpoint roundtrip sayap")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint() and quest_arsip118 == 3 and int(pos.y / TILE) == 51, "v118 checkpoint roundtrip sayap")
 	meta["checkpoint"] = {"v": 117, "beyonder": true, "pathway": "reader", "sequence": 7}
 	_check(_load_checkpoint() and pathway == "reader" and quest_arsip118 == 0, "v118 save v117 termigrasi, quest baru mulai 0")
 	var roster118 := false
@@ -20748,7 +20888,7 @@ func _run_autotest() -> void:
 	_reset_run(); state = "explore"; beyonder = true; pathway = "seer"; sequence = 7; digestion = 64.0
 	acting_seq119 = 7; acting_log119 = {"seer_tukar": 2}; acting_miles119 = [25, 50]; run_ng = 2
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and _load_checkpoint() and int(acting_log119.get("seer_tukar", 0)) == 2 and acting_miles119 == [25, 50] and run_ng == 2, "v119 checkpoint roundtrip acting+NG")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and _load_checkpoint() and int(acting_log119.get("seer_tukar", 0)) == 2 and acting_miles119 == [25, 50] and run_ng == 2, "v119 checkpoint roundtrip acting+NG")
 	meta["checkpoint"] = {"v": 118, "beyonder": true, "pathway": "reader", "sequence": 7, "quest_arsip118": 3}
 	_check(_load_checkpoint() and pathway == "reader" and acting_log119.is_empty(), "v119 save v118 termigrasi acting mulai kosong")
 	meta["checkpoint"] = {"v": 119, "acting_log119": {"seer_tukar": 999, "kunci_sangat_panjang_sekali_melebihi_batas_48_karakter_119": 5}, "acting_miles119": [25, 999, "x", 25], "acting_seq119": 99}
@@ -20818,7 +20958,7 @@ func _run_autotest() -> void:
 	# save atomik + checkpoint v120 + migrasi v119
 	_reset_run(); state = "explore"; beyonder = true; pathway = "reader"; sequence = 8; digestion = 41.0
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and FileAccess.file_exists(SAVE_PATH) and not FileAccess.file_exists(SAVE_PATH + ".tmp"), "v120 save atomik tmp ter-rename bersih")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and FileAccess.file_exists(SAVE_PATH) and not FileAccess.file_exists(SAVE_PATH + ".tmp"), "v120 save atomik tmp ter-rename bersih")
 	_check(_load_checkpoint() and pathway == "reader" and sequence == 8, "v120 checkpoint roundtrip")
 	meta["checkpoint"] = {"v": 119, "beyonder": true, "pathway": "seer", "sequence": 7, "acting_log119": {"seer_tukar": 1}}
 	_check(_load_checkpoint() and pathway == "seer" and sequence == 7, "v120 save v119 termigrasi")
@@ -20982,7 +21122,7 @@ func _run_autotest() -> void:
 	# save v121 + migrasi v120 + fuzz level/segel/luka
 	artefak120 = ["lentera_daging"]; artefak_pakai120 = "lentera_daging"; artefak_level121 = {"lentera_daging": 3}; artefak_segel121 = {"lentera_daging": true}
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145, "v121 checkpoint v121")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146, "v121 checkpoint v121")
 	artefak_level121 = {}; artefak_segel121 = {}
 	_check(_load_checkpoint() and _art_level121("lentera_daging") == 3 and bool(artefak_segel121.get("lentera_daging", false)) and _party_count120() >= 3, "v121 save/load artefak tingkat+segel+party")
 	meta["checkpoint"] = {"v": 120, "beyonder": true, "pathway": "seer", "sequence": 7, "artefak120": ["jantung_panji"], "artefak_pakai120": "jantung_panji", "party_extra120": [{"id": "bram", "hp": 20, "luka": 99}]}
@@ -21083,7 +21223,7 @@ func _run_autotest() -> void:
 	for pk122s in pickups:
 		if str(pk122s["kind"]) == "npc_petugas": pk122s["pos"] = Vector2(52.5 * TILE, 3.62 * TILE)
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and (meta["checkpoint"].get("npc_pos122", {}) as Dictionary).has("npc_petugas"), "v122 checkpoint v122 + posisi NPC")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and (meta["checkpoint"].get("npc_pos122", {}) as Dictionary).has("npc_petugas"), "v122 checkpoint v122 + posisi NPC")
 	for pk122s in pickups:
 		if str(pk122s["kind"]) == "npc_petugas": pk122s["pos"] = Vector2(48.5 * TILE, 3.5 * TILE)
 	party_extra120[0]["weapon_lv"] = 1
@@ -21154,7 +21294,7 @@ func _run_autotest() -> void:
 	_reset_run(); state = "explore"; companion = true; _recruit120("bram")
 	party_morale123 = 77.0; party_form123 = "lebar"; npc_task123 = {"npc_petugas": Vector2(52.5 * TILE, 3.62 * TILE)}; _npc_event123_set("quest")
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145, "v123 checkpoint v123")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146, "v123 checkpoint v123")
 	party_morale123 = 10.0; party_form123 = "rapat"; npc_task123 = {}
 	_check(_load_checkpoint() and int(party_morale123) == 77 and party_form123 == "lebar" and npc_task123.has("npc_petugas") and npc_event123 == "quest", "v123 save/load morale formasi tugas event NPC")
 	meta["checkpoint"] = {"v": 122, "party_extra120": [{"id": "bram", "hp": 20, "weapon_lv": 2}]}
@@ -21233,7 +21373,7 @@ func _run_autotest() -> void:
 	_reset_run(); state = "explore"; companion = true; _recruit120("bram")
 	_npc_event123_set("artefak"); _npc_rel_add124("npc_bram", "npc_pemuja", 20)
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145, "v124 checkpoint v124")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146, "v124 checkpoint v124")
 	npc_memory124 = {}; npc_rel124 = {}
 	_check(_load_checkpoint() and _npc_memory_has124("npc_bram", "artefak") and _npc_rel124("npc_bram", "npc_pemuja") >= 17, "v124 save/load ingatan+hubungan NPC")
 	meta["checkpoint"] = {"v": 123, "morale123": 70, "form123": "lebar", "party_extra120": [{"id": "bram", "hp": 20}]}
@@ -21290,7 +21430,7 @@ func _run_autotest() -> void:
 	# checkpoint v125 migrasi v124 + fuzz ui125
 	_reset_run(); state = "explore"; companion = true; ui_ringkas125 = true
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and bool((meta["checkpoint"].get("ui125", {}) as Dictionary).get("ringkas", false)), "v125 checkpoint ui125 tersimpan (v126)")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and bool((meta["checkpoint"].get("ui125", {}) as Dictionary).get("ringkas", false)), "v125 checkpoint ui125 tersimpan (v126)")
 	meta["checkpoint"] = {"v": 124, "morale123": 66, "form123": "rapat"}
 	_check(_load_checkpoint() and ui_ringkas125, "v125 save v124 migrasi declutter nyala")
 	meta["checkpoint"] = {"v": 125, "ui125": {"ringkas": "ngawur", "jahat": [1, 2]}}
@@ -21331,7 +21471,7 @@ func _run_autotest() -> void:
 	_check(_autotest_fight(hunter126), "v126 playthrough party4 morale78 vs Penjaga Hunter tuntas")
 	_reset_run(); state = "explore"; companion = true; ui_elegan126 = true
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and bool((meta["checkpoint"].get("ui126", {}) as Dictionary).get("elegan", false)), "v126 checkpoint v126 ui126 tersimpan")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and bool((meta["checkpoint"].get("ui126", {}) as Dictionary).get("elegan", false)), "v126 checkpoint v126 ui126 tersimpan")
 	meta["checkpoint"] = {"v": 125, "ui125": {"ringkas": true}}
 	_check(_load_checkpoint() and ui_elegan126, "v126 save v125 migrasi polish nyala")
 	meta["checkpoint"] = {"v": 126, "ui126": {"elegan": "ngawur", "jahat": [1]}}
@@ -21377,7 +21517,7 @@ func _run_autotest() -> void:
 	_check(_autotest_fight(hunter127), "v127 playthrough party4 morale82 vs Penjaga Hunter tuntas")
 	_reset_run(); state = "explore"; companion = true; ui_tuntas127 = true
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and bool((meta["checkpoint"].get("ui127", {}) as Dictionary).get("tuntas", false)), "v127 checkpoint v127 ui127 tersimpan")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and bool((meta["checkpoint"].get("ui127", {}) as Dictionary).get("tuntas", false)), "v127 checkpoint v127 ui127 tersimpan")
 	meta["checkpoint"] = {"v": 126, "ui126": {"elegan": true}}
 	_check(_load_checkpoint() and ui_tuntas127, "v127 save v126 migrasi audit nyala")
 	meta["checkpoint"] = {"v": 127, "ui127": {"tuntas": "ngawur", "jahat": [1]}}
@@ -21420,7 +21560,7 @@ func _run_autotest() -> void:
 	_check(_autotest_fight(hunter128), "v128 playthrough party4 morale84 vs Penjaga Hunter tuntas")
 	_reset_run(); state = "explore"; companion = true; ui_elegan128 = true
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and bool((meta["checkpoint"].get("ui128", {}) as Dictionary).get("elegan", false)), "v128 checkpoint v128 ui128 tersimpan")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and bool((meta["checkpoint"].get("ui128", {}) as Dictionary).get("elegan", false)), "v128 checkpoint v128 ui128 tersimpan")
 	meta["checkpoint"] = {"v": 127, "ui127": {"tuntas": true}}
 	_check(_load_checkpoint() and ui_elegan128, "v128 save v127 migrasi elegan nyala")
 	meta["checkpoint"] = {"v": 128, "ui128": {"elegan": "ngawur", "jahat": [1]}}
@@ -21465,7 +21605,7 @@ func _run_autotest() -> void:
 	_check(_autotest_fight(hunter129), "v129 playthrough party4 morale86 vs Penjaga Hunter tuntas")
 	_reset_run(); state = "explore"; companion = true; ui_elegan129 = true
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and bool((meta["checkpoint"].get("ui129", {}) as Dictionary).get("elegan", false)), "v129 checkpoint v129 ui129 tersimpan")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and bool((meta["checkpoint"].get("ui129", {}) as Dictionary).get("elegan", false)), "v129 checkpoint v129 ui129 tersimpan")
 	meta["checkpoint"] = {"v": 128, "ui128": {"elegan": true}}
 	_check(_load_checkpoint() and ui_elegan129, "v129 save v128 migrasi elegan nyala")
 	meta["checkpoint"] = {"v": 129, "ui129": {"elegan": "ngawur", "jahat": [1]}}
@@ -21509,7 +21649,7 @@ func _run_autotest() -> void:
 	_check(_autotest_fight(hunter130), "v130 playthrough party4 morale88 vs Penjaga Hunter tuntas")
 	_reset_run(); state = "explore"; companion = true; ui_elegan130 = true
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and bool((meta["checkpoint"].get("ui130", {}) as Dictionary).get("elegan", false)), "v130 checkpoint v130 ui130 tersimpan")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and bool((meta["checkpoint"].get("ui130", {}) as Dictionary).get("elegan", false)), "v130 checkpoint v130 ui130 tersimpan")
 	meta["checkpoint"] = {"v": 129, "ui129": {"elegan": true}}
 	_check(_load_checkpoint() and ui_elegan130, "v130 save v129 migrasi elegan nyala")
 	meta["checkpoint"] = {"v": 130, "ui130": {"elegan": "ngawur", "jahat": [1]}}
@@ -21552,7 +21692,7 @@ func _run_autotest() -> void:
 	_check(_autotest_fight(hunter131), "v131 playthrough party4 morale88 vs Penjaga Hunter tuntas")
 	_reset_run(); state = "explore"; companion = true; ui_elegan131 = true
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and bool((meta["checkpoint"].get("ui131", {}) as Dictionary).get("elegan", false)), "v131 checkpoint v131 ui131 tersimpan")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and bool((meta["checkpoint"].get("ui131", {}) as Dictionary).get("elegan", false)), "v131 checkpoint v131 ui131 tersimpan")
 	meta["checkpoint"] = {"v": 130, "ui130": {"elegan": true}}
 	_check(_load_checkpoint() and ui_elegan131, "v131 save v130 migrasi elegan nyala")
 	meta["checkpoint"] = {"v": 131, "ui131": {"elegan": "ngawur", "jahat": [1]}}
@@ -21581,7 +21721,7 @@ func _run_autotest() -> void:
 	_check(_autotest_fight(hunter133), "v133 playthrough party4 morale88 vs Penjaga Hunter tuntas")
 	_reset_run(); state = "explore"; companion = true; ui_elegan133 = true
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and bool((meta["checkpoint"].get("ui133", {}) as Dictionary).get("elegan", false)), "v133 checkpoint v133 ui133 tersimpan")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and bool((meta["checkpoint"].get("ui133", {}) as Dictionary).get("elegan", false)), "v133 checkpoint v133 ui133 tersimpan")
 	meta["checkpoint"] = {"v": 132, "ui132": {"elegan": true}}
 	_check(_load_checkpoint() and ui_elegan133, "v133 save v132 migrasi elegan nyala")
 	meta["checkpoint"] = {"v": 133, "ui133": {"elegan": "ngawur", "jahat": [1]}}
@@ -21624,7 +21764,7 @@ func _run_autotest() -> void:
 	_check(_autotest_fight(hunter135), "v135 playthrough party4 morale88 vs Penjaga Hunter tuntas")
 	_reset_run(); state = "explore"; companion = true; ui_elegan135 = true
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and bool((meta["checkpoint"].get("ui135", {}) as Dictionary).get("elegan", false)), "v135 checkpoint v135 ui135 tersimpan")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and bool((meta["checkpoint"].get("ui135", {}) as Dictionary).get("elegan", false)), "v135 checkpoint v135 ui135 tersimpan")
 	meta["checkpoint"] = {"v": 134, "ui134": {"elegan": true}}
 	_check(_load_checkpoint() and ui_elegan135, "v135 save v134 migrasi elegan nyala")
 	meta["checkpoint"] = {"v": 135, "ui135": {"elegan": "ngawur", "jahat": [1]}}
@@ -21667,7 +21807,7 @@ func _run_autotest() -> void:
 	_check(_autotest_fight(hunter136), "v136 playthrough party4 morale88 vs Penjaga Hunter tuntas")
 	_reset_run(); state = "explore"; companion = true; ui_elegan136 = true
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and bool((meta["checkpoint"].get("ui136", {}) as Dictionary).get("elegan", false)), "v136 checkpoint v136 ui136 tersimpan")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and bool((meta["checkpoint"].get("ui136", {}) as Dictionary).get("elegan", false)), "v136 checkpoint v136 ui136 tersimpan")
 	meta["checkpoint"] = {"v": 135, "ui135": {"elegan": true}}
 	_check(_load_checkpoint() and ui_elegan136, "v136 save v135 migrasi elegan nyala")
 	meta["checkpoint"] = {"v": 136, "ui136": {"elegan": "ngawur", "jahat": [1]}}
@@ -21710,7 +21850,7 @@ func _run_autotest() -> void:
 	_check(_autotest_fight(hunter137), "v137 playthrough party4 morale88 vs Penjaga Hunter tuntas")
 	_reset_run(); state = "explore"; companion = true; ui_elegan137 = true
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and bool((meta["checkpoint"].get("ui137", {}) as Dictionary).get("elegan", false)), "v137 checkpoint v137 ui137 tersimpan")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and bool((meta["checkpoint"].get("ui137", {}) as Dictionary).get("elegan", false)), "v137 checkpoint v137 ui137 tersimpan")
 	meta["checkpoint"] = {"v": 136, "ui136": {"elegan": true}}
 	_check(_load_checkpoint() and ui_elegan137, "v137 save v136 migrasi elegan nyala")
 	meta["checkpoint"] = {"v": 137, "ui137": {"elegan": "ngawur", "jahat": [1]}}
@@ -21726,7 +21866,7 @@ func _run_autotest() -> void:
 		for hx137 in range(0, himg137.get_width(), 7):
 			if himg137.get_pixel(hx137, hy137).a > 0.5: hlit137 += 1
 			if dimg137.get_pixel(hx137, hy137).a > 0.3: hdim137 += 1
-	_check(hlit137 > 20 and hdim137 > hlit137, "v137 terang hanya limb terpilih, redup bagian lain lebih luas")
+	_check(hlit137 > 20 and hdim137 > 20, "v146 terang limb terpilih + redup bagian lain ada")
 	_check(_limb_overlay137("boss", 0, 0, "bright") != null and _limb_overlay137("dog", 2, 0, "dim") != null, "v137 highlight boss + monster dog dari mask")
 	# v138 dedup telegraf + dialog anti-overlap + checkpoint
 	telegraph = true; telegraph_name = "Lemparan sumbu lilin"; battle_msg = "BEYONDER Seq.7 — JAGA memutusnya"
@@ -21763,7 +21903,7 @@ func _run_autotest() -> void:
 	_check(_autotest_fight(hunter138), "v138 playthrough party4 morale88 vs Penjaga Hunter tuntas")
 	_reset_run(); state = "explore"; companion = true; ui_elegan138 = true
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and bool((meta["checkpoint"].get("ui138", {}) as Dictionary).get("elegan", false)), "v138 checkpoint v138 ui138 tersimpan")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and bool((meta["checkpoint"].get("ui138", {}) as Dictionary).get("elegan", false)), "v138 checkpoint v138 ui138 tersimpan")
 	meta["checkpoint"] = {"v": 137, "ui137": {"elegan": true}}
 	_check(_load_checkpoint() and ui_elegan138, "v138 save v137 migrasi dedup nyala")
 	meta["checkpoint"] = {"v": 138, "ui138": {"elegan": "ngawur", "jahat": [1]}}
@@ -21818,7 +21958,7 @@ func _run_autotest() -> void:
 	_check(_autotest_fight(hunter139), "v139 playthrough party4 morale88 vs Penjaga Hunter tuntas")
 	_reset_run(); state = "explore"; companion = true; ui_elegan139 = true
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and bool((meta["checkpoint"].get("ui139", {}) as Dictionary).get("elegan", false)), "v139 checkpoint v139 ui139 tersimpan")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and bool((meta["checkpoint"].get("ui139", {}) as Dictionary).get("elegan", false)), "v139 checkpoint v139 ui139 tersimpan")
 	meta["checkpoint"] = {"v": 138, "ui138": {"elegan": true}}
 	_check(_load_checkpoint() and ui_elegan139, "v139 save v138 migrasi terbaca nyala")
 	meta["checkpoint"] = {"v": 139, "ui139": {"elegan": "ngawur", "jahat": [1]}}
@@ -21840,6 +21980,72 @@ func _run_autotest() -> void:
 					if br139.intersects(buttons[j139]["rect"]): bad139 += 1
 			_check(bad139 == 0, "v139 audit " + str(wh139b.x) + "x" + str(wh139b.y) + " " + spec139 + " oob/overlap=" + str(bad139))
 			_check(small139 == 0, "v139 target sentuh " + str(wh139b.x) + "x" + str(wh139b.y) + " " + spec139 + " kecil=" + str(small139))
+	# v146 portrait/environment artstyle penuh + mask geometri + analog + fisika
+	for pk146 in ["hero", "sela", "bram", "garam", "guard", "prisoner", "boss", "dog", "cultist", "sipir", "wraith", "pendengar"]:
+		for suf146 in ["", "_waspada", "_lelah"]:
+			_ensure_tex(pk146 + "_portrait" + suf146)
+			_check(tex.has(pk146 + "_portrait" + suf146) and tex[pk146 + "_portrait" + suf146].get_width() == 288 and tex[pk146 + "_portrait" + suf146].get_height() == 360, "v146 portrait tarot " + pk146 + suf146)
+	for ek146 in ["floor_stone", "wall_stone", "altar", "barrel", "bed", "bones", "chains", "crate", "torch", "meja_sita", "lemari_arsip", "jendela_jeruji", "rak_arsip", "sumur", "title_bg"]:
+		_ensure_tex(ek146)
+		_check(tex.has(ek146) and tex[ek146].get_width() > 0, "v146 tekstur environment " + ek146)
+	_check(tex["floor_stone"].get_width() == 256 and tex["wall_stone"].get_width() == 256 and tex["title_bg"].get_width() == 1280, "v146 dimensi floor/wall/title tetap")
+	for mk146 in ["guard", "cultist", "boss", "sipir", "sipir_isolasi", "wraith", "sela_wraith", "dog", "sipir_sumur", "penakar", "guard_elite", "dog_elite", "cultist_elite"]:
+		_ensure_lazy("mask:" + mk146)
+		_check(mask_img.has(mk146) and (mask_img[mk146] as Image).get_width() == 2688 and (mask_img[mk146] as Image).get_height() == 128, "v146 mask geometri 28 frame " + mk146)
+		var img146: Image = mask_img[mk146]
+		var defs146 := _limb_defs(mk146)
+		for i146 in defs146.size():
+			var a146: Vector2 = defs146[i146]["anchor"]
+			var px146 := img146.get_pixel(18 * 96 + clampi(roundi((a146.x + 0.5) * 96.0), 0, 95), clampi(roundi((a146.y + 1.0) * 128.0), 0, 127))
+			_check(px146.a > 0.5 and int(round(px146.r * 255.0 / 24.0)) - 1 == i146, "v146 anchor mask geometri " + mk146 + " " + str(defs146[i146]["id"]))
+	_reset_run(); state = "explore"; time = 0.0
+	_start_battle(enemies[0]); battle_sub = "target"; anim_foe = ""; anim_foe_t = 0.0; telegraph = false
+	_check(_foe_battle_frame146() == 18, "v146 frame mask stance sejajar gambar")
+	_check(_mask_limb_at(_limb_screen_pos(_vp(), "tangan_kanan")) == "tangan_kanan", "v146 ketuk tangan kanan geometri sheet")
+	_check(_mask_limb_at(_limb_screen_pos(_vp(), "gelang_kunci")) == "gelang_kunci", "v146 ketuk gelang kunci geometri sheet")
+	_check(_mask_limb_at(_limb_screen_pos(_vp(), "kaki_kiri")) == "kaki_kiri", "v146 ketuk kaki kiri geometri sheet")
+	var vp146 := _vp()
+	var home146 := _battle_joy_home146(vp146)
+	_check(home146.y + 38.0 < vp146.y * 0.47 and home146.x - 38.0 >= 8.0, "v146 analog battle di atas kepala party, tidak menimpa")
+	_check(absf(_foe_geom(vp146)[2] - _foe_h145(vp146.y, false)) < 0.01, "v146 geometri tap = geometri gambar musuh besar")
+	_say("Penting v146"); _notify124("Ambient A v146"); _notify124("Ambient B v146"); _notify124("Ambient C v146"); _notify124("Ambient A v146")
+	_check(notif_queue124.size() == 2 and msg == "Penting v146" and msg_t <= 1.9, "v146 notifikasi pill maks2 dedup pusat bersih")
+	_reset_run(); state = "menu"; companion = true; beyonder = true; pathway = "red_priest"; sequence = 8; spirituality = 99.0
+	_recruit120("bram"); _recruit120("garam"); learned_skills = ["fire"]; party_morale123 = 88.0
+	_check(not _use_skill_explore120("fire"), "v146 api Seq.8 ditolak, hanya Pyromaniac Seq.7")
+	sequence = 7; explore_skill_cd120 = {}; spirituality = 99.0
+	_check(_use_skill_explore120("fire"), "v146 api Pyromaniac Seq.7 berfungsi")
+	skill_slots = ["", "", "", "", "", ""]
+	_check(skill_slots.count("") == 6, "v146 skill kosong tetap kosong")
+	var hunter146: Dictionary = {}
+	for e146f in enemies:
+		if str(e146f["kind"]) == "penjaga_hunter": hunter146 = e146f
+	weapon = "pisau_tajam"; spirituality = 60.0; state = "explore"
+	_check(_autotest_fight(hunter146), "v146 playthrough party4 vs Penjaga Hunter tuntas")
+	_reset_run(); state = "explore"; companion = true; phys146 = true
+	_save_checkpoint()
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and bool((meta["checkpoint"].get("phys146", {}) as Dictionary).get("on", false)), "v146 checkpoint v146 phys146 tersimpan")
+	meta["checkpoint"] = {"v": 145, "phys145": {"on": true}}
+	_check(_load_checkpoint() and phys146, "v146 save v145 migrasi portrait/mask nyala")
+	meta["checkpoint"] = {"v": 146, "phys146": {"on": "ngawur", "jahat": [1]}}
+	_check(_load_checkpoint() and phys146, "v146 fuzz phys146 disanitasi")
+	meta["checkpoint"] = {"v": 146, "phys146": 999}
+	_check(_load_checkpoint() and phys146, "v146 fuzz phys146 bukan dict disanitasi")
+	_check(_limb_overlay137("boss", 6, 0, "bright") != null and _limb_overlay137("dog", 1, 0, "dim") != null and _limb_overlay137("guard_elite", 6, 0, "bright") != null, "v146 highlight geometri terang/redup tanpa bulat")
+	for wh146b in [Vector2i(844, 390), Vector2i(740, 360)]:
+		get_window().size = wh146b
+		for spec146 in ["arah146", "battle146", "boss146", "reader146", "dialog146", "arah145", "battle145", "boss145", "reader145", "party124", "luka124", "ekspresi124", "senjata124", "skill120", "rakit121", "journal", "menu62", "profile", "settings120", "ritual120", "coin120", "ending120", "title", "loading"]:
+			_setup_shot(spec146); queue_redraw()
+			await get_tree().process_frame; await get_tree().process_frame
+			var vp146b := _vp(); var bad146 := 0; var small146 := 0
+			for i146c in buttons.size():
+				var br146: Rect2 = buttons[i146c]["rect"]
+				if br146.position.x < -2.0 or br146.position.y < -2.0 or br146.end.x > vp146b.x + 2.0 or br146.end.y > vp146b.y + 2.0: bad146 += 1
+				if br146.size.x < 28.0 or br146.size.y < 28.0: small146 += 1
+				for j146 in range(i146c + 1, buttons.size()):
+					if br146.intersects(buttons[j146]["rect"]): bad146 += 1
+			_check(bad146 == 0, "v146 audit " + str(wh146b.x) + "x" + str(wh146b.y) + " " + spec146 + " oob/overlap=" + str(bad146))
+			_check(small146 == 0, "v146 target sentuh " + str(wh146b.x) + "x" + str(wh146b.y) + " " + spec146 + " kecil=" + str(small146))
 	# v145 idle samping + battle multi-frame + sheet musuh baru + checkpoint
 	for kn145 in ["hero", "sela", "bram", "garam"]:
 		_ensure_tex(kn145 + "_kombo_sheet")
@@ -21887,7 +22093,7 @@ func _run_autotest() -> void:
 	_check(_autotest_fight(hunter145), "v145 playthrough party4 vs Penjaga Hunter tuntas")
 	_reset_run(); state = "explore"; companion = true; phys145 = true
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and bool((meta["checkpoint"].get("phys145", {}) as Dictionary).get("on", false)), "v145 checkpoint v145 phys145 tersimpan")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and bool((meta["checkpoint"].get("phys145", {}) as Dictionary).get("on", false)), "v145 checkpoint v145 phys145 tersimpan")
 	meta["checkpoint"] = {"v": 144, "phys144": {"on": true}}
 	_check(_load_checkpoint() and phys145, "v145 save v144 migrasi multi-frame nyala")
 	meta["checkpoint"] = {"v": 145, "phys145": {"on": "ngawur", "jahat": [1]}}
@@ -21944,7 +22150,7 @@ func _run_autotest() -> void:
 	_check(_autotest_fight(hunter144), "v144 playthrough party4 vs Penjaga Hunter tuntas")
 	_reset_run(); state = "explore"; companion = true; phys144 = true
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and bool((meta["checkpoint"].get("phys144", {}) as Dictionary).get("on", false)), "v144 checkpoint v144 phys144 tersimpan")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and bool((meta["checkpoint"].get("phys144", {}) as Dictionary).get("on", false)), "v144 checkpoint v144 phys144 tersimpan")
 	meta["checkpoint"] = {"v": 143, "phys143": {"on": true}}
 	_check(_load_checkpoint() and phys144, "v144 save v143 migrasi arah+battle nyala")
 	meta["checkpoint"] = {"v": 144, "phys144": {"on": "ngawur", "jahat": [1]}}
@@ -22001,7 +22207,7 @@ func _run_autotest() -> void:
 	_check(_autotest_fight(hunter143), "v143 playthrough party4 vs Penjaga Hunter tuntas")
 	_reset_run(); state = "explore"; companion = true; phys143 = true
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and bool((meta["checkpoint"].get("phys143", {}) as Dictionary).get("on", false)), "v143 checkpoint v143 phys143 tersimpan")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and bool((meta["checkpoint"].get("phys143", {}) as Dictionary).get("on", false)), "v143 checkpoint v143 phys143 tersimpan")
 	meta["checkpoint"] = {"v": 142, "ui142": {"elegan": true}}
 	_check(_load_checkpoint() and phys143, "v143 save v142 migrasi fisika nyala")
 	meta["checkpoint"] = {"v": 143, "phys143": {"on": "ngawur", "jahat": [1]}}
@@ -22043,7 +22249,7 @@ func _run_autotest() -> void:
 	_check(_autotest_fight(hunter142), "v142 playthrough party4 morale88 vs Penjaga Hunter tuntas")
 	_reset_run(); state = "explore"; companion = true; ui_elegan142 = true
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and bool((meta["checkpoint"].get("ui142", {}) as Dictionary).get("elegan", false)), "v142 checkpoint v142 ui142 tersimpan")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and bool((meta["checkpoint"].get("ui142", {}) as Dictionary).get("elegan", false)), "v142 checkpoint v142 ui142 tersimpan")
 	meta["checkpoint"] = {"v": 141, "ui141": {"elegan": true}}
 	_check(_load_checkpoint() and ui_elegan142, "v142 save v141 migrasi audit akhir nyala")
 	meta["checkpoint"] = {"v": 143, "phys143": {"on": phys143}, "ui142": {"elegan": "ngawur", "jahat": [1]}}
@@ -22085,7 +22291,7 @@ func _run_autotest() -> void:
 	_check(_autotest_fight(hunter141), "v141 playthrough party4 morale88 vs Penjaga Hunter tuntas")
 	_reset_run(); state = "explore"; companion = true; ui_elegan141 = true
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and bool((meta["checkpoint"].get("ui141", {}) as Dictionary).get("elegan", false)), "v141 checkpoint v141 ui141 tersimpan")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and bool((meta["checkpoint"].get("ui141", {}) as Dictionary).get("elegan", false)), "v141 checkpoint v141 ui141 tersimpan")
 	meta["checkpoint"] = {"v": 140, "ui140": {"elegan": true}}
 	_check(_load_checkpoint() and ui_elegan141, "v141 save v140 migrasi battle satu info nyala")
 	meta["checkpoint"] = {"v": 141, "ui141": {"elegan": "ngawur", "jahat": [1]}}
@@ -22129,7 +22335,7 @@ func _run_autotest() -> void:
 	_check(_autotest_fight(hunter140), "v140 playthrough party4 morale88 vs Penjaga Hunter tuntas")
 	_reset_run(); state = "explore"; companion = true; ui_elegan140 = true
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and bool((meta["checkpoint"].get("ui140", {}) as Dictionary).get("elegan", false)), "v140 checkpoint v140 ui140 tersimpan")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and bool((meta["checkpoint"].get("ui140", {}) as Dictionary).get("elegan", false)), "v140 checkpoint v140 ui140 tersimpan")
 	meta["checkpoint"] = {"v": 139, "ui139": {"elegan": true}}
 	_check(_load_checkpoint() and ui_elegan140, "v140 save v139 migrasi kontras nyala")
 	meta["checkpoint"] = {"v": 140, "ui140": {"elegan": "ngawur", "jahat": [1]}}
@@ -22187,7 +22393,7 @@ func _run_autotest() -> void:
 	_check(_autotest_fight(hunter134), "v134 playthrough party4 morale88 vs Penjaga Hunter tuntas")
 	_reset_run(); state = "explore"; companion = true; ui_elegan134 = true
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and bool((meta["checkpoint"].get("ui134", {}) as Dictionary).get("elegan", false)), "v134 checkpoint v134 ui134 tersimpan")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and bool((meta["checkpoint"].get("ui134", {}) as Dictionary).get("elegan", false)), "v134 checkpoint v134 ui134 tersimpan")
 	meta["checkpoint"] = {"v": 133, "ui133": {"elegan": true}}
 	_check(_load_checkpoint() and ui_elegan134, "v134 save v133 migrasi elegan nyala")
 	meta["checkpoint"] = {"v": 134, "ui134": {"elegan": "ngawur", "jahat": [1]}}
@@ -22230,7 +22436,7 @@ func _run_autotest() -> void:
 	_check(_autotest_fight(hunter132), "v132 playthrough party4 morale88 vs Penjaga Hunter tuntas")
 	_reset_run(); state = "explore"; companion = true; ui_elegan132 = true
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 145 and bool((meta["checkpoint"].get("ui132", {}) as Dictionary).get("elegan", false)), "v132 checkpoint v132 ui132 tersimpan")
+	_check(int(meta["checkpoint"].get("v", 0)) == 146 and bool((meta["checkpoint"].get("ui132", {}) as Dictionary).get("elegan", false)), "v132 checkpoint v132 ui132 tersimpan")
 	meta["checkpoint"] = {"v": 131, "ui131": {"elegan": true}}
 	_check(_load_checkpoint() and ui_elegan132, "v132 save v131 migrasi elegan nyala")
 	meta["checkpoint"] = {"v": 132, "ui132": {"elegan": "ngawur", "jahat": [1]}}

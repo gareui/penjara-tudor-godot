@@ -1,0 +1,655 @@
+{
+ "portraits": {
+  "hero": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 14
+  },
+  "hero_waspada": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 14
+  },
+  "hero_lelah": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 14
+  },
+  "sela": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "sela_waspada": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "sela_lelah": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "bram": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 14
+  },
+  "bram_waspada": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 14
+  },
+  "bram_lelah": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 14
+  },
+  "garam": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "garam_waspada": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "garam_lelah": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "guard": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 14
+  },
+  "guard_waspada": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 14
+  },
+  "guard_lelah": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 14
+  },
+  "guard_elite": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "guard_elite_waspada": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "guard_elite_lelah": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "cultist": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "cultist_waspada": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "cultist_lelah": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "cultist_elite": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "cultist_elite_waspada": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "cultist_elite_lelah": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "boss": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 14
+  },
+  "boss_waspada": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 14
+  },
+  "boss_lelah": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 14
+  },
+  "dog": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "dog_waspada": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "dog_lelah": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "dog_elite": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "dog_elite_waspada": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "dog_elite_lelah": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "sipir": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "sipir_waspada": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "sipir_lelah": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "sipir_isolasi": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "sipir_isolasi_waspada": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "sipir_isolasi_lelah": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "sipir_sumur": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "sipir_sumur_waspada": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "sipir_sumur_lelah": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "penakar": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "penakar_waspada": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "penakar_lelah": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "prisoner": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 14
+  },
+  "prisoner_waspada": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 14
+  },
+  "prisoner_lelah": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 14
+  },
+  "petugas": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "petugas_waspada": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "petugas_lelah": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "pemuja": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "pemuja_waspada": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "pemuja_lelah": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "tahanan2": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "tahanan2_waspada": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "tahanan2_lelah": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "pendengar": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "pendengar_waspada": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "pendengar_lelah": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 12
+  },
+  "wraith": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "wraith_waspada": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "wraith_lelah": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "sela_wraith": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "sela_wraith_waspada": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  },
+  "sela_wraith_lelah": {
+   "size": [
+    288,
+    360
+   ],
+   "colors": 13
+  }
+ },
+ "env": {
+  "altar": [
+   96,
+   96
+  ],
+  "barrel": [
+   96,
+   96
+  ],
+  "bed": [
+   96,
+   96
+  ],
+  "bones": [
+   96,
+   96
+  ],
+  "chains": [
+   96,
+   96
+  ],
+  "crate": [
+   96,
+   96
+  ],
+  "torch": [
+   96,
+   96
+  ],
+  "meja_sita": [
+   96,
+   96
+  ],
+  "lemari_arsip": [
+   96,
+   96
+  ],
+  "jendela_jeruji": [
+   96,
+   96
+  ],
+  "rak_arsip": [
+   96,
+   96
+  ],
+  "sumur": [
+   128,
+   128
+  ],
+  "title_bg": [
+   1280,
+   720
+  ],
+  "wall_stone": [
+   256,
+   256
+  ],
+  "floor_stone": [
+   256,
+   256
+  ]
+ },
+ "mask_cover18": {
+  "guard": {
+   "kepala": 592,
+   "torso": 1956,
+   "tangan_kiri": 472,
+   "tangan_kanan": 399,
+   "gelang_kunci": 87,
+   "kaki_kiri": 290,
+   "kaki_kanan": 266
+  },
+  "cultist": {
+   "kepala": 668,
+   "tangan_kanan": 475,
+   "tangan_kiri": 419,
+   "torso": 1811,
+   "lentera_lilin": 192,
+   "kaki_kanan": 407,
+   "kaki_kiri": 558
+  },
+  "boss": {
+   "kepala": 238,
+   "topeng": 320,
+   "tangan_kanan": 481,
+   "torso": 2962,
+   "tangan_kiri": 531,
+   "kaki_kiri": 639,
+   "kaki_kanan": 499
+  },
+  "sipir": {
+   "kepala": 519,
+   "tangan_kanan": 104,
+   "torso": 1999,
+   "tangan_kiri": 379,
+   "perisai": 307,
+   "rantai_borgol": 123,
+   "kaki_kanan": 266,
+   "kaki_kiri": 382
+  },
+  "sipir_isolasi": {
+   "kepala": 658,
+   "tangan_kanan": 124,
+   "tangan_kiri": 387,
+   "torso": 1907,
+   "perisai": 287,
+   "rantai_borgol": 151,
+   "kaki_kanan": 266,
+   "kaki_kiri": 344
+  },
+  "wraith": {
+   "kepala": 668,
+   "tangan_kanan": 177,
+   "tangan_kiri": 247,
+   "torso": 1994,
+   "sayap_kabut": 300,
+   "panji": 305,
+   "kaki_kanan": 344,
+   "kaki_kiri": 379
+  },
+  "sela_wraith": {
+   "kepala": 365,
+   "kerudung": 255,
+   "tangan_kanan": 455,
+   "torso": 1634,
+   "tangan_kiri": 524,
+   "rantai": 159,
+   "kaki_kiri": 472,
+   "kaki_kanan": 287
+  },
+  "sipir_sumur": {
+   "kepala": 519,
+   "rantai_basah": 363,
+   "torso": 2002,
+   "tangan_kiri": 388,
+   "tangan_kanan": 155,
+   "ember_sumur": 172,
+   "kaki_kanan": 266,
+   "kaki_kiri": 383
+  },
+  "penakar": {
+   "kepala": 590,
+   "gulungan_rantai": 313,
+   "tangan_kiri": 431,
+   "torso": 1679,
+   "tangan_kanan": 131,
+   "rahang_ukur": 215,
+   "kaki_kanan": 266,
+   "kaki_kiri": 272
+  },
+  "dog": {
+   "kepala": 731,
+   "ekor_sengat": 297,
+   "rahang": 375,
+   "torso": 1473,
+   "kaki_belakang_kanan": 217,
+   "kaki_belakang_kiri": 165,
+   "kaki_depan_kanan": 193,
+   "kaki_depan_kiri": 72
+  },
+  "guard_elite": {
+   "kepala": 592,
+   "torso": 1956,
+   "tangan_kiri": 472,
+   "tangan_kanan": 399,
+   "gelang_kunci": 87,
+   "kaki_kiri": 290,
+   "kaki_kanan": 266
+  },
+  "cultist_elite": {
+   "kepala": 668,
+   "tangan_kanan": 475,
+   "tangan_kiri": 419,
+   "torso": 1811,
+   "lentera_lilin": 192,
+   "kaki_kanan": 407,
+   "kaki_kiri": 558
+  },
+  "dog_elite": {
+   "kepala": 731,
+   "ekor_sengat": 297,
+   "rahang": 375,
+   "torso": 1473,
+   "kaki_belakang_kanan": 217,
+   "kaki_belakang_kiri": 165,
+   "kaki_depan_kanan": 193,
+   "kaki_depan_kiri": 72
+  }
+ }
+}
