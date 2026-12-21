@@ -1,0 +1,444 @@
+{
+ "changed": {
+  "guard": {
+   "first": 3429,
+   "second": 0,
+   "alpha_before": {
+    "1": 4733,
+    "9": 5268,
+    "18": 5395
+   },
+   "alpha_after": {
+    "1": 5019,
+    "9": 5291,
+    "18": 5395
+   },
+   "sha": "17695d0bbe4c85d1"
+  },
+  "cultist": {
+   "first": 9724,
+   "second": 0,
+   "alpha_before": {
+    "1": 5594,
+    "9": 5986,
+    "18": 6162
+   },
+   "alpha_after": {
+    "1": 5540,
+    "9": 5789,
+    "18": 6162
+   },
+   "sha": "5bd77c6a459a522a"
+  },
+  "boss": {
+   "first": 12640,
+   "second": 0,
+   "alpha_before": {
+    "1": 7615,
+    "9": 7816,
+    "18": 7842
+   },
+   "alpha_after": {
+    "1": 7676,
+    "9": 8197,
+    "18": 7842
+   },
+   "sha": "0f4aab70fae0c940"
+  },
+  "wraith": {
+   "first": 9003,
+   "second": 0,
+   "alpha_before": {
+    "1": 5574,
+    "9": 5442,
+    "18": 5759
+   },
+   "alpha_after": {
+    "1": 5532,
+    "9": 5667,
+    "18": 5759
+   },
+   "sha": "928c21dff7c81317"
+  },
+  "sela_wraith": {
+   "first": 9737,
+   "second": 0,
+   "alpha_before": {
+    "1": 5540,
+    "9": 5725,
+    "18": 5683
+   },
+   "alpha_after": {
+    "1": 5484,
+    "9": 6001,
+    "18": 5683
+   },
+   "sha": "43594f5eab344825"
+  },
+  "sipir": {
+   "first": 12733,
+   "second": 0,
+   "alpha_before": {
+    "1": 5804,
+    "9": 6122,
+    "18": 6237
+   },
+   "alpha_after": {
+    "1": 6572,
+    "9": 6867,
+    "18": 6237
+   },
+   "sha": "5c800c40d32310ec"
+  },
+  "sipir_isolasi": {
+   "first": 4302,
+   "second": 0,
+   "alpha_before": {
+    "1": 6039,
+    "9": 6194,
+    "18": 6227
+   },
+   "alpha_after": {
+    "1": 6138,
+    "9": 6824,
+    "18": 6227
+   },
+   "sha": "c9753ed27512438d"
+  },
+  "sipir_sumur": {
+   "first": 5225,
+   "second": 0,
+   "alpha_before": {
+    "1": 5699,
+    "9": 5980,
+    "18": 6012
+   },
+   "alpha_after": {
+    "1": 5817,
+    "9": 6663,
+    "18": 6012
+   },
+   "sha": "f2e148ae064e2872"
+  },
+  "penakar": {
+   "first": 9471,
+   "second": 0,
+   "alpha_before": {
+    "1": 4731,
+    "9": 5074,
+    "18": 5106
+   },
+   "alpha_after": {
+    "1": 5301,
+    "9": 5626,
+    "18": 5106
+   },
+   "sha": "fc89555905d1e021"
+  },
+  "prisoner": {
+   "first": 6931,
+   "second": 0,
+   "alpha_before": {
+    "1": 4559,
+    "9": 4939,
+    "18": 4971
+   },
+   "alpha_after": {
+    "1": 5006,
+    "9": 5271,
+    "18": 4971
+   },
+   "sha": "7543a60ae6c5a657"
+  },
+  "petugas": {
+   "first": 11233,
+   "second": 0,
+   "alpha_before": {
+    "1": 4491,
+    "9": 4906,
+    "18": 5008
+   },
+   "alpha_after": {
+    "1": 5137,
+    "9": 5730,
+    "18": 5008
+   },
+   "sha": "872bf0ff9ed8da5a"
+  },
+  "pemuja": {
+   "first": 10689,
+   "second": 0,
+   "alpha_before": {
+    "1": 5166,
+    "9": 5259,
+    "18": 5402
+   },
+   "alpha_after": {
+    "1": 4984,
+    "9": 5295,
+    "18": 5402
+   },
+   "sha": "fbde5c67b73a14ce"
+  },
+  "tahanan2": {
+   "first": 10285,
+   "second": 0,
+   "alpha_before": {
+    "1": 4075,
+    "9": 4484,
+    "18": 4529
+   },
+   "alpha_after": {
+    "1": 4636,
+    "9": 5255,
+    "18": 4529
+   },
+   "sha": "4ef93609967a4268"
+  },
+  "pendengar": {
+   "first": 12857,
+   "second": 0,
+   "alpha_before": {
+    "1": 5436,
+    "9": 5540,
+    "18": 5783
+   },
+   "alpha_after": {
+    "1": 5920,
+    "9": 6897,
+    "18": 5783
+   },
+   "sha": "16555343a54a66d1"
+  },
+  "dog": {
+   "first": 5174,
+   "second": 0,
+   "alpha_before": {
+    "1": 5009,
+    "9": 5078,
+    "18": 5038
+   },
+   "alpha_after": {
+    "1": 5291,
+    "9": 5414,
+    "18": 5038
+   },
+   "sha": "76038c3efaa0c7ad"
+  },
+  "hero": {
+   "first": 8014,
+   "second": 0,
+   "alpha_before": {
+    "36": 3012,
+    "23": 3921,
+    "48": 4087
+   },
+   "alpha_after": {
+    "36": 3263,
+    "23": 4324,
+    "48": 4087
+   },
+   "sha": "bb38ed6756f5edaf"
+  },
+  "sela": {
+   "first": 17793,
+   "second": 0,
+   "alpha_before": {
+    "36": 2596,
+    "23": 3386,
+    "48": 4366
+   },
+   "alpha_after": {
+    "36": 3225,
+    "23": 4164,
+    "48": 4366
+   },
+   "sha": "f34d6ec449dc7a5c"
+  },
+  "bram": {
+   "first": 10725,
+   "second": 0,
+   "alpha_before": {
+    "36": 2953,
+    "23": 4500,
+    "48": 5083
+   },
+   "alpha_after": {
+    "36": 3394,
+    "23": 4880,
+    "48": 5083
+   },
+   "sha": "9b5585b45ddfb4a6"
+  },
+  "garam": {
+   "first": 4624,
+   "second": 0,
+   "alpha_before": {
+    "36": 3034,
+    "23": 3704,
+    "48": 4016
+   },
+   "alpha_after": {
+    "36": 3193,
+    "23": 3903,
+    "48": 4016
+   },
+   "sha": "7cf5e0cf7eec3244"
+  }
+ },
+ "mask": {
+  "guard": {
+   "mask_added": 3429,
+   "mask_carved": 0,
+   "battle_covered": 50665,
+   "battle_uncovered_shadow": 3078,
+   "cover_pct": 94.27
+  },
+  "cultist": {
+   "mask_added": 3719,
+   "mask_carved": 5586,
+   "battle_covered": 56986,
+   "battle_uncovered_shadow": 3102,
+   "cover_pct": 94.84
+  },
+  "boss": {
+   "mask_added": 7258,
+   "mask_carved": 5088,
+   "battle_covered": 72797,
+   "battle_uncovered_shadow": 3060,
+   "cover_pct": 95.97
+  },
+  "sipir": {
+   "mask_added": 12733,
+   "mask_carved": 0,
+   "battle_covered": 59533,
+   "battle_uncovered_shadow": 3114,
+   "cover_pct": 95.03
+  },
+  "sipir_isolasi": {
+   "mask_added": 4302,
+   "mask_carved": 0,
+   "battle_covered": 59175,
+   "battle_uncovered_shadow": 3062,
+   "cover_pct": 95.08
+  },
+  "wraith": {
+   "mask_added": 4612,
+   "mask_carved": 4264,
+   "battle_covered": 53534,
+   "battle_uncovered_shadow": 3106,
+   "cover_pct": 94.52
+  },
+  "sela_wraith": {
+   "mask_added": 5307,
+   "mask_carved": 4338,
+   "battle_covered": 53623,
+   "battle_uncovered_shadow": 3042,
+   "cover_pct": 94.63
+  },
+  "sipir_sumur": {
+   "mask_added": 5225,
+   "mask_carved": 0,
+   "battle_covered": 57624,
+   "battle_uncovered_shadow": 2995,
+   "cover_pct": 95.06
+  },
+  "penakar": {
+   "mask_added": 9471,
+   "mask_carved": 0,
+   "battle_covered": 51444,
+   "battle_uncovered_shadow": 3017,
+   "cover_pct": 94.46
+  },
+  "dog": {
+   "mask_added": 5174,
+   "mask_carved": 0,
+   "battle_covered": 43574,
+   "battle_uncovered_shadow": 7078,
+   "cover_pct": 86.03
+  },
+  "guard_elite": {
+   "mask_added": 3429,
+   "mask_carved": 0,
+   "battle_covered": 50665,
+   "battle_uncovered_shadow": 3078,
+   "cover_pct": 94.27
+  },
+  "cultist_elite": {
+   "mask_added": 3719,
+   "mask_carved": 5586,
+   "battle_covered": 56986,
+   "battle_uncovered_shadow": 3102,
+   "cover_pct": 94.84
+  },
+  "dog_elite": {
+   "mask_added": 5174,
+   "mask_carved": 0,
+   "battle_covered": 43574,
+   "battle_uncovered_shadow": 7078,
+   "cover_pct": 86.03
+  }
+ },
+ "face_hashes": {
+  "biped18MARAH": "2fe3b633ed87",
+  "biped18LUKA": "1cd0a345954a",
+  "biped18TAKUT": "672b4f7fce05",
+  "biped19MARAH": "70cb0270ab5c",
+  "biped19LUKA": "bb8659e97efa",
+  "biped19TAKUT": "315c94c8a626",
+  "biped20MARAH": "bdadc3f853fd",
+  "biped20LUKA": "5e2a000c2fa2",
+  "biped20TAKUT": "29d92743563c",
+  "biped21MARAH": "8a9bde5e1c5e",
+  "biped21LUKA": "8ca06d8ff837",
+  "biped21TAKUT": "d583292e8b27",
+  "biped22MARAH": "3708572277e2",
+  "biped22LUKA": "93e338acdeb9",
+  "biped22TAKUT": "f89daba0fa68",
+  "biped23MARAH": "01b28bb47ecf",
+  "biped23LUKA": "08a8fb267457",
+  "biped23TAKUT": "e75979962a8b",
+  "biped24MARAH": "f7445f5fca53",
+  "biped24LUKA": "5d7cb5b77316",
+  "biped24TAKUT": "c03f0a0070e1",
+  "biped25MARAH": "ba22ebdff2cc",
+  "biped25LUKA": "688e211f05c5",
+  "biped25TAKUT": "d3b62da73d1a",
+  "biped26MARAH": "73107bafcc5b",
+  "biped26LUKA": "01dff9e1cf1f",
+  "biped26TAKUT": "66a40f0591b7",
+  "biped27MARAH": "dbf1369e53d1",
+  "biped27LUKA": "41da99e9f115",
+  "biped27TAKUT": "f3c8767f0411",
+  "anjing18MARAH": "871c5cd94887",
+  "anjing18LUKA": "56d1c9c3da04",
+  "anjing18TAKUT": "573ac5d54919",
+  "anjing19MARAH": "43358bb35b3e",
+  "anjing19LUKA": "1bdf8e6ad0b3",
+  "anjing19TAKUT": "71b13a9ef62e",
+  "anjing20MARAH": "a9e5ceb31938",
+  "anjing20LUKA": "ad46644fd733",
+  "anjing20TAKUT": "79c8b9f71407",
+  "anjing21MARAH": "d8c224b9b531",
+  "anjing21LUKA": "110e4199433d",
+  "anjing21TAKUT": "f4c958345918",
+  "anjing22MARAH": "537fcd9066c3",
+  "anjing22LUKA": "a59d8965c57f",
+  "anjing22TAKUT": "23d7e01e3eca",
+  "anjing23MARAH": "6d8cf06d6ec3",
+  "anjing23LUKA": "9ccdc25bafcd",
+  "anjing23TAKUT": "ad98e532b5fb",
+  "anjing24MARAH": "317c11f6e221",
+  "anjing24LUKA": "5d684ad2af17",
+  "anjing24TAKUT": "729fc5d43788",
+  "anjing25MARAH": "24318cc68286",
+  "anjing25LUKA": "0b19f16b86e4",
+  "anjing25TAKUT": "1f46f254ea82",
+  "anjing26MARAH": "02313a43f7f2",
+  "anjing26LUKA": "2272c569a177",
+  "anjing26TAKUT": "a7343b5f53c9",
+  "anjing27MARAH": "627518d90e4f",
+  "anjing27LUKA": "a63276423b39",
+  "anjing27TAKUT": "8086b4ad5139"
+ }
+}
