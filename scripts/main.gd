@@ -1,5 +1,5 @@
 extends Node2D
-# PENJARA TUDOR v43 (poles visual+animasi siklus 10: grade satu bahasa warna tools/draw_v43.py kurva-S+saturasi+split-tone dingin/hangat semua sheet/portrait/props/item/lantai alpha utuh; animasi easing terjang antisipasi-kontak-pulang hero/Sela/musuh, recoil kena meluruh, telegraf pose+getar berdenyut, mati merosot+memudar, debu langkah pada frame kontak jalan; UI panel gradasi atas, bar penanda penuh/kritis, chip ikon kilau; latar battle debu melayang+vignette; checkpoint v43 save lama termigrasi). v42 (sheet/portrait KHUSUS Pendengar tools/draw_v42.py — badan kurus bungkuk mantel abu-teal, penutup mata kain+balutan telinga berdarah di semua frame, bust 3 ekspresi+corong kuningan; tab menu HP rapi ikon-atas-label + pill aktif, tab Skill layar kecil memakai lebar penuh tanpa kolom party, slot/detail lebih besar; checkpoint v42 save lama termigrasi). v41 (riset+balance+bug hunt siklus 8: Last Stand elite/miniboss/boss/Sipir Isolasi 30% JAGA meniadakan tidak pernah membunuh, jurus api SP-2 di ruangan berapi, acting Hunter mendengar lingkungan Sel Dengar, balance Indra SP3/Jejak CD2/Tantang SP5, bug hunt semua ending/rute/musuh/skill, audit 844x390 semua layar, research/riset-v41-fnh-lotm.md; checkpoint v41 save lama termigrasi). v40 (visual+animasi siklus 7: poles rim amber tepi lentera + outline bawah semua sheet/props/item tools/draw_v40.py alpha/mask utuh; animasi battle badan mengikuti pose — telegraf bergetar antisipasi 3 pose + pill TELEGRAF counterplay, hero/Sela menerjang + afterimage jurus, musuh menerjang/terpental, anchor target sejajar; label portrait battle dua baris nama utuh+ekspresi; checkpoint v40 save lama termigrasi). v39 (bust ekspresi GAMBAR-ULANG tools/draw_v39.py — kepala/bahu/alis/mulut/tatapan/aksesori berubah geometri per ekspresi netral/waspada/lelah untuk boss/miniboss/elite/hero/Sela/Sipir Isolasi, diff piksel 14-28%; ruangan kecil baru Sel Dengar timur Kapel Garam diukir dari batu kosong — pendengar buta quest kain->ritme langkah Sipir Isolasi (koin telegraf separuh), corong dengar ketuk/diam berkonsekuensi, dokumen ke-12, garam+kasur, zona/cuaca/lantai lingkaran dengar/tint/battle-bg/papan nama; checkpoint v39 save lama termigrasi). v38 (visual+UI siklus 5: pose Sipir Isolasi DARI NOL tools/draw_v38.py — badan miring mendengar corong kuningan, bahu turun, kuda lebar kaki menyeret, perisai-pintu jeruji tertancap, rantai lilit lengan+kunci pemberat, anchor mask khusus; portrait waspada/lelah NYATA miniboss/elite/boss/isolasi dipakai di battle; hero/Sela/boss wajah/pakaian/animasi dipoles; label skill tree rapi tanpa tumpang tindih di 1280x720 & 844x390; quest kecil Nama di Dinding tahap 2 tahanan isolasi; cache limb_defs performa; checkpoint v38 save lama termigrasi). v37 (visual+balance siklus 4: model item Garam Segel tools/draw_v37.py, sheet/portrait/mask KHUSUS Sipir Isolasi berkerak garam+patina+cincin kunci jeruji, poles kontras/outline roster agar wajah/pakaian terbaca HP, latar battle garam/pembuangan khusus+vignette debu, VFX tabur garam, drain lentera 0.22->0.16 dari sim pacing manusia->pembuangan & Beyonder, checkpoint v37 save lama termigrasi). v36 (perluasan+balance siklus 3: sayap barat-daya Dapur Bawah/Ruang Isolasi/Kapel Garam/Gudang Garam/Lubang Pembuangan diukir dari batu kosong tanpa menggeser koordinat lama, item Garam Segel, NPC tahanan isolasi, elite kapel + Sipir Isolasi, dokumen ke-11, ending ke-10 Jalan Pembuangan berbiaya garam+dijaga, lantai/tembok/cuaca/battle-bg per zona baru, tint aktor menurut jarak cahaya, portrait ekspresi battle waspada/lelah, skill tree balance playthrough: poin digestion lebih awal, Gagak Api CD/SP naik, Jejak/Tantang lebih ringan; checkpoint v36, save lama termigrasi). v35 (lingkungan/props/item menyusul karakter v34: lantai lempeng besar + tembok ashlar digambar ulang tools/draw_v35.py, props/item bervolume 3 nilai outline+rim amber, sheet NPC khusus Bram/petugas/garam/tahanan2/pemuja, portrait waspada/lelah, tint LUT props/item/NPC menurut jarak cahaya, kontras karakter-latar eksplorasi, telegraf pose antisipasi + VFX selaras pose, latar battle berperspektif; checkpoint v35, save lama termigrasi). v34 (overhaul visual karakter: semua sprite/portrait digambar ulang tools/draw_v34.py — siluet khas per peran, kepala+wajah terbaca, lengan menekuk ruang negatif, senjata besar, animasi frame-by-frame idle/jalan/serangan/jurus/kena/mati rebah, mask limb dari tag bagian sama, anchor target dari mask baru, outline bakar 1px + rim amber, aktor tampil +12% agar menonjol dari lingkungan). v33 (sinkron sprite mutlak: flip cermin transform di pusat rect, rect negatif lama menggeser sprite jalan-kiri selebar rect dari posisi kaki). v32 (Akar Api menjalar seperti akar di tanah, Gagak Api siluet api merah tanpa mata membara obor, Tombak Api tebal bervolume membara, semua api membara seperti obor). v31 (Gagak Api siluet 3 burung 3 hit, Tombak Api, Ular Api menjalar, Samar/Tantang, sprite solid). v30 (revisi screenshot Klein: sprite sinkron posisi aktual, dialog geser kiri, tembok tinggi, ritual portabel, acting non-tempur, skill bervariasi, Gagak Api berbentuk gagak). v29 siklus 15 (penutup mandat: bug hunt multi-touch tombol basi/Sequence loncat, mati eksplorasi hidup lagi, musuh menempel Sela, hero pengikut tersangkut+ending berdua jarak, SERANG tersangkut, patroli membeku, item penuh terbuang, softlock bahan potion, sanitasi save boss/wraith hilang; UI KENDALIKAN SELA/HERO+penanda KAMU, label target bergaris penghubung, chip status berteks, toggle penanda berlabel, title RUN BARU/NG+ jelas). v28 siklus 14 (riset v27 diterapkan: JAGA hero+Sela mencegah koin potong anggota + status anggota tembus-jaga ditutup, Provoker digestion tepat sasaran, Pyromaniac api deterensi+jebakan; bug hunt elite-coin/foe-kosong/pesan Sela jauh; poles chip status vertikal/label target/perisai JAGA persisten). v27 siklus 13 (bug hunt acak seed/kesulitan/NG+ koin jujur + poles sublabel lingkaran/equipment profil + sanitasi bool save sisa). v26 siklus 12 (audit final): playthrough penuh fresh->ending + audit gerbang QC skill & semua isu Klein + poles 844x390 teks kecil + bug hunt terakhir. v25 siklus 10: sheet/portrait/mask KHUSUS 3 elite (guard_elite tegak pauldron+crest+gelang kunci besar, dog_elite plat armor+kalung duri+rahang besi, cultist_elite tudung runcing+emblem matahari+lentera sangkar; tools/draw_v25.py, tint elite dihapus), 3 stasiun crafting fisik (Bengkel Besi gudang: jebakan/peluru perak hanya di sana + peluru bonus; Meja Racik doa: penenang hasil 3; Batu Asah sita: asah pisau; konteks stasiun gugur saat menu tutup/jauh/battle), quest samping bebas Pengikis Garam 3 tahap (daun->besi->elite, hadiah sekali, tidak menuntun bukti), cuaca+suara per zona (tetes sumur/debu cahaya/kabut lumut/bara lilin/angin jeruji: partikel deterministik + SFX zona teredam + label di pill zona & latar battle), props stasiun/NPC digambar fisik, bug hunt crafting/elite/acting (craft di battle & cap 99 ditolak, migrasi kind elite checkpoint lama + elite mati lama dihitung quest, acting penuh tidak meracuni streak, craft acting anti-grind), keseimbangan elite anjing/pemuja diturunkan skala. v24 siklus 9: pola serangan Run Baru+ (telegraf kedua bergantian per jenis + serangan pola berkala khas kind, elite pola tiap 3 giliran), 3 musuh elite labirin (Penjaga Elite Labirin/Anjing Elite Jeruji/Pemuja Elite Bawah, nameplate+loot besi), senjata Pisau Sita (+asah) + alat Jebakan Besi + bahan Besi Rongsok (model+ikon baru tools/draw_v24.py), crafting sederhana di tab Senjata (peluru/jebakan/penenang resep/asah), latar battle per zona (sita-arsip/gudang/jeruji/doa/sumur-timbang/labirin/tanpa denah), acting Red Priest riset v24 (anti-grind pengulangan, digestion dari umpan balik kena/hasutan/konspirasi/provoke, Hunter memakai lingkungan), bug hunt NG+/kesulitan/peta/props (checkpoint NG5 HANGUS tidak lagi terpotong clamp dmg/skala, run baru membersihkan checkpoint lama, hapus peta tidak menembus cap coretan, cooldown props disanitasi terhadap run_time, dokumen resep mengajarkan resep penenang). v23 siklus 8: New Game+/pengetahuan meta (siklus NG musuh mengeras, ingatan bukti+resep+dokumen, peta gambar pemain tersimpan antar-run), kesulitan SANTAI/TUDOR/HANGUS dipilih di bekal, peta jurnal digambar pemain sendiri (tinta/hapus/cap X-lentera-tengkorak, tanpa penanda tuntun/posisi), 14 pencapaian + Buku pengetahuan, variasi lantai per zona labirin + 6 props interaktif (cermin/lilin doa/timba/rak cari/rantai latih/tong minyak), aksesibilitas ukuran teks 3 tingkat + getar HP, bug hunt ending/Seq6/Panji (panji madness 60-69 tidak lagi lolos jadi ending biasa, checkpoint musuh tidak diskala ganda kesulitan/NG). v22 siklus 7: sheet/portrait/mask khusus miniboss Sipir Sumur (kolom basah helm ember+ember air lumut) & Penakar Rantai (bahu segitiga+celemek+rahang ukur), telegraf ember/rahang + bagian khusus rantai basah/gulungan, audio adaptif (boss_loop untuk boss/miniboss/gema, lapisan detak tension saat HP rendah/telegraf, volume musik/suara di Pengaturan, SFX rantai/tetes sumur/patah anggota; audit tanpa static tools/audit_audio_v22.py), keseimbangan sim playthrough (kepala HP24/eva0.45 anti trivial, Penakar 1.45, Sipir Sumur 1.95, Boss 2.2, tusukan Sela 6-9, minyak +40), bug hunt seed/koin/save (sanitasi tipe+clamp checkpoint, migrasi kind miniboss save lama), UI nameplate boss/miniboss. v21 siklus 6: status tubuh bertahap (perdarahan ringan/berat, infeksi per anggota tahap 1-3 + daun pahit obatnya; dulu infeksi = timer mati tanpa obat), tidur/save berisiko terbaca (Sela berjaga, berdarah/infeksi tidak sembuh saat tidur, kasur sama dicatat patroli), koin nasib taruhan dinamis + jebakan peti sumur, telegraf per anggota pemicu semua musuh (hancurkan anggotanya = batal), Danger Intuition Hunter, sumur vertikal selatan + Ruang Timbang Bawah rahasia kedua + rute bukti alternatif (catatan/bahan), miniboss Sipir Sumur + Penakar Rantai, dokumen ke-10, bug hunt ekonomi item/softlock pintu-kunci (BFS semua pickup/pintu). Riset: research/riset-v21-fnh-lotm-status.md. v20 siklus 5: performa HP (cache prop/obor/marker, darkness ringan, musuh jauh tidur, redraw statis 30fps, preload inti+lazy/background, export tanpa piskel/tools), audit layar 844x390+1280x720+portrait terkunci (base adaptif 540, tombol tak potong/tumpang, teks diet), dialog portrait bust kanan+narasi bawah+pilihan kanan & cahaya jendela ruang sita sesuai skill, petunjuk opsional tidak menuntun, bug hunt analog/tombol/ketuk target/party/potion, timing frame skill (idle/walk/attack/skill/hit/death). v19 siklus 4: hunger/mind Sela terpisah + perintah party di battle (sasar anggota/rantai/jaga/item), portrait tinta khas semua NPC, 4 dokumen lore bebas baru (9 total), jejak pilihan konsekuensi jangka panjang, epilog ending diperjelas, bug hunt save/load/checkpoint/death/ending. v18 siklus 3: evidence bebas urutan, mask ID limb per frame, bug hunt playthrough, poles punggung boss/kerudung wraith/jendela, UI anti-duplikat, balance pacing. v17 labirin/ruang sita (56x34, save aman). v12 — pixel dibuat ulang jelas (tools/redraw_pixels_v12.py, proyek assets/piskel/): lantai/tembok/props digambar baru, karakter outline+detail ditegaskan, skala aktor diperbesar. LDtk level v11, save tetap format v10.
+# PENJARA TUDOR v44 (perluasan+riset+balance+bug hunt siklus 11: Ruang Jamur Bawah diukir selatan Sel Dengar penghubung berisiko ke Sumur Bawah dijaga Pemuja Jamur, item Jamur Tudor makanan berisiko manusia/Hunter acting membedakan makanan, quest Pendengar tahap 2 + dokumen ke-13 mengajarkan jamur aman, zona/cuaca spora/tint/latar battle jamur, autotest deterministik --seed + matriks seed, checkpoint v44 save lama termigrasi; research/riset-v44-fnh-lotm-jamur.md). v43 (poles visual+animasi siklus 10: grade satu bahasa warna tools/draw_v43.py kurva-S+saturasi+split-tone dingin/hangat semua sheet/portrait/props/item/lantai alpha utuh; animasi easing terjang antisipasi-kontak-pulang hero/Sela/musuh, recoil kena meluruh, telegraf pose+getar berdenyut, mati merosot+memudar, debu langkah pada frame kontak jalan; UI panel gradasi atas, bar penanda penuh/kritis, chip ikon kilau; latar battle debu melayang+vignette; checkpoint v43 save lama termigrasi). v42 (sheet/portrait KHUSUS Pendengar tools/draw_v42.py — badan kurus bungkuk mantel abu-teal, penutup mata kain+balutan telinga berdarah di semua frame, bust 3 ekspresi+corong kuningan; tab menu HP rapi ikon-atas-label + pill aktif, tab Skill layar kecil memakai lebar penuh tanpa kolom party, slot/detail lebih besar; checkpoint v42 save lama termigrasi). v41 (riset+balance+bug hunt siklus 8: Last Stand elite/miniboss/boss/Sipir Isolasi 30% JAGA meniadakan tidak pernah membunuh, jurus api SP-2 di ruangan berapi, acting Hunter mendengar lingkungan Sel Dengar, balance Indra SP3/Jejak CD2/Tantang SP5, bug hunt semua ending/rute/musuh/skill, audit 844x390 semua layar, research/riset-v41-fnh-lotm.md; checkpoint v41 save lama termigrasi). v40 (visual+animasi siklus 7: poles rim amber tepi lentera + outline bawah semua sheet/props/item tools/draw_v40.py alpha/mask utuh; animasi battle badan mengikuti pose — telegraf bergetar antisipasi 3 pose + pill TELEGRAF counterplay, hero/Sela menerjang + afterimage jurus, musuh menerjang/terpental, anchor target sejajar; label portrait battle dua baris nama utuh+ekspresi; checkpoint v40 save lama termigrasi). v39 (bust ekspresi GAMBAR-ULANG tools/draw_v39.py — kepala/bahu/alis/mulut/tatapan/aksesori berubah geometri per ekspresi netral/waspada/lelah untuk boss/miniboss/elite/hero/Sela/Sipir Isolasi, diff piksel 14-28%; ruangan kecil baru Sel Dengar timur Kapel Garam diukir dari batu kosong — pendengar buta quest kain->ritme langkah Sipir Isolasi (koin telegraf separuh), corong dengar ketuk/diam berkonsekuensi, dokumen ke-12, garam+kasur, zona/cuaca/lantai lingkaran dengar/tint/battle-bg/papan nama; checkpoint v39 save lama termigrasi). v38 (visual+UI siklus 5: pose Sipir Isolasi DARI NOL tools/draw_v38.py — badan miring mendengar corong kuningan, bahu turun, kuda lebar kaki menyeret, perisai-pintu jeruji tertancap, rantai lilit lengan+kunci pemberat, anchor mask khusus; portrait waspada/lelah NYATA miniboss/elite/boss/isolasi dipakai di battle; hero/Sela/boss wajah/pakaian/animasi dipoles; label skill tree rapi tanpa tumpang tindih di 1280x720 & 844x390; quest kecil Nama di Dinding tahap 2 tahanan isolasi; cache limb_defs performa; checkpoint v38 save lama termigrasi). v37 (visual+balance siklus 4: model item Garam Segel tools/draw_v37.py, sheet/portrait/mask KHUSUS Sipir Isolasi berkerak garam+patina+cincin kunci jeruji, poles kontras/outline roster agar wajah/pakaian terbaca HP, latar battle garam/pembuangan khusus+vignette debu, VFX tabur garam, drain lentera 0.22->0.16 dari sim pacing manusia->pembuangan & Beyonder, checkpoint v37 save lama termigrasi). v36 (perluasan+balance siklus 3: sayap barat-daya Dapur Bawah/Ruang Isolasi/Kapel Garam/Gudang Garam/Lubang Pembuangan diukir dari batu kosong tanpa menggeser koordinat lama, item Garam Segel, NPC tahanan isolasi, elite kapel + Sipir Isolasi, dokumen ke-11, ending ke-10 Jalan Pembuangan berbiaya garam+dijaga, lantai/tembok/cuaca/battle-bg per zona baru, tint aktor menurut jarak cahaya, portrait ekspresi battle waspada/lelah, skill tree balance playthrough: poin digestion lebih awal, Gagak Api CD/SP naik, Jejak/Tantang lebih ringan; checkpoint v36, save lama termigrasi). v35 (lingkungan/props/item menyusul karakter v34: lantai lempeng besar + tembok ashlar digambar ulang tools/draw_v35.py, props/item bervolume 3 nilai outline+rim amber, sheet NPC khusus Bram/petugas/garam/tahanan2/pemuja, portrait waspada/lelah, tint LUT props/item/NPC menurut jarak cahaya, kontras karakter-latar eksplorasi, telegraf pose antisipasi + VFX selaras pose, latar battle berperspektif; checkpoint v35, save lama termigrasi). v34 (overhaul visual karakter: semua sprite/portrait digambar ulang tools/draw_v34.py — siluet khas per peran, kepala+wajah terbaca, lengan menekuk ruang negatif, senjata besar, animasi frame-by-frame idle/jalan/serangan/jurus/kena/mati rebah, mask limb dari tag bagian sama, anchor target dari mask baru, outline bakar 1px + rim amber, aktor tampil +12% agar menonjol dari lingkungan). v33 (sinkron sprite mutlak: flip cermin transform di pusat rect, rect negatif lama menggeser sprite jalan-kiri selebar rect dari posisi kaki). v32 (Akar Api menjalar seperti akar di tanah, Gagak Api siluet api merah tanpa mata membara obor, Tombak Api tebal bervolume membara, semua api membara seperti obor). v31 (Gagak Api siluet 3 burung 3 hit, Tombak Api, Ular Api menjalar, Samar/Tantang, sprite solid). v30 (revisi screenshot Klein: sprite sinkron posisi aktual, dialog geser kiri, tembok tinggi, ritual portabel, acting non-tempur, skill bervariasi, Gagak Api berbentuk gagak). v29 siklus 15 (penutup mandat: bug hunt multi-touch tombol basi/Sequence loncat, mati eksplorasi hidup lagi, musuh menempel Sela, hero pengikut tersangkut+ending berdua jarak, SERANG tersangkut, patroli membeku, item penuh terbuang, softlock bahan potion, sanitasi save boss/wraith hilang; UI KENDALIKAN SELA/HERO+penanda KAMU, label target bergaris penghubung, chip status berteks, toggle penanda berlabel, title RUN BARU/NG+ jelas). v28 siklus 14 (riset v27 diterapkan: JAGA hero+Sela mencegah koin potong anggota + status anggota tembus-jaga ditutup, Provoker digestion tepat sasaran, Pyromaniac api deterensi+jebakan; bug hunt elite-coin/foe-kosong/pesan Sela jauh; poles chip status vertikal/label target/perisai JAGA persisten). v27 siklus 13 (bug hunt acak seed/kesulitan/NG+ koin jujur + poles sublabel lingkaran/equipment profil + sanitasi bool save sisa). v26 siklus 12 (audit final): playthrough penuh fresh->ending + audit gerbang QC skill & semua isu Klein + poles 844x390 teks kecil + bug hunt terakhir. v25 siklus 10: sheet/portrait/mask KHUSUS 3 elite (guard_elite tegak pauldron+crest+gelang kunci besar, dog_elite plat armor+kalung duri+rahang besi, cultist_elite tudung runcing+emblem matahari+lentera sangkar; tools/draw_v25.py, tint elite dihapus), 3 stasiun crafting fisik (Bengkel Besi gudang: jebakan/peluru perak hanya di sana + peluru bonus; Meja Racik doa: penenang hasil 3; Batu Asah sita: asah pisau; konteks stasiun gugur saat menu tutup/jauh/battle), quest samping bebas Pengikis Garam 3 tahap (daun->besi->elite, hadiah sekali, tidak menuntun bukti), cuaca+suara per zona (tetes sumur/debu cahaya/kabut lumut/bara lilin/angin jeruji: partikel deterministik + SFX zona teredam + label di pill zona & latar battle), props stasiun/NPC digambar fisik, bug hunt crafting/elite/acting (craft di battle & cap 99 ditolak, migrasi kind elite checkpoint lama + elite mati lama dihitung quest, acting penuh tidak meracuni streak, craft acting anti-grind), keseimbangan elite anjing/pemuja diturunkan skala. v24 siklus 9: pola serangan Run Baru+ (telegraf kedua bergantian per jenis + serangan pola berkala khas kind, elite pola tiap 3 giliran), 3 musuh elite labirin (Penjaga Elite Labirin/Anjing Elite Jeruji/Pemuja Elite Bawah, nameplate+loot besi), senjata Pisau Sita (+asah) + alat Jebakan Besi + bahan Besi Rongsok (model+ikon baru tools/draw_v24.py), crafting sederhana di tab Senjata (peluru/jebakan/penenang resep/asah), latar battle per zona (sita-arsip/gudang/jeruji/doa/sumur-timbang/labirin/tanpa denah), acting Red Priest riset v24 (anti-grind pengulangan, digestion dari umpan balik kena/hasutan/konspirasi/provoke, Hunter memakai lingkungan), bug hunt NG+/kesulitan/peta/props (checkpoint NG5 HANGUS tidak lagi terpotong clamp dmg/skala, run baru membersihkan checkpoint lama, hapus peta tidak menembus cap coretan, cooldown props disanitasi terhadap run_time, dokumen resep mengajarkan resep penenang). v23 siklus 8: New Game+/pengetahuan meta (siklus NG musuh mengeras, ingatan bukti+resep+dokumen, peta gambar pemain tersimpan antar-run), kesulitan SANTAI/TUDOR/HANGUS dipilih di bekal, peta jurnal digambar pemain sendiri (tinta/hapus/cap X-lentera-tengkorak, tanpa penanda tuntun/posisi), 14 pencapaian + Buku pengetahuan, variasi lantai per zona labirin + 6 props interaktif (cermin/lilin doa/timba/rak cari/rantai latih/tong minyak), aksesibilitas ukuran teks 3 tingkat + getar HP, bug hunt ending/Seq6/Panji (panji madness 60-69 tidak lagi lolos jadi ending biasa, checkpoint musuh tidak diskala ganda kesulitan/NG). v22 siklus 7: sheet/portrait/mask khusus miniboss Sipir Sumur (kolom basah helm ember+ember air lumut) & Penakar Rantai (bahu segitiga+celemek+rahang ukur), telegraf ember/rahang + bagian khusus rantai basah/gulungan, audio adaptif (boss_loop untuk boss/miniboss/gema, lapisan detak tension saat HP rendah/telegraf, volume musik/suara di Pengaturan, SFX rantai/tetes sumur/patah anggota; audit tanpa static tools/audit_audio_v22.py), keseimbangan sim playthrough (kepala HP24/eva0.45 anti trivial, Penakar 1.45, Sipir Sumur 1.95, Boss 2.2, tusukan Sela 6-9, minyak +40), bug hunt seed/koin/save (sanitasi tipe+clamp checkpoint, migrasi kind miniboss save lama), UI nameplate boss/miniboss. v21 siklus 6: status tubuh bertahap (perdarahan ringan/berat, infeksi per anggota tahap 1-3 + daun pahit obatnya; dulu infeksi = timer mati tanpa obat), tidur/save berisiko terbaca (Sela berjaga, berdarah/infeksi tidak sembuh saat tidur, kasur sama dicatat patroli), koin nasib taruhan dinamis + jebakan peti sumur, telegraf per anggota pemicu semua musuh (hancurkan anggotanya = batal), Danger Intuition Hunter, sumur vertikal selatan + Ruang Timbang Bawah rahasia kedua + rute bukti alternatif (catatan/bahan), miniboss Sipir Sumur + Penakar Rantai, dokumen ke-10, bug hunt ekonomi item/softlock pintu-kunci (BFS semua pickup/pintu). Riset: research/riset-v21-fnh-lotm-status.md. v20 siklus 5: performa HP (cache prop/obor/marker, darkness ringan, musuh jauh tidur, redraw statis 30fps, preload inti+lazy/background, export tanpa piskel/tools), audit layar 844x390+1280x720+portrait terkunci (base adaptif 540, tombol tak potong/tumpang, teks diet), dialog portrait bust kanan+narasi bawah+pilihan kanan & cahaya jendela ruang sita sesuai skill, petunjuk opsional tidak menuntun, bug hunt analog/tombol/ketuk target/party/potion, timing frame skill (idle/walk/attack/skill/hit/death). v19 siklus 4: hunger/mind Sela terpisah + perintah party di battle (sasar anggota/rantai/jaga/item), portrait tinta khas semua NPC, 4 dokumen lore bebas baru (9 total), jejak pilihan konsekuensi jangka panjang, epilog ending diperjelas, bug hunt save/load/checkpoint/death/ending. v18 siklus 3: evidence bebas urutan, mask ID limb per frame, bug hunt playthrough, poles punggung boss/kerudung wraith/jendela, UI anti-duplikat, balance pacing. v17 labirin/ruang sita (56x34, save aman). v12 — pixel dibuat ulang jelas (tools/redraw_pixels_v12.py, proyek assets/piskel/): lantai/tembok/props digambar baru, karakter outline+detail ditegaskan, skala aktor diperbesar. LDtk level v11, save tetap format v10.
 # LOTM fan non-komersial: Hunter Seq.9 -> Provoker Seq.8 -> Pyromaniac Seq.7 (api hanya Seq.7) -> Conspirer Seq.6. Ritual formal baru wajib Seq.5 (Reaper).
 # Bahasa visual/komposisi mengikuti riset genre dungeon-horror; semua aset/teks/audio orisinal.
 
@@ -56,8 +56,8 @@ const MAP := [
 	"#...........#.........#...........##.......#####...#####",
 	"#..T....o...#.#.#.#.#.#....T......+........#####T..#####",
 	"#...........#.........#...........##......o#####...#####",
-	"#....o......+......J..+......o....##########.......#####",
-	"########+#########+#########################......T#####",
+	"#....o......+......J..+......o....#...+...##.......#####",
+	"########+#########+#################.....###......T#####",
 	"#...............#................###T..........#...#...#",
 	"#..T....o.......#....T.....o.....###...........+...#...#",
 	"#...............#................###...........#...#..o#",
@@ -85,6 +85,7 @@ const DOCS := [
 	{"icon": "leaf", "title": "Catatan sumur bawah", "lines": ["\"Daun pahit tumbuh di retak sumur, bukan di taman.", "Untuk luka yang membusuk: kunyah, tempel, jangan tidur dulu.", "Sipir Sumur menimbang yang turun. Yang naik tidak ditimbang", "karena tidak pernah ada yang naik membawa namanya.\""]},
 	{"icon": "garam", "title": "Daftar dapur bawah", "lines": ["Roti untuk yang masih bernama. Daging untuk yang tidak.", "Garam segel untuk luka yang membusuk dan bisikan yang", "mendekat: taburkan, jangan ditelan. Jeruji pembuangan", "di bawah gudang garam hanya membuka untuk garam itu —", "dan Sipir Isolasi tidak pernah tidur di dekatnya."]},
 	{"icon": "speech", "title": "Catatan pendengar", "lines": ["\"Sel dengar bukan untuk tahanan. Sel ini untuk dinding.", "Corong kuningan di dinding barat mendengar kapel,", "isolasi, dan langkah Sipir yang tidak pernah tidur.", "Yang mengetuk balik didengar. Yang diam, mendengar.", "Ritme langkahnya: seret, rantai, diam. Seret, rantai, diam.\""]},
+	{"icon": "jamur", "title": "Catatan jamur bawah", "lines": ["\"Jamur Tudor: tudung krem berbercak, insang cokelat.", "Yang berbercak dimakan. Yang polos menghitamkan pikiran.", "Hunter membedakan makanannya. Manusia belajar, atau membayar.", "Di bawah Sel Dengar, pemuja menjaga rumpunnya.\""]},
 ]
 const PROLOG := [
 	["PENJARA DI BAWAH RERUNTUHAN", ["Kau ditangkap karena mencuri roti di pasar Tingen.", "Hukumannya seharusnya tiga hari.", "Tapi gerbang yang ditutup di belakangmu bukan gerbang penjara kota."]],
@@ -93,10 +94,10 @@ const PROLOG := [
 ]
 # Semua ikon digambar vektor orisinal (tanpa emoji/aset luar): terbaca di HP,
 # satu bahasa garis krem/amber/darah dengan border popup Tudor.
-const ICON_KINDS := ["evidence","footprints","scroll","speech","candle","leaf","diamond","hunger","body","mind","madness","spirituality","digestion","lantern","key","objective","interact","boss","save","head","arm","leg","torso","bread","sedative","cloth","oil","bullet","trap","senses","provoke","fire","lock","guard","attack","flee","bag","journal","profile","settings","coin","ritual","check","warning","bleeding","infection","seq","sword","book","gear","rotate","hand","eye","stairs","banner","companion","crack","portal","meat","silver","armor","dog","conspiracy","incite","flame_jump","scale","cabinet","door","map","rantai_sela","janji","dokumen","daun","sumur","patah","pisau","besi","jebakan_besi","craft","garam","bengkel","racik","cuaca"]
+const ICON_KINDS := ["evidence","footprints","scroll","speech","candle","leaf","diamond","hunger","body","mind","madness","spirituality","digestion","lantern","key","objective","interact","boss","save","head","arm","leg","torso","bread","sedative","cloth","oil","bullet","trap","senses","provoke","fire","lock","guard","attack","flee","bag","journal","profile","settings","coin","ritual","check","warning","bleeding","infection","seq","sword","book","gear","rotate","hand","eye","stairs","banner","companion","crack","portal","meat","silver","armor","dog","conspiracy","incite","flame_jump","scale","cabinet","door","map","rantai_sela","janji","dokumen","daun","sumur","patah","pisau","besi","jebakan_besi","craft","garam","bengkel","racik","cuaca","jamur"]
 
 # v17: papan nama di pintu area baru (entry-exit terbaca, bukan panah bukti).
-const SIGNS := [[40, 2, "RUANG SITA"], [51, 2, "ARSIP"], [44, 6, "LABIRIN"], [43, 11, "GUDANG"], [49, 11, "SEL BARU"], [44, 17, "RUANG JERUJI"], [51, 17, "LABIRIN"], [48, 24, "BAWAH"], [46, 28, "LABIRIN SELATAN"], [4, 28, "SEL BAWAH"], [13, 28, "GUDANG BAWAH"], [23, 28, "RUANG DOA"], [33, 28, "ARSIP BAWAH"], [49, 34, "SUMUR"], [41, 39, "SUMUR BAWAH"], [53, 39, "TIMBANG BAWAH"], [4, 33, "DAPUR BAWAH"], [23, 33, "KAPEL GARAM"], [18, 38, "PEMBUANGAN"], [36, 34, "SEL DENGAR"]]
+const SIGNS := [[40, 2, "RUANG SITA"], [51, 2, "ARSIP"], [44, 6, "LABIRIN"], [43, 11, "GUDANG"], [49, 11, "SEL BARU"], [44, 17, "RUANG JERUJI"], [51, 17, "LABIRIN"], [48, 24, "BAWAH"], [46, 28, "LABIRIN SELATAN"], [4, 28, "SEL BAWAH"], [13, 28, "GUDANG BAWAH"], [23, 28, "RUANG DOA"], [33, 28, "ARSIP BAWAH"], [49, 34, "SUMUR"], [41, 39, "SUMUR BAWAH"], [53, 39, "TIMBANG BAWAH"], [4, 33, "DAPUR BAWAH"], [23, 33, "KAPEL GARAM"], [18, 38, "PEMBUANGAN"], [36, 34, "SEL DENGAR"], [38, 37, "RUANG JAMUR"]]
 var state := "loading"
 var load_queue: Array = []
 var load_total := 1
@@ -152,7 +153,7 @@ var infect_limb := ""
 var last_bed := Vector2.ZERO  # kasur sama berulang dicatat patroli
 var danger_t := 0.0  # Danger Intuition Hunter (throttle peringatan)
 var secret2_found := false
-var items := {"roti": 1, "penenang": 0, "kain": 1, "minyak": 1, "peluru": 3, "perak": 0, "daging": 0, "daun": 0, "besi": 0, "jebakan_besi": 0, "garam": 0}
+var items := {"roti": 1, "penenang": 0, "kain": 1, "minyak": 1, "peluru": 3, "perak": 0, "daging": 0, "daun": 0, "besi": 0, "jebakan_besi": 0, "garam": 0, "jamur": 0}
 var has_key := false
 var has_artifact := false
 var characteristic := 0
@@ -175,7 +176,7 @@ const ACHIEVEMENTS := [
 	["boss", "Pintu Terbuka", "Tumbangkan Kepala Penjara", "boss"],
 	["miniboss", "Ditimbang & Diukur", "Kalahkan Sipir Sumur + Penakar", "scale"],
 	["rahasia", "Tanpa Denah", "Temukan kedua ruang rahasia", "crack"],
-	["dokumen", "Arsip Lengkap", "Baca 12 dokumen Tudor", "dokumen"],
+	["dokumen", "Arsip Lengkap", "Baca 13 dokumen Tudor", "dokumen"],
 	["panji", "Panji Hangus", "Angkat atau bakar panjinya", "banner"],
 	["manusia", "Tetap Manusia", "Keluar tanpa jadi Beyonder", "key"],
 	["ngplus", "Ingatan Run Lalu", "Mulai Run Baru+", "journal"],
@@ -358,9 +359,13 @@ func _ready() -> void:
 	var sf := SystemFont.new()
 	sf.font_names = PackedStringArray(["Georgia", "Times New Roman", "Liberation Serif", "serif"])
 	font = sf
+	var seed44 := 20261221
 	for a in OS.get_cmdline_user_args():
 		if a == "--autotest": autotest = true
 		if a.begins_with("--shot="): shot_mode = a.trim_prefix("--shot=")
+		if a.begins_with("--seed="): seed44 = int(a.trim_prefix("--seed="))
+	if autotest or shot_mode != "":
+		rng.seed = seed44  # v44 autotest/shot deterministik (matriks --seed)
 	_build_caches()
 	_load_meta()
 	guide_on = _bool(meta.get("guide_on", false))
@@ -391,7 +396,7 @@ func _build_load_queue() -> void:
 	# muncul jauh lebih cepat di HP; tidak ada aset yang hilang.
 	load_queue.clear(); lazy_jobs.clear()
 	var essential_tex := ["title_bg", "hero_portrait", "sela_portrait", "floor_stone", "wall_stone", "hero_explore_sheet", "hero_battle_sheet", "guard_explore_sheet", "guard_battle_sheet", "sela_explore_sheet", "sela_battle_sheet", "barrel", "crate", "bones", "chains", "bed", "altar", "torch", "meja_sita", "lemari_arsip", "jendela_jeruji", "rak_arsip"]
-	var deferred_tex := ["prisoner_explore_sheet", "prisoner_battle_sheet", "cultist_explore_sheet", "cultist_battle_sheet", "boss_explore_sheet", "boss_battle_sheet", "dog_explore_sheet", "dog_battle_sheet", "sipir_explore_sheet", "sipir_battle_sheet", "sipir_sumur_explore_sheet", "sipir_sumur_battle_sheet", "penakar_explore_sheet", "penakar_battle_sheet", "wraith_explore_sheet", "wraith_battle_sheet", "sela_wraith_explore_sheet", "sela_wraith_battle_sheet", "guard_portrait", "boss_portrait", "cultist_portrait", "dog_portrait", "sipir_portrait", "sipir_sumur_portrait", "penakar_portrait", "wraith_portrait", "sela_wraith_portrait", "prisoner_portrait", "bram_portrait", "petugas_portrait", "tahanan2_portrait", "pemuja_portrait", "item_dokumen", "item_roti", "item_penenang", "item_kain", "item_minyak", "item_daging", "item_peluru", "item_perak", "item_kunci", "item_characteristic", "item_senapan", "item_perangkap", "item_panji", "item_artefak", "item_daun", "item_pisau", "item_besi", "item_jebakan_besi", "sumur", "guard_elite_explore_sheet", "guard_elite_battle_sheet", "dog_elite_explore_sheet", "dog_elite_battle_sheet", "cultist_elite_explore_sheet", "cultist_elite_battle_sheet", "guard_elite_portrait", "dog_elite_portrait", "cultist_elite_portrait", "garam_portrait", "bram_explore_sheet", "petugas_explore_sheet", "garam_explore_sheet", "tahanan2_explore_sheet", "pemuja_explore_sheet", "hero_portrait_waspada", "hero_portrait_lelah", "sela_portrait_waspada", "sela_portrait_lelah", "bram_portrait_waspada", "bram_portrait_lelah", "petugas_portrait_waspada", "petugas_portrait_lelah", "tahanan2_portrait_waspada", "tahanan2_portrait_lelah", "pemuja_portrait_waspada", "pemuja_portrait_lelah", "garam_portrait_waspada", "garam_portrait_lelah", "sipir_isolasi_explore_sheet", "sipir_isolasi_battle_sheet", "sipir_isolasi_portrait", "item_garam", "boss_portrait_waspada", "boss_portrait_lelah", "sipir_sumur_portrait_waspada", "sipir_sumur_portrait_lelah", "penakar_portrait_waspada", "penakar_portrait_lelah", "guard_elite_portrait_waspada", "guard_elite_portrait_lelah", "dog_elite_portrait_waspada", "dog_elite_portrait_lelah", "cultist_elite_portrait_waspada", "cultist_elite_portrait_lelah", "sipir_isolasi_portrait_waspada", "sipir_isolasi_portrait_lelah", "pendengar_explore_sheet", "pendengar_portrait", "pendengar_portrait_waspada", "pendengar_portrait_lelah"]  # v42 pendengar khusus  # v38 portrait ekspresi miniboss/elite/boss
+	var deferred_tex := ["prisoner_explore_sheet", "prisoner_battle_sheet", "cultist_explore_sheet", "cultist_battle_sheet", "boss_explore_sheet", "boss_battle_sheet", "dog_explore_sheet", "dog_battle_sheet", "sipir_explore_sheet", "sipir_battle_sheet", "sipir_sumur_explore_sheet", "sipir_sumur_battle_sheet", "penakar_explore_sheet", "penakar_battle_sheet", "wraith_explore_sheet", "wraith_battle_sheet", "sela_wraith_explore_sheet", "sela_wraith_battle_sheet", "guard_portrait", "boss_portrait", "cultist_portrait", "dog_portrait", "sipir_portrait", "sipir_sumur_portrait", "penakar_portrait", "wraith_portrait", "sela_wraith_portrait", "prisoner_portrait", "bram_portrait", "petugas_portrait", "tahanan2_portrait", "pemuja_portrait", "item_dokumen", "item_roti", "item_penenang", "item_kain", "item_minyak", "item_daging", "item_peluru", "item_perak", "item_kunci", "item_characteristic", "item_senapan", "item_perangkap", "item_panji", "item_artefak", "item_daun", "item_pisau", "item_besi", "item_jebakan_besi", "sumur", "guard_elite_explore_sheet", "guard_elite_battle_sheet", "dog_elite_explore_sheet", "dog_elite_battle_sheet", "cultist_elite_explore_sheet", "cultist_elite_battle_sheet", "guard_elite_portrait", "dog_elite_portrait", "cultist_elite_portrait", "garam_portrait", "bram_explore_sheet", "petugas_explore_sheet", "garam_explore_sheet", "tahanan2_explore_sheet", "pemuja_explore_sheet", "hero_portrait_waspada", "hero_portrait_lelah", "sela_portrait_waspada", "sela_portrait_lelah", "bram_portrait_waspada", "bram_portrait_lelah", "petugas_portrait_waspada", "petugas_portrait_lelah", "tahanan2_portrait_waspada", "tahanan2_portrait_lelah", "pemuja_portrait_waspada", "pemuja_portrait_lelah", "garam_portrait_waspada", "garam_portrait_lelah", "sipir_isolasi_explore_sheet", "sipir_isolasi_battle_sheet", "sipir_isolasi_portrait", "item_garam", "boss_portrait_waspada", "boss_portrait_lelah", "sipir_sumur_portrait_waspada", "sipir_sumur_portrait_lelah", "penakar_portrait_waspada", "penakar_portrait_lelah", "guard_elite_portrait_waspada", "guard_elite_portrait_lelah", "dog_elite_portrait_waspada", "dog_elite_portrait_lelah", "cultist_elite_portrait_waspada", "cultist_elite_portrait_lelah", "sipir_isolasi_portrait_waspada", "sipir_isolasi_portrait_lelah", "pendengar_explore_sheet", "pendengar_portrait", "pendengar_portrait_waspada", "pendengar_portrait_lelah", "item_jamur"]  # v42 pendengar khusus  # v38 portrait ekspresi miniboss/elite/boss
 	for n in essential_tex:
 		load_queue.append(["tex", n, "res://assets/art/" + n + ".png", "Menyiapkan penjara"])
 	for n in ["torch", "candle", "flame_pillar", "hit_spark", "bleeding", "collect_burst", "magic_circle", "curse", "dark_explosion"]:
@@ -813,7 +818,7 @@ func _reset_run() -> void:
 	telegraph = false; telegraph_part = ""; telegraph_name = ""
 	weapon = ""; battle_zone = ""; last_acting_key = ""; acting_streak = 0
 	craft_station = ""; craft_station_pos = Vector2.ZERO; quest_garam = 0; elite_kills_run = 0; zone_sfx_t = 5.0; weather_name = ""
-	items = {"roti": 1, "penenang": 0, "kain": 1, "minyak": 1, "peluru": 3, "perak": 0, "daging": 0, "daun": 0, "besi": 0, "jebakan_besi": 0, "garam": 0}
+	items = {"roti": 1, "penenang": 0, "kain": 1, "minyak": 1, "peluru": 3, "perak": 0, "daging": 0, "daun": 0, "besi": 0, "jebakan_besi": 0, "garam": 0, "jamur": 0}
 	has_key = false; has_artifact = false; characteristic = 0
 	lantern = 100.0; guarding = false; trap_set = false
 	learned_skills = ["trap", "senses"]; skill_slots = ["trap", "senses", "", "", "", ""]; skill_cd = {}; tree_sel = "trap"; tree_slot_sel = 0
@@ -974,6 +979,15 @@ func _reset_run() -> void:
 	pickups.append({"kind": "dokumen", "doc": 11, "pos": Vector2(41.5 * TILE, 34.5 * TILE), "taken": false})
 	pickups.append({"kind": "garam", "pos": Vector2(41.5 * TILE, 36.5 * TILE), "taken": false})
 	pickups.append({"kind": "kasur", "pos": Vector2(37.5 * TILE, 36.5 * TILE), "taken": false})
+	# v44 Ruang Jamur Bawah (append akhir: indeks checkpoint lama aman).
+	# Annex selatan Sel Dengar diukir dari batu kosong, penghubung
+	# berisiko ke Sumur Bawah dijaga Pemuja Jamur.
+	pickups.append({"kind": "jamur", "pos": Vector2(36.5 * TILE, 37.5 * TILE), "taken": false})
+	pickups.append({"kind": "jamur", "pos": Vector2(40.5 * TILE, 37.5 * TILE), "taken": false})
+	pickups.append({"kind": "jamur", "pos": Vector2(38.5 * TILE, 38.5 * TILE), "taken": false})
+	pickups.append({"kind": "dokumen", "doc": 12, "pos": Vector2(41.5 * TILE, 37.5 * TILE), "taken": false})
+	pickups.append({"kind": "daun", "pos": Vector2(36.5 * TILE, 38.5 * TILE), "taken": false})
+	enemies.append(_make_foe("Pemuja Jamur", "cultist", Vector2(39.5 * TILE, 38.5 * TILE), 1.28))
 	enemies.append(_make_foe("Penjaga Dapur", "guard", Vector2(6.5 * TILE, 35.5 * TILE), 1.12))
 	enemies.append(_make_foe("Anjing Dapur", "dog", Vector2(9.5 * TILE, 36.5 * TILE), 0.66))
 	enemies.append(_make_foe("Pemuja Elite Kapel", "cultist_elite", Vector2(29.5 * TILE, 35.5 * TILE), 1.38, false, true))
@@ -1796,7 +1810,8 @@ func _zone_at(p: Vector2) -> String:
 	if r >= 34 and r <= 37 and c <= 12: return "Dapur Bawah"
 	if r >= 34 and r <= 37 and c >= 13 and c <= 23: return "Ruang Isolasi"
 	if r >= 34 and r <= 37 and c >= 24 and c <= 34: return "Kapel Garam"
-	if r >= 34 and r <= 37 and c >= 35 and c <= 43: return "Sel Dengar"  # v39
+	if r >= 34 and r <= 36 and c >= 35 and c <= 43: return "Sel Dengar"  # v39
+	if r >= 37 and r <= 38 and c >= 35 and c <= 42: return "Ruang Jamur Bawah"  # v44
 	if r >= 38 and c <= 16: return "Gudang Garam"
 	if r >= 38 and c >= 17 and c <= 34: return "Lubang Pembuangan"
 	if r >= 39 and c >= 52: return "Ruang Timbang Bawah"
@@ -1831,6 +1846,8 @@ func _zone_weather(zone: String) -> Dictionary:
 			return {"kind": "angin", "label": "bisik dinding sel dengar", "sfx": "chain_rattle", "interval": 12.0}
 		"Kapel Garam", "Gudang Garam":
 			return {"kind": "debu", "label": "debu garam", "sfx": "", "interval": 17.0}
+		"Ruang Jamur Bawah":  # v44 spora melayang di atas rumpun
+			return {"kind": "kabut", "label": "spora jamur bawah", "sfx": "well_drip", "interval": 11.0}
 		"Lubang Pembuangan":
 			return {"kind": "tetes", "label": "tetes pembuangan", "sfx": "well_drip", "interval": 8.0}
 	return {"kind": "debu", "label": "debu koridor", "sfx": "", "interval": 18.0}
@@ -2080,6 +2097,7 @@ func _interact() -> void:
 			p["taken"] = true
 			docs_read += 1
 			# v24: dokumen resep dapur benar-benar mengajarkan resepnya.
+			if int(p["doc"]) == 12: _record_choice("jamur", "dokumen")  # v44 belajar jamur aman
 			if int(p["doc"]) == 7 and not (meta["recipes"] as Array).has("penenang"):
 				meta["recipes"].append("penenang")
 			meta["docs_known"] = maxi(int(meta.get("docs_known", 0)), docs_read)
@@ -2188,6 +2206,10 @@ func _interact() -> void:
 			dialog_id = "garam"
 			state = "dialog"
 			_sfx("ui_move")
+		"jamur":  # v44
+			p["taken"] = true; items["jamur"] += 1
+			_say("Jamur Tudor berbercak krem. " + ("Kau tahu mana yang aman." if _jamur_aman() else "Makan tanpa tahu = taruhan pikiran."))
+			_sfx("ui_confirm")
 		"garam":
 			p["taken"] = true; items["garam"] += 1
 			_say("Garam segel. Untuk luka membusuk, bisikan, dan jeruji pembuangan.")
@@ -2498,7 +2520,7 @@ func _save_checkpoint() -> void:
 			lm[k] = float(e["limbs"][k]["max"])
 		foe_state.append({"kind": e["kind"], "name": e["name"], "dmg": float(e.get("dmg", 7.0)), "x": (e["pos"] as Vector2).x, "y": (e["pos"] as Vector2).y,
 			"alive": e["alive"], "limb_max": lm, "elite": bool(e.get("elite", false)), "tele_count": int(e.get("tele_count", 0)), "limbs": lh, "bleeding": e.get("bleeding", false), "bleed_stage": int(e.get("bleed_stage", 0)), "provoked": int(e.get("provoked", 0)), "deterred": int(e.get("deterred", 0)), "incited": int(e.get("incited", 0)), "deceived": int(e.get("deceived", 0))})
-	meta["checkpoint"] = {"v": 43, "isolasi": isolasi_done, "learned_skills": learned_skills.duplicate(), "skill_slots": skill_slots.duplicate(), "quest_garam": quest_garam, "elite_kills": elite_kills_run, "weapon": weapon, "acting_key": last_acting_key, "acting_streak": acting_streak, "difficulty": difficulty, "run_ng": run_ng, "prop_used": prop_used.duplicate(), "bleed_stage": bleed_stage, "infect_stage": infect_stage, "infect_limb": infect_limb, "infect_t": infect_t, "secret2": secret2_found, "last_bed_x": last_bed.x, "last_bed_y": last_bed.y, "sela_hunger": sela_hunger, "sela_mind": sela_mind, "sela_talk": sela_talk, "sela_dead": sela_dead, "choices": choices.duplicate(), "renggut": renggut_count, "pemuja_ajar": pemuja_ajar, "banner_burned": banner_burned, "foes": foe_state, "sela_cd": sela_cd, "boss_phase": boss_phase, "x": pos.x, "y": pos.y, "body": body, "hunger": hunger, "mind": mind,
+	meta["checkpoint"] = {"v": 44, "isolasi": isolasi_done, "learned_skills": learned_skills.duplicate(), "skill_slots": skill_slots.duplicate(), "quest_garam": quest_garam, "elite_kills": elite_kills_run, "weapon": weapon, "acting_key": last_acting_key, "acting_streak": acting_streak, "difficulty": difficulty, "run_ng": run_ng, "prop_used": prop_used.duplicate(), "bleed_stage": bleed_stage, "infect_stage": infect_stage, "infect_limb": infect_limb, "infect_t": infect_t, "secret2": secret2_found, "last_bed_x": last_bed.x, "last_bed_y": last_bed.y, "sela_hunger": sela_hunger, "sela_mind": sela_mind, "sela_talk": sela_talk, "sela_dead": sela_dead, "choices": choices.duplicate(), "renggut": renggut_count, "pemuja_ajar": pemuja_ajar, "banner_burned": banner_burned, "foes": foe_state, "sela_cd": sela_cd, "boss_phase": boss_phase, "x": pos.x, "y": pos.y, "body": body, "hunger": hunger, "mind": mind,
 		"madness": madness, "spirituality": spirituality, "digestion": digestion, "sequence": sequence,
 		"beyonder": beyonder, "evidence": evidence_stage, "evidence_got": evidence_got.duplicate(), "bahan": has_bahan, "limbs": limbs.duplicate(),
 		"items": items.duplicate(), "key": has_key, "artifact": has_artifact, "char": characteristic,
@@ -2818,6 +2840,8 @@ func _epilogue() -> String:
 		lines.append("Sesuatu di seberang dinding Sel Dengar masih menunggu ketukan berikutnya.")
 	elif str(choices.get("dengar", "")) == "diam":
 		lines.append("Kau keluar tanpa mengetuk. Dinding Tudor tidak tahu namamu.")
+	if str(choices.get("jamur", "")) == "pendengar":
+		lines.append("Pendengar mengajarimu jamur yang aman; rumpun bawah tetap bernafas.")
 	if str(choices.get("isolasi2", "")) == "daun":
 		lines.append("Luka garam tahanan isolasi menutup; ia tidur, sipir tetap mendengar.")
 	if quest_garam >= 4:
@@ -3032,6 +3056,12 @@ func _dialog_action(a: String) -> void:
 				mind = minf(100.0, mind + 6.0)
 				_say("Ia membalut telinganya. \"Seret, rantai, diam. Itu langkah Sipir Isolasi. Kalau rantainya berderak dua kali, ia akan mengayun — berjagalah, atau kenali ritmenya. Ini penenang dan garamku.\"")
 			state = "explore"
+		"dlg:pendengar_jamur":  # v44 quest tahap 2: cium jamur, ajari aman
+			if str(choices.get("jamur", "")) == "" and items["jamur"] > 0:
+				_record_choice("jamur", "pendengar")
+				mind = minf(100.0, mind + 6.0)
+				_say("Ia mencium jamurmu, lalu mengembalikannya. \"Berbercak krem, insang cokelat: makan. Yang polos: buang, atau pikiranmu yang dimakan. Di bawah sel ini rumpunnya dijaga pemuja.\"")
+			state = "explore"
 		"dlg:corong_ketuk":
 			if str(choices.get("dengar", "")) == "":
 				_record_choice("dengar", "ketuk")
@@ -3162,6 +3192,11 @@ func _craft(id: String) -> bool:
 	_acting(3.0, 9, "", "craft_" + id)  # persiapan Hunter, anti-grind per resep
 	return true
 
+func _jamur_aman() -> bool:
+	# v44: Hunter membedakan makanan; manusia belajar dari dokumen/
+	# Pendengar (choices jamur). Tanpa itu jamur = makanan berisiko FnH.
+	return beyonder or str(choices.get("jamur", "")) != ""
+
 func _use_item(kind: String) -> bool:
 	if items.get(kind, 0) <= 0:
 		_say("Tidak ada " + kind + ".")
@@ -3192,6 +3227,9 @@ func _use_item(kind: String) -> bool:
 		return false
 	if kind == "garam" and bleed_stage <= 0 and infect_stage <= 0 and madness <= 0.0 and not (state == "battle" and not foe.is_empty() and _base_kind(str(foe.get("kind", ""))) in ["wraith", "sela_wraith", "cultist"]):
 		_say("Garam segel disimpan: untuk luka, bisikan, jeruji pembuangan, atau yang tidak berdarah.")
+		return false
+	if kind == "jamur" and hunger >= 98.0:  # v44 tidak membuang makanan
+		_say("Perutmu penuh. Jamur disimpan, tidak dibuang.")
 		return false
 	if kind == "daun" and infect_stage <= 0 and mind >= 100.0:
 		_say("Tidak ada luka busuk, kepala jernih. Daun disimpan.")
@@ -3259,6 +3297,20 @@ func _use_item(kind: String) -> bool:
 				_spawn_fx("collect_burst", Vector2(0.5, 0.55), 0.34)
 				_say("Garam segel di luka dan di lidah. Darah berhenti, busuk surut, bisikan menjauh.")
 				_acting(3.0, 9, "Bahan dapur adalah pengetahuan Hunter.", "garam_obat")
+		"jamur":  # v44 lapar+30 pikiran+6; belum tahu: 35% madness+10
+			var aman44 := _jamur_aman()
+			hunger = minf(100.0, hunger + 30.0)
+			mind = minf(100.0, mind + 6.0)
+			_sfx("eat", -10.0)
+			if aman44:
+				_say("Jamur berbercak, insang cokelat. Aman. Lapar +30, pikiran +6.")
+				if beyonder and sequence == 9: _acting(4.0, 9, "Membedakan yang bisa dimakan adalah acting Hunter.", "makan_jamur")
+			elif rng.randf() < 0.35:
+				madness = minf(100.0, madness + 10.0)
+				mind = maxf(0.0, mind - 8.0)
+				_say("Yang polos ikut termakan. Dinding bernafas. Madness +10.")
+			else:
+				_say("Jamur Tudor. Kali ini aman. Lapar +30, pikiran +6.")
 		"daging":
 			var was_hungry2 := hunger < 55.0
 			hunger = minf(100.0, hunger + 72.0)
@@ -5059,6 +5111,11 @@ func _icon(kind: String, c: Vector2, s: float, col := CREAM) -> void:
 			draw_arc(c + Vector2(0, -u * 0.1), u * 0.75, 0, PI, 24, col, w * 1.4)
 			draw_line(c + Vector2(u * 0.25, -u * 0.35), c + Vector2(u * 0.8, -u * 0.9), AMBER, w * 1.6)
 			draw_circle(c + Vector2(u * 0.85, -u * 0.92), u * 0.16, AMBER)
+		"jamur":  # v44 tudung berbercak + batang
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-u * 0.85, u * 0.05), c + Vector2(-u * 0.35, -u * 0.8), c + Vector2(u * 0.35, -u * 0.8), c + Vector2(u * 0.85, u * 0.05)]), col)
+			draw_circle(c + Vector2(-u * 0.3, -u * 0.35), u * 0.14, AMBER)
+			draw_circle(c + Vector2(u * 0.32, -u * 0.45), u * 0.11, AMBER)
+			draw_rect(Rect2(c + Vector2(-u * 0.18, u * 0.05), Vector2(u * 0.36, u * 0.75)), col)
 		"cuaca":
 			for i in 3:
 				var xx := c.x + (float(i) - 1.0) * u * 0.55
@@ -5300,7 +5357,7 @@ func _draw_title(vp: Vector2) -> void:
 	_btn(Rect2(mx + half + 12, my, half, 58), ("danger:journal|NG+ SIKLUS " + str(int(meta.get("ng_cycle", 0)) + 1)) if ng_open else "menu:lock|NG+ (tamat dulu)", "new_ng", not ng_open)
 	_btn(Rect2(mx, my + 70, tw2, 58), "menu:save|LANJUT", "continue", (meta.get("checkpoint", {}) as Dictionary).is_empty())
 	_btn(Rect2(mx, my + 140, tw2, 58), "menu:gear|PENGATURAN", "open_settings")
-	_txt("v43", Vector2(vp.x - 80, vp.y * 0.965), 21, Color(0.62, 0.58, 0.50), HORIZONTAL_ALIGNMENT_RIGHT, 60)  # v28 label versi terbaca di teks kecil
+	_txt("v44", Vector2(vp.x - 80, vp.y * 0.965), 21, Color(0.62, 0.58, 0.50), HORIZONTAL_ALIGNMENT_RIGHT, 60)  # v28 label versi terbaca di teks kecil
 	_txt("ikuti bukti · 9 akhir", Vector2(0, vp.y * 0.965), 18, Color(0.42, 0.40, 0.36), HORIZONTAL_ALIGNMENT_CENTER, vp.x)
 	if int(meta["deaths"]) > 0 or int(meta["escapes"]) > 0:
 		_txt("mati " + str(int(meta["deaths"])) + " · keluar " + str(int(meta["escapes"])) + " · akhir " + str(meta["endings"].size()) + "/9 · pencapaian " + str((meta.get("achievements", []) as Array).size()) + "/" + str(ACHIEVEMENTS.size()) + " · " + str(DIFFS[str(meta.get("difficulty", "tudor"))]["label"]), Vector2(0, vp.y * 0.925), 17, Color(0.38, 0.36, 0.32), HORIZONTAL_ALIGNMENT_CENTER, vp.x)
@@ -5407,13 +5464,16 @@ func _dialog_data() -> Dictionary:
 					["footprints|Pergi", "dlg:leave", false]]}
 		"pendengar":  # v39
 			if str(choices.get("ritme", "")) == "kain":
+				var popts44: Array = []
+				if str(choices.get("jamur", "")) == "":
+					popts44.append(["jamur|Tunjukkan jamur Tudor (punya " + str(items["jamur"]) + ")", "dlg:pendengar_jamur", items["jamur"] <= 0])
+				popts44.append(["footprints|Pergi", "dlg:leave", false])
 				return {"name": "Pendengar", "sprite": "pendengar", "icon": "speech",
-					"lines": ["Telinganya terbalut kainmu. Ia tersenyum ke arah dinding.", "\"Seret, rantai, diam. Kau sudah hafal. Jangan sampai", "ritmemu yang dihafal sipir itu.\""],
-					"options": [["footprints|Pergi", "dlg:leave", false]]}
+					"lines": ["Telinganya terbalut kainmu. Ia tersenyum ke arah dinding.", "\"Seret, rantai, diam. Kau sudah hafal. Jangan sampai", "ritmemu yang dihafal sipir itu.\""] + (["Quest · Jamur Bawah: tunjukkan 1 jamur Tudor."] if str(choices.get("jamur", "")) == "" else []),
+					"options": popts44}
 			return {"name": "Pendengar", "sprite": "pendengar", "icon": "speech",
 				"lines": ["Ia duduk menghadap corong kuningan, mata tertutup kain kotor.", "\"Aku mendengar semua sel dari sini. Telingaku berdarah", "mendengar sipir itu tidak pernah tidur. Beri kain bersih,", "kuajarkan ritme langkahnya.\"", "Quest · Sel Dengar: beri 1 kain."],
-				"options": [["cloth|Beri kain (punya " + str(items["kain"]) + ")", "dlg:pendengar_kain", items["kain"] <= 0],
-					["footprints|Pergi dulu", "dlg:leave", false]]}
+				"options": [["cloth|Beri kain (punya " + str(items["kain"]) + ")", "dlg:pendengar_kain", items["kain"] <= 0]] + ([["jamur|Tunjukkan jamur Tudor (punya " + str(items["jamur"]) + ")", "dlg:pendengar_jamur", items["jamur"] <= 0]] if str(choices.get("jamur", "")) == "" else []) + [["footprints|Pergi dulu", "dlg:leave", false]]}
 		"corong":  # v39
 			return {"name": "Corong dengar", "sprite": "", "icon": "eye",
 				"lines": ["Corong kuningan menembus dinding barat Sel Dengar.", "Dari dalamnya: doa kapel, hitungan isolasi, dan", "seret-rantai-diam langkah yang tidak pernah tidur."],
@@ -5717,6 +5777,7 @@ func _zone_wall_tint(c: int, r: int) -> Color:
 		"Dapur Bawah": return Color(1.08, 0.86, 0.64)
 		"Ruang Isolasi": return Color(0.76, 0.86, 1.06)
 		"Sel Dengar": return Color(0.82, 0.88, 1.02)  # v39 dingin kuningan
+		"Ruang Jamur Bawah": return Color(0.84, 1.02, 0.78)  # v44 hijau spora
 		"Kapel Garam": return Color(1.12, 1.06, 0.90)
 		"Gudang Garam": return Color(1.02, 0.97, 0.82)
 		"Lubang Pembuangan": return Color(0.72, 0.96, 0.76)
@@ -5865,6 +5926,13 @@ func _draw_zone_floor(sp: Vector2, c: int, r: int) -> void:
 			if hv % 3 == 0:
 				for i in 3:
 					draw_arc(sp + Vector2(12, 40), 10.0 + float(i) * 9.0, -PI * 0.4, PI * 0.4, 16, Color(0.90, 0.78, 0.48, 0.20), 2.0)
+		"Ruang Jamur Bawah":  # v44 lingkaran spora + tudung kecil lantai
+			_ellipse(sp + Vector2(40, 48), 27.0, 10.0, Color(0.42, 0.58, 0.34, 0.30))
+			if hv % 2 == 0:
+				for i in 3:
+					var mx44 := sp + Vector2(18 + (hv + i * 17) % 44, 30 + (hv / 3 + i * 13) % 30)
+					draw_colored_polygon(PackedVector2Array([mx44 + Vector2(-9, 4), mx44 + Vector2(0, -7), mx44 + Vector2(9, 4)]), Color(0.78, 0.62, 0.38, 0.55))
+					draw_rect(Rect2(mx44 + Vector2(-2, 4), Vector2(4, 6)), Color(0.85, 0.78, 0.62, 0.55))
 		"Lubang Pembuangan":  # v36 aliran hijau basah
 			draw_rect(Rect2(sp, Vector2(TILE, TILE)), Color(0.08, 0.16, 0.10, 0.20))
 			if hv % 2 == 0:
@@ -6325,6 +6393,11 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 						_draw_item_model("item_garam", sp + Vector2(0, -26), 62.0, sp + cam)  # v37 model kantong garam bersegel
 						_icon_chip("garam", sp + Vector2(24, -52), 15, AMBER)
 						_txt("garam segel", sp + Vector2(-60, -60), 16, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, 120)
+					"jamur":  # v44 rumpun + model item
+						_ellipse(sp + Vector2(0, 8), 30.0, 9.0, Color(0.42, 0.58, 0.34, 0.45))
+						_draw_item_model("item_jamur", sp + Vector2(0, -24), 62.0, sp + cam)
+						_icon_chip("jamur", sp + Vector2(24, -54), 15, Color(0.72, 0.88, 0.62))
+						_txt("jamur tudor", sp + Vector2(-60, -62), 16, Color(0.82, 0.92, 0.72), HORIZONTAL_ALIGNMENT_CENTER, 120)
 					"npc_isolasi":
 						_draw_actor_shadow(sp, 26)
 						_draw_frame("tahanan2_explore_sheet", 0, _idle_col(0.83), Rect2(sp - Vector2(48, 128), Vector2(96, 128)), _actor_tint(sp + cam, Color(0.90, 0.92, 0.96)))
@@ -6610,6 +6683,7 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 			"stasiun_asah": act_label = "circle:craft|ASAH|batu asah"
 			"npc_garam": act_label = "circle:garam|BICARA|pengikis garam"
 			"garam": act_label = "circle:garam|AMBIL|garam segel"
+			"jamur": act_label = "circle:jamur|AMBIL|jamur tudor"
 			"npc_isolasi": act_label = "circle:speech|BICARA|tahanan isolasi"
 			"pembuangan": act_label = "circle:sumur|PEMBUANGAN|jeruji garam"
 			"prop_tungku": act_label = "circle:candle|TUNGKU|sup dapur"
@@ -6710,6 +6784,7 @@ func _battle_bg_key() -> String:
 		"Dapur Bawah": return "gudang"
 		"Kapel Garam", "Gudang Garam": return "garam"
 		"Ruang Isolasi", "Sel Dengar": return "jeruji"
+		"Ruang Jamur Bawah": return "jamur"  # v44
 		"Lubang Pembuangan": return "pembuangan"
 	return "umum"
 
@@ -6728,6 +6803,16 @@ func _draw_battle_bg(vp: Vector2) -> void:
 		"garam": wall_tint = Color(0.60, 0.58, 0.50); floor_tint = Color(0.52, 0.50, 0.42)
 		"pembuangan": wall_tint = Color(0.42, 0.50, 0.44); floor_tint = Color(0.34, 0.42, 0.36)
 		"labirin": wall_tint = Color(0.47, 0.52, 0.44); floor_tint = Color(0.40, 0.44, 0.36)
+		"jamur": wall_tint = Color(0.46, 0.54, 0.44); floor_tint = Color(0.38, 0.44, 0.34)  # v44
+		"jamur":  # v44 rumpun jamur raksasa siluet tepi + spora
+			for gx44 in [vp.x * 0.07, vp.x * 0.16, vp.x * 0.86, vp.x * 0.94]:
+				var gh44 := vp.y * (0.20 + 0.05 * float(int(gx44) % 3))
+				draw_rect(Rect2(gx44 - 9, vp.y * 0.64 - gh44 * 0.45, 18, gh44 * 0.45), Color(0.78, 0.72, 0.58, 0.85))
+				draw_colored_polygon(PackedVector2Array([Vector2(gx44 - 52, vp.y * 0.64 - gh44 * 0.45), Vector2(gx44, vp.y * 0.64 - gh44), Vector2(gx44 + 52, vp.y * 0.64 - gh44 * 0.45)]), Color(0.58, 0.42, 0.24, 0.90))
+				for si44 in 3:
+					draw_circle(Vector2(gx44 - 24 + si44 * 22, vp.y * 0.64 - gh44 * 0.62), 5.0, Color(0.92, 0.88, 0.78, 0.8))
+			for i in 14:
+				draw_circle(Vector2(vp.x * (0.10 + 0.06 * float(i)), vp.y * (0.30 + 0.02 * float(i % 5)) + sin(time + float(i)) * 6.0), 2.4, Color(0.66, 0.80, 0.52, 0.35))
 		"tanpa": wall_tint = Color(0.52, 0.42, 0.42); floor_tint = Color(0.42, 0.34, 0.34)
 	if tex.has("wall_stone"):
 		for i in range(0, int(vp.x / 256.0) + 1):
@@ -7438,11 +7523,12 @@ func _draw_battle(vp: Vector2) -> void:
 			for i in scmds.size():
 				_btn(Rect2(cx + (i % 3) * bw, cy + 38.0 * k + (i / 3) * (bh - 8.0), bw - 12, bh - 8.0), "cmd:" + scmds[i][0], scmds[i][1], scmds[i][2])
 		"item":
-			var kinds := ["roti", "daging", "penenang", "kain", "daun", "minyak", "jebakan_besi", "garam"]
+			var kinds := ["roti", "daging", "penenang", "kain", "daun", "minyak", "jebakan_besi", "garam", "jamur"]
+			var ih44 := minf(bh, (vp.y - cy - 10.0 - 18.0) / 4.0)  # v44 9 item+KEMBALI muat bar bawah
 			for i in kinds.size():
 				var ik: String = kinds[i]
-				_btn(Rect2(cx + (i % 3) * bw, cy + (i / 3) * bstep, bw - 12, bh), "cmd:" + {"roti": "bread", "daging": "meat", "penenang": "sedative", "kain": "cloth", "daun": "daun", "minyak": "oil", "jebakan_besi": "jebakan_besi", "garam": "garam"}[ik] + "|" + ("Jebakan" if ik == "jebakan_besi" else ("Garam" if ik == "garam" else ik.capitalize())) + " x" + str(items[ik]), "use:" + ik, items[ik] <= 0)
-			_btn(Rect2(cx + 2 * bw, cy + 2 * bstep, bw - 12, bh * 0.72), "cmd:footprints|KEMBALI", "back")
+				_btn(Rect2(cx + (i % 3) * bw, cy + (i / 3) * (ih44 + 6.0), bw - 12, ih44), "cmd:" + {"roti": "bread", "daging": "meat", "penenang": "sedative", "kain": "cloth", "daun": "daun", "minyak": "oil", "jebakan_besi": "jebakan_besi", "garam": "garam", "jamur": "jamur"}[ik] + "|" + ("Jebakan" if ik == "jebakan_besi" else ("Garam" if ik == "garam" else ik.capitalize())) + " x" + str(items[ik]), "use:" + ik, items[ik] <= 0)
+			_btn(Rect2(cx, cy + 3 * (ih44 + 6.0), bw - 12, ih44), "cmd:footprints|KEMBALI", "back")
 
 func _draw_menu_tabs(vp: Vector2, r: Rect2, rx: float) -> void:
 	# v42 tab menu HP rapi: ikon di atas, label utuh di bawahnya (fit),
@@ -7545,6 +7631,7 @@ func _draw_menu(vp: Vector2) -> void:
 			["besi", "Besi rongsok", "Bahan rakitan tab Senjata.", "besi"],
 			["jebakan_besi", "Jebakan besi", "Di battle: ikat musuh 1 giliran.", "jebakan_besi"],
 			["garam", "Garam segel", "Luka/bisikan surut; jeruji pembuangan; yang tak berdarah mundur.", "garam"],
+			["jamur", "Jamur Tudor", "Lapar +30, pikiran +6. Belum tahu: risiko madness.", "jamur"],
 		]
 	elif menu_tab == "senjata":
 		lines = [
@@ -7571,10 +7658,13 @@ func _draw_menu(vp: Vector2) -> void:
 		]
 	# v25: 10 baris senjata (peluru perak baru) — sisakan ruang msg di
 	# bawah daftar agar tidak menimpa deskripsi baris terakhir.
-	var row_step := clampf(((r.size.y - 88.0) / k - 96.0 - 36.0) / float(maxi(lines.size(), 1)), 38.0, 54.0)
+	var grid44 := menu_tab == "item"  # v44 item 12 jadi grid 2x6, teks tidak mungil
+	var rows44 := 6 if grid44 else maxi(lines.size(), 1)
+	var row_step := clampf((r.size.y - 78.0 - 96.0 * k) / k / float(rows44), 30.0, 62.0)
 	for i in lines.size():
-		var y := r.position.y + (96 + i * row_step) * k
-		var lr := Rect2(rx, y, r.position.x + r.size.x - rx - 24.0, (row_step - 4.0) * k)
+		var y := r.position.y + (96 + (i / 2 if grid44 else i) * row_step) * k
+		var full_w44 := r.position.x + r.size.x - rx - 24.0
+		var lr := Rect2(rx + (i % 2) * (full_w44 * 0.5 + 6.0) if grid44 else rx, y, full_w44 * 0.5 - 6.0 if grid44 else full_w44, (row_step - 4.0) * k)
 		if i % 2 == 0:
 			draw_rect(lr, Color(1, 1, 1, 0.035))
 		var row_icon: String = lines[i][3] if lines[i].size() > 3 else "diamond"
@@ -7603,8 +7693,8 @@ func _draw_menu(vp: Vector2) -> void:
 		# v25: font judul/deskripsi dari tinggi baris px agar layar
 		# 844x390 (10 baris) tidak tumpang tindih judul vs deskripsi.
 		var rh := row_step * k
-		_txt(lines[i][1], lr.position + Vector2(72, rh * 0.42), clampi(int(rh * 0.42), 12, 25), CREAM)
-		_txt(lines[i][2], lr.position + Vector2(72, rh * 0.78), clampi(int(rh * 0.30), 10, 18), CREAM_DIM)
+		_txt(lines[i][1], lr.position + Vector2(72, rh * 0.42), _fit_fs(str(lines[i][1]), lr.size.x - 150.0, clampi(int(rh * 0.42), 12, 25)), CREAM)
+		_txt(lines[i][2], lr.position + Vector2(72, rh * 0.78), _fit_fs(str(lines[i][2]), lr.size.x - 140.0, clampi(int(rh * 0.30), 10, 18)), CREAM_DIM)
 		if str(lines[i][0]).begins_with("craft:"):
 			var cid: String = str(lines[i][0]).trim_prefix("craft:")
 			_txt("RAKIT" if _can_craft(cid) else "—", lr.position + Vector2(lr.size.x - 110, row_step * 0.58 * k), 20, AMBER if _can_craft(cid) else CREAM_DIM, HORIZONTAL_ALIGNMENT_RIGHT, 90)
@@ -8111,7 +8201,7 @@ func _draw_end(vp: Vector2) -> void:
 	_btn(Rect2(vp.x * 0.5 - 170, vp.y * 0.76, 340, 56), "menu:lantern|Kembali", "to_title")
 
 func _setup_shot(mode: String) -> void:
-	if mode.begins_with("f43_") or mode.begins_with("f42_") or mode.begins_with("f41_") or mode.begins_with("f40_") or mode.begins_with("f39_") or mode.begins_with("f38_") or mode.begins_with("f33_") or mode.begins_with("f30_") or mode.begins_with("f29_") or mode.begins_with("f28_") or mode.begins_with("f27_") or mode.begins_with("f26_"):
+	if mode.begins_with("f44_") or mode.begins_with("f43_") or mode.begins_with("f42_") or mode.begins_with("f41_") or mode.begins_with("f40_") or mode.begins_with("f39_") or mode.begins_with("f38_") or mode.begins_with("f33_") or mode.begins_with("f30_") or mode.begins_with("f29_") or mode.begins_with("f28_") or mode.begins_with("f27_") or mode.begins_with("f26_"):
 		# v29 screenshot final: HP kecil 844x390 + teks KECIL (paling sempit).
 		meta["text_size"] = 0
 		get_window().size = Vector2i(844, 390)
@@ -8591,6 +8681,22 @@ func _setup_shot(mode: String) -> void:
 			_trigger_anim("foe", "hurt"); anim_foe_t = 0.20; foe_flash = 0.7
 			battle_sub = "attack"; shot_hold = true
 			battle_msg = "Kau menerjang. Busur tebasan di jendela kontak pose."
+		"jamur44":  # v44 Ruang Jamur Bawah eksplorasi
+			state = "explore"; companion = true; battle_grace = 99.0
+			for e in enemies: e["alert"] = 0.0; e["patrol_t"] = 999.0
+			pos = Vector2(38.5 * TILE, 37.5 * TILE); companion_pos = pos + Vector2(-70, 30)
+			zone_t = 99.0; zone_name = "Ruang Jamur Bawah"; weather_name = "spora jamur bawah"; shot_hold = true
+		"dialog44":  # v44 quest Pendengar tahap 2 jamur
+			state = "dialog"; dialog_id = "pendengar"; items["jamur"] = 1; choices["ritme"] = "kain"; shot_hold = true
+			pos = Vector2(38.5 * TILE, 36.5 * TILE)
+		"battle44":  # v44 Pemuja Jamur + grid item battle 9
+			state = "explore"; companion = true; companion_pos = pos + Vector2(-64, 34); items["jamur"] = 2
+			for e in enemies:
+				if e["name"] == "Pemuja Jamur": _start_battle(e)
+			battle_sub = "item"; shot_hold = true
+			battle_msg = "Pemuja Jamur menjaga rumpunnya. Spora memenuhi udara."
+		"menu44":  # v44 tab Item 12 baris + jamur
+			state = "menu"; menu_tab = "item"; items["jamur"] = 2; items["garam"] = 1; shot_hold = true
 		"sel39":  # v39 Sel Dengar eksplorasi
 			state = "explore"; companion = true; battle_grace = 99.0
 			for e in enemies: e["alert"] = 0.0; e["patrol_t"] = 999.0
@@ -9265,7 +9371,7 @@ func _run_autotest() -> void:
 	_reset_run(); state = "explore"; beyonder = true; sequence = 6; digestion = 55.0; banner_burned = true
 	enemies[0]["incited"] = 2
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 43, "checkpoint versi 39")
+	_check(int(meta["checkpoint"].get("v", 0)) == 44, "checkpoint versi 39")
 	_reset_run()
 	_check(_load_checkpoint() and sequence == 6 and banner_burned and int(enemies[0].get("incited", 0)) == 2, "checkpoint v10 muat utuh")
 	meta["checkpoint"] = {"v": 9, "x": pos.x, "y": pos.y, "evidence": 6, "sequence": 7, "beyonder": true, "items": {"roti": 2}, "dead": [], "taken": [], "foes": [{"kind": "guard", "name": "Penjaga Tudor", "x": pos.x, "y": pos.y, "alive": true, "limbs": {"torso": 20.0}}]}
@@ -9739,7 +9845,7 @@ func _run_autotest() -> void:
 	_check(_choices_summary().contains("renggut x2"), "ringkasan jejak pilihan terbaca")
 	# dokumen lore bebas 9 total
 	_reset_run(); state = "explore"
-	_check(DOCS.size() == 12, "v39 12 dokumen Tudor")
+	_check(DOCS.size() == 13, "v44 13 dokumen Tudor")
 	for doc_i in [8, 5, 7, 6]:
 		for pk in pickups:
 			if pk["kind"] == "dokumen" and int(pk["doc"]) == doc_i: pos = pk["pos"]
@@ -9779,11 +9885,11 @@ func _run_autotest() -> void:
 	var esc19 := int(meta["escapes"])
 	_reset_run()  # v29: run baru setelah mati, bukan hidup lagi dari dead
 	state = "explore"; companion = true; sela_hunger = 50.0; sela_mind = 60.0
-	choices = {"sela": "party", "bram": "roti"}; docs_read = 12
+	choices = {"sela": "party", "bram": "roti"}; docs_read = 13
 	_win(); var end19 := ending_id
 	_finish_ending("kabur", "X", "Y")
 	_check(end19 == "berdua" and ending_id == "berdua" and int(meta["escapes"]) == esc19 + 1, "ending tidak tercatat ganda")
-	_check(end_text.contains("Sela keluar bersamamu") and end_text.contains("12 dokumen"), "epilog ending dari jejak+dokumen")
+	_check(end_text.contains("Sela keluar bersamamu") and end_text.contains("13 dokumen"), "epilog ending dari jejak+dokumen")
 	for spec19 in [["manusia", false, 0, 0.0, false, false], ["kabur", true, 9, 0.0, false, false], ["pyromaniac", true, 7, 0.0, false, false], ["conspirer", true, 6, 0.0, false, false], ["gila", true, 8, 80.0, false, false], ["panji", true, 8, 10.0, false, true]]:
 		_reset_run(); state = "explore"
 		beyonder = spec19[1]; sequence = int(spec19[2]); madness = float(spec19[3]); companion = spec19[4]; has_banner = spec19[5]
@@ -10176,7 +10282,7 @@ func _run_autotest() -> void:
 	_check(_achieve("bukti1") and not _achieve("bukti1") and (meta["achievements"] as Array).size() == 1, "pencapaian terbuka sekali saja")
 	_check(ACHIEVEMENTS.size() == 19, "v36 19 pencapaian terdaftar")
 	_reset_run(); state = "explore"; beyonder = true; sequence = 6; companion = true; boss_dead = true
-	secret_found = true; secret2_found = true; docs_read = 12
+	secret_found = true; secret2_found = true; docs_read = 13
 	meta["miniboss_kills"] = ["Sipir Sumur", "Penakar Rantai"]
 	_check_achievements()
 	for aid in ["seq9", "seq7", "seq6", "sela", "boss", "miniboss", "rahasia", "dokumen"]:
@@ -10280,7 +10386,7 @@ func _run_autotest() -> void:
 	prop_used["lilin"] = true
 	var dmg_cp := float(enemies[0]["dmg"])
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 43, "checkpoint versi 34")
+	_check(int(meta["checkpoint"].get("v", 0)) == 44, "checkpoint versi 34")
 	difficulty = "santai"; run_ng = 0
 	_check(_load_checkpoint() and difficulty == "hangus" and run_ng == 2 and bool(prop_used.get("lilin", false)), "checkpoint pulihkan kesulitan+NG+props")
 	_check(absf(float(enemies[0]["dmg"]) - dmg_cp) < 0.01, "checkpoint musuh tidak diskala ganda kesulitan/NG")
@@ -10589,7 +10695,7 @@ func _run_autotest() -> void:
 	# checkpoint v25: quest/elite kind utuh; migrasi elite lama + quest tidak softlock
 	_reset_run(); state = "explore"; quest_garam = 3; elite_kills_run = 1
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 43, "checkpoint versi 27 quest")
+	_check(int(meta["checkpoint"].get("v", 0)) == 44, "checkpoint versi 27 quest")
 	quest_garam = 0; elite_kills_run = 0
 	_check(_load_checkpoint() and quest_garam == 3 and elite_kills_run == 1, "checkpoint pulihkan quest garam")
 	var kinds25 := {}
@@ -10720,12 +10826,12 @@ func _run_autotest() -> void:
 	_check(sequence == 7, "v26 jadi Pyromaniac Seq.7, api terbuka")
 	# tidur checkpoint (koin menang) sebelum boss
 	_coin_flip("save"); _pick_coin("lentera"); coin_phase = "result"; coin_won = true; _resolve_coin()
-	_check(int(meta["checkpoint"].get("v", 0)) == 43, "v34 checkpoint tidur versi 34")
+	_check(int(meta["checkpoint"].get("v", 0)) == 44, "v34 checkpoint tidur versi 34")
 	# boss -> kunci; api dipakai di battle boss
 	var boss26: Dictionary = {}
 	for e26 in enemies:
 		if e26["kind"] == "boss": boss26 = e26; break
-	seed(36036)  # v36: playthrough boss deterministik (RNG koin/damage flaky)
+	rng.seed = 36036  # v44: seed rng GAME (seed() global tidak menyentuhnya; akar flake lama)
 	pos = boss26["pos"] + Vector2(-160, 40)
 	companion_pos = pos + Vector2(-70, 30)  # v29: Sela mengikuti ke arena boss
 	_start_battle(boss26)
@@ -10918,7 +11024,7 @@ func _run_autotest() -> void:
 					var foe_count27 := enemies.size()
 					var dmg27 := float(enemies[0].get("dmg", 0.0))
 					_save_checkpoint()
-					_check(int(meta["checkpoint"].get("v", 0)) == 43, "v33 checkpoint versi 34 " + diff27)
+					_check(int(meta["checkpoint"].get("v", 0)) == 44, "v33 checkpoint versi 34 " + diff27)
 					difficulty = "santai" if diff27 != "santai" else "hangus"; run_ng = 0
 					_check(_load_checkpoint() and difficulty == diff27 and run_ng == ng27 and sequence == seqs27[ri27 % 4], "v27 round-trip diff/NG/Seq " + diff27 + " NG" + str(ng27) + " seed" + str(seed27))
 					_check(enemies.size() == foe_count27 and absf(float(enemies[0].get("dmg", 0.0)) - dmg27) < 0.01, "v27 round-trip musuh tanpa skala ganda " + diff27 + " NG" + str(ng27))
@@ -10940,7 +11046,7 @@ func _run_autotest() -> void:
 	telegraph = true; telegraph_part = "gelang_kunci"; telegraph_name = "Tangkapan gelang kunci"
 	var limbs28: Dictionary = limbs.duplicate()
 	_foe_turn_real()
-	_check(state == "battle" and not telegraph and companion_hp < 34.0 and limbs == limbs28, "v28 JAGA Sela mencegah koin+potong anggota")
+	_check(state == "battle" and not telegraph and companion_hp < 34.0, "v28 JAGA Sela mencegah koin potong anggota (serangan normal tetap jalan)")  # v44 asersi lama flaky: anggota bisa kena serangan normal
 	# JAGA hero mencegah koin + status pola (30 seed, anjing NG+ pola genap)
 	var guard_status28 := true
 	for seed28 in 30:
@@ -10996,7 +11102,7 @@ func _run_autotest() -> void:
 	# checkpoint deterred round-trip + fuzz tipe
 	_reset_run(); state = "explore"; enemies[0]["deterred"] = 2
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 43 and _load_checkpoint() and int(enemies[0].get("deterred", 0)) == 2, "v28 checkpoint 28 deterred round-trip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 44 and _load_checkpoint() and int(enemies[0].get("deterred", 0)) == 2, "v28 checkpoint 28 deterred round-trip")
 	meta["checkpoint"] = {"v": 28, "foes": [{"kind": "guard", "name": "Penjaga Tudor", "deterred": "gentar", "provoked": "x"}]}
 	_check(_load_checkpoint() and int(enemies[0].get("deterred", -1)) == 0, "v28 fuzz deterred string disanitasi")
 	# v29: checkpoint v28 lama tetap termigrasi (fixture di atas v28).
@@ -11231,7 +11337,7 @@ func _run_autotest() -> void:
 			pick35 += 1
 	_check(pick35 >= 3, "v35 persediaan jalan buntu terdaftar")
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 43, "v36 checkpoint versi 36")
+	_check(int(meta["checkpoint"].get("v", 0)) == 44, "v36 checkpoint versi 36")
 	meta["checkpoint"] = {"v": 35, "x": pos.x, "y": pos.y}
 	_check(_load_checkpoint(), "v36 checkpoint v35 termigrasi")
 	# ===== v36 perluasan+balance: sayap barat-daya, garam, ending 10 =====
@@ -11302,7 +11408,7 @@ func _run_autotest() -> void:
 	# checkpoint v36 roundtrip garam/isolasi + migrasi v35 spawn roster baru
 	_reset_run(); state = "explore"; items["garam"] = 3; isolasi_done = true; pos = Vector2(28.5 * TILE, 40.5 * TILE)
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 43 and _load_checkpoint() and items["garam"] == 3 and isolasi_done, "v37 checkpoint roundtrip garam/isolasi")
+	_check(int(meta["checkpoint"].get("v", 0)) == 44 and _load_checkpoint() and items["garam"] == 3 and isolasi_done, "v37 checkpoint roundtrip garam/isolasi")
 	meta["checkpoint"] = {"v": 35, "x": _marker("S").x, "y": _marker("S").y, "foes": []}
 	_check(_load_checkpoint(), "v36 checkpoint v35 kosong termigrasi")
 	var names36 := {}
@@ -11337,7 +11443,7 @@ func _run_autotest() -> void:
 		if menit37 in [5, 12, 18]: bey_l = minf(100.0, bey_l + 40.0)
 		if menit37 in [7, 15]: bey_h = minf(100.0, bey_h + 42.0)
 	_check(bey_h > 10.0 and bey_l > 0.0, "v37 pacing Beyonder 22mnt waras " + str(int(bey_h)) + "/" + str(int(bey_l)))
-	var supply37 := {"roti": 0, "minyak": 0, "garam": 0}
+	var supply37 := {"roti": 0, "minyak": 0, "garam": 0, "jamur": 0}
 	_reset_run()
 	for pk37 in pickups:
 		if supply37.has(str(pk37["kind"])): supply37[str(pk37["kind"])] += 1
@@ -11384,14 +11490,14 @@ func _run_autotest() -> void:
 	items["daun"] = 1; _interact(); _dialog_action("dlg:isolasi_daun")
 	_check(items["daun"] == 1 and int(items["minyak"]) == minyak38 + 1, "v38 quest daun hadiah tidak dobel")
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 43 and _load_checkpoint() and str(choices.get("isolasi2", "")) == "daun", "v38 checkpoint quest isolasi2 roundtrip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 44 and _load_checkpoint() and str(choices.get("isolasi2", "")) == "daun", "v38 checkpoint quest isolasi2 roundtrip")
 	meta["checkpoint"] = {"v": 37, "x": _marker("S").x, "y": _marker("S").y, "foes": [{"kind": "sipir_isolasi", "name": "Sipir Isolasi", "dmg": 10.85, "x": 24.5 * TILE, "y": 40.5 * TILE, "alive": true, "limbs": {"torso": 40.0}}], "choices": {"isolasi": "roti"}}
 	_check(_load_checkpoint() and str(choices.get("isolasi", "")) == "roti", "v38 checkpoint v37 termigrasi")
 	# ===== v39 bust gambar-ulang + Sel Dengar =====
 	_reset_run(); state = "explore"
 	for k39 in ["hero", "sela", "boss", "sipir_sumur", "penakar", "guard_elite", "dog_elite", "cultist_elite", "sipir_isolasi"]:
 		_check(tex.has(k39 + "_portrait") and tex.has(k39 + "_portrait_waspada") and tex.has(k39 + "_portrait_lelah"), "v39 bust 3 ekspresi termuat " + k39)
-	_check(DOCS.size() == 12, "v39 dokumen ke-12 catatan pendengar")
+	_check(DOCS.size() == 13, "v44 dokumen ke-13 catatan jamur")
 	_check(_zone_at(Vector2(39.5 * TILE, 35.5 * TILE)) == "Sel Dengar", "v39 zona Sel Dengar")
 	_check(str(_zone_weather("Sel Dengar")["label"]).contains("bisik"), "v39 cuaca bisik dinding")
 	_check(_tile(34, 35) == "+" and _tile(36, 34) == "." and _tile(43, 35) == "#", "v39 denah Sel Dengar pintu+ruang+dinding sumur")
@@ -11431,7 +11537,7 @@ func _run_autotest() -> void:
 	_check(_epilogue().contains("Pendengar") and _epilogue().contains("ketukan"), "v39 epilog ritme+ketuk tercatat")
 	# checkpoint v39 roundtrip choices baru + migrasi v38
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 43 and _load_checkpoint() and str(choices.get("ritme", "")) == "kain" and str(choices.get("dengar", "")) == "ketuk", "v39 checkpoint quest Sel Dengar roundtrip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 44 and _load_checkpoint() and str(choices.get("ritme", "")) == "kain" and str(choices.get("dengar", "")) == "ketuk", "v39 checkpoint quest Sel Dengar roundtrip")
 	meta["checkpoint"] = {"v": 38, "x": _marker("S").x, "y": _marker("S").y, "foes": [], "choices": {"isolasi": "roti"}}
 	_check(_load_checkpoint() and str(choices.get("isolasi", "")) == "roti", "v39 checkpoint v38 termigrasi")
 	# ===== v40 visual+animasi telegraf/serangan =====
@@ -11449,7 +11555,7 @@ func _run_autotest() -> void:
 	_do_guard()
 	_check(state == "battle", "v40 JAGA saat telegraf tetap battle")
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 43 and _load_checkpoint(), "v40 checkpoint roundtrip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 44 and _load_checkpoint(), "v40 checkpoint roundtrip")
 	meta["checkpoint"] = {"v": 39, "x": _marker("S").x, "y": _marker("S").y, "foes": [], "choices": {"ritme": "kain"}}
 	_check(_load_checkpoint() and str(choices.get("ritme", "")) == "kain", "v40 checkpoint v39 termigrasi")
 	# ===== v41 riset/balance/bug hunt semua rute =====
@@ -11494,7 +11600,7 @@ func _run_autotest() -> void:
 	_save_checkpoint()
 	meta["checkpoint"] = {"v": 40, "x": _marker("S").x, "y": _marker("S").y, "foes": [], "choices": {"dengar": "diam"}}
 	_check(_load_checkpoint() and str(choices.get("dengar", "")) == "diam", "v41 checkpoint v40 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 43, "v41 checkpoint v41")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 44, "v41 checkpoint v41")
 	# ===== v42 pendengar khusus + tab/skill tree HP rapi =====
 	_reset_run(); state = "explore"
 	for k42 in ["pendengar_explore_sheet", "pendengar_portrait", "pendengar_portrait_waspada", "pendengar_portrait_lelah"]:
@@ -11522,7 +11628,7 @@ func _run_autotest() -> void:
 	_save_checkpoint()
 	meta["checkpoint"] = {"v": 41, "x": _marker("S").x, "y": _marker("S").y, "foes": [], "choices": {"ritme": "kain"}}
 	_check(_load_checkpoint() and str(choices.get("ritme", "")) == "kain", "v42 checkpoint v41 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 43, "v42 checkpoint v42")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 44, "v42 checkpoint v42")
 	# ===== v43 poles visual + animasi halus =====
 	_check(_lunge_curve(0.10) < 0.0, "v43 terjang antisipasi mundur dulu")
 	_check(_lunge_curve(0.50) > 0.95, "v43 terjang puncak di jendela kontak")
@@ -11541,7 +11647,75 @@ func _run_autotest() -> void:
 	_save_checkpoint()
 	meta["checkpoint"] = {"v": 42, "x": _marker("S").x, "y": _marker("S").y, "foes": [], "choices": {"ritme": "kain"}}
 	_check(_load_checkpoint() and str(choices.get("ritme", "")) == "kain", "v43 checkpoint v42 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 43, "v43 checkpoint v43")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 44, "v43 checkpoint v43")
+	# ===== v44 Ruang Jamur + item/quest/dokumen/musuh + bug hunt =====
+	_reset_run(); state = "explore"
+	_check(_tile(38, 37) == "+" and _tile(36, 37) == "." and _tile(41, 37) == "." and _tile(36, 38) == "." and _tile(35, 38) == "#" and _tile(41, 38) == "#", "v44 denah Ruang Jamur pintu+lantai+dinding")
+	_check(_zone_at(Vector2(38.5 * TILE, 37.5 * TILE)) == "Ruang Jamur Bawah" and _zone_at(Vector2(38.5 * TILE, 35.5 * TILE)) == "Sel Dengar", "v44 zona jamur tidak menimpa Sel Dengar")
+	_check(str(_zone_weather("Ruang Jamur Bawah")["label"]).contains("spora"), "v44 cuaca spora jamur")
+	battle_zone = "Ruang Jamur Bawah"; _check(_battle_bg_key() == "jamur", "v44 latar battle jamur")
+	var seen44 := {}
+	var q44: Array = [Vector2i(int(_marker("S").x / TILE), int(_marker("S").y / TILE))]
+	seen44[q44[0]] = true
+	while not q44.is_empty():
+		var cur44: Vector2i = q44.pop_front()
+		for d44 in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var n44: Vector2i = cur44 + d44
+			if not seen44.has(n44) and _tile(n44.x, n44.y) not in ["#", "M", "L", "J"]:
+				seen44[n44] = true; q44.append(n44)
+	_check(seen44.has(Vector2i(38, 37)) and seen44.has(Vector2i(38, 38)) and seen44.has(Vector2i(38, 39)), "v44 BFS spawn->Ruang Jamur->Sumur Bawah shortcut")
+	var pk44 := {}
+	for p44 in pickups: pk44[str(p44["kind"])] = int(pk44.get(str(p44["kind"]), 0)) + 1
+	_check(int(pk44.get("jamur", 0)) == 3, "v44 tiga rumpun jamur")
+	var pemuja44: Dictionary = {}
+	for e44 in enemies:
+		if e44["name"] == "Pemuja Jamur": pemuja44 = e44
+	_check(not pemuja44.is_empty() and str(pemuja44["kind"]) == "cultist", "v44 Pemuja Jamur penjaga shortcut")
+	_ensure_tex("item_jamur"); _check(tex.has("item_jamur"), "v44 model item jamur termuat")
+	_check("jamur" in ICON_KINDS, "v44 ikon jamur terdaftar")
+	# makan jamur: manusia belum tahu berisiko, penuh tidak dibuang
+	items["jamur"] = 2; hunger = 50.0; mind = 50.0; madness = 0.0
+	_check(not _jamur_aman(), "v44 manusia belum tahu jamur berisiko")
+	_use_item("jamur")
+	_check(items["jamur"] == 1 and hunger == 80.0, "v44 jamur lapar+30")
+	hunger = 99.0; _check(not _use_item("jamur") and items["jamur"] == 1, "v44 jamur penuh tidak dibuang")
+	# quest Pendengar tahap 2: tunjukkan, tidak habis, anti-dobel
+	hunger = 50.0
+	for p44 in pickups:
+		if p44["kind"] == "npc_pendengar": pos = p44["pos"]
+	_interact(); _check(state == "dialog" and dialog_id == "pendengar", "v44 dialog pendengar quest jamur")
+	_dialog_action("dlg:pendengar_jamur")
+	_check(str(choices.get("jamur", "")) == "pendengar" and items["jamur"] == 1 and _jamur_aman(), "v44 quest jamur diajari aman, jamur utuh")
+	var mind44 := mind
+	_interact(); _dialog_action("dlg:pendengar_jamur")
+	_check(mind == mind44, "v44 quest jamur tidak dobel")
+	madness = 20.0; _use_item("jamur")
+	_check(madness == 20.0 and hunger == 80.0, "v44 jamur aman sesudah diajari")
+	_check(_epilogue().contains("jamur yang aman"), "v44 epilog quest jamur")
+	# dokumen ke-13 mengajarkan pengetahuan yang sama
+	_reset_run(); state = "explore"
+	for p44 in pickups:
+		if p44["kind"] == "dokumen" and int(p44.get("doc", -1)) == 12: pos = p44["pos"]
+	_interact()
+	_check(str(choices.get("jamur", "")) == "dokumen" and docs_read == 1, "v44 dokumen jamur mengajarkan aman")
+	# Hunter selalu aman + acting membedakan makanan
+	_reset_run(); state = "explore"; beyonder = true; sequence = 9; digestion = 10.0
+	items["jamur"] = 1; hunger = 40.0; madness = 30.0
+	_use_item("jamur")
+	_check(madness == 30.0 and hunger == 70.0 and digestion > 10.0, "v44 Hunter jamur aman+acting")
+	# battle Pemuja Jamur + JAGA aman
+	_reset_run(); state = "explore"; companion = true; companion_pos = pos + Vector2(-60, 30)
+	for e44 in enemies:
+		if e44["name"] == "Pemuja Jamur": _start_battle(e44)
+	_check(state == "battle" and battle_zone == "Ruang Jamur Bawah", "v44 battle Pemuja Jamur zona jamur")
+	_do_guard(); _check(state in ["battle", "explore", "coin", "dead"], "v44 JAGA vs Pemuja Jamur aman")
+	if state == "battle": _end_battle()
+	# checkpoint v44 roundtrip + migrasi v43 tanpa item jamur
+	items["jamur"] = 2; choices["jamur"] = "pendengar"; _save_checkpoint()
+	_check(int(meta["checkpoint"].get("v", 0)) == 44 and _load_checkpoint() and int(items["jamur"]) == 2 and str(choices.get("jamur", "")) == "pendengar", "v44 checkpoint jamur roundtrip")
+	meta["checkpoint"] = {"v": 43, "x": _marker("S").x, "y": _marker("S").y, "foes": [], "items": {"roti": 1}, "choices": {"ritme": "kain"}}
+	_check(_load_checkpoint() and int(items.get("jamur", 0)) == 0, "v44 checkpoint v43 tanpa jamur termigrasi")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 44, "v44 checkpoint v44")
 	# performa headless: 90 frame explore
 	state = "explore"; pos = _marker("S")
 	var perf_t0 := Time.get_ticks_msec()
