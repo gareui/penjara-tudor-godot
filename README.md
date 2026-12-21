@@ -3,6 +3,7 @@
 RPG dungeon gelap fan non-komersial (Godot 4.7.2). Fear and Hunger-inspired + LOTM Red Priest.
 Manusia biasa mengikuti 6 bukti menjadi Beyonder Red Priest di penjara bawah Reruntuhan Tudor.
 Api hanya terbuka di Pyromaniac Seq.7; Provoke di Seq.8; Hasutan/Konspirasi/Transformasi Api di Conspirer Seq.6.
+v107: menu Loadout (equip senjata+armor) / Skill (belum didapat = kosong) / Rakit terpisah, portrait party di semua menu, narasi misteri bertahap tanpa tease Beyonder sebelum ritual.
 
 **Main di browser: https://gareui.github.io/penjara-tudor-godot/**
 
