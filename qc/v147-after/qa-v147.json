@@ -1,0 +1,620 @@
+{
+ "party": {
+  "hero": [
+   4160,
+   112
+  ],
+  "sela": [
+   4160,
+   112
+  ],
+  "bram": [
+   4160,
+   112
+  ],
+  "garam": [
+   4160,
+   112
+  ]
+ },
+ "mask_cover18": {
+  "guard": {
+   "kepala": 599,
+   "torso": 2006,
+   "tangan_kiri": 472,
+   "tangan_kanan": 419,
+   "gelang_kunci": 134,
+   "kaki_kiri": 290,
+   "kaki_kanan": 266
+  },
+  "cultist": {
+   "kepala": 670,
+   "tangan_kanan": 475,
+   "tangan_kiri": 463,
+   "torso": 1842,
+   "lentera_lilin": 363,
+   "kaki_kanan": 407,
+   "kaki_kiri": 591
+  },
+  "boss": {
+   "kepala": 278,
+   "topeng": 325,
+   "tangan_kanan": 481,
+   "torso": 2962,
+   "tangan_kiri": 531,
+   "kaki_kiri": 639,
+   "kaki_kanan": 499
+  },
+  "sipir": {
+   "kepala": 526,
+   "tangan_kanan": 109,
+   "torso": 2009,
+   "tangan_kiri": 427,
+   "perisai": 678,
+   "rantai_borgol": 176,
+   "kaki_kanan": 266,
+   "kaki_kiri": 391
+  },
+  "sipir_isolasi": {
+   "kepala": 661,
+   "tangan_kanan": 143,
+   "tangan_kiri": 450,
+   "perisai": 678,
+   "torso": 1917,
+   "rantai_borgol": 176,
+   "kaki_kanan": 266,
+   "kaki_kiri": 352
+  },
+  "wraith": {
+   "kepala": 670,
+   "panji": 581,
+   "sayap_kabut": 488,
+   "tangan_kanan": 268,
+   "tangan_kiri": 381,
+   "torso": 1994,
+   "kaki_kanan": 344,
+   "kaki_kiri": 379
+  },
+  "sela_wraith": {
+   "kerudung": 393,
+   "kepala": 350,
+   "tangan_kanan": 476,
+   "torso": 1715,
+   "tangan_kiri": 524,
+   "rantai": 176,
+   "kaki_kiri": 472,
+   "kaki_kanan": 291
+  },
+  "sipir_sumur": {
+   "kepala": 532,
+   "rantai_basah": 253,
+   "tangan_kanan": 274,
+   "torso": 2068,
+   "tangan_kiri": 406,
+   "ember_sumur": 437,
+   "kaki_kanan": 266,
+   "kaki_kiri": 399
+  },
+  "penakar": {
+   "kepala": 602,
+   "gulungan_rantai": 220,
+   "tangan_kiri": 531,
+   "tangan_kanan": 223,
+   "torso": 1841,
+   "rahang_ukur": 204,
+   "kaki_kanan": 266,
+   "kaki_kiri": 272
+  },
+  "dog": {
+   "ekor_sengat": 219,
+   "kepala": 960,
+   "torso": 1665,
+   "rahang": 369,
+   "kaki_belakang_kanan": 217,
+   "kaki_belakang_kiri": 165,
+   "kaki_depan_kanan": 193,
+   "kaki_depan_kiri": 72
+  },
+  "guard_elite": {
+   "kepala": 599,
+   "torso": 2006,
+   "tangan_kiri": 472,
+   "tangan_kanan": 419,
+   "gelang_kunci": 134,
+   "kaki_kiri": 290,
+   "kaki_kanan": 266
+  },
+  "cultist_elite": {
+   "kepala": 670,
+   "tangan_kanan": 475,
+   "tangan_kiri": 463,
+   "torso": 1842,
+   "lentera_lilin": 363,
+   "kaki_kanan": 407,
+   "kaki_kiri": 591
+  },
+  "dog_elite": {
+   "ekor_sengat": 219,
+   "kepala": 960,
+   "torso": 1665,
+   "rahang": 369,
+   "kaki_belakang_kanan": 217,
+   "kaki_belakang_kiri": 165,
+   "kaki_depan_kanan": 193,
+   "kaki_depan_kiri": 72
+  }
+ },
+ "special_px18": {
+  "guard": {
+   "gelang_kunci": 134
+  },
+  "cultist": {
+   "lentera_lilin": 363
+  },
+  "boss": {
+   "topeng": 325
+  },
+  "sipir": {
+   "perisai": 678,
+   "rantai_borgol": 176
+  },
+  "sipir_isolasi": {
+   "perisai": 678,
+   "rantai_borgol": 176
+  },
+  "wraith": {
+   "panji": 581,
+   "sayap_kabut": 488
+  },
+  "sela_wraith": {
+   "kerudung": 393,
+   "rantai": 176
+  },
+  "sipir_sumur": {
+   "rantai_basah": 253,
+   "ember_sumur": 437
+  },
+  "penakar": {
+   "gulungan_rantai": 220,
+   "rahang_ukur": 204
+  },
+  "dog": {
+   "ekor_sengat": 219,
+   "rahang": 369
+  },
+  "guard_elite": {
+   "gelang_kunci": 134
+  },
+  "cultist_elite": {
+   "lentera_lilin": 363
+  },
+  "dog_elite": {
+   "ekor_sengat": 219,
+   "rahang": 369
+  }
+ },
+ "anchors": {
+  "guard": {
+   "kepala": [
+    0.01,
+    -0.82
+   ],
+   "torso": [
+    0.0,
+    -0.461
+   ],
+   "tangan_kanan": [
+    -0.25,
+    -0.531
+   ],
+   "tangan_kiri": [
+    0.26,
+    -0.516
+   ],
+   "kaki_kanan": [
+    -0.115,
+    -0.125
+   ],
+   "kaki_kiri": [
+    0.135,
+    -0.133
+   ],
+   "gelang_kunci": [
+    -0.24,
+    -0.273
+   ]
+  },
+  "cultist": {
+   "kepala": [
+    0.0,
+    -0.812
+   ],
+   "torso": [
+    0.0,
+    -0.438
+   ],
+   "tangan_kanan": [
+    -0.208,
+    -0.523
+   ],
+   "tangan_kiri": [
+    0.208,
+    -0.516
+   ],
+   "kaki_kanan": [
+    -0.115,
+    -0.141
+   ],
+   "kaki_kiri": [
+    0.167,
+    -0.148
+   ],
+   "lentera_lilin": [
+    0.292,
+    -0.312
+   ]
+  },
+  "boss": {
+   "kepala": [
+    -0.042,
+    -0.812
+   ],
+   "torso": [
+    0.0,
+    -0.445
+   ],
+   "tangan_kanan": [
+    -0.302,
+    -0.531
+   ],
+   "tangan_kiri": [
+    0.312,
+    -0.508
+   ],
+   "kaki_kanan": [
+    -0.146,
+    -0.148
+   ],
+   "kaki_kiri": [
+    0.188,
+    -0.156
+   ],
+   "topeng": [
+    0.042,
+    -0.828
+   ]
+  },
+  "sipir": {
+   "kepala": [
+    0.0,
+    -0.812
+   ],
+   "torso": [
+    0.0,
+    -0.461
+   ],
+   "tangan_kanan": [
+    -0.198,
+    -0.602
+   ],
+   "tangan_kiri": [
+    0.25,
+    -0.516
+   ],
+   "kaki_kanan": [
+    -0.115,
+    -0.125
+   ],
+   "kaki_kiri": [
+    0.177,
+    -0.133
+   ],
+   "perisai": [
+    -0.312,
+    -0.531
+   ],
+   "rantai_borgol": [
+    0.312,
+    -0.305
+   ]
+  },
+  "sipir_isolasi": {
+   "kepala": [
+    0.0,
+    -0.812
+   ],
+   "torso": [
+    0.0,
+    -0.453
+   ],
+   "tangan_kanan": [
+    -0.198,
+    -0.586
+   ],
+   "tangan_kiri": [
+    0.25,
+    -0.508
+   ],
+   "kaki_kanan": [
+    -0.115,
+    -0.125
+   ],
+   "kaki_kiri": [
+    0.167,
+    -0.133
+   ],
+   "perisai": [
+    -0.312,
+    -0.531
+   ],
+   "rantai_borgol": [
+    0.312,
+    -0.305
+   ]
+  },
+  "wraith": {
+   "kepala": [
+    0.0,
+    -0.812
+   ],
+   "torso": [
+    0.0,
+    -0.438
+   ],
+   "tangan_kanan": [
+    -0.198,
+    -0.539
+   ],
+   "tangan_kiri": [
+    0.208,
+    -0.5
+   ],
+   "kaki_kanan": [
+    -0.104,
+    -0.148
+   ],
+   "kaki_kiri": [
+    0.104,
+    -0.148
+   ],
+   "sayap_kabut": [
+    -0.271,
+    -0.492
+   ],
+   "panji": [
+    0.302,
+    -0.555
+   ]
+  },
+  "sela_wraith": {
+   "kepala": [
+    -0.042,
+    -0.773
+   ],
+   "torso": [
+    0.0,
+    -0.438
+   ],
+   "tangan_kanan": [
+    -0.198,
+    -0.523
+   ],
+   "tangan_kiri": [
+    0.208,
+    -0.5
+   ],
+   "kaki_kanan": [
+    -0.094,
+    -0.148
+   ],
+   "kaki_kiri": [
+    0.146,
+    -0.156
+   ],
+   "rantai": [
+    -0.229,
+    -0.289
+   ],
+   "kerudung": [
+    0.062,
+    -0.844
+   ]
+  },
+  "sipir_sumur": {
+   "kepala": [
+    0.0,
+    -0.812
+   ],
+   "torso": [
+    0.0,
+    -0.461
+   ],
+   "tangan_kanan": [
+    -0.281,
+    -0.523
+   ],
+   "tangan_kiri": [
+    0.26,
+    -0.531
+   ],
+   "kaki_kanan": [
+    -0.115,
+    -0.125
+   ],
+   "kaki_kiri": [
+    0.188,
+    -0.133
+   ],
+   "ember_sumur": [
+    0.312,
+    -0.289
+   ],
+   "rantai_basah": [
+    -0.229,
+    -0.562
+   ]
+  },
+  "penakar": {
+   "kepala": [
+    0.0,
+    -0.828
+   ],
+   "torso": [
+    0.0,
+    -0.461
+   ],
+   "tangan_kanan": [
+    -0.25,
+    -0.508
+   ],
+   "tangan_kiri": [
+    0.281,
+    -0.539
+   ],
+   "kaki_kanan": [
+    -0.115,
+    -0.125
+   ],
+   "kaki_kiri": [
+    0.115,
+    -0.125
+   ],
+   "rahang_ukur": [
+    0.26,
+    -0.359
+   ],
+   "gulungan_rantai": [
+    -0.219,
+    -0.586
+   ]
+  },
+  "dog": {
+   "kepala": [
+    0.302,
+    -0.547
+   ],
+   "rahang": [
+    0.375,
+    -0.422
+   ],
+   "torso": [
+    -0.062,
+    -0.43
+   ],
+   "kaki_depan_kanan": [
+    0.229,
+    -0.211
+   ],
+   "kaki_depan_kiri": [
+    0.292,
+    -0.211
+   ],
+   "kaki_belakang_kanan": [
+    -0.198,
+    -0.211
+   ],
+   "kaki_belakang_kiri": [
+    -0.073,
+    -0.227
+   ],
+   "ekor_sengat": [
+    -0.365,
+    -0.586
+   ]
+  },
+  "guard_elite": {
+   "kepala": [
+    0.01,
+    -0.82
+   ],
+   "torso": [
+    0.0,
+    -0.461
+   ],
+   "tangan_kanan": [
+    -0.25,
+    -0.531
+   ],
+   "tangan_kiri": [
+    0.26,
+    -0.516
+   ],
+   "kaki_kanan": [
+    -0.115,
+    -0.125
+   ],
+   "kaki_kiri": [
+    0.135,
+    -0.133
+   ],
+   "gelang_kunci": [
+    -0.24,
+    -0.273
+   ]
+  },
+  "cultist_elite": {
+   "kepala": [
+    0.0,
+    -0.812
+   ],
+   "torso": [
+    0.0,
+    -0.438
+   ],
+   "tangan_kanan": [
+    -0.208,
+    -0.523
+   ],
+   "tangan_kiri": [
+    0.208,
+    -0.516
+   ],
+   "kaki_kanan": [
+    -0.115,
+    -0.141
+   ],
+   "kaki_kiri": [
+    0.167,
+    -0.148
+   ],
+   "lentera_lilin": [
+    0.292,
+    -0.312
+   ]
+  },
+  "dog_elite": {
+   "kepala": [
+    0.302,
+    -0.547
+   ],
+   "rahang": [
+    0.375,
+    -0.422
+   ],
+   "torso": [
+    -0.062,
+    -0.43
+   ],
+   "kaki_depan_kanan": [
+    0.229,
+    -0.211
+   ],
+   "kaki_depan_kiri": [
+    0.292,
+    -0.211
+   ],
+   "kaki_belakang_kanan": [
+    -0.198,
+    -0.211
+   ],
+   "kaki_belakang_kiri": [
+    -0.073,
+    -0.227
+   ],
+   "ekor_sengat": [
+    -0.365,
+    -0.586
+   ]
+  }
+ }
+}
