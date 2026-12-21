@@ -1,0 +1,14 @@
+{
+ "guard_mask_alpha_eq": true,
+ "guard_elite_mask_alpha_eq": true,
+ "sipir_mask_alpha_eq": true,
+ "sipir_sumur_mask_alpha_eq": true,
+ "penakar_mask_alpha_eq": true,
+ "cultist_mask_alpha_eq": true,
+ "cultist_elite_mask_alpha_eq": true,
+ "boss_mask_alpha_eq": true,
+ "wraith_mask_alpha_eq": true,
+ "sela_wraith_mask_alpha_eq": true,
+ "dog_mask_alpha_eq": true,
+ "dog_elite_mask_alpha_eq": true
+}
