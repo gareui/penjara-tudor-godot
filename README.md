@@ -16,6 +16,7 @@ Api hanya terbuka di Pyromaniac Seq.7; Provoke di Seq.8; Hasutan/Konspirasi/Tran
 - Hunger, sanity, madness, Spirituality, digestion berjalan. Makanan langka.
 - Ambil kunci di ruang siksa, kalahkan Kepala Penjara Tudor, keluar gerbang timur.
 - Mati = run berakhir permanen; pengetahuan/resep tersimpan.
+- v84 (visual animasi, siklus 51 mandat 21 Des): papan nama berayun halus di rantai gantungnya (maks 3px, rantai+coretan+label mengikuti), debu kapur jatuh deterministik dari bibir papan; checkpoint v84. QC: `qc/laporan-qc-v84.md`, screenshot `qc/v84-after/`.
 - v83 (balance+bug hunt+performa+audit HP, siklus 50 mandat 21 Des): Nama Terbaca tidak terbuka dari choices fuzz, audit biaya gabungan papan+bisik (madness +5 biasa, Telinga Tudor -2), pencapaian tak dikenal ditolak, memo performa terbatas, audit HP Buku 24 pencapaian; checkpoint v83. QC: `qc/laporan-qc-v83.md`, screenshot `qc/v83-after/`.
 - v82 (perluasan+riset, siklus 49 mandat 21 Des): pencapaian ke-24 "Nama Terbaca" — papan nama Ruang Cuci dibaca dan bisikan Sumur Bawah didengar, dua cara penjara menyebut namamu; riset `research/riset-v82-fnh-lotm-nama-terbaca.md`; checkpoint v82. QC: `qc/laporan-qc-v82.md`, screenshot `qc/v82-after/`.
 - v81 (visual props/ikon/UI, siklus 48 mandat 21 Des): keadaan papan nama terbaca tanpa teks — coretan merah memudar dan garis nama utuh berdenyut amber sesudah dibaca, cincin denyut prop berisiko kini termasuk papan, label aksi berubah BACA→LIHAT dan label dunia "papan nama · terbaca"; checkpoint v81. QC: `qc/laporan-qc-v81.md`, screenshot `qc/v81-after/`.
