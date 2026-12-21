@@ -1,0 +1,113 @@
+{
+ "changed": {
+  "guard": {
+   "first": 47414,
+   "second": 0,
+   "sha": "5be1d3cbf6f03b7e"
+  },
+  "cultist": {
+   "first": 48895,
+   "second": 0,
+   "sha": "0f7d84f3cef3a5bd"
+  },
+  "boss": {
+   "first": 59103,
+   "second": 0,
+   "sha": "6e5c1f05db3fecfc"
+  },
+  "wraith": {
+   "first": 50820,
+   "second": 0,
+   "sha": "50615ff5846192ce"
+  },
+  "sela_wraith": {
+   "first": 53902,
+   "second": 0,
+   "sha": "579764c869b0101e"
+  },
+  "sipir": {
+   "first": 46276,
+   "second": 0,
+   "sha": "46248b0803ea2e51"
+  },
+  "sipir_isolasi": {
+   "first": 51940,
+   "second": 0,
+   "sha": "782996bb1343fd72"
+  },
+  "sipir_sumur": {
+   "first": 44810,
+   "second": 0,
+   "sha": "677606a436594299"
+  },
+  "penakar": {
+   "first": 43789,
+   "second": 0,
+   "sha": "69ca1be0e6654b4d"
+  },
+  "prisoner": {
+   "first": 43349,
+   "second": 0,
+   "sha": "9b68f6f75d1ba9ef"
+  },
+  "petugas": {
+   "first": 39923,
+   "second": 0,
+   "sha": "b2596fcc99c91c2e"
+  },
+  "pemuja": {
+   "first": 53030,
+   "second": 0,
+   "sha": "54eac277be113807"
+  },
+  "tahanan2": {
+   "first": 42933,
+   "second": 0,
+   "sha": "814438e1c608a8f9"
+  },
+  "pendengar": {
+   "first": 45209,
+   "second": 0,
+   "sha": "4e957b0a0370d064"
+  },
+  "dog": {
+   "first": 10182,
+   "second": 0,
+   "sha": "6b21c453f4a7568e"
+  },
+  "hero": {
+   "first": 13477,
+   "second": 0,
+   "sha": "4aad2b626f8fc565"
+  },
+  "sela": {
+   "first": 14694,
+   "second": 0,
+   "sha": "09823583edd1f136"
+  },
+  "bram": {
+   "first": 13610,
+   "second": 0,
+   "sha": "3bff924d8be7c5b9"
+  },
+  "garam": {
+   "first": 14448,
+   "second": 0,
+   "sha": "c2d918043b2973d4"
+  }
+ },
+ "face_cells_alpha": {
+  "depan_MARAH": 376,
+  "depan_LUKA": 327,
+  "depan_TAKUT": 362,
+  "samping_MARAH": 437,
+  "samping_LUKA": 399,
+  "samping_TAKUT": 428,
+  "belakang_MARAH": 647,
+  "belakang_LUKA": 613,
+  "belakang_TAKUT": 638,
+  "anjing_MARAH": 178,
+  "anjing_LUKA": 152,
+  "anjing_TAKUT": 129
+ }
+}
