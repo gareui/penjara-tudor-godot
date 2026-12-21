@@ -1,5 +1,5 @@
 extends Node2D
-## v112: Reader playable siklus 79 (pilihan jalur jelas di ritual potion bila jejak kanal + daftar arsip terbaca: Red Priest Hunter tetap di altar, Reader di meja arsip sitaan tanpa api; Reader Seq.9 -> Student of Ratiocination Seq.8 -> Detective Seq.7, pohon skill Reader sendiri Baca Jejak/Tanda Bukti/Ingatan Arsip/Simpulan/Bukti Kuat/Bantahan/Rekonstruksi/Nama Utuh terdaftar slot battle, digestion simpulan bukti dari dokumen/papan/meja arsip/dialog/battle bukan membunuh, ending SAKSI nama utuh via dokumen+papan nama dan boss bisa dilewati bukti Nama Utuh, identitas kacamata rantai+buku rantai di sprite/bust/efek, Seer tetap jejak untuk v113; checkpoint v112 save lama termigrasi, Beyonder lama = Red Priest). v111: lighting/karakter/UI + fondasi pathway siklus 78 (gradien lentera satu mesh triangle-array interpolasi GPU: 28 cincin draw_arc bertepi kuantisasi dihapus, falloff smoothstep sama, radius stabil 27%/13% anti-pusing, kabut tepi+kolam obor+kehangatan inti+kolam kaki hero/Sela+ bayangan kontak bergradasi tanpa tepi keras; party battle hero 0.34->0.40vp Sela ikut membesar; bust party menu diperbesar + bingkai berlian/plat nama, loadout/skill/rakit terpisah, skill kosong tetap kosong; fondasi pathway: registry PATHWAYS111 Red Priest playable + Reader/Seer jejak terdaftar identitas/ritual/digestion/arah ending, prop jejak jalur di Kanal Bawah tease bertahap tanpa nama Beyonder, riset research/riset-v111-pathway-fondasi.md untuk v112 Reader + v113 Seer playable; shot kanal/loadout/skill/rakit/boss111; checkpoint v111 save lama termigrasi). v110: UI/props/lighting polish + bug hunt playthrough penuh (kepala boss/wraith bebas banner: foe 0.57vp, pill telegraf geser kiri, nameplate ramping, label target dog di atas badan; lantai air Kanal Bawah mengalir pelan anti-pusing + latar battle kanal; playthrough manusia+Sela lawan tiga musuh kanal, balance/performa diaudit; checkpoint v110 save lama termigrasi). v109: perluasan Kanal Bawah (7 baris baru di selatan, dua pintu masuk dari Ruang Cuci + Lubang Pembuangan, eksplorasi bebas melingkar, Sipir Kanal/Anjing Kanal/Pemuja Air, quest pintu air berengkol besi, ending cabang Jalan Kanal, dokumen catatan kanal tanpa info-dump, subtitle loading shell diganti tidak men-tease keilahian; checkpoint v109 save lama termigrasi). v108: visual musuh gambar ulang identitas (boss topeng belah/kerah tinggi, cultist bungkuk cat tulang + elite mahkota lilin mati, sipir helm celah perisai/borgol + sumur ember/rantai basah + isolasi perisai-pintu, dog berusuk rahang/ekor sengat + elite pelat besi, wraith sayap kabut/panji, Sela wraith kerudung separuh, guard elite epaulet/selempang/jambul; tools/draw_v108.py), portrait bust penuh tinta semua musuh + varian waspada/lelah, mask battle dari tag anatomi + anchor diselaraskan; checkpoint v108 save lama termigrasi). v107: menu Loadout/Rakit/Skill terpisah jelas (equip senjata+armor Rompi Garam rakitan, crafting sendiri), portrait bust-up semua party di setiap menu, skill belum didapat dikosongkan (tanpa ikon/nama/tease, slot kosong polos, pencapaian terkunci kosong), narasi misteri bertahap (prolog/bukti/dialog/menu tidak men-tease Beyonder/Sequence sebelum ritual altar mengajarkannya diegetik), opsi dialog Seq terkunci disembunyikan. ENJARA TUDOR v106 (environment/props/lighting siklus 73: pencahayaan lentera anti-pusing — radius stabil tanpa flicker sin, Bayer titik/tile dihapus, LUT interpolasi kontinu, falloff darkness 28 cincin smoothstep, kolam cahaya napas lambat; lantai/tembok batu gelap gambar ulang tools/draw_v106.py, merah props dikusamkan; gelap tetap 27%/13%; checkpoint v106 save lama termigrasi). v105 (visual karakter siklus 72: hero/Sela/guard digambar ulang dari nol tools/draw_v105.py — siluet beda per tokoh bukan template recolor, bahu wajar, lengan turun berayun, kaki jalan melangkah nyata, wajah bayangan topi/rambut, aksesori terbaca HP (lentera/syal, liontin bulan/rantai, gelang kunci/kumis), portrait hero/Sela tinta arsiran+sklera digelapkan, mask guard dari tag bagian anatomi; checkpoint v105 save lama termigrasi). v104 (balance+bug hunt+performa+audit HP siklus 71 penutup: fuzz final choices jangkar/papan, Jangkar Nama anti-fuzz, audit HP final; checkpoint v104 save lama termigrasi). v103 (animasi/visual karakter siklus 70: garis cahaya tipis lingkaran jangkar ke hero+Sela saat dekat, perbaikan tes v98/v102; checkpoint v103 save lama termigrasi). v102 (perluasan+riset siklus 69: Sela ikut berlabuh di jangkar nama, pikirannya pulih, riset research/riset-v102-fnh-lotm-jangkar-sela.md; checkpoint v102 save lama termigrasi). v101 (visual UI siklus 68: chip HUD jangkar nama saat berlabuh di lingkaran garam; checkpoint v101 save lama termigrasi). v100 (balance+bug hunt+performa+audit HP siklus 67: prefix shot HP f100_ tiga digit diperbaiki, jangkar hanya saat diam, fuzz choices jangkar; checkpoint v100 save lama termigrasi). v99 (animasi siklus 66: lingkaran garam jangkar bernafas, butir garam naik deterministik dua warna nama; checkpoint v99 save lama termigrasi). v98 (perluasan+riset siklus 65: Jangkar Nama — diam di lingkaran garam papan berdua menurunkan madness ke lantai 15, pencapaian Jangkar Nama, riset research/riset-v98-fnh-lotm-jangkar.md; checkpoint v98 save lama termigrasi). v97 (visual props/ikon/UI siklus 64: ikon jangkar satu keluarga papan, chip jangkar + label papan nama jangkar; checkpoint v97 save lama termigrasi). v96 (visual karakter/lingkungan siklus 63: lingkaran garam jangkar di lantai depan papan nama berdua, dua warna nama bergantian; checkpoint v96 save lama termigrasi). v95 (balance+bug hunt+performa+audit HP siklus 62 penutup: fuzz final choices nama berdua, Nama Berdua/Terbaca/Utuh anti-fuzz, audit HP final; checkpoint v95 save lama termigrasi). v94 (visual lingkungan/UI siklus 61: kain kedua Sela di bibir bak cuci + tetes air, jejak garam dua jalur papan ke bak; checkpoint v94 save lama termigrasi). v93 (balance+bug hunt+performa+audit HP siklus 60: berdua tanpa Sela di checkpoint turun ke tulis, Nama Berdua anti-fuzz, audit HP Buku 25 pencapaian; checkpoint v93 save lama termigrasi). v92 (animasi siklus 59: dua nama papan bernafas bergantian fase berlawanan, papan sambungan baris kedua, debu kapur dua berlian; checkpoint v92 save lama termigrasi). v91 (perluasan+riset siklus 58: pencapaian Nama Berdua (dua nama tertulis di papan), ikon berdua di Buku, riset research/riset-v91-fnh-lotm-nama-berdua-pencapaian.md; checkpoint v91 save lama termigrasi). v90 (visual props/ikon/UI siklus 57: ikon berdua satu keluarga, papan nama dua garis utuh amber+hijau, chip ikon berdua; checkpoint v90 save lama termigrasi). v89 (balance+bug hunt+performa+audit HP siklus 56: baris kedua tertutup bila Sela mati, fuzz papan berdua, audit garam total empat kebutuhan; checkpoint v89 save lama termigrasi). v88 (perluasan+riset siklus 55: tulis nama Sela di baris kedua papan dengan 1 garam segel bila Sela menemani, epilog berdua, riset research/riset-v88-fnh-lotm-nama-berdua.md; checkpoint v88 save lama termigrasi). v87 (visual lingkungan/karakter siklus 54: baris kosong kedua papan nama berdenyut bila Sela menemani, jejak garam lantai papan ke bak; checkpoint v87 save lama termigrasi). v86 (balance+bug hunt+performa+audit HP siklus 53 penutup: fuzz final choices nama, Nama Terbaca/Utuh anti-fuzz, audit ekonomi garam, memo terbatas; checkpoint v86 save lama termigrasi). v85 (perluasan+riset siklus 52: tulis nama sendiri di papan nama dengan 1 garam segel sesudah dibaca pikiran+8 madness-8, epilog, riset research/riset-v85-fnh-lotm-tulis-nama.md; checkpoint v85 save lama termigrasi). v84 (visual animasi siklus 51: papan nama berayun halus di rantainya, debu kapur jatuh deterministik, garis nama utuh mengikuti ayunan; checkpoint v84 save lama termigrasi). v83 (balance+bug hunt+performa+audit HP siklus 50: Nama Terbaca anti-fuzz, audit biaya madness papan+bisik, memo terbatas; checkpoint v83 save lama termigrasi). v82 (perluasan+riset siklus 49: pencapaian Nama Terbaca (papan nama dibaca + bisikan sumur didengar), riset research/riset-v82-fnh-lotm-nama-terbaca.md; checkpoint v82 save lama termigrasi). v81 (visual props/ikon/UI siklus 48: keadaan papan nama terbaca (coretan memudar sesudah dibaca, garis utuh berdenyut), cincin denyut prop papan, label aksi BACA jadi LIHAT; checkpoint v81 save lama termigrasi). v80 (balance+bug hunt+performa+audit HP siklus 47: audit papan nama sekali per run, fuzz choices papan, dokumen diklamp 20, hitungan props 13, memo terbatas; checkpoint v80 save lama termigrasi). v79 (perluasan+riset siklus 46: prop papan nama Ruang Cuci dibaca sekali pikiran+6 madness+2, dokumen ke-20 catatan papan nama, ikon papan, epilog, riset research/riset-v79-fnh-lotm-papan.md; checkpoint v79 save lama termigrasi). v78 (visual lingkungan/karakter siklus 45: ukiran kapur nama dicoret di bibir mulut sumur berdenyut, terang sesudah bisikan didengar, label mulut sumur berubah, gelombang bisik ketiga; checkpoint v78 save lama termigrasi). v77 (balance+bug hunt+performa+audit HP siklus 44 penutup: fuzz final choices nama, Nama Utuh anti-fuzz, memo terbatas, audit HP final; checkpoint v77 save lama termigrasi). v76 (perluasan+riset siklus 43: pencapaian Nama Utuh (lonceng terakhir+bak garam+timbangan beres), riset research/riset-v76-fnh-lotm-nama-utuh.md; checkpoint v76 save lama termigrasi). v75 (visual/animasi/UI siklus 42: cincin denyut prop berisiko (bak/timbangan/bisik), label prop penting terbaca jauh, napas dingin hero+Sela saat diam; checkpoint v75 save lama termigrasi). v74 (balance+bug hunt+performa+audit HP siklus 41: audit bisik sekali per tidur, sanitasi choices bisik, fuzz prop bisik, audit HP Sumur Bawah; checkpoint v74 save lama termigrasi). v73 (perluasan+riset siklus 40: prop bisik Sumur Bawah sekali per tidur, Telinga Tudor membalik bisikan jadi tenang, ikon bisik, epilog, riset research/riset-v73-fnh-lotm-bisik.md; checkpoint v73 save lama termigrasi). v72 (visual lingkungan/props/ikon siklus 39: ikon lunas satu keluarga, keadaan timbangan terbaca di prop (koin perak/kristal utang/berlian lunas), kristal garam landing sumur; checkpoint v72 save lama termigrasi). v71 (balance+bug hunt+performa+audit HP siklus 38: audit jalur utang-lunas vs perak, fuzz choices lunas, anti-konsumsi garam dobel, audit HP Buku 22 pencapaian; checkpoint v71 save lama termigrasi). v70 (perluasan+riset siklus 37: utang nama timbangan bisa dilunasi 1 garam segel, pencapaian Nama Lunas, epilog lunas, riset research/riset-v70-fnh-lotm-lunas.md; checkpoint v70 save lama termigrasi). v69 (visual/animasi/UI siklus 36: panah waspada tepi layar musuh alert di luar layar berdenyut, tengah bersih; checkpoint v69 save lama termigrasi). v68 (balance+bug hunt+performa+audit HP siklus 35 penutup: audit skala Sipir Cuci, Sipir Cuci mati tidak respawn checkpoint, fuzz final choices/dokumen/pencapaian, audit HP Ruang Cuci; checkpoint v68 save lama termigrasi). v67 (perluasan+riset siklus 34: Sipir Cuci menjaga bak Ruang Cuci, pencapaian Pendengar Tuntas + Bak Garam, riset research/riset-v67-fnh-lotm-sipir-cuci.md; checkpoint v67 save lama termigrasi). v66 (visual/animasi/UI siklus 33: lantai Ruang Cuci genangan+kain+kristal garam, siluet bak latar battle cuci, chip HUD utang nama timbangan; checkpoint v66 save lama termigrasi). v65 (balance+bug hunt+performa+audit HP siklus 32: audit ekonomi perak timbangan, sanitasi choices timbang/cuci nilai ngawur, memo lebar papan nama, audit HP Buku 19 dokumen; checkpoint v65 save lama termigrasi). v64 (perluasan+riset siklus 31: prop timbangan nasib landing Sumur Vertikal sekali per run berbiaya perak atau utang nama, dokumen ke-19 catatan timbangan, epilog timbangan, riset research/riset-v64-fnh-lotm-timbang.md; checkpoint v64 save lama termigrasi). v63 (visual/animasi/UI siklus 30: rim lentera dikecilkan mengikuti siluet, portrait dialog bernafas halus, telegraf battle cincin ganda berlawanan arah, ikon bak satu keluarga; checkpoint v63 save lama termigrasi). v62 (balance+bug hunt+performa+audit HP siklus 29: audit bak cuci sekali per tidur vs obat item, fuzz prop_used/choices cuci, memo cuaca zona per nama, audit HP Buku 18 dokumen; checkpoint v62 save lama termigrasi). v61 (perluasan+riset siklus 28: Ruang Cuci Bawah barat Gudang Garam, prop bak cuci luka sekali per tidur, dokumen ke-18 catatan bak cuci, riset research/riset-v61-fnh-lotm-cuci.md; checkpoint v61 save lama termigrasi). v60 (visual/animasi/UI siklus 27: rim amber sisi lentera di aktor eksplorasi menurut jarak cahaya, cincin denyut ganda pickup penting, ikon sumbu lilin satu keluarga dipakai item lilin; checkpoint v60 save lama termigrasi). v59 (balance+bug hunt+performa+audit HP siklus 26: sanitasi rantai quest Pendengar kontradiktif di checkpoint — tahap 4-7 tanpa prasyaratnya gugur berjenjang, audit balance hadiah tahap 5-7 madness total -40 berbiaya garam+lilin+bunyi penjaga, _sign_alpha tanpa alokasi array per papan per frame, audit HP menu Buku 17 dokumen; checkpoint v59 save lama termigrasi). v58 (perluasan+riset siklus 25: quest Pendengar tahap 7 Lonceng Terakhir — prop lonceng dinding Ruang Lilin dibunyikan sekali setelah Lilin Terakhir, bunyi fisik menarik Penjaga Lilin yang masih hidup, hadiah madness/pikiran + epilog; dibunyikan terlalu awal = madness naik + penjaga waspada; dokumen ke-17 catatan lonceng lilin; riset research/riset-v58-fnh-lotm-lonceng.md; checkpoint v58 save lama termigrasi). v57 (visual/animasi/UI/ikon/props siklus 24: papan nama dunia memudar hilang saat tertutup HUD atas agar tidak bertabrakan teks objective/party, label zona battle pindah pill garis lantai bebas chip peringatan, ikon lonceng satu keluarga + lonceng kecil di ujung rantai langit-langit berayun, ayunan lentera hero mengikuti gerak, pill latar chip status HUD; checkpoint v57 save lama termigrasi). v56 (balance+bug hunt+performa+audit HP siklus 23: ekonomi lilin diaudit 3 bundel/1 quest/sisa 2, teks basi pencapaian dokumen + tidur tanpa penyebut salah, epilog 4 baris awal+akhir agar quest akhir tidak tertutup, fuzz save lilin/dengar6/dokumen, Penjaga Lilin mati tidak respawn dari checkpoint, cache tile rantai langit-langit per rect kamera; checkpoint v56 save lama termigrasi). v55 (perluasan+riset siklus 22: Ruang Lilin Bawah diukir timur Sumur Vertikal tanpa menggeser koordinat lama, item Lilin Segel lentera+25/pikiran+8 fisik manusia biasa bukan api Seq.7, Penjaga Lilin pemuja ranged sumbu, dokumen ke-16, quest Pendengar tahap 6 Lilin Terakhir setelah Nama Terakhir, zona/cuaca/tint/lantai/latar battle lilin, tab Item 14 + grid battle 11, riset research/riset-v55-fnh-lotm-lilin.md; checkpoint v55 save lama termigrasi). v54 (visual/animasi/UI/ikon/props siklus 21: rantai langit-langit + tetes air beripple deterministik zona basah, jejak langkah basah memudar 2,5 dtk cap 24, ikon rantai baru, chip spesial battle diklamp aman tepi + telinga di dalam chip, chip ekspresi dialog pindah ke bahu agar wajah bersih, label penanda objective tidak mepet tepi; checkpoint v54 save lama termigrasi). v53 (balance+bug hunt+performa+audit HP siklus 20: sanitasi save kontradiktif sela_dead/companion, panji dibakar/dibawa, companion/wraith, boss/gema mati tapi foe hidup; checkpoint lama kini men-spawn Pemuja Jamur+Penjaga Arang; balance area 0,62->0,58 tak terhindarkan akurasi; memo chip HUD per tanda tangan status; bug hunt 10 ending/epilog/ekonomi garam/dokumen 15; checkpoint v53 save lama termigrasi). v52 (perluasan+riset siklus 19: quest Pendengar tahap 5 Nama Terakhir — setelah Telinga Tudor bawa 1 garam segel, dikonsumsi, madness turun + pikiran terkuras 20% lebih lambat permanen + epilog; dokumen ke-15 Nama yang tidak dicoret di Sel Dengar; riset research/riset-v52-fnh-lotm-nama.md; checkpoint v52 save lama termigrasi). v51 (visual/animasi/UI siklus 18: ikon telinga + chip HUD Telinga Tudor permanen terbaca, bayangan aktor memanjang menjauhi lentera menurut jarak, gelombang lingkaran dengar Sel Dengar berdenyut, kolam cahaya lentera bernafas halus, penanda telinga di chip hitung mundur spesial battle; checkpoint v51 save lama termigrasi). v50 (poles visual/UI/animasi+balance+bug hunt+performa siklus 17: ikon ranged panah lengkung + area gelombang konsentris dipakai chip peringatan/hitung mundur spesial musuh, chip kecil spesial N giliran agar counterplay bisa direncanakan, debu lentera deterministik di radius cahaya eksplorasi + denyut bayangan kontak battle, balance ranged 0,85x + sasaran Sela 25%, memo spesial per kind+nama, bug hunt elite/isolasi/fuzz choices/area bunuh Sela, audit HP 844x390, checkpoint v50 save lama termigrasi). v49 (quest rantai tahap 4 + portrait dialog siklus 16: Pendengar tahap 4 Ramuan Dengar — setelah ritme kain + jamur aman + abu ahli, bawa 1 jamur + 1 abu bersamaan, keduanya dikonsumsi, hadiah Telinga Tudor permanen damage ranged/area musuh -25% + penenang + minyak + epilog; portrait dialog bingkai ganda sudut berlian, latar bust bergradasi tinta, chip ekspresi NETRAL/WASPADA/LELAH, aksen amber panel narasi, Pendengar waspada saat tahap 4 siap; checkpoint v49 save lama termigrasi). v48 (variasi musuh ranged/area siklus 15: spesial tiap giliran ke-4 — pemuja lempar sumbu lilin + penakar lempar rantai ukur + Penjaga Arang lempar abu balik (ranged, akurasi/abu/JAGA berlaku), sipir sumur siram area + boss hantaman gerbang area + gema kepakan kabut area mengenai hero+Sela, counterplay patahkan bagian pemicu, chip peringatan giliran sebelumnya, FX proyektil/gelombang, checkpoint v48 save lama termigrasi). v47 (balance+bug hunt+performa siklus 14: lantai akurasi musuh 25% stack buta/gentar/hasut tidak trivial, poin skill Seq.6 total 11 dari 12 node berbayar pilihan tetap ada, Tantang SP6/Samar SP7 CD4/Hasutan SP9, pacing lapar Sela 0,06 + regen SP eksplorasi 0,40, cache pickup terdekat per frame + memo zona per tile, bug hunt exhaustif semua rute pickup/10 ending/semua musuh/semua skill/fuzz save, checkpoint v47 save lama termigrasi). v46 (perluasan+riset siklus 13: Ruang Arang Bawah diukir timur Sel Dengar penghubung berisiko ke Sumur Vertikal dijaga Penjaga Arang, item Abu Arang lempar pembuta battle akurasi musuh -28% + telegraf urung non-boss, quest Pendengar tahap 3 + dokumen ke-14 mengajarkan abu ahli 2 giliran, zona/cuaca bara/tint/latar battle arang, checkpoint v46 save lama termigrasi; research/riset-v46-fnh-lotm-arang.md). v45 (poles visual+animasi+UI siklus 12: label dunia memudar menurut jarak (konsumabel hilang >340px, penting >460px), ring+berlian pickup terdekat berdenyut, panel party ringkas satu baris rantai, pill zona fade masuk/keluar, portrait battle label tidak tertutup bust, damage float pop+bayangan, vignette HP rendah berdenyut, chip ikon cincin ganda, bayangan kontak aktor berlapis, kilau genangan sumur; checkpoint v45 save lama termigrasi). v44 (perluasan+riset+balance+bug hunt siklus 11: Ruang Jamur Bawah diukir selatan Sel Dengar penghubung berisiko ke Sumur Bawah dijaga Pemuja Jamur, item Jamur Tudor makanan berisiko manusia/Hunter acting membedakan makanan, quest Pendengar tahap 2 + dokumen ke-13 mengajarkan jamur aman, zona/cuaca spora/tint/latar battle jamur, autotest deterministik --seed + matriks seed, checkpoint v44 save lama termigrasi; research/riset-v44-fnh-lotm-jamur.md). v43 (poles visual+animasi siklus 10: grade satu bahasa warna tools/draw_v43.py kurva-S+saturasi+split-tone dingin/hangat semua sheet/portrait/props/item/lantai alpha utuh; animasi easing terjang antisipasi-kontak-pulang hero/Sela/musuh, recoil kena meluruh, telegraf pose+getar berdenyut, mati merosot+memudar, debu langkah pada frame kontak jalan; UI panel gradasi atas, bar penanda penuh/kritis, chip ikon kilau; latar battle debu melayang+vignette; checkpoint v43 save lama termigrasi). v42 (sheet/portrait KHUSUS Pendengar tools/draw_v42.py — badan kurus bungkuk mantel abu-teal, penutup mata kain+balutan telinga berdarah di semua frame, bust 3 ekspresi+corong kuningan; tab menu HP rapi ikon-atas-label + pill aktif, tab Skill layar kecil memakai lebar penuh tanpa kolom party, slot/detail lebih besar; checkpoint v42 save lama termigrasi). v41 (riset+balance+bug hunt siklus 8: Last Stand elite/miniboss/boss/Sipir Isolasi 30% JAGA meniadakan tidak pernah membunuh, jurus api SP-2 di ruangan berapi, acting Hunter mendengar lingkungan Sel Dengar, balance Indra SP3/Jejak CD2/Tantang SP5, bug hunt semua ending/rute/musuh/skill, audit 844x390 semua layar, research/riset-v41-fnh-lotm.md; checkpoint v41 save lama termigrasi). v40 (visual+animasi siklus 7: poles rim amber tepi lentera + outline bawah semua sheet/props/item tools/draw_v40.py alpha/mask utuh; animasi battle badan mengikuti pose — telegraf bergetar antisipasi 3 pose + pill TELEGRAF counterplay, hero/Sela menerjang + afterimage jurus, musuh menerjang/terpental, anchor target sejajar; label portrait battle dua baris nama utuh+ekspresi; checkpoint v40 save lama termigrasi). v39 (bust ekspresi GAMBAR-ULANG tools/draw_v39.py — kepala/bahu/alis/mulut/tatapan/aksesori berubah geometri per ekspresi netral/waspada/lelah untuk boss/miniboss/elite/hero/Sela/Sipir Isolasi, diff piksel 14-28%; ruangan kecil baru Sel Dengar timur Kapel Garam diukir dari batu kosong — pendengar buta quest kain->ritme langkah Sipir Isolasi (koin telegraf separuh), corong dengar ketuk/diam berkonsekuensi, dokumen ke-12, garam+kasur, zona/cuaca/lantai lingkaran dengar/tint/battle-bg/papan nama; checkpoint v39 save lama termigrasi). v38 (visual+UI siklus 5: pose Sipir Isolasi DARI NOL tools/draw_v38.py — badan miring mendengar corong kuningan, bahu turun, kuda lebar kaki menyeret, perisai-pintu jeruji tertancap, rantai lilit lengan+kunci pemberat, anchor mask khusus; portrait waspada/lelah NYATA miniboss/elite/boss/isolasi dipakai di battle; hero/Sela/boss wajah/pakaian/animasi dipoles; label skill tree rapi tanpa tumpang tindih di 1280x720 & 844x390; quest kecil Nama di Dinding tahap 2 tahanan isolasi; cache limb_defs performa; checkpoint v38 save lama termigrasi). v37 (visual+balance siklus 4: model item Garam Segel tools/draw_v37.py, sheet/portrait/mask KHUSUS Sipir Isolasi berkerak garam+patina+cincin kunci jeruji, poles kontras/outline roster agar wajah/pakaian terbaca HP, latar battle garam/pembuangan khusus+vignette debu, VFX tabur garam, drain lentera 0.22->0.16 dari sim pacing manusia->pembuangan & Beyonder, checkpoint v37 save lama termigrasi). v36 (perluasan+balance siklus 3: sayap barat-daya Dapur Bawah/Ruang Isolasi/Kapel Garam/Gudang Garam/Lubang Pembuangan diukir dari batu kosong tanpa menggeser koordinat lama, item Garam Segel, NPC tahanan isolasi, elite kapel + Sipir Isolasi, dokumen ke-11, ending ke-10 Jalan Pembuangan berbiaya garam+dijaga, lantai/tembok/cuaca/battle-bg per zona baru, tint aktor menurut jarak cahaya, portrait ekspresi battle waspada/lelah, skill tree balance playthrough: poin digestion lebih awal, Gagak Api CD/SP naik, Jejak/Tantang lebih ringan; checkpoint v36, save lama termigrasi). v35 (lingkungan/props/item menyusul karakter v34: lantai lempeng besar + tembok ashlar digambar ulang tools/draw_v35.py, props/item bervolume 3 nilai outline+rim amber, sheet NPC khusus Bram/petugas/garam/tahanan2/pemuja, portrait waspada/lelah, tint LUT props/item/NPC menurut jarak cahaya, kontras karakter-latar eksplorasi, telegraf pose antisipasi + VFX selaras pose, latar battle berperspektif; checkpoint v35, save lama termigrasi). v34 (overhaul visual karakter: semua sprite/portrait digambar ulang tools/draw_v34.py — siluet khas per peran, kepala+wajah terbaca, lengan menekuk ruang negatif, senjata besar, animasi frame-by-frame idle/jalan/serangan/jurus/kena/mati rebah, mask limb dari tag bagian sama, anchor target dari mask baru, outline bakar 1px + rim amber, aktor tampil +12% agar menonjol dari lingkungan). v33 (sinkron sprite mutlak: flip cermin transform di pusat rect, rect negatif lama menggeser sprite jalan-kiri selebar rect dari posisi kaki). v32 (Akar Api menjalar seperti akar di tanah, Gagak Api siluet api merah tanpa mata membara obor, Tombak Api tebal bervolume membara, semua api membara seperti obor). v31 (Gagak Api siluet 3 burung 3 hit, Tombak Api, Ular Api menjalar, Samar/Tantang, sprite solid). v30 (revisi screenshot Klein: sprite sinkron posisi aktual, dialog geser kiri, tembok tinggi, ritual portabel, acting non-tempur, skill bervariasi, Gagak Api berbentuk gagak). v29 siklus 15 (penutup mandat: bug hunt multi-touch tombol basi/Sequence loncat, mati eksplorasi hidup lagi, musuh menempel Sela, hero pengikut tersangkut+ending berdua jarak, SERANG tersangkut, patroli membeku, item penuh terbuang, softlock bahan potion, sanitasi save boss/wraith hilang; UI KENDALIKAN SELA/HERO+penanda KAMU, label target bergaris penghubung, chip status berteks, toggle penanda berlabel, title RUN BARU/NG+ jelas). v28 siklus 14 (riset v27 diterapkan: JAGA hero+Sela mencegah koin potong anggota + status anggota tembus-jaga ditutup, Provoker digestion tepat sasaran, Pyromaniac api deterensi+jebakan; bug hunt elite-coin/foe-kosong/pesan Sela jauh; poles chip status vertikal/label target/perisai JAGA persisten). v27 siklus 13 (bug hunt acak seed/kesulitan/NG+ koin jujur + poles sublabel lingkaran/equipment profil + sanitasi bool save sisa). v26 siklus 12 (audit final): playthrough penuh fresh->ending + audit gerbang QC skill & semua isu Klein + poles 844x390 teks kecil + bug hunt terakhir. v25 siklus 10: sheet/portrait/mask KHUSUS 3 elite (guard_elite tegak pauldron+crest+gelang kunci besar, dog_elite plat armor+kalung duri+rahang besi, cultist_elite tudung runcing+emblem matahari+lentera sangkar; tools/draw_v25.py, tint elite dihapus), 3 stasiun crafting fisik (Bengkel Besi gudang: jebakan/peluru perak hanya di sana + peluru bonus; Meja Racik doa: penenang hasil 3; Batu Asah sita: asah pisau; konteks stasiun gugur saat menu tutup/jauh/battle), quest samping bebas Pengikis Garam 3 tahap (daun->besi->elite, hadiah sekali, tidak menuntun bukti), cuaca+suara per zona (tetes sumur/debu cahaya/kabut lumut/bara lilin/angin jeruji: partikel deterministik + SFX zona teredam + label di pill zona & latar battle), props stasiun/NPC digambar fisik, bug hunt crafting/elite/acting (craft di battle & cap 99 ditolak, migrasi kind elite checkpoint lama + elite mati lama dihitung quest, acting penuh tidak meracuni streak, craft acting anti-grind), keseimbangan elite anjing/pemuja diturunkan skala. v24 siklus 9: pola serangan Run Baru+ (telegraf kedua bergantian per jenis + serangan pola berkala khas kind, elite pola tiap 3 giliran), 3 musuh elite labirin (Penjaga Elite Labirin/Anjing Elite Jeruji/Pemuja Elite Bawah, nameplate+loot besi), senjata Pisau Sita (+asah) + alat Jebakan Besi + bahan Besi Rongsok (model+ikon baru tools/draw_v24.py), crafting sederhana di tab Senjata (peluru/jebakan/penenang resep/asah), latar battle per zona (sita-arsip/gudang/jeruji/doa/sumur-timbang/labirin/tanpa denah), acting Red Priest riset v24 (anti-grind pengulangan, digestion dari umpan balik kena/hasutan/konspirasi/provoke, Hunter memakai lingkungan), bug hunt NG+/kesulitan/peta/props (checkpoint NG5 HANGUS tidak lagi terpotong clamp dmg/skala, run baru membersihkan checkpoint lama, hapus peta tidak menembus cap coretan, cooldown props disanitasi terhadap run_time, dokumen resep mengajarkan resep penenang). v23 siklus 8: New Game+/pengetahuan meta (siklus NG musuh mengeras, ingatan bukti+resep+dokumen, peta gambar pemain tersimpan antar-run), kesulitan SANTAI/TUDOR/HANGUS dipilih di bekal, peta jurnal digambar pemain sendiri (tinta/hapus/cap X-lentera-tengkorak, tanpa penanda tuntun/posisi), 14 pencapaian + Buku pengetahuan, variasi lantai per zona labirin + 6 props interaktif (cermin/lilin doa/timba/rak cari/rantai latih/tong minyak), aksesibilitas ukuran teks 3 tingkat + getar HP, bug hunt ending/Seq6/Panji (panji madness 60-69 tidak lagi lolos jadi ending biasa, checkpoint musuh tidak diskala ganda kesulitan/NG). v22 siklus 7: sheet/portrait/mask khusus miniboss Sipir Sumur (kolom basah helm ember+ember air lumut) & Penakar Rantai (bahu segitiga+celemek+rahang ukur), telegraf ember/rahang + bagian khusus rantai basah/gulungan, audio adaptif (boss_loop untuk boss/miniboss/gema, lapisan detak tension saat HP rendah/telegraf, volume musik/suara di Pengaturan, SFX rantai/tetes sumur/patah anggota; audit tanpa static tools/audit_audio_v22.py), keseimbangan sim playthrough (kepala HP24/eva0.45 anti trivial, Penakar 1.45, Sipir Sumur 1.95, Boss 2.2, tusukan Sela 6-9, minyak +40), bug hunt seed/koin/save (sanitasi tipe+clamp checkpoint, migrasi kind miniboss save lama), UI nameplate boss/miniboss. v21 siklus 6: status tubuh bertahap (perdarahan ringan/berat, infeksi per anggota tahap 1-3 + daun pahit obatnya; dulu infeksi = timer mati tanpa obat), tidur/save berisiko terbaca (Sela berjaga, berdarah/infeksi tidak sembuh saat tidur, kasur sama dicatat patroli), koin nasib taruhan dinamis + jebakan peti sumur, telegraf per anggota pemicu semua musuh (hancurkan anggotanya = batal), Danger Intuition Hunter, sumur vertikal selatan + Ruang Timbang Bawah rahasia kedua + rute bukti alternatif (catatan/bahan), miniboss Sipir Sumur + Penakar Rantai, dokumen ke-10, bug hunt ekonomi item/softlock pintu-kunci (BFS semua pickup/pintu). Riset: research/riset-v21-fnh-lotm-status.md. v20 siklus 5: performa HP (cache prop/obor/marker, darkness ringan, musuh jauh tidur, redraw statis 30fps, preload inti+lazy/background, export tanpa piskel/tools), audit layar 844x390+1280x720+portrait terkunci (base adaptif 540, tombol tak potong/tumpang, teks diet), dialog portrait bust kanan+narasi bawah+pilihan kanan & cahaya jendela ruang sita sesuai skill, petunjuk opsional tidak menuntun, bug hunt analog/tombol/ketuk target/party/potion, timing frame skill (idle/walk/attack/skill/hit/death). v19 siklus 4: hunger/mind Sela terpisah + perintah party di battle (sasar anggota/rantai/jaga/item), portrait tinta khas semua NPC, 4 dokumen lore bebas baru (9 total), jejak pilihan konsekuensi jangka panjang, epilog ending diperjelas, bug hunt save/load/checkpoint/death/ending. v18 siklus 3: evidence bebas urutan, mask ID limb per frame, bug hunt playthrough, poles punggung boss/kerudung wraith/jendela, UI anti-duplikat, balance pacing. v17 labirin/ruang sita (56x34, save aman). v12 — pixel dibuat ulang jelas (tools/redraw_pixels_v12.py, proyek assets/piskel/): lantai/tembok/props digambar baru, karakter outline+detail ditegaskan, skala aktor diperbesar. LDtk level v11, save tetap format v10.
+## v113: Seer playable siklus 80 penutup mandat (pilihan jalur ketiga di ritual potion bila jejak koin kanal diambil: ALTAR Hunter vs MEJA ARSIP Reader vs TIMBANGAN Seer, kartu jelas, satu jalur per run, mulai manusia biasa; Seer Seq.9 -> Clown Seq.8 -> Magician Seq.7, ritual/advance timbangan nasib + koin kanal, pohon skill Seer Ramalan/Lempar Koin/Intuisi/Pengalihan/Langkah Licin/Senyum Badut/Tukar Tempat/Kertas Pengganti di menu Skill + slot battle, koin nasib mekanik inti terbaca kepala lentera/ekor padam, digestion tebakan+pertunjukan terbukti dan salah tetap dicerna kecil, tanpa api sama sekali, skill jalur lain ditolak logika; ending ke-13 PERTUNJUKAN TERAKHIR via gerbang/pintu air/pembuangan dan boss bisa dilewati Tukar Tempat; identitas topi tinggi robek + koin rantai di sprite/bust/portrait/FX kertas-koin, integrasi tiga pathway satu game, checkpoint v113 save lama termigrasi). v112: Reader playable siklus 79 (pilihan jalur jelas di ritual potion bila jejak kanal + daftar arsip terbaca: Red Priest Hunter tetap di altar, Reader di meja arsip sitaan tanpa api; Reader Seq.9 -> Student of Ratiocination Seq.8 -> Detective Seq.7, pohon skill Reader sendiri Baca Jejak/Tanda Bukti/Ingatan Arsip/Simpulan/Bukti Kuat/Bantahan/Rekonstruksi/Nama Utuh terdaftar slot battle, digestion simpulan bukti dari dokumen/papan/meja arsip/dialog/battle bukan membunuh, ending SAKSI nama utuh via dokumen+papan nama dan boss bisa dilewati bukti Nama Utuh, identitas kacamata rantai+buku rantai di sprite/bust/efek, Seer tetap jejak untuk v113; checkpoint v112 save lama termigrasi, Beyonder lama = Red Priest). v111: lighting/karakter/UI + fondasi pathway siklus 78 (gradien lentera satu mesh triangle-array interpolasi GPU: 28 cincin draw_arc bertepi kuantisasi dihapus, falloff smoothstep sama, radius stabil 27%/13% anti-pusing, kabut tepi+kolam obor+kehangatan inti+kolam kaki hero/Sela+ bayangan kontak bergradasi tanpa tepi keras; party battle hero 0.34->0.40vp Sela ikut membesar; bust party menu diperbesar + bingkai berlian/plat nama, loadout/skill/rakit terpisah, skill kosong tetap kosong; fondasi pathway: registry PATHWAYS111 Red Priest playable + Reader/Seer jejak terdaftar identitas/ritual/digestion/arah ending, prop jejak jalur di Kanal Bawah tease bertahap tanpa nama Beyonder, riset research/riset-v111-pathway-fondasi.md untuk v112 Reader + v113 Seer playable; shot kanal/loadout/skill/rakit/boss111; checkpoint v111 save lama termigrasi). v110: UI/props/lighting polish + bug hunt playthrough penuh (kepala boss/wraith bebas banner: foe 0.57vp, pill telegraf geser kiri, nameplate ramping, label target dog di atas badan; lantai air Kanal Bawah mengalir pelan anti-pusing + latar battle kanal; playthrough manusia+Sela lawan tiga musuh kanal, balance/performa diaudit; checkpoint v110 save lama termigrasi). v109: perluasan Kanal Bawah (7 baris baru di selatan, dua pintu masuk dari Ruang Cuci + Lubang Pembuangan, eksplorasi bebas melingkar, Sipir Kanal/Anjing Kanal/Pemuja Air, quest pintu air berengkol besi, ending cabang Jalan Kanal, dokumen catatan kanal tanpa info-dump, subtitle loading shell diganti tidak men-tease keilahian; checkpoint v109 save lama termigrasi). v108: visual musuh gambar ulang identitas (boss topeng belah/kerah tinggi, cultist bungkuk cat tulang + elite mahkota lilin mati, sipir helm celah perisai/borgol + sumur ember/rantai basah + isolasi perisai-pintu, dog berusuk rahang/ekor sengat + elite pelat besi, wraith sayap kabut/panji, Sela wraith kerudung separuh, guard elite epaulet/selempang/jambul; tools/draw_v108.py), portrait bust penuh tinta semua musuh + varian waspada/lelah, mask battle dari tag anatomi + anchor diselaraskan; checkpoint v108 save lama termigrasi). v107: menu Loadout/Rakit/Skill terpisah jelas (equip senjata+armor Rompi Garam rakitan, crafting sendiri), portrait bust-up semua party di setiap menu, skill belum didapat dikosongkan (tanpa ikon/nama/tease, slot kosong polos, pencapaian terkunci kosong), narasi misteri bertahap (prolog/bukti/dialog/menu tidak men-tease Beyonder/Sequence sebelum ritual altar mengajarkannya diegetik), opsi dialog Seq terkunci disembunyikan. ENJARA TUDOR v106 (environment/props/lighting siklus 73: pencahayaan lentera anti-pusing — radius stabil tanpa flicker sin, Bayer titik/tile dihapus, LUT interpolasi kontinu, falloff darkness 28 cincin smoothstep, kolam cahaya napas lambat; lantai/tembok batu gelap gambar ulang tools/draw_v106.py, merah props dikusamkan; gelap tetap 27%/13%; checkpoint v106 save lama termigrasi). v105 (visual karakter siklus 72: hero/Sela/guard digambar ulang dari nol tools/draw_v105.py — siluet beda per tokoh bukan template recolor, bahu wajar, lengan turun berayun, kaki jalan melangkah nyata, wajah bayangan topi/rambut, aksesori terbaca HP (lentera/syal, liontin bulan/rantai, gelang kunci/kumis), portrait hero/Sela tinta arsiran+sklera digelapkan, mask guard dari tag bagian anatomi; checkpoint v105 save lama termigrasi). v104 (balance+bug hunt+performa+audit HP siklus 71 penutup: fuzz final choices jangkar/papan, Jangkar Nama anti-fuzz, audit HP final; checkpoint v104 save lama termigrasi). v103 (animasi/visual karakter siklus 70: garis cahaya tipis lingkaran jangkar ke hero+Sela saat dekat, perbaikan tes v98/v102; checkpoint v103 save lama termigrasi). v102 (perluasan+riset siklus 69: Sela ikut berlabuh di jangkar nama, pikirannya pulih, riset research/riset-v102-fnh-lotm-jangkar-sela.md; checkpoint v102 save lama termigrasi). v101 (visual UI siklus 68: chip HUD jangkar nama saat berlabuh di lingkaran garam; checkpoint v101 save lama termigrasi). v100 (balance+bug hunt+performa+audit HP siklus 67: prefix shot HP f100_ tiga digit diperbaiki, jangkar hanya saat diam, fuzz choices jangkar; checkpoint v100 save lama termigrasi). v99 (animasi siklus 66: lingkaran garam jangkar bernafas, butir garam naik deterministik dua warna nama; checkpoint v99 save lama termigrasi). v98 (perluasan+riset siklus 65: Jangkar Nama — diam di lingkaran garam papan berdua menurunkan madness ke lantai 15, pencapaian Jangkar Nama, riset research/riset-v98-fnh-lotm-jangkar.md; checkpoint v98 save lama termigrasi). v97 (visual props/ikon/UI siklus 64: ikon jangkar satu keluarga papan, chip jangkar + label papan nama jangkar; checkpoint v97 save lama termigrasi). v96 (visual karakter/lingkungan siklus 63: lingkaran garam jangkar di lantai depan papan nama berdua, dua warna nama bergantian; checkpoint v96 save lama termigrasi). v95 (balance+bug hunt+performa+audit HP siklus 62 penutup: fuzz final choices nama berdua, Nama Berdua/Terbaca/Utuh anti-fuzz, audit HP final; checkpoint v95 save lama termigrasi). v94 (visual lingkungan/UI siklus 61: kain kedua Sela di bibir bak cuci + tetes air, jejak garam dua jalur papan ke bak; checkpoint v94 save lama termigrasi). v93 (balance+bug hunt+performa+audit HP siklus 60: berdua tanpa Sela di checkpoint turun ke tulis, Nama Berdua anti-fuzz, audit HP Buku 25 pencapaian; checkpoint v93 save lama termigrasi). v92 (animasi siklus 59: dua nama papan bernafas bergantian fase berlawanan, papan sambungan baris kedua, debu kapur dua berlian; checkpoint v92 save lama termigrasi). v91 (perluasan+riset siklus 58: pencapaian Nama Berdua (dua nama tertulis di papan), ikon berdua di Buku, riset research/riset-v91-fnh-lotm-nama-berdua-pencapaian.md; checkpoint v91 save lama termigrasi). v90 (visual props/ikon/UI siklus 57: ikon berdua satu keluarga, papan nama dua garis utuh amber+hijau, chip ikon berdua; checkpoint v90 save lama termigrasi). v89 (balance+bug hunt+performa+audit HP siklus 56: baris kedua tertutup bila Sela mati, fuzz papan berdua, audit garam total empat kebutuhan; checkpoint v89 save lama termigrasi). v88 (perluasan+riset siklus 55: tulis nama Sela di baris kedua papan dengan 1 garam segel bila Sela menemani, epilog berdua, riset research/riset-v88-fnh-lotm-nama-berdua.md; checkpoint v88 save lama termigrasi). v87 (visual lingkungan/karakter siklus 54: baris kosong kedua papan nama berdenyut bila Sela menemani, jejak garam lantai papan ke bak; checkpoint v87 save lama termigrasi). v86 (balance+bug hunt+performa+audit HP siklus 53 penutup: fuzz final choices nama, Nama Terbaca/Utuh anti-fuzz, audit ekonomi garam, memo terbatas; checkpoint v86 save lama termigrasi). v85 (perluasan+riset siklus 52: tulis nama sendiri di papan nama dengan 1 garam segel sesudah dibaca pikiran+8 madness-8, epilog, riset research/riset-v85-fnh-lotm-tulis-nama.md; checkpoint v85 save lama termigrasi). v84 (visual animasi siklus 51: papan nama berayun halus di rantainya, debu kapur jatuh deterministik, garis nama utuh mengikuti ayunan; checkpoint v84 save lama termigrasi). v83 (balance+bug hunt+performa+audit HP siklus 50: Nama Terbaca anti-fuzz, audit biaya madness papan+bisik, memo terbatas; checkpoint v83 save lama termigrasi). v82 (perluasan+riset siklus 49: pencapaian Nama Terbaca (papan nama dibaca + bisikan sumur didengar), riset research/riset-v82-fnh-lotm-nama-terbaca.md; checkpoint v82 save lama termigrasi). v81 (visual props/ikon/UI siklus 48: keadaan papan nama terbaca (coretan memudar sesudah dibaca, garis utuh berdenyut), cincin denyut prop papan, label aksi BACA jadi LIHAT; checkpoint v81 save lama termigrasi). v80 (balance+bug hunt+performa+audit HP siklus 47: audit papan nama sekali per run, fuzz choices papan, dokumen diklamp 20, hitungan props 13, memo terbatas; checkpoint v80 save lama termigrasi). v79 (perluasan+riset siklus 46: prop papan nama Ruang Cuci dibaca sekali pikiran+6 madness+2, dokumen ke-20 catatan papan nama, ikon papan, epilog, riset research/riset-v79-fnh-lotm-papan.md; checkpoint v79 save lama termigrasi). v78 (visual lingkungan/karakter siklus 45: ukiran kapur nama dicoret di bibir mulut sumur berdenyut, terang sesudah bisikan didengar, label mulut sumur berubah, gelombang bisik ketiga; checkpoint v78 save lama termigrasi). v77 (balance+bug hunt+performa+audit HP siklus 44 penutup: fuzz final choices nama, Nama Utuh anti-fuzz, memo terbatas, audit HP final; checkpoint v77 save lama termigrasi). v76 (perluasan+riset siklus 43: pencapaian Nama Utuh (lonceng terakhir+bak garam+timbangan beres), riset research/riset-v76-fnh-lotm-nama-utuh.md; checkpoint v76 save lama termigrasi). v75 (visual/animasi/UI siklus 42: cincin denyut prop berisiko (bak/timbangan/bisik), label prop penting terbaca jauh, napas dingin hero+Sela saat diam; checkpoint v75 save lama termigrasi). v74 (balance+bug hunt+performa+audit HP siklus 41: audit bisik sekali per tidur, sanitasi choices bisik, fuzz prop bisik, audit HP Sumur Bawah; checkpoint v74 save lama termigrasi). v73 (perluasan+riset siklus 40: prop bisik Sumur Bawah sekali per tidur, Telinga Tudor membalik bisikan jadi tenang, ikon bisik, epilog, riset research/riset-v73-fnh-lotm-bisik.md; checkpoint v73 save lama termigrasi). v72 (visual lingkungan/props/ikon siklus 39: ikon lunas satu keluarga, keadaan timbangan terbaca di prop (koin perak/kristal utang/berlian lunas), kristal garam landing sumur; checkpoint v72 save lama termigrasi). v71 (balance+bug hunt+performa+audit HP siklus 38: audit jalur utang-lunas vs perak, fuzz choices lunas, anti-konsumsi garam dobel, audit HP Buku 22 pencapaian; checkpoint v71 save lama termigrasi). v70 (perluasan+riset siklus 37: utang nama timbangan bisa dilunasi 1 garam segel, pencapaian Nama Lunas, epilog lunas, riset research/riset-v70-fnh-lotm-lunas.md; checkpoint v70 save lama termigrasi). v69 (visual/animasi/UI siklus 36: panah waspada tepi layar musuh alert di luar layar berdenyut, tengah bersih; checkpoint v69 save lama termigrasi). v68 (balance+bug hunt+performa+audit HP siklus 35 penutup: audit skala Sipir Cuci, Sipir Cuci mati tidak respawn checkpoint, fuzz final choices/dokumen/pencapaian, audit HP Ruang Cuci; checkpoint v68 save lama termigrasi). v67 (perluasan+riset siklus 34: Sipir Cuci menjaga bak Ruang Cuci, pencapaian Pendengar Tuntas + Bak Garam, riset research/riset-v67-fnh-lotm-sipir-cuci.md; checkpoint v67 save lama termigrasi). v66 (visual/animasi/UI siklus 33: lantai Ruang Cuci genangan+kain+kristal garam, siluet bak latar battle cuci, chip HUD utang nama timbangan; checkpoint v66 save lama termigrasi). v65 (balance+bug hunt+performa+audit HP siklus 32: audit ekonomi perak timbangan, sanitasi choices timbang/cuci nilai ngawur, memo lebar papan nama, audit HP Buku 19 dokumen; checkpoint v65 save lama termigrasi). v64 (perluasan+riset siklus 31: prop timbangan nasib landing Sumur Vertikal sekali per run berbiaya perak atau utang nama, dokumen ke-19 catatan timbangan, epilog timbangan, riset research/riset-v64-fnh-lotm-timbang.md; checkpoint v64 save lama termigrasi). v63 (visual/animasi/UI siklus 30: rim lentera dikecilkan mengikuti siluet, portrait dialog bernafas halus, telegraf battle cincin ganda berlawanan arah, ikon bak satu keluarga; checkpoint v63 save lama termigrasi). v62 (balance+bug hunt+performa+audit HP siklus 29: audit bak cuci sekali per tidur vs obat item, fuzz prop_used/choices cuci, memo cuaca zona per nama, audit HP Buku 18 dokumen; checkpoint v62 save lama termigrasi). v61 (perluasan+riset siklus 28: Ruang Cuci Bawah barat Gudang Garam, prop bak cuci luka sekali per tidur, dokumen ke-18 catatan bak cuci, riset research/riset-v61-fnh-lotm-cuci.md; checkpoint v61 save lama termigrasi). v60 (visual/animasi/UI siklus 27: rim amber sisi lentera di aktor eksplorasi menurut jarak cahaya, cincin denyut ganda pickup penting, ikon sumbu lilin satu keluarga dipakai item lilin; checkpoint v60 save lama termigrasi). v59 (balance+bug hunt+performa+audit HP siklus 26: sanitasi rantai quest Pendengar kontradiktif di checkpoint — tahap 4-7 tanpa prasyaratnya gugur berjenjang, audit balance hadiah tahap 5-7 madness total -40 berbiaya garam+lilin+bunyi penjaga, _sign_alpha tanpa alokasi array per papan per frame, audit HP menu Buku 17 dokumen; checkpoint v59 save lama termigrasi). v58 (perluasan+riset siklus 25: quest Pendengar tahap 7 Lonceng Terakhir — prop lonceng dinding Ruang Lilin dibunyikan sekali setelah Lilin Terakhir, bunyi fisik menarik Penjaga Lilin yang masih hidup, hadiah madness/pikiran + epilog; dibunyikan terlalu awal = madness naik + penjaga waspada; dokumen ke-17 catatan lonceng lilin; riset research/riset-v58-fnh-lotm-lonceng.md; checkpoint v58 save lama termigrasi). v57 (visual/animasi/UI/ikon/props siklus 24: papan nama dunia memudar hilang saat tertutup HUD atas agar tidak bertabrakan teks objective/party, label zona battle pindah pill garis lantai bebas chip peringatan, ikon lonceng satu keluarga + lonceng kecil di ujung rantai langit-langit berayun, ayunan lentera hero mengikuti gerak, pill latar chip status HUD; checkpoint v57 save lama termigrasi). v56 (balance+bug hunt+performa+audit HP siklus 23: ekonomi lilin diaudit 3 bundel/1 quest/sisa 2, teks basi pencapaian dokumen + tidur tanpa penyebut salah, epilog 4 baris awal+akhir agar quest akhir tidak tertutup, fuzz save lilin/dengar6/dokumen, Penjaga Lilin mati tidak respawn dari checkpoint, cache tile rantai langit-langit per rect kamera; checkpoint v56 save lama termigrasi). v55 (perluasan+riset siklus 22: Ruang Lilin Bawah diukir timur Sumur Vertikal tanpa menggeser koordinat lama, item Lilin Segel lentera+25/pikiran+8 fisik manusia biasa bukan api Seq.7, Penjaga Lilin pemuja ranged sumbu, dokumen ke-16, quest Pendengar tahap 6 Lilin Terakhir setelah Nama Terakhir, zona/cuaca/tint/lantai/latar battle lilin, tab Item 14 + grid battle 11, riset research/riset-v55-fnh-lotm-lilin.md; checkpoint v55 save lama termigrasi). v54 (visual/animasi/UI/ikon/props siklus 21: rantai langit-langit + tetes air beripple deterministik zona basah, jejak langkah basah memudar 2,5 dtk cap 24, ikon rantai baru, chip spesial battle diklamp aman tepi + telinga di dalam chip, chip ekspresi dialog pindah ke bahu agar wajah bersih, label penanda objective tidak mepet tepi; checkpoint v54 save lama termigrasi). v53 (balance+bug hunt+performa+audit HP siklus 20: sanitasi save kontradiktif sela_dead/companion, panji dibakar/dibawa, companion/wraith, boss/gema mati tapi foe hidup; checkpoint lama kini men-spawn Pemuja Jamur+Penjaga Arang; balance area 0,62->0,58 tak terhindarkan akurasi; memo chip HUD per tanda tangan status; bug hunt 10 ending/epilog/ekonomi garam/dokumen 15; checkpoint v53 save lama termigrasi). v52 (perluasan+riset siklus 19: quest Pendengar tahap 5 Nama Terakhir — setelah Telinga Tudor bawa 1 garam segel, dikonsumsi, madness turun + pikiran terkuras 20% lebih lambat permanen + epilog; dokumen ke-15 Nama yang tidak dicoret di Sel Dengar; riset research/riset-v52-fnh-lotm-nama.md; checkpoint v52 save lama termigrasi). v51 (visual/animasi/UI siklus 18: ikon telinga + chip HUD Telinga Tudor permanen terbaca, bayangan aktor memanjang menjauhi lentera menurut jarak, gelombang lingkaran dengar Sel Dengar berdenyut, kolam cahaya lentera bernafas halus, penanda telinga di chip hitung mundur spesial battle; checkpoint v51 save lama termigrasi). v50 (poles visual/UI/animasi+balance+bug hunt+performa siklus 17: ikon ranged panah lengkung + area gelombang konsentris dipakai chip peringatan/hitung mundur spesial musuh, chip kecil spesial N giliran agar counterplay bisa direncanakan, debu lentera deterministik di radius cahaya eksplorasi + denyut bayangan kontak battle, balance ranged 0,85x + sasaran Sela 25%, memo spesial per kind+nama, bug hunt elite/isolasi/fuzz choices/area bunuh Sela, audit HP 844x390, checkpoint v50 save lama termigrasi). v49 (quest rantai tahap 4 + portrait dialog siklus 16: Pendengar tahap 4 Ramuan Dengar — setelah ritme kain + jamur aman + abu ahli, bawa 1 jamur + 1 abu bersamaan, keduanya dikonsumsi, hadiah Telinga Tudor permanen damage ranged/area musuh -25% + penenang + minyak + epilog; portrait dialog bingkai ganda sudut berlian, latar bust bergradasi tinta, chip ekspresi NETRAL/WASPADA/LELAH, aksen amber panel narasi, Pendengar waspada saat tahap 4 siap; checkpoint v49 save lama termigrasi). v48 (variasi musuh ranged/area siklus 15: spesial tiap giliran ke-4 — pemuja lempar sumbu lilin + penakar lempar rantai ukur + Penjaga Arang lempar abu balik (ranged, akurasi/abu/JAGA berlaku), sipir sumur siram area + boss hantaman gerbang area + gema kepakan kabut area mengenai hero+Sela, counterplay patahkan bagian pemicu, chip peringatan giliran sebelumnya, FX proyektil/gelombang, checkpoint v48 save lama termigrasi). v47 (balance+bug hunt+performa siklus 14: lantai akurasi musuh 25% stack buta/gentar/hasut tidak trivial, poin skill Seq.6 total 11 dari 12 node berbayar pilihan tetap ada, Tantang SP6/Samar SP7 CD4/Hasutan SP9, pacing lapar Sela 0,06 + regen SP eksplorasi 0,40, cache pickup terdekat per frame + memo zona per tile, bug hunt exhaustif semua rute pickup/10 ending/semua musuh/semua skill/fuzz save, checkpoint v47 save lama termigrasi). v46 (perluasan+riset siklus 13: Ruang Arang Bawah diukir timur Sel Dengar penghubung berisiko ke Sumur Vertikal dijaga Penjaga Arang, item Abu Arang lempar pembuta battle akurasi musuh -28% + telegraf urung non-boss, quest Pendengar tahap 3 + dokumen ke-14 mengajarkan abu ahli 2 giliran, zona/cuaca bara/tint/latar battle arang, checkpoint v46 save lama termigrasi; research/riset-v46-fnh-lotm-arang.md). v45 (poles visual+animasi+UI siklus 12: label dunia memudar menurut jarak (konsumabel hilang >340px, penting >460px), ring+berlian pickup terdekat berdenyut, panel party ringkas satu baris rantai, pill zona fade masuk/keluar, portrait battle label tidak tertutup bust, damage float pop+bayangan, vignette HP rendah berdenyut, chip ikon cincin ganda, bayangan kontak aktor berlapis, kilau genangan sumur; checkpoint v45 save lama termigrasi). v44 (perluasan+riset+balance+bug hunt siklus 11: Ruang Jamur Bawah diukir selatan Sel Dengar penghubung berisiko ke Sumur Bawah dijaga Pemuja Jamur, item Jamur Tudor makanan berisiko manusia/Hunter acting membedakan makanan, quest Pendengar tahap 2 + dokumen ke-13 mengajarkan jamur aman, zona/cuaca spora/tint/latar battle jamur, autotest deterministik --seed + matriks seed, checkpoint v44 save lama termigrasi; research/riset-v44-fnh-lotm-jamur.md). v43 (poles visual+animasi siklus 10: grade satu bahasa warna tools/draw_v43.py kurva-S+saturasi+split-tone dingin/hangat semua sheet/portrait/props/item/lantai alpha utuh; animasi easing terjang antisipasi-kontak-pulang hero/Sela/musuh, recoil kena meluruh, telegraf pose+getar berdenyut, mati merosot+memudar, debu langkah pada frame kontak jalan; UI panel gradasi atas, bar penanda penuh/kritis, chip ikon kilau; latar battle debu melayang+vignette; checkpoint v43 save lama termigrasi). v42 (sheet/portrait KHUSUS Pendengar tools/draw_v42.py — badan kurus bungkuk mantel abu-teal, penutup mata kain+balutan telinga berdarah di semua frame, bust 3 ekspresi+corong kuningan; tab menu HP rapi ikon-atas-label + pill aktif, tab Skill layar kecil memakai lebar penuh tanpa kolom party, slot/detail lebih besar; checkpoint v42 save lama termigrasi). v41 (riset+balance+bug hunt siklus 8: Last Stand elite/miniboss/boss/Sipir Isolasi 30% JAGA meniadakan tidak pernah membunuh, jurus api SP-2 di ruangan berapi, acting Hunter mendengar lingkungan Sel Dengar, balance Indra SP3/Jejak CD2/Tantang SP5, bug hunt semua ending/rute/musuh/skill, audit 844x390 semua layar, research/riset-v41-fnh-lotm.md; checkpoint v41 save lama termigrasi). v40 (visual+animasi siklus 7: poles rim amber tepi lentera + outline bawah semua sheet/props/item tools/draw_v40.py alpha/mask utuh; animasi battle badan mengikuti pose — telegraf bergetar antisipasi 3 pose + pill TELEGRAF counterplay, hero/Sela menerjang + afterimage jurus, musuh menerjang/terpental, anchor target sejajar; label portrait battle dua baris nama utuh+ekspresi; checkpoint v40 save lama termigrasi). v39 (bust ekspresi GAMBAR-ULANG tools/draw_v39.py — kepala/bahu/alis/mulut/tatapan/aksesori berubah geometri per ekspresi netral/waspada/lelah untuk boss/miniboss/elite/hero/Sela/Sipir Isolasi, diff piksel 14-28%; ruangan kecil baru Sel Dengar timur Kapel Garam diukir dari batu kosong — pendengar buta quest kain->ritme langkah Sipir Isolasi (koin telegraf separuh), corong dengar ketuk/diam berkonsekuensi, dokumen ke-12, garam+kasur, zona/cuaca/lantai lingkaran dengar/tint/battle-bg/papan nama; checkpoint v39 save lama termigrasi). v38 (visual+UI siklus 5: pose Sipir Isolasi DARI NOL tools/draw_v38.py — badan miring mendengar corong kuningan, bahu turun, kuda lebar kaki menyeret, perisai-pintu jeruji tertancap, rantai lilit lengan+kunci pemberat, anchor mask khusus; portrait waspada/lelah NYATA miniboss/elite/boss/isolasi dipakai di battle; hero/Sela/boss wajah/pakaian/animasi dipoles; label skill tree rapi tanpa tumpang tindih di 1280x720 & 844x390; quest kecil Nama di Dinding tahap 2 tahanan isolasi; cache limb_defs performa; checkpoint v38 save lama termigrasi). v37 (visual+balance siklus 4: model item Garam Segel tools/draw_v37.py, sheet/portrait/mask KHUSUS Sipir Isolasi berkerak garam+patina+cincin kunci jeruji, poles kontras/outline roster agar wajah/pakaian terbaca HP, latar battle garam/pembuangan khusus+vignette debu, VFX tabur garam, drain lentera 0.22->0.16 dari sim pacing manusia->pembuangan & Beyonder, checkpoint v37 save lama termigrasi). v36 (perluasan+balance siklus 3: sayap barat-daya Dapur Bawah/Ruang Isolasi/Kapel Garam/Gudang Garam/Lubang Pembuangan diukir dari batu kosong tanpa menggeser koordinat lama, item Garam Segel, NPC tahanan isolasi, elite kapel + Sipir Isolasi, dokumen ke-11, ending ke-10 Jalan Pembuangan berbiaya garam+dijaga, lantai/tembok/cuaca/battle-bg per zona baru, tint aktor menurut jarak cahaya, portrait ekspresi battle waspada/lelah, skill tree balance playthrough: poin digestion lebih awal, Gagak Api CD/SP naik, Jejak/Tantang lebih ringan; checkpoint v36, save lama termigrasi). v35 (lingkungan/props/item menyusul karakter v34: lantai lempeng besar + tembok ashlar digambar ulang tools/draw_v35.py, props/item bervolume 3 nilai outline+rim amber, sheet NPC khusus Bram/petugas/garam/tahanan2/pemuja, portrait waspada/lelah, tint LUT props/item/NPC menurut jarak cahaya, kontras karakter-latar eksplorasi, telegraf pose antisipasi + VFX selaras pose, latar battle berperspektif; checkpoint v35, save lama termigrasi). v34 (overhaul visual karakter: semua sprite/portrait digambar ulang tools/draw_v34.py — siluet khas per peran, kepala+wajah terbaca, lengan menekuk ruang negatif, senjata besar, animasi frame-by-frame idle/jalan/serangan/jurus/kena/mati rebah, mask limb dari tag bagian sama, anchor target dari mask baru, outline bakar 1px + rim amber, aktor tampil +12% agar menonjol dari lingkungan). v33 (sinkron sprite mutlak: flip cermin transform di pusat rect, rect negatif lama menggeser sprite jalan-kiri selebar rect dari posisi kaki). v32 (Akar Api menjalar seperti akar di tanah, Gagak Api siluet api merah tanpa mata membara obor, Tombak Api tebal bervolume membara, semua api membara seperti obor). v31 (Gagak Api siluet 3 burung 3 hit, Tombak Api, Ular Api menjalar, Samar/Tantang, sprite solid). v30 (revisi screenshot Klein: sprite sinkron posisi aktual, dialog geser kiri, tembok tinggi, ritual portabel, acting non-tempur, skill bervariasi, Gagak Api berbentuk gagak). v29 siklus 15 (penutup mandat: bug hunt multi-touch tombol basi/Sequence loncat, mati eksplorasi hidup lagi, musuh menempel Sela, hero pengikut tersangkut+ending berdua jarak, SERANG tersangkut, patroli membeku, item penuh terbuang, softlock bahan potion, sanitasi save boss/wraith hilang; UI KENDALIKAN SELA/HERO+penanda KAMU, label target bergaris penghubung, chip status berteks, toggle penanda berlabel, title RUN BARU/NG+ jelas). v28 siklus 14 (riset v27 diterapkan: JAGA hero+Sela mencegah koin potong anggota + status anggota tembus-jaga ditutup, Provoker digestion tepat sasaran, Pyromaniac api deterensi+jebakan; bug hunt elite-coin/foe-kosong/pesan Sela jauh; poles chip status vertikal/label target/perisai JAGA persisten). v27 siklus 13 (bug hunt acak seed/kesulitan/NG+ koin jujur + poles sublabel lingkaran/equipment profil + sanitasi bool save sisa). v26 siklus 12 (audit final): playthrough penuh fresh->ending + audit gerbang QC skill & semua isu Klein + poles 844x390 teks kecil + bug hunt terakhir. v25 siklus 10: sheet/portrait/mask KHUSUS 3 elite (guard_elite tegak pauldron+crest+gelang kunci besar, dog_elite plat armor+kalung duri+rahang besi, cultist_elite tudung runcing+emblem matahari+lentera sangkar; tools/draw_v25.py, tint elite dihapus), 3 stasiun crafting fisik (Bengkel Besi gudang: jebakan/peluru perak hanya di sana + peluru bonus; Meja Racik doa: penenang hasil 3; Batu Asah sita: asah pisau; konteks stasiun gugur saat menu tutup/jauh/battle), quest samping bebas Pengikis Garam 3 tahap (daun->besi->elite, hadiah sekali, tidak menuntun bukti), cuaca+suara per zona (tetes sumur/debu cahaya/kabut lumut/bara lilin/angin jeruji: partikel deterministik + SFX zona teredam + label di pill zona & latar battle), props stasiun/NPC digambar fisik, bug hunt crafting/elite/acting (craft di battle & cap 99 ditolak, migrasi kind elite checkpoint lama + elite mati lama dihitung quest, acting penuh tidak meracuni streak, craft acting anti-grind), keseimbangan elite anjing/pemuja diturunkan skala. v24 siklus 9: pola serangan Run Baru+ (telegraf kedua bergantian per jenis + serangan pola berkala khas kind, elite pola tiap 3 giliran), 3 musuh elite labirin (Penjaga Elite Labirin/Anjing Elite Jeruji/Pemuja Elite Bawah, nameplate+loot besi), senjata Pisau Sita (+asah) + alat Jebakan Besi + bahan Besi Rongsok (model+ikon baru tools/draw_v24.py), crafting sederhana di tab Senjata (peluru/jebakan/penenang resep/asah), latar battle per zona (sita-arsip/gudang/jeruji/doa/sumur-timbang/labirin/tanpa denah), acting Red Priest riset v24 (anti-grind pengulangan, digestion dari umpan balik kena/hasutan/konspirasi/provoke, Hunter memakai lingkungan), bug hunt NG+/kesulitan/peta/props (checkpoint NG5 HANGUS tidak lagi terpotong clamp dmg/skala, run baru membersihkan checkpoint lama, hapus peta tidak menembus cap coretan, cooldown props disanitasi terhadap run_time, dokumen resep mengajarkan resep penenang). v23 siklus 8: New Game+/pengetahuan meta (siklus NG musuh mengeras, ingatan bukti+resep+dokumen, peta gambar pemain tersimpan antar-run), kesulitan SANTAI/TUDOR/HANGUS dipilih di bekal, peta jurnal digambar pemain sendiri (tinta/hapus/cap X-lentera-tengkorak, tanpa penanda tuntun/posisi), 14 pencapaian + Buku pengetahuan, variasi lantai per zona labirin + 6 props interaktif (cermin/lilin doa/timba/rak cari/rantai latih/tong minyak), aksesibilitas ukuran teks 3 tingkat + getar HP, bug hunt ending/Seq6/Panji (panji madness 60-69 tidak lagi lolos jadi ending biasa, checkpoint musuh tidak diskala ganda kesulitan/NG). v22 siklus 7: sheet/portrait/mask khusus miniboss Sipir Sumur (kolom basah helm ember+ember air lumut) & Penakar Rantai (bahu segitiga+celemek+rahang ukur), telegraf ember/rahang + bagian khusus rantai basah/gulungan, audio adaptif (boss_loop untuk boss/miniboss/gema, lapisan detak tension saat HP rendah/telegraf, volume musik/suara di Pengaturan, SFX rantai/tetes sumur/patah anggota; audit tanpa static tools/audit_audio_v22.py), keseimbangan sim playthrough (kepala HP24/eva0.45 anti trivial, Penakar 1.45, Sipir Sumur 1.95, Boss 2.2, tusukan Sela 6-9, minyak +40), bug hunt seed/koin/save (sanitasi tipe+clamp checkpoint, migrasi kind miniboss save lama), UI nameplate boss/miniboss. v21 siklus 6: status tubuh bertahap (perdarahan ringan/berat, infeksi per anggota tahap 1-3 + daun pahit obatnya; dulu infeksi = timer mati tanpa obat), tidur/save berisiko terbaca (Sela berjaga, berdarah/infeksi tidak sembuh saat tidur, kasur sama dicatat patroli), koin nasib taruhan dinamis + jebakan peti sumur, telegraf per anggota pemicu semua musuh (hancurkan anggotanya = batal), Danger Intuition Hunter, sumur vertikal selatan + Ruang Timbang Bawah rahasia kedua + rute bukti alternatif (catatan/bahan), miniboss Sipir Sumur + Penakar Rantai, dokumen ke-10, bug hunt ekonomi item/softlock pintu-kunci (BFS semua pickup/pintu). Riset: research/riset-v21-fnh-lotm-status.md. v20 siklus 5: performa HP (cache prop/obor/marker, darkness ringan, musuh jauh tidur, redraw statis 30fps, preload inti+lazy/background, export tanpa piskel/tools), audit layar 844x390+1280x720+portrait terkunci (base adaptif 540, tombol tak potong/tumpang, teks diet), dialog portrait bust kanan+narasi bawah+pilihan kanan & cahaya jendela ruang sita sesuai skill, petunjuk opsional tidak menuntun, bug hunt analog/tombol/ketuk target/party/potion, timing frame skill (idle/walk/attack/skill/hit/death). v19 siklus 4: hunger/mind Sela terpisah + perintah party di battle (sasar anggota/rantai/jaga/item), portrait tinta khas semua NPC, 4 dokumen lore bebas baru (9 total), jejak pilihan konsekuensi jangka panjang, epilog ending diperjelas, bug hunt save/load/checkpoint/death/ending. v18 siklus 3: evidence bebas urutan, mask ID limb per frame, bug hunt playthrough, poles punggung boss/kerudung wraith/jendela, UI anti-duplikat, balance pacing. v17 labirin/ruang sita (56x34, save aman). v12 — pixel dibuat ulang jelas (tools/redraw_pixels_v12.py, proyek assets/piskel/): lantai/tembok/props digambar baru, karakter outline+detail ditegaskan, skala aktor diperbesar. LDtk level v11, save tetap format v10.
 # LOTM fan non-komersial: Hunter Seq.9 -> Provoker Seq.8 -> Pyromaniac Seq.7 (api hanya Seq.7) -> Conspirer Seq.6. Ritual formal baru wajib Seq.5 (Reaper).
 # Bahasa visual/komposisi mengikuti riset genre dungeon-horror; semua aset/teks/audio orisinal.
 
@@ -211,16 +211,19 @@ const ACHIEVEMENTS := [
 	["kanal", "Jalan Kanal", "Keluar lewat pintu air kanal bawah", "sumur"],  # v109
 	["reader", "Pembaca Jejak", "Minum potion Reader di meja arsip", "book"],  # v112
 	["saksi", "Saksi Nama Utuh", "Keluar sebagai saksi membawa nama utuh", "papan"],  # v112
+	["seer", "Pelempar Koin", "Minum potion Seer di timbangan nasib", "coin"],  # v113
+	["pertunjukan", "Pertunjukan Terakhir", "Keluar lewat pertunjukan yang tidak dicatat", "coin"],  # v113
 ]
 # v111 fondasi pathway; v112 Reader PLAYABLE Seq.9-7 (ritual meja arsip
 # bila jejak kanal + daftar arsip terbaca, digestion simpulan bukti,
-# ending SAKSI, tanpa api). Seer tetap JEJAK untuk v113, tidak setengah
-# playable (riset-v111-pathway-fondasi.md).
+# ending SAKSI, tanpa api). v113 Seer PLAYABLE Seq.9-7 (ritual timbangan
+# nasib bila jejak + koin kanal diambil, digestion tebakan/pertunjukan,
+# ending PERTUNJUKAN TERAKHIR, tanpa api). Tiga pathway satu game.
 # Canon: api HANYA Red Priest Pyromaniac Seq.7; jalur lain tanpa api.
 const PATHWAYS111 := {
 	"red_priest": {"label": "Red Priest", "status": "playable", "seq": {9: "Hunter", 8: "Provoker", 7: "Pyromaniac", 6: "Conspirer"}, "identitas": "berburu, memprovokasi, lalu api", "ritual": "altar bukti Tudor", "digestion": "memainkan nama, bukan membunuh", "ending": "panji/gerbang", "api_seq": 7},
 	"reader": {"label": "Reader", "status": "playable", "seq": {9: "Reader", 8: "Student of Ratiocination", 7: "Detective"}, "identitas": "membaca jejak, menyimpulkan, membuktikan", "ritual": "meja arsip sitaan, membaca daftar nama tanpa mencoret", "digestion": "menyelesaikan simpulan dari bukti nyata", "ending": "nama terbaca utuh, keluar sebagai saksi", "api_seq": 0},
-	"seer": {"label": "Seer", "status": "jejak", "seq": {9: "Seer", 8: "Clown", 7: "Magician"}, "identitas": "koin nasib, pertunjukan, pengalihan", "ritual": "timbangan bawah, koin perak dilempar di air kanal", "digestion": "menebak yang benar lalu menanggung salahnya", "ending": "keluar lewat pertunjukan yang tidak dicatat", "api_seq": 0},
+	"seer": {"label": "Seer", "status": "playable", "seq": {9: "Seer", 8: "Clown", 7: "Magician"}, "identitas": "koin nasib, pertunjukan, pengalihan", "ritual": "timbangan bawah, koin perak dilempar di air kanal", "digestion": "menebak yang benar lalu menanggung salahnya", "ending": "keluar lewat pertunjukan yang tidak dicatat", "api_seq": 0},
 }
 # v24 crafting sederhana: bahan dari penjara sendiri, tanpa toko.
 const CRAFTS := {
@@ -322,9 +325,11 @@ var boss_phase := 0
 var ending_id := ""
 var ritual_mode := "potion"
 var ritual_step := 0
-var pathway := ""  # v112: "" manusia | red_priest | reader (Seer v113)
+var pathway := ""  # v113: "" manusia | red_priest | reader | seer
 var ritual_pathway := "red_priest"  # v112 pilihan di ritual potion
 var bukti_kuat_ready := false  # v112 Bukti Kuat: batalkan telegraf/spesial sekali
+var kertas_ready := false  # v113 Kertas Pengganti Magician: tahan serangan nasib/pukulan mematikan sekali
+var koin_menang113 := false  # v113 hasil Lempar Koin terbaca sebelum sasaran dipilih
 var petugas_done := false
 var isolasi_done := false  # v36 tahanan isolasi sayap barat-daya
 var tahanan2_done := false
@@ -672,6 +677,8 @@ func _check_achievements() -> void:
 	if beyonder and _pathway_eff112() == "red_priest" and sequence <= 6: _achieve("seq6")
 	if _is_reader(): _achieve("reader")  # v112
 	if ending_id == "saksi": _achieve("saksi")  # v112
+	if _is_seer(): _achieve("seer")  # v113
+	if ending_id == "pertunjukan": _achieve("pertunjukan")  # v113
 	if companion: _achieve("sela")
 	if boss_dead: _achieve("boss")
 	var mk: Array = meta.get("miniboss_kills", [])
@@ -865,7 +872,7 @@ func _marker(ch: String) -> Vector2:
 func _reset_run() -> void:
 	pos = _marker("S")
 	body = body_max; hunger = 82.0; mind = 78.0; madness = 0.0
-	spirituality = 0.0; digestion = 0.0; sequence = 0; beyonder = false; pathway = ""; ritual_pathway = "red_priest"; bukti_kuat_ready = false
+	spirituality = 0.0; digestion = 0.0; sequence = 0; beyonder = false; pathway = ""; ritual_pathway = "red_priest"; bukti_kuat_ready = false; kertas_ready = false; koin_menang113 = false
 	evidence_stage = 0; evidence_got = [false, false, false, false, false, false]; has_bahan = false
 	battle_grace = 0.0; zone_t = 0.0
 	limbs = {"kepala": 26.0, "lengan": 30.0, "kaki": 30.0, "torso": 44.0}
@@ -1714,6 +1721,12 @@ func _sp_max() -> float:
 			8: return 38.0
 			7: return 48.0
 		return 48.0
+	if pathway == "seer":  # v113 intuisi Seer, tanpa api
+		match sequence:
+			9: return 28.0
+			8: return 36.0
+			7: return 46.0
+		return 46.0
 	match sequence:
 		9: return 26.0
 		8: return 34.0
@@ -1724,6 +1737,9 @@ func _sp_max() -> float:
 func _is_reader() -> bool:
 	return beyonder and pathway == "reader"
 
+func _is_seer() -> bool:
+	return beyonder and pathway == "seer"  # v113
+
 func _pathway_eff112() -> String:
 	# v112 Beyonder lama/test tanpa pathway = Red Priest (kompatibilitas).
 	if pathway != "": return pathway
@@ -1731,7 +1747,7 @@ func _pathway_eff112() -> String:
 
 func _pathway_label112() -> String:
 	if not beyonder: return "Manusia"
-	return "Reader" if pathway == "reader" else "Red Priest"
+	return "Reader" if pathway == "reader" else ("Seer" if pathway == "seer" else "Red Priest")  # v113
 
 func _reader_eligible112() -> bool:
 	# v112 syarat masuk akal, terhubung dunia: jejak buku basah di kanal
@@ -1739,8 +1755,20 @@ func _reader_eligible112() -> bool:
 	# pilihan Reader (tidak info-dump, tidak setengah jadi).
 	return str(choices.get("jalur_lain", "")) == "jejak" and str(choices.get("arsip", "")) == "daftar"
 
+func _seer_eligible113() -> bool:
+	# v113 syarat masuk akal, terhubung dunia: jejak di kanal ditemukan
+	# DAN koin perak kanal diambil dari air (interaksi kedua di jejak).
+	# Tanpa keduanya tidak ada pilihan Seer (tidak info-dump).
+	return str(choices.get("jalur_lain", "")) == "jejak" and str(choices.get("koin_kanal", "")) == "diambil"
+
+func _ritual_pathway_ok113() -> bool:
+	# v113 satu jalur per run: kartu jalur lain hanya sah bila syaratnya ada.
+	if ritual_pathway == "reader": return _reader_eligible112()
+	if ritual_pathway == "seer": return _seer_eligible113()
+	return ritual_pathway == "red_priest"
+
 func _seq_floor112() -> int:
-	return 7 if pathway == "reader" else 6
+	return 7 if pathway in ["reader", "seer"] else 6  # v113 Reader/Seer berhenti Seq.7 di penjara ini
 
 func _can_advance112() -> bool:
 	return beyonder and digestion >= 100.0 and sequence > _seq_floor112()
@@ -1749,6 +1777,12 @@ func _saksi_ready112() -> bool:
 	# v112 ending SAKSI: Detective + arsip cukup + nama ditulis utuh
 	# (papan nama) atau arsip nyaris lengkap. Terhubung quest/dokumen.
 	return _is_reader() and sequence <= 7 and docs_read >= 8 and (str(choices.get("papan", "")) in ["tulis", "berdua"] or docs_read >= 14)
+
+func _pertunjukan_ready113() -> bool:
+	# v113 ending PERTUNJUKAN TERAKHIR: Magician + pertunjukan pernah
+	# tercatat (dialog Bram/Petugas, Tukar Tempat di boss) atau urusan
+	# timbangan nasib beres. Terhubung quest/prop yang ada.
+	return _is_seer() and sequence <= 7 and (str(choices.get("pertunjukan", "")) != "" or str(choices.get("timbang", "")) in ["perak", "lunas"])
 
 func _active_skill_tree112() -> Array:
 	var out: Array = []
@@ -1944,7 +1978,7 @@ func _update_explore(delta: float) -> void:
 				danger_t = 6.0
 				var rel := ep - prey
 				var arah := "timur" if absf(rel.x) >= absf(rel.y) and rel.x > 0.0 else ("barat" if absf(rel.x) >= absf(rel.y) else ("selatan" if rel.y > 0.0 else "utara"))
-				_say(("Jejak terbaca: niat bermusuhan dari " if _is_reader() else "Indra Hunter: niat membunuh dari ") + arah + ".")
+				_say(("Jejak terbaca: niat bermusuhan dari " if _is_reader() else ("Intuisi Seer: bahaya dari " if _is_seer() else "Indra Hunter: niat membunuh dari ")) + arah + ".")
 			else:
 				_say("Sesuatu melihatmu dari gelap.")
 		if float(e["alert"]) > 0.0:
@@ -2221,7 +2255,12 @@ func _objective_text() -> String:
 			return "Jurnal · " + VAGUE_HINTS[miss]
 		return "Ritual di altar timur" if guide_on else "Jurnal · altar menunggu di timur"
 	if _can_advance112():
-		return "Ritual Seq." + str(sequence - 1) + (" · meja arsip/tempat aman" if _is_reader() else " · altar/tempat aman") + ("" if characteristic > 0 else " · butuh characteristic")
+		return "Ritual Seq." + str(sequence - 1) + (" · meja arsip/tempat aman" if _is_reader() else (" · timbangan nasib/tempat aman" if _is_seer() else " · altar/tempat aman")) + ("" if characteristic > 0 else " · butuh characteristic")
+	if _is_seer():
+		if sequence == 9: return "Acting Seer " + str(int(digestion)) + "% · tebakan koin"
+		if sequence == 8: return "Acting Clown " + str(int(digestion)) + "% · pengalihan terbukti"
+		if not _pertunjukan_ready113(): return "Magician · pertunjukan: timbang nasib / tipu Bram-Petugas"
+		return "Magician Seq.7 · pertunjukan terakhir · gerbang timur"
 	if _is_reader():
 		if sequence == 9: return "Acting Reader " + str(int(digestion)) + "% · simpulan bukti"
 		if sequence == 8: return "Acting Student " + str(int(digestion)) + "% · buktikan simpulan"
@@ -2235,7 +2274,7 @@ func _objective_text() -> String:
 
 func _objective_pos() -> Vector2:
 	if _can_advance112():
-		return Vector2(49.5 * TILE, 2.5 * TILE) if _is_reader() else _marker("a")  # v112 meja arsip
+		return Vector2(49.5 * TILE, 2.5 * TILE) if _is_reader() else (Vector2(48.5 * TILE, 36.5 * TILE) if _is_seer() else _marker("a"))  # v112 meja arsip / v113 timbangan
 	if beyonder:
 		return _marker("X")
 	var miss2 := _ev_missing()
@@ -2274,6 +2313,12 @@ func _gain_evidence(stage: int) -> void:
 func _acting_guide() -> String:
 	# v30: metode acting terbaca per Sequence, bukan hanya melawan musuh.
 	if not beyonder: return "Manusia: ikuti bukti dulu."
+	if _is_seer():
+		match sequence:
+			9: return "Seer: ramal telegraf, lempar koin, tanggung tebakan salah."
+			8: return "Clown: pengalihan dan langkah licin yang benar-benar menipu."
+			7: return "Magician: tukar tempat, kertas pengganti, pertunjukan terakhir."
+		return "Tebak, tampil, jangan tercatat."
 	if _is_reader():
 		match sequence:
 			9: return "Reader: baca dokumen/papan, tandai bukti, simpulkan di meja arsip."
@@ -2296,6 +2341,8 @@ func _acting(amount: float, role_seq: int, what: String, key := "") -> void:
 		return  # v25: acting penuh tidak meracuni streak kunci berikutnya
 	if _is_reader() and not key.begins_with("reader"):
 		return  # v112 digestion Reader hanya simpulan bukti, bukan acting Hunter/api
+	if _is_seer() and not key.begins_with("seer"):
+		return  # v113 digestion Seer hanya tebakan/pertunjukan, bukan acting Hunter/api
 	var akey := key if key != "" else ("seq" + str(role_seq) + ":" + what)
 	if akey == last_acting_key:
 		acting_streak = mini(acting_streak + 1, 3)
@@ -2305,9 +2352,11 @@ func _acting(amount: float, role_seq: int, what: String, key := "") -> void:
 	var gain := (amount if sequence == role_seq else amount * 0.5) * (1.1 if pemuja_ajar else 1.0) * pow(0.65, float(acting_streak))
 	digestion = minf(100.0, digestion + gain)
 	if _can_advance112():
-		_say("Potion tercerna lewat acting. Ritual naik Sequence: " + ("meja arsip, atau TAS>Bukti ritual tempat aman." if _is_reader() else "altar, atau TAS>Bukti ritual tempat aman."))
+		_say("Potion tercerna lewat acting. Ritual naik Sequence: " + ("meja arsip, atau TAS>Bukti ritual tempat aman." if _is_reader() else ("timbangan nasib, atau TAS>Bukti ritual tempat aman." if _is_seer() else "altar, atau TAS>Bukti ritual tempat aman.")))
 	elif digestion >= 100.0 and _is_reader():
 		_say("Detective tercerna. Tangga berikutnya butuh arsip yang tidak ada di penjara ini.")
+	elif digestion >= 100.0 and _is_seer():
+		_say("Magician tercerna. Tangga berikutnya butuh panggung yang tidak ada di penjara ini.")
 	elif digestion >= 100.0 and sequence == 6:
 		_say("Conspirer tercerna. Seq.5 Reaper butuh ritual formal di luar penjara ini.")
 	elif what != "":
@@ -2364,6 +2413,8 @@ func _interact() -> void:
 					_sfx("ui_move", -8.0)
 			elif _is_reader() and sequence == 7 and digestion >= 100.0:
 				_say("Altar Tudor dingin untukmu. Detective tercerna; tangga berikutnya butuh arsip di luar penjara ini.")
+			elif _is_seer() and sequence == 7 and digestion >= 100.0:
+				_say("Altar Tudor dingin untukmu. Magician tercerna; tangga berikutnya butuh panggung di luar penjara ini.")
 			elif beyonder and sequence == 6 and digestion >= 100.0:
 				_say("Seq.5 Reaper menuntut ritual formal: konspirasi menangkap target lebih tinggi hidup-hidup. Bukan di penjara ini.")
 			elif beyonder:
@@ -2601,20 +2652,29 @@ func _interact() -> void:
 			elif madness >= 80.0:
 				items["garam"] -= 1
 				_finish_ending("gila", "KELUAR, TIDAK SENDIRI", "Lubang pembuangan terbuka. Kau merangkak keluar sambil tertawa\npada seseorang yang tidak ada. Bisikan itu ikut pulang.")
+			elif _pertunjukan_ready113():
+				items["garam"] -= 1
+				_finish_ending("pertunjukan", "PERTUNJUKAN TERAKHIR", "Garam melonggarkan jeruji selagi penjaga menonton bayanganmu membungkuk di dinding.\nKau merangkak keluar; yang tercatat hanya pertunjukan, bukan pelarian." + ("\nSela merangkak di belakangmu. Dua orang, tidak tercatat." if companion else ""))
 			elif _saksi_ready112():
 				items["garam"] -= 1
 				_finish_ending("saksi", "SAKSI NAMA UTUH", "Garam melonggarkan jeruji. Kau merangkak keluar membawa daftar nama yang tidak dicoret —\nbukti bahwa penjara ini menghapus orang, bukan kejahatan mereka." + ("\nSela merangkak di belakangmu. Dua nama utuh." if companion else ""))
 			else:
 				items["garam"] -= 1
 				_finish_ending("pembuangan", "JALAN PEMBUANGAN", "Garam segel melonggarkan jeruji. Kau merangkak lewat\nperut penjara, melewati dapur, isolasi, dan nama-nama\nyang dicoret — lalu udara pasar Tingen menyentuh wajahmu." + ("\nSela merangkak di belakangmu. Dua orang, tetap." if companion else ""))
-		"prop_jejak_jalur":  # v111 jejak pathway lain: tease bertahap, tanpa nama
+		"prop_jejak_jalur":  # v111 jejak pathway lain; v113 koin kanal bisa diambil
 			if str(choices.get("jalur_lain", "")) == "":
 				_record_choice("jalur_lain", "jejak")
 				mind = minf(100.0, mind + 4.0); madness = minf(100.0, madness + 3.0)
-				_say("Di air kanal: koin perak berdiri di sisinya, dan buku basah yang halamannya tidak hancur. Dua orang pernah berubah di sini — bukan dengan cara keluarga Tudor. Pikiran +4, madness +3.")
+				_say("Di air kanal: koin perak berdiri di sisinya, dan buku basah yang halamannya tidak hancur. Dua orang pernah berubah di sini — bukan dengan cara keluarga Tudor. Pikiran +4, madness +3. Ketuk lagi bila berani mengambil koinnya.")
 				_sfx("coin", -10.0) if sfx.has("coin") else _sfx("ui_confirm", -10.0)
+			elif str(choices.get("koin_kanal", "")) == "":
+				_record_choice("koin_kanal", "diambil")
+				items["perak"] += 1
+				mind = minf(100.0, mind + 4.0)
+				_say("Koin perak kanal kau angkat dari air. Satu sisi lentera, satu sisi gerhana padam — persis Segel Nasib. Ia terasa seperti undangan yang tidak ditulis. Perak +1, pikiran +4.")
+				_sfx("coin", -8.0) if sfx.has("coin") else _sfx("ui_confirm", -8.0)
 			else:
-				_say("Koin itu masih berdiri. Buku itu masih kering di tengah." + (" Jalanmu sekarang: baca, simpulkan, buktikan." if _is_reader() else " Jejak orang lain. Daftar arsip sitaan mungkin mengenalnya."))
+				_say("Buku itu masih kering di tengah. Bekas koin di air sudah hilang." + (" Jalanmu sekarang: baca, simpulkan, buktikan." if _is_reader() else (" Koinnya sekarang di sakumu. Timbangan nasib mengenalnya." if _is_seer() else " Jejak orang lain. Daftar arsip sitaan dan timbangan nasib mungkin mengenalnya.")))
 		"prop_meja_arsip":  # v112 ritual Reader + simpulan meja arsip
 			_record_choice("arsip", "daftar")
 			if _can_advance112() and _is_reader():
@@ -2634,7 +2694,7 @@ func _interact() -> void:
 					if digestion < 100.0: _say("Meja arsip: nama-nama terbaca utuh di kepalamu. Pikiran +6, digestion " + str(int(digestion)) + "%.")
 				_sfx("ui_move", -8.0)
 			elif beyonder:
-				_say("Meja arsip sitaan. Daftar nama dicoret rapi. Jalurmu bukan membaca — altar sudah memilihmu.")
+				_say("Meja arsip sitaan. Daftar nama dicoret rapi. Jalurmu bukan membaca — " + ("timbangan sudah memilihmu." if _is_seer() else "altar sudah memilihmu."))
 			elif evidence_stage >= 6 and has_bahan and characteristic > 0 and _reader_eligible112():
 				ritual_mode = "potion"; ritual_step = 0; ritual_pathway = "reader"; state = "ritual"
 				_hint("ritual", "Pilih jalur dulu. MINUM hanya terbuka di langkah terakhir.")
@@ -2665,12 +2725,41 @@ func _interact() -> void:
 				_finish_ending("panji_gila", "DIPIMPIN PANJI", "Air kanal membawamu keluar dengan pikiran retak.\nDi permukaan, panji yang berenang lebih dulu.\nPenjara Tudor punya pemimpin baru. Ia bukan kau.")
 			elif madness >= 80.0:
 				_finish_ending("gila", "KELUAR, TIDAK SENDIRI", "Pintu air terbuka. Kau berenang keluar sambil tertawa\npada seseorang yang tidak ada. Bisikan itu ikut pulang.")
+			elif _pertunjukan_ready113():
+				_finish_ending("pertunjukan", "PERTUNJUKAN TERAKHIR", "Air kanal membawamu keluar selagi bayanganmu masih membungkuk di lorong.\nPenjaga mencatat pertunjukan. Bukan pelarian.\nSeer, Clown, Magician: tangga itu nyata.")
 			elif _saksi_ready112():
 				_finish_ending("saksi", "SAKSI NAMA UTUH", "Air kanal membawamu keluar membawa daftar nama utuh.\nDi permukaan, kau bukan buronan tanpa nama — kau saksi.\nReader, Student of Ratiocination, Detective: tangga itu nyata.")
 			else:
 				_finish_ending("kanal", "JALAN KANAL", "Air kanal membawamu di bawah dapur, isolasi, dan nama-nama\nyang dicoret — lalu udara pasar Tingen menyentuh wajahmu.\nTidak ada yang mencatat jalan ini. Itu sebabnya ia terbuka.")
-		"prop_timbang":  # v64 timbangan nasib: sekali per run; v70 utang bisa lunas
-			if str(choices.get("timbang", "")) == "utang" and items["garam"] >= 1:
+		"prop_timbang":  # v64 timbangan nasib; v113 ritual/pertunjukan Seer
+			if _can_advance112() and _is_seer():
+				if characteristic < 1:
+					_say("Tebakanmu lengkap, tapi ritual butuh 1 characteristic.")
+				else:
+					ritual_mode = "advance"; ritual_step = 0; state = "ritual"
+					_hint("ritual", "Ritual timbangan nasib. MINUM hanya di langkah terakhir.")
+					_sfx("ui_move", -8.0)
+			elif _is_seer():
+				if bool(prop_used.get("timbang_pertunjukan", false)):
+					_say("Timbangan diam. Pertunjukan berikutnya sesudah tidur — atau dari tebakan yang terbukti di battle.")
+				else:
+					prop_used["timbang_pertunjukan"] = true
+					if rng.randf() < 0.5:
+						mind = minf(100.0, mind + 8.0)
+						_acting(9.0, sequence, "Koin kanal mendarat sisi lentera di piring timbangan. Tebakanmu benar, dan penjara mengakuinya.", "seer_timbang_tebakan")
+						if digestion < 100.0: _say("Timbangan seimbang. Pikiran +8, digestion " + str(int(digestion)) + "%.")
+					else:
+						madness = minf(100.0, madness + 5.0)
+						_acting(5.0, sequence, "Koin kanal mendarat sisi gerhana padam. Salah — dan kau menanggungnya sambil tersenyum.", "seer_timbang_salah")
+						if digestion < 100.0: _say("Timbangan berat sebelah. Madness +5, digestion " + str(int(digestion)) + "%.")
+					_sfx("coin", -8.0) if sfx.has("coin") else _sfx("ui_confirm", -8.0)
+			elif not beyonder and evidence_stage >= 6 and has_bahan and characteristic > 0 and _seer_eligible113():
+				ritual_mode = "potion"; ritual_step = 0; ritual_pathway = "seer"; state = "ritual"
+				_hint("ritual", "Pilih jalur dulu. MINUM hanya terbuka di langkah terakhir.")
+				_sfx("ui_move", -8.0)
+			elif not beyonder and evidence_stage >= 6 and has_bahan and characteristic > 0 and str(choices.get("jalur_lain", "")) == "jejak":
+				_say("Timbangan berayun pelan. Koin di air kanal belum kau ambil — timbangan mengenal koin itu, bukan perak biasa.")
+			elif str(choices.get("timbang", "")) == "utang" and items["garam"] >= 1:
 				items["garam"] -= 1
 				_record_choice("timbang", "lunas")
 				mind = minf(100.0, mind + 6.0); madness = maxf(0.0, madness - 6.0)
@@ -2861,10 +2950,13 @@ func _coin_stakes() -> Array:
 			return [win, "Kalah: penjaga menemukanmu"]
 		"battle":
 			var lose := "Kalah: " + (telegraph_name.to_lower() if telegraph_name != "" else "serangan nasib") + " menghantam"
-			if beyonder: lose += " (indra Hunter membacanya)"
+			if beyonder: lose += " (indra Hunter membacanya)" if _pathway_eff112() == "red_priest" else (" (ramalanmu membacanya)" if _is_seer() else " (jejaknya terbaca)")
 			if str(foe.get("name", "")) == "Sipir Isolasi" and str(choices.get("ritme", "")) == "kain": lose += " (ritme pendengar: separuh)"
 			return ["Menang: serangan nasib meleset", lose]
-		"ritual": return ["Menang: potion tercerna awal", "Kalah: madness melonjak"] if ritual_pathway != "reader" else ["Menang: daftar terbaca jernih, tercerna awal", "Kalah: nama-nama berteriak, madness melonjak"]
+		"ritual":
+			if ritual_pathway == "reader": return ["Menang: daftar terbaca jernih, tercerna awal", "Kalah: nama-nama berteriak, madness melonjak"]
+			if ritual_pathway == "seer": return ["Menang: koin kanal berpihak, tercerna awal", "Kalah: gerhana padam, madness melonjak"]
+			return ["Menang: potion tercerna awal", "Kalah: madness melonjak"]
 		"advance": return ["Menang: naik Sequence bersih", "Kalah: naik, madness melonjak"]
 	return ["", ""]
 
@@ -2896,6 +2988,10 @@ func _resolve_coin() -> void:
 		meta["coin_wins"] = int(meta.get("coin_wins", 0)) + 1
 		_save_meta()
 	_buzz(35 if won else 70)
+	if _is_seer() and coin_context in ["battle", "loot", "jebakan", "save"]:
+		# v113 koin nasib mekanik inti: tebakan benar mencerna penuh,
+		# salah tetap dicerna kecil — menanggung salahnya.
+		_acting(8.0 if won else 4.0, sequence, "", "seer_koin_" + coin_context + ("_benar" if won else "_salah"))
 	match coin_context:
 		"jebakan":
 			if won:
@@ -2933,7 +3029,7 @@ func _resolve_coin() -> void:
 					sela_hunger = minf(100.0, sela_hunger + 10.0)
 					companion_hp = minf(34.0, companion_hp + 8.0)
 				madness = maxf(0.0, madness - 8.0)
-				prop_used.erase("lilin"); prop_used.erase("lonceng_awal"); prop_used.erase("bak"); prop_used.erase("bisik"); prop_used.erase("meja_simpulan")  # v112  # v73 bisik jernih sesudah tidur  # v61 air bak diganti sesudah tidur  # v58 lonceng awal bisa dicoba lagi sesudah tidur
+				prop_used.erase("lilin"); prop_used.erase("lonceng_awal"); prop_used.erase("bak"); prop_used.erase("bisik"); prop_used.erase("meja_simpulan"); prop_used.erase("timbang_pertunjukan")  # v112/v113  # v73 bisik jernih sesudah tidur  # v61 air bak diganti sesudah tidur  # v58 lonceng awal bisa dicoba lagi sesudah tidur
 				if beyonder: spirituality = minf(_sp_max(), spirituality + 12.0)
 				meta["best"] = "Seq." + str(sequence)
 				_save_checkpoint()
@@ -2951,7 +3047,7 @@ func _resolve_coin() -> void:
 			characteristic = maxi(0, characteristic - 1)  # v18: potion mengonsumsi characteristic+bahan
 			has_bahan = false
 			beyonder = true
-			pathway = "reader" if (ritual_pathway == "reader" and _reader_eligible112()) else "red_priest"  # v112 satu jalur per run
+			pathway = ritual_pathway if _ritual_pathway_ok113() else "red_priest"  # v113 satu jalur per run
 			sequence = 9
 			spirituality = _sp_max()
 			digestion = 20.0 if won else 0.0
@@ -2960,10 +3056,14 @@ func _resolve_coin() -> void:
 				mind = maxf(0.0, mind - 20.0)
 			if pathway == "reader":
 				learned_skills = ["baca_jejak"]; skill_slots = ["baca_jejak", "", "", "", "", ""]; tree_sel = "baca_jejak"
+			if pathway == "seer":
+				learned_skills = ["ramalan"]; skill_slots = ["ramalan", "", "", "", "", ""]; tree_sel = "ramalan"
 			meta["best_seq"] = maxi(int(meta.get("best_seq", 0)), 9)
 			_save_meta()
 			_check_achievements()
-			if pathway == "reader":
+			if pathway == "seer":
+				_say("Koin kanal berputar sendiri di piring timbangan, lalu berhenti di sisinya. Formula di ukiran timbangan menyebutnya: Seer, Sequence 9. Kata Beyonder akhirnya punya arti — dan itu kau. Tanpa api.")
+			elif pathway == "reader":
 				_say("Daftar nama di meja arsip terbaca sekaligus — yang dicoret, yang belum, yang berbohong. Formula di margin menyebutnya: Reader, Sequence 9. Kata Beyonder akhirnya punya arti — dan itu kau. Tanpa api.")
 			else:
 				_say("Cairan itu membakar dari dalam. Ukiran altar menyebutnya: Hunter, Sequence 9. Kata Beyonder akhirnya punya arti — dan itu kau.")
@@ -2982,6 +3082,8 @@ func _resolve_coin() -> void:
 			var extra := ""
 			if pathway == "reader":
 				extra = " Simpulan dan Bukti Kuat terbuka. Tanpa api." if sequence == 8 else " Rekonstruksi dan Nama Utuh terbuka. Kau bisa jadi saksi."
+			elif pathway == "seer":
+				extra = " Pengalihan dan Langkah Licin terbuka. Tanpa api." if sequence == 8 else " Tukar Tempat dan Kertas Pengganti terbuka. Pertunjukan terakhir menunggumu."
 			else:
 				extra = " Api menjawab." if sequence == 7 else (" Hasutan, Konspirasi, Transformasi Api terbuka." if sequence == 6 else "")
 			if sequence == 6 and companion: extra += " Sela: \"Kau berubah. Aku tetap ikut.\""
@@ -2990,6 +3092,10 @@ func _resolve_coin() -> void:
 		"battle":
 			if won:
 				battle_msg = "Segel berpihak padamu. Serangan nasib meleset."
+			elif kertas_ready:
+				kertas_ready = false
+				battle_msg = "Segel padam — tapi yang terpotong Kertas Pengganti, bukan anggotamu."
+				_acting(12.0, 7, "", "seer_kertas_koin")
 			else:
 				var limb: String = ["kepala", "lengan", "kaki"][rng.randi_range(0, 2)]
 				var dmg := 20.0 if beyonder else 26.0  # Danger Intuition mengurangi yang terburuk
@@ -3044,7 +3150,7 @@ func _save_checkpoint() -> void:
 			lm[k] = float(e["limbs"][k]["max"])
 		foe_state.append({"kind": e["kind"], "name": e["name"], "dmg": float(e.get("dmg", 7.0)), "x": (e["pos"] as Vector2).x, "y": (e["pos"] as Vector2).y,
 			"alive": e["alive"], "limb_max": lm, "elite": bool(e.get("elite", false)), "tele_count": int(e.get("tele_count", 0)), "limbs": lh, "bleeding": e.get("bleeding", false), "bleed_stage": int(e.get("bleed_stage", 0)), "provoked": int(e.get("provoked", 0)), "deterred": int(e.get("deterred", 0)), "blinded": int(e.get("blinded", 0)), "incited": int(e.get("incited", 0)), "deceived": int(e.get("deceived", 0))})
-	meta["checkpoint"] = {"v": 112, "pathway": pathway, "isolasi": isolasi_done, "learned_skills": learned_skills.duplicate(), "skill_slots": skill_slots.duplicate(), "quest_garam": quest_garam, "elite_kills": elite_kills_run, "weapon": weapon, "weapon_equipped": weapon_equipped, "armor_owned": armor_owned.duplicate(), "armor_equipped": armor_equipped, "acting_key": last_acting_key, "acting_streak": acting_streak, "difficulty": difficulty, "run_ng": run_ng, "prop_used": prop_used.duplicate(), "bleed_stage": bleed_stage, "infect_stage": infect_stage, "infect_limb": infect_limb, "infect_t": infect_t, "secret2": secret2_found, "last_bed_x": last_bed.x, "last_bed_y": last_bed.y, "sela_hunger": sela_hunger, "sela_mind": sela_mind, "sela_talk": sela_talk, "sela_dead": sela_dead, "choices": choices.duplicate(), "renggut": renggut_count, "pemuja_ajar": pemuja_ajar, "banner_burned": banner_burned, "foes": foe_state, "sela_cd": sela_cd, "boss_phase": boss_phase, "x": pos.x, "y": pos.y, "body": body, "hunger": hunger, "mind": mind,
+	meta["checkpoint"] = {"v": 113, "pathway": pathway, "isolasi": isolasi_done, "learned_skills": learned_skills.duplicate(), "skill_slots": skill_slots.duplicate(), "quest_garam": quest_garam, "elite_kills": elite_kills_run, "weapon": weapon, "weapon_equipped": weapon_equipped, "armor_owned": armor_owned.duplicate(), "armor_equipped": armor_equipped, "acting_key": last_acting_key, "acting_streak": acting_streak, "difficulty": difficulty, "run_ng": run_ng, "prop_used": prop_used.duplicate(), "bleed_stage": bleed_stage, "infect_stage": infect_stage, "infect_limb": infect_limb, "infect_t": infect_t, "secret2": secret2_found, "last_bed_x": last_bed.x, "last_bed_y": last_bed.y, "sela_hunger": sela_hunger, "sela_mind": sela_mind, "sela_talk": sela_talk, "sela_dead": sela_dead, "choices": choices.duplicate(), "renggut": renggut_count, "pemuja_ajar": pemuja_ajar, "banner_burned": banner_burned, "foes": foe_state, "sela_cd": sela_cd, "boss_phase": boss_phase, "x": pos.x, "y": pos.y, "body": body, "hunger": hunger, "mind": mind,
 		"madness": madness, "spirituality": spirituality, "digestion": digestion, "sequence": sequence,
 		"beyonder": beyonder, "evidence": evidence_stage, "evidence_got": evidence_got.duplicate(), "bahan": has_bahan, "limbs": limbs.duplicate(),
 		"items": items.duplicate(), "key": has_key, "artifact": has_artifact, "char": characteristic,
@@ -3082,8 +3188,8 @@ func _load_checkpoint() -> bool:
 	mind = _num(cp.get("mind", mind), mind, -99.0, 999.0); madness = _num(cp.get("madness", madness), madness, -99.0, 999.0)
 	spirituality = _num(cp.get("spirituality", 0.0), 0.0, -99.0, 999.0); digestion = _num(cp.get("digestion", 0.0), 0.0, -99.0, 999.0)
 	sequence = _int(cp.get("sequence", 0), 0, -9, 99); beyonder = _bool(cp.get("beyonder", false))
-	pathway = str(cp.get("pathway", ""))  # v112 checkpoint lama: Beyonder = Red Priest
-	if beyonder and pathway not in ["red_priest", "reader"]: pathway = "red_priest"
+	pathway = str(cp.get("pathway", ""))  # v113 checkpoint lama: Beyonder tanpa pathway = Red Priest
+	if beyonder and pathway not in ["red_priest", "reader", "seer"]: pathway = "red_priest"
 	if not beyonder: pathway = ""
 	_set_evidence(_int(cp.get("evidence", 0), 0, 0, 6))
 	if cp.get("evidence_got") is Array and (cp["evidence_got"] as Array).size() == 6:
@@ -3161,6 +3267,8 @@ func _load_checkpoint() -> bool:
 	if str(choices.get("jangkar", "")) != "" and str(choices.get("papan", "")) != "berdua": choices.erase("jangkar")  # v98 jangkar tanpa dua nama = save editan
 	if str(choices.get("jalur_lain", "")) not in ["", "jejak"]: choices.erase("jalur_lain")  # v112
 	if str(choices.get("arsip", "")) not in ["", "daftar"]: choices.erase("arsip")  # v112
+	if str(choices.get("koin_kanal", "")) not in ["", "diambil"]: choices.erase("koin_kanal")  # v113
+	if str(choices.get("pertunjukan", "")) not in ["", "bram", "petugas", "boss"]: choices.erase("pertunjukan")  # v113
 	renggut_count = _int(cp.get("renggut", 0), 0, 0, 99)
 	pemuja_ajar = _bool(cp.get("pemuja_ajar", false))
 	docs_read = clampi(docs_read, 0, DOCS.size())
@@ -3207,7 +3315,7 @@ func _load_checkpoint() -> bool:
 		for id33 in cp["learned_skills"]:
 			var def112 := _skill_def(str(id33))
 			if not def112.is_empty() and str(def112.get("path", "red_priest")) == (pathway if beyonder else "red_priest") and str(id33) not in learned_skills: learned_skills.append(str(id33))
-		if learned_skills.is_empty(): learned_skills = ["baca_jejak"] if pathway == "reader" else ["trap", "senses"]
+		if learned_skills.is_empty(): learned_skills = ["baca_jejak"] if pathway == "reader" else (["ramalan"] if pathway == "seer" else ["trap", "senses"])
 	elif beyonder:
 		learned_skills = []
 		for d33 in _active_skill_tree112():
@@ -3220,7 +3328,7 @@ func _load_checkpoint() -> bool:
 	else:
 		skill_slots = ["", "", "", "", "", ""]
 		var fill33 := 0
-		for id33 in ["baca_jejak", "simpulan", "bukti_kuat", "rekonstruksi", "trap", "senses", "provoke", "fire", "incite", "conspiracy", "jejak", "ejek", "padat", "flame_jump"]:
+		for id33 in ["baca_jejak", "simpulan", "bukti_kuat", "rekonstruksi", "ramalan", "pengalihan", "tukar_tempat", "kertas_pengganti", "trap", "senses", "provoke", "fire", "incite", "conspiracy", "jejak", "ejek", "padat", "flame_jump"]:
 			if fill33 < 6 and id33 in learned_skills: skill_slots[fill33] = id33; fill33 += 1
 	run_time = _num(cp.get("run_time", 0.0), 0.0, 0.0, 999999.0); saved_once = true
 	for pk24 in ["cermin_t", "timba_t"]:
@@ -3441,6 +3549,8 @@ func _epilogue() -> String:
 		lines.append("Luka garam tahanan isolasi menutup; ia tidur, sipir tetap mendengar.")
 	if _is_reader():  # v112
 		lines.append("Daftar nama yang kau baca tidak dicoret lagi di kepalamu; kau membawanya sebagai saksi.")
+	if _is_seer():  # v113
+		lines.append("Koin kanal masih di sakumu; kadang ia berputar sendiri, lalu berhenti di sisinya.")
 	if quest_garam >= 4:
 		lines.append("Pengikis Garam tetap di labirin, mengikis namanya sendiri dari dinding.")
 	if renggut_count >= 2:
@@ -3474,6 +3584,8 @@ func _dialog_action(a: String) -> void:
 		return
 	if a in ["dlg:bram_simpulan", "dlg:petugas_simpulan"] and not _is_reader():
 		return  # v112
+	if a in ["dlg:bram_pertunjukan", "dlg:petugas_pertunjukan"] and not _is_seer():
+		return  # v113
 	match a:
 		"dlg:leave":
 			state = "explore"
@@ -3491,6 +3603,20 @@ func _dialog_action(a: String) -> void:
 			for p in pickups:
 				if p["kind"] == "npc_petugas": p["taken"] = true
 			_acting(13.0, sequence, "Kau tunjukkan selisih daftar sitaannya. Petugas mencatatmu sebagai \"hilang\" — dengan hormat.", "reader_dialog_petugas")
+			state = "explore"
+		"dlg:bram_pertunjukan":  # v113 Seer menipu, bukan memprovokasi
+			bram_done = true; _record_choice("bram", "pertunjukan"); _record_choice("pertunjukan", "bram")
+			items["minyak"] += 1; items["roti"] += 1; mind = minf(100.0, mind + 8.0)
+			for p in pickups:
+				if p["kind"] == "npc_bram": p["taken"] = true
+			_acting(13.0, sequence, "Koin berputar di udara, Bram menontonnya — dan membuka simpanannya sendiri. \"Kau bukan tahanan. Kau pertunjukan.\"", "seer_dialog_bram")
+			state = "explore"
+		"dlg:petugas_pertunjukan":
+			petugas_done = true; _record_choice("petugas", "pertunjukan"); _record_choice("pertunjukan", "petugas")
+			items["minyak"] += 1; mind = minf(100.0, mind + 8.0)
+			for p in pickups:
+				if p["kind"] == "npc_petugas": p["taken"] = true
+			_acting(13.0, sequence, "Kertas pengganti terbakar jadi kupu-kupu kertas di depan petugas. Ia mencatatmu sebagai \"sudah dieksekusi\" — dengan kagum.", "seer_dialog_petugas")
 			state = "explore"
 		"dlg:bram_bribe":
 			if items["perak"] >= 2:
@@ -3537,7 +3663,7 @@ func _dialog_action(a: String) -> void:
 					_acting(15.0, sequence, "Pemuja mengajarimu memainkan namamu dengan benar.")
 				else:
 					mind = minf(100.0, mind + 20.0)
-					_say("\"Reader membaca. Student menyimpulkan. Detective membuktikan.\" " if _is_reader() else "\"Hunter berburu. Provoker memancing. Pyromaniac membakar. Conspirer menyembunyikan motif.\"")
+					_say("\"Reader membaca. Student menyimpulkan. Detective membuktikan.\" " if _is_reader() else ("\"Seer menebak. Clown menipu. Magician menghilang.\" " if _is_seer() else "\"Hunter berburu. Provoker memancing. Pyromaniac membakar. Conspirer menyembunyikan motif.\""))
 			else:
 				_say("Kau tidak punya penenang.")
 			state = "explore"
@@ -4049,7 +4175,7 @@ func _start_battle(e: Dictionary) -> void:
 	var sela_jauh: bool = companion and not sela_in_battle
 	turn = 1
 	telegraph = false; telegraph_part = ""; telegraph_name = ""
-	guarding = false; bukti_kuat_ready = false  # v112
+	guarding = false; bukti_kuat_ready = false; kertas_ready = false  # v112/v113
 	trap_set = false
 	battle_msg = e["name"] + " menghalangi jalanmu."
 	if sela_jauh:
@@ -4081,7 +4207,7 @@ func _start_battle(e: Dictionary) -> void:
 
 func _end_battle() -> void:
 	_reset_joy()
-	bukti_kuat_ready = false  # v112
+	bukti_kuat_ready = false; kertas_ready = false  # v112/v113
 	sela_in_battle = false; sela_acted = false; sela_guard = false; sela_targeting = false
 	foe = {}
 	death_t = 0.0
@@ -4100,6 +4226,7 @@ func _player_damage() -> float:
 	if has_artifact: d += 4.0
 	if beyonder and _pathway_eff112() == "red_priest" and sequence <= 7: d += 5.0
 	if _is_reader() and sequence <= 7: d += 2.0  # v112 Detective tajam, bukan api
+	if _is_seer() and sequence <= 7: d += 2.0  # v113 Magician licin, bukan api
 	if beyonder and _pathway_eff112() == "red_priest" and sequence <= 6: d += 3.0
 	return d
 
@@ -4117,7 +4244,7 @@ func _attack_limb(limb: String, mult := 1.0, sure := false) -> void:
 		battle_msg = label + "nya sudah hancur."
 		return
 	_trigger_anim("hero", "attack")
-	if pending_skill in ["fire", "padat", "jejak", "tombak", "ular", "baca_jejak", "simpulan", "rekonstruksi"]:
+	if pending_skill in ["fire", "padat", "jejak", "tombak", "ular", "baca_jejak", "simpulan", "rekonstruksi", "ramalan", "lempar_koin"]:
 		skill_fx = pending_skill; skill_fx_t = 0.95 if pending_skill in ["fire", "tombak", "ular"] else 0.62
 	var hit_chance := float(fl["eva"])
 	if _legs_alive(foe) == 0 and limb == "kepala":
@@ -4132,14 +4259,22 @@ func _attack_limb(limb: String, mult := 1.0, sure := false) -> void:
 		hit_chance = minf(0.98, hit_chance + 0.20)  # v112 jejak terbaca
 	if pending_skill == "simpulan":
 		hit_chance = minf(0.97, hit_chance + 0.10)
+	if pending_skill == "ramalan":
+		hit_chance = minf(0.98, hit_chance + 0.18)  # v113 ramalan terbaca
 	if weapon != "" and limb not in ["kepala", "torso"]:
 		hit_chance = minf(0.97, hit_chance + 0.12)  # pisau sita untuk anggota
 	if not sure and rng.randf() > hit_chance:
 		battle_msg = "Meleset. " + label + "nya bergerak di saat terakhir."
 		_sfx("hit_metal", -12.0)
+		if pending_skill == "lempar_koin":
+			_acting(3.0, 9, "", "seer_koin_meleset")  # v113 salah tebakan ditanggung
+			battle_msg += " Koin kembali ke tanganmu. Salah, tapi dicerna."
+		if pending_skill == "ramalan":
+			_acting(3.0, 9, "", "seer_ramalan_meleset")
 	else:
 		var dmg := _player_damage() * mult * rng.randf_range(0.85, 1.2)
 		if int(foe.get("marked112", 0)) > 0: dmg *= 1.15  # v112 Tanda Bukti
+		if pending_skill == "lempar_koin": dmg *= 1.60 if koin_menang113 else 0.70  # v113 kepala berat, ekor ringan
 		if pending_skill == "simpulan" and str(foe.get("simpulan_limb112", "")) == limb:
 			dmg *= 1.0 + 0.15 * float(mini(int(foe.get("simpulan112", 0)), 3))  # v112 berurutan menumpuk
 		var fire_trap: bool = pending_skill == "fire" and bool(foe.get("trapped", false))
@@ -4215,6 +4350,14 @@ func _attack_limb(limb: String, mult := 1.0, sure := false) -> void:
 			var rs112b: Array = foe.get("read_set112", [])
 			if limb not in rs112b: rs112b.append(limb)
 			foe["read_set112"] = rs112b
+		if pending_skill == "ramalan":
+			_acting(8.0, 9, "", "seer_ramalan_kena")  # v113 tebakan terbukti
+		if pending_skill == "lempar_koin":
+			if koin_menang113:
+				_acting(10.0, 9, "", "seer_koin_kepala")
+			else:
+				madness = minf(100.0, madness + 3.0)
+				_acting(5.0, 9, "", "seer_koin_ekor")
 		if pending_skill == "rekonstruksi":
 			_acting(12.0, 7, "", "reader_rekonstruksi_kena")
 			var chained112 := 0
@@ -4371,6 +4514,13 @@ func _armor_factor107() -> float:
 
 func _hurt_player(limb: String, dmg: float) -> void:
 	dmg *= _armor_factor107()
+	if kertas_ready and (body - dmg * 0.55 <= 0.0 or float(limbs[limb]) - dmg <= 0.0):
+		# v113 Kertas Pengganti: pukulan mematikan memotong kertas, bukan kau.
+		kertas_ready = false
+		dmg = minf(dmg, maxf(0.0, (body - 1.0) / 0.55))
+		dmg = minf(dmg, maxf(0.0, float(limbs[limb]) - 1.0))
+		_float_dmg("KERTAS PENGGANTI", Vector2(_vp().x * 0.18, _vp().y * 0.34), Color(0.92, 0.86, 0.66))
+		_acting(12.0, 7, "", "seer_kertas_pecah")
 	if guarding:
 		dmg *= 0.35
 		_sfx("guard", -8.0)
@@ -4537,7 +4687,10 @@ func _foe_turn_real() -> void:
 		foe["deceived"] = int(foe["deceived"]) - 1
 		telegraph = false; telegraph_part = ""; telegraph_name = ""
 		battle_msg = foe["name"] + " menyerang bayangan yang kau tanam di kepalanya."
-		_acting(6.0, 6, "", "konspirasi_umpan")  # v24 feedback Conspirer
+		if _is_seer():
+			_acting(9.0, sequence, "", "seer_pengalihan_umpan")  # v113 pengalihan terbukti
+		else:
+			_acting(6.0, 6, "", "konspirasi_umpan")  # v24 feedback Conspirer
 		guarding = false
 		hunger = maxf(0.0, hunger - 0.8); mind = maxf(0.0, mind - 1.0)
 		_check_death()
@@ -4545,8 +4698,13 @@ func _foe_turn_real() -> void:
 	if flame_dodge > 0 and (telegraph or turn % 3 != 0 or not (foe["boss"] or _base_kind(str(foe["kind"])) == "guard" or _base_kind(str(foe["kind"])) == "sipir")):
 		flame_dodge -= 1
 		telegraph = false; telegraph_part = ""; telegraph_name = ""
-		battle_msg = "Kau menyatu dengan api dan muncul di belakangnya. Serangannya membakar udara kosong."
-		_sfx("fire", -8.0)
+		if _is_seer():
+			battle_msg = "Langkah licin: kau sudah tidak di sana. Serangannya memukul udara kosong, penonton bayangan bertepuk."
+			_acting(9.0, sequence, "", "seer_langkah_licin")
+			_sfx("trap", -8.0)
+		else:
+			battle_msg = "Kau menyatu dengan api dan muncul di belakangnya. Serangannya membakar udara kosong."
+			_sfx("fire", -8.0)
 		guarding = false
 		hunger = maxf(0.0, hunger - 0.8); mind = maxf(0.0, mind - 1.0)
 		_check_death()
@@ -4561,6 +4719,16 @@ func _foe_turn_real() -> void:
 			_check_death()
 			return
 		telegraph = false
+		if kertas_ready:  # v113 Kertas Pengganti menahan serangan nasib sekali
+			kertas_ready = false
+			battle_msg = "Kertas Pengganti robek menggantikanmu: " + (telegraph_name if telegraph_name != "" else "serangan nasib") + " memotong kertas, bukan tubuhmu."
+			telegraph_part = ""; telegraph_name = ""
+			_acting(12.0, 7, "", "seer_kertas_nasib")
+			_sfx("ui_confirm", -7.0)
+			guarding = false
+			hunger = maxf(0.0, hunger - 0.8); mind = maxf(0.0, mind - 1.0)
+			_check_death()
+			return
 		if bukti_kuat_ready:  # v112 Bukti Kuat membatalkan serangan nasib sekali
 			bukti_kuat_ready = false
 			battle_msg = "Bukti Kuat bekerja: " + (telegraph_name if telegraph_name != "" else "serangan nasib") + " urung di hadapan bukti."
@@ -4608,6 +4776,10 @@ func _foe_turn_real() -> void:
 			telegraph_name = str(chosen["name"])
 			foe["tele_count"] = int(foe.get("tele_count", 0)) + 1
 			battle_msg = foe["name"] + " " + str(chosen["msg"])
+			if int(foe.get("ramalan113", 0)) > 0:
+				foe["ramalan113"] = 0
+				battle_msg += " Ramalanmu tepat — kau sudah melihatnya datang."
+				_acting(8.0, 9, "", "seer_ramalan_tepat")  # v113
 			_sfx("sting_detect", -8.0)
 			guarding = false
 			return
@@ -4710,6 +4882,7 @@ func _foe_turn_real() -> void:
 	if int(foe.get("deterred", 0)) > 0: foe["deterred"] = int(foe["deterred"]) - 1
 	if int(foe.get("blinded", 0)) > 0: foe["blinded"] = int(foe["blinded"]) - 1  # v46
 	if int(foe.get("marked112", 0)) > 0: foe["marked112"] = int(foe["marked112"]) - 1  # v112
+	if int(foe.get("ramalan113", 0)) > 0: foe["ramalan113"] = int(foe["ramalan113"]) - 1  # v113
 	if _foe_dead():
 		battle_msg = "Hasutanmu membuatnya menghabisi dirinya sendiri."
 		_queue_foe_death()
@@ -4780,6 +4953,15 @@ const SKILL_TREE := [
 	{"id": "bantahan", "name": "Bantahan", "seq": 8, "col": 1, "row": 2, "parent": "bukti_kuat", "icon": "speech", "sp": 6, "cd": 3, "path": "reader", "d1": "Bantah niatnya dengan fakta.", "d2": "Musuh gentar, provokasi padam."},
 	{"id": "rekonstruksi", "name": "Rekonstruksi", "seq": 7, "col": 2, "row": 0, "parent": "simpulan", "icon": "book", "sp": 10, "cd": 3, "path": "reader", "d1": "Susun ulang kejadian dari jejak.", "d2": "Berantai ke anggota yang sudah dibaca."},
 	{"id": "nama_utuh", "name": "Nama Utuh", "seq": 7, "col": 2, "row": 1, "parent": "rekonstruksi", "icon": "papan", "sp": 10, "cd": 4, "path": "reader", "d1": "Sebut nama utuh dari arsip.", "d2": "Boss bisa dilewati dengan bukti."},
+	# v113 pohon Seer sendiri (path=seer): koin nasib inti, tanpa api.
+	{"id": "ramalan", "name": "Ramalan", "seq": 9, "col": 0, "row": 0, "parent": "", "icon": "senses", "sp": 3, "cd": 2, "path": "seer", "d1": "Ramal anggota pemicu serangan nasib.", "d2": "Tebakan tepat mencerna potion."},
+	{"id": "lempar_koin", "name": "Lempar Koin", "seq": 9, "col": 0, "row": 1, "parent": "ramalan", "icon": "coin", "sp": 4, "cd": 2, "path": "seer", "d1": "Koin kanal: kepala lentera berat,", "d2": "ekor padam ringan tapi tetap dicerna."},
+	{"id": "intuisi", "name": "Intuisi", "seq": 9, "col": 0, "row": 2, "parent": "lempar_koin", "icon": "eye", "sp": 5, "cd": 4, "path": "seer", "d1": "Bahaya terasa sebelum datang.", "d2": "Pikiran +10, ramalan siap."},
+	{"id": "pengalihan", "name": "Pengalihan", "seq": 8, "col": 1, "row": 0, "parent": "ramalan", "icon": "conspiracy", "sp": 6, "cd": 3, "path": "seer", "d1": "Bayanganmu jadi penonton utama.", "d2": "Musuh menyerang bayangan 2 giliran."},
+	{"id": "langkah_licin", "name": "Langkah Licin", "seq": 8, "col": 1, "row": 1, "parent": "pengalihan", "icon": "footprints", "sp": 6, "cd": 3, "path": "seer", "d1": "Kau sudah tidak di sana.", "d2": "Serangan berikutnya kehilanganmu."},
+	{"id": "senyum_badut", "name": "Senyum Badut", "seq": 8, "col": 1, "row": 2, "parent": "langkah_licin", "icon": "speech", "sp": 6, "cd": 3, "path": "seer", "d1": "Senyum yang salah tempat.", "d2": "Musuh gentar, provokasi padam."},
+	{"id": "tukar_tempat", "name": "Tukar Tempat", "seq": 7, "col": 2, "row": 0, "parent": "pengalihan", "icon": "portal", "sp": 10, "cd": 4, "path": "seer", "d1": "Bertukar dengan bayangan/Sela.", "d2": "Boss bisa dilewati pertunjukan."},
+	{"id": "kertas_pengganti", "name": "Kertas Pengganti", "seq": 7, "col": 2, "row": 1, "parent": "tukar_tempat", "icon": "cloth", "sp": 10, "cd": 4, "path": "seer", "d1": "Kertas berbentuk dirimu.", "d2": "Tahan serangan nasib/mematikan sekali."},
 ]
 
 func _skill_def(id: String) -> Dictionary:
@@ -4798,7 +4980,7 @@ func _skill_points_total() -> int:
 func _skill_points_left() -> int:
 	var spent := 0
 	for id in learned_skills:
-		if id not in ["trap", "senses", "baca_jejak"]: spent += 1  # v112
+		if id not in ["trap", "senses", "baca_jejak", "ramalan"]: spent += 1  # v112/v113
 	return maxi(0, _skill_points_total() - spent)
 
 func _skill_state(id: String) -> String:
@@ -5133,12 +5315,117 @@ func _act_skill(skill: String) -> void:
 			battle_msg = "Nama Utuh: bisikan surut, serangan nasib urung. Pikiran +18, madness -10." + (" Boss hanya dilewati bila saksi siap: dokumen 8 + nama di papan." if bool(foe.get("boss", false)) else "")
 			_sfx("ui_confirm", -7.0)
 			_foe_turn()
+		# ===== v113 skill Seer (koin nasib, tanpa api) =====
+		"ramalan":
+			if spirituality < 3.0:
+				battle_msg = "Spirituality tidak cukup."
+				return
+			spirituality -= 3.0
+			pending_skill = "ramalan"
+			foe["ramalan113"] = 3
+			var target113 := selected_limb
+			if telegraph and telegraph_part != "" and _part_hp(foe, telegraph_part) > 0.0:
+				target113 = telegraph_part
+			else:
+				var wfrac113 := 2.0
+				for lk113 in foe["limbs"].keys():
+					var fr113 := _part_hp(foe, lk113) / maxf(1.0, float(foe["limbs"][lk113]["max"]))
+					if fr113 > 0.0 and fr113 < wfrac113:
+						wfrac113 = fr113; target113 = lk113
+			selected_limb = target113
+			battle_msg = "Ramalan: " + _limb_label(str(foe["kind"]), target113) + "nya " + ("pemicu " + telegraph_name + ". Patahkan di sana." if telegraph else "paling rapuh. Koin bilang serang di sana.")
+			_sfx("coin", -9.0) if sfx.has("coin") else _sfx("ui_move", -8.0)
+			battle_sub = "target"
+		"lempar_koin":
+			if spirituality < 4.0:
+				battle_msg = "Spirituality tidak cukup."
+				return
+			spirituality -= 4.0
+			koin_menang113 = rng.randf() < 0.5
+			pending_skill = "lempar_koin"
+			battle_msg = "Koin kanal: KEPALA lentera. Serangan ini berat — pilih anggota." if koin_menang113 else "Koin kanal: EKOR gerhana padam. Ringan dan madness naik, tapi tetap dicerna — pilih anggota."
+			_sfx("coin_flip", -6.0)
+			battle_sub = "target"
+		"intuisi":
+			if spirituality < 5.0:
+				battle_msg = "Spirituality tidak cukup."
+				return
+			spirituality -= 5.0
+			mind = minf(100.0, mind + 10.0); madness = maxf(0.0, madness - 6.0)
+			foe["ramalan113"] = 3
+			_acting(7.0, 9, "", "seer_intuisi")
+			battle_msg = "Intuisi: bahaya terasa sebelum datang. Pikiran +10, madness -6, ramalan siap."
+			_sfx("ui_confirm", -8.0)
+			_foe_turn()
+		"pengalihan":
+			if spirituality < 6.0:
+				battle_msg = "Spirituality tidak cukup."
+				return
+			spirituality -= 6.0
+			foe["deceived"] = 2
+			_acting(8.0, 8, "", "seer_pengalihan")
+			battle_msg = "Pengalihan: bayanganmu membungkuk di dinding. Ia menyerang penonton yang salah."
+			_sfx("trap", -8.0)
+			_foe_turn()
+		"langkah_licin":
+			if spirituality < 6.0:
+				battle_msg = "Spirituality tidak cukup."
+				return
+			spirituality -= 6.0
+			flame_dodge = 1
+			_acting(7.0, 8, "", "seer_langkah")
+			battle_msg = "Langkah Licin: tumit berputar, koin di jari. Serangan berikutnya kehilanganmu."
+			_sfx("trap", -8.0)
+			_foe_turn()
+		"senyum_badut":
+			if spirituality < 6.0:
+				battle_msg = "Spirituality tidak cukup."
+				return
+			spirituality -= 6.0
+			foe["deterred"] = maxi(int(foe.get("deterred", 0)), 2)
+			foe["provoked"] = 0
+			_acting(9.0, 8, "", "seer_senyum")
+			battle_msg = "Senyum Badut: terlalu lebar, terlalu tenang. Ia gentar mendekat."
+			_sfx("provoke", -9.0)
+			_foe_turn()
+		"tukar_tempat":
+			if spirituality < 10.0:
+				battle_msg = "Spirituality tidak cukup."
+				return
+			spirituality -= 10.0
+			if bool(foe.get("boss", false)) and _pertunjukan_ready113():
+				_acting(14.0, 7, "", "seer_tukar_boss")
+				has_key = true
+				_record_choice("pertunjukan", "boss")
+				foe["alert"] = 0.0
+				battle_grace = 4.0
+				_say("Kau bertukar tempat dengan bayanganmu di depan gerbang. Kepala Penjara menghantam pertunjukan — dan kunci jatuh dari pinggangnya. Penjaga mencatat pertunjukan, bukan pelarian.")
+				_end_battle()
+				return
+			foe["deceived"] = maxi(int(foe.get("deceived", 0)), 2)
+			guarding = true
+			if sela_in_battle and companion:
+				sela_guard = true
+			_acting(11.0, 7, "", "seer_tukar")
+			battle_msg = "Tukar Tempat: kau dan " + ("Sela" if sela_in_battle and companion else "bayanganmu") + " bertukar posisi. Ia menyerang tempat yang salah." + (" Boss hanya dilewati bila pertunjukan siap: timbangan beres / tipu Bram-Petugas." if bool(foe.get("boss", false)) else "")
+			_sfx("trap", -7.0)
+			_foe_turn()
+		"kertas_pengganti":
+			if spirituality < 10.0:
+				battle_msg = "Spirituality tidak cukup."
+				return
+			spirituality -= 10.0
+			kertas_ready = true
+			_acting(9.0, 7, "", "seer_kertas_siap")
+			battle_msg = "Kertas Pengganti: sosok kertas berbentuk dirimu berdiri di sampingmu. Satu serangan nasib/mematikan akan memotongnya."
+			_sfx("ui_confirm", -7.0)
+			_foe_turn()
 
 func _check_sequence() -> void:
 	# Naik Sequence tidak otomatis: digestion penuh lewat acting, lalu
 	# ritual mengonsumsi 1 characteristic (altar Red Priest / meja arsip Reader).
 	if _can_advance112():
-		_say("Potion tercerna. Ritual naik Sequence: " + ("meja arsip" if _is_reader() else "altar") + " atau tempat aman (TAS > Bukti).")
+		_say("Potion tercerna. Ritual naik Sequence: " + ("meja arsip" if _is_reader() else ("timbangan nasib" if _is_seer() else "altar")) + " atau tempat aman (TAS > Bukti).")
 
 func _check_death() -> void:
 	if body <= 0.0 or limbs["kepala"] <= 0.0 or limbs["torso"] <= 0.0:
@@ -5185,12 +5472,16 @@ func _win() -> void:
 		_finish_ending("panji", "PEMBAWA PANJI HANGUS", "Kau keluar membawa Uniqueness Red Priest.\nDi luar, kabut Tingen menoleh ke arahmu.\nKeluarga Tudor yang baru mulai dari satu orang.")
 	elif madness >= 70.0:
 		_finish_ending("gila", "KELUAR, TIDAK SENDIRI", "Gerbang terbuka. Kau berjalan keluar sambil tertawa\npada seseorang yang tidak ada. Bisikan itu ikut pulang.")
+	elif _pertunjukan_ready113():
+		_finish_ending("pertunjukan", "PERTUNJUKAN TERAKHIR", "Gerbang terbuka untuk kunci — dan penjaga menonton bayanganmu membungkuk di dinding.\nYang tercatat hanya pertunjukan. Bukan pelarian:\nSeer, Clown, Magician." + ("\nSela keluar di sampingmu. Dua orang, tidak tercatat." if companion else ""))
 	elif _saksi_ready112():
 		_finish_ending("saksi", "SAKSI NAMA UTUH", "Gerbang terbuka untuk kunci — dan untuk daftar nama utuh di tanganmu.\nDi luar, kau bukan buronan tanpa nama. Kau saksi:\nReader, Student of Ratiocination, Detective." + ("\nSela keluar di sampingmu. Dua nama utuh." if companion else ""))
 	elif companion:
 		_finish_ending("berdua", "DUA ORANG KELUAR", "Kau dan Sela keluar sebelum fajar.\nDua nama yang gagal dihapus penjara Tudor.\nDi luar, kalian mulai lagi dari roti yang dibagi dua.")
 	elif not beyonder:
 		_finish_ending("manusia", "MANUSIA BIASA KELUAR", "Kau tidak mengambil jalan keilahian.\nKau hanya mencuri roti, dan pulang sebagai manusia.\nDi penjara Tudor, itu kemenangan paling langka.")
+	elif _is_seer() and sequence <= 7:
+		_finish_ending("pertunjukan", "PERTUNJUKAN TERAKHIR", "Kau keluar selagi bayanganmu masih membungkuk di gerbang.\nPertunjukannya belum sempurna — tapi tidak ada yang mencatat namamu.\nMagician Seq.7. Di Tingen, panggung pertama menunggumu.")
 	elif _is_reader() and sequence <= 7:
 		_finish_ending("saksi", "SAKSI NAMA UTUH", "Kau keluar membawa simpulan yang belum lengkap —\ntapi nama-nama itu terbaca, dan tidak ada yang mencoretnya lagi.\nDetective Seq.7. Di Tingen, arsip pertama menunggumu.")
 	elif sequence <= 6:
@@ -5684,7 +5975,7 @@ func _action(a: String) -> void:
 			_say("Ritual portabel butuh digestion 100%, 1 characteristic, lentera 15%.")
 	elif a.begins_with("ritual_pathway:"):
 		var rp112 := a.trim_prefix("ritual_pathway:")
-		if rp112 == "red_priest" or (rp112 == "reader" and _reader_eligible112()):
+		if rp112 == "red_priest" or (rp112 == "reader" and _reader_eligible112()) or (rp112 == "seer" and _seer_eligible113()):
 			ritual_pathway = rp112; ritual_step = 0
 			_sfx("ui_move", -8.0)
 	elif a == "ritual_next":
@@ -5693,7 +5984,7 @@ func _action(a: String) -> void:
 	elif a == "drink_potion":
 		# v20: syarat diperiksa ulang saat minum; klik ganda/tak cukup
 		# characteristic tidak pernah mengonsumsi apa pun.
-		if ritual_step >= 3 and characteristic > 0 and (ritual_mode == "advance" or (evidence_stage >= 6 and has_bahan and (ritual_pathway != "reader" or _reader_eligible112()))):
+		if ritual_step >= 3 and characteristic > 0 and (ritual_mode == "advance" or (evidence_stage >= 6 and has_bahan and _ritual_pathway_ok113())):
 			_coin_flip("ritual" if ritual_mode == "potion" else "advance")
 		elif ritual_step >= 3:
 			_say("Syarat ritual belum lengkap. Periksa lagi.")
@@ -6361,10 +6652,10 @@ func _draw_title(vp: Vector2) -> void:
 	_btn(Rect2(mx + half + 12, my, half, 58), ("danger:journal|NG+ SIKLUS " + str(int(meta.get("ng_cycle", 0)) + 1)) if ng_open else "menu:lock|NG+ (tamat dulu)", "new_ng", not ng_open)
 	_btn(Rect2(mx, my + 70, tw2, 58), "menu:save|LANJUT", "continue", (meta.get("checkpoint", {}) as Dictionary).is_empty())
 	_btn(Rect2(mx, my + 140, tw2, 58), "menu:gear|PENGATURAN", "open_settings")
-	_txt("v112", Vector2(vp.x - 80, vp.y * 0.965), 21, Color(0.62, 0.58, 0.50), HORIZONTAL_ALIGNMENT_RIGHT, 60)  # v28 label versi terbaca di teks kecil
+	_txt("v113", Vector2(vp.x - 80, vp.y * 0.965), 21, Color(0.62, 0.58, 0.50), HORIZONTAL_ALIGNMENT_RIGHT, 60)  # v28 label versi terbaca di teks kecil
 	_txt("ikuti bukti · 9 akhir", Vector2(0, vp.y * 0.965), 18, Color(0.42, 0.40, 0.36), HORIZONTAL_ALIGNMENT_CENTER, vp.x)
 	if int(meta["deaths"]) > 0 or int(meta["escapes"]) > 0:
-		_txt("mati " + str(int(meta["deaths"])) + " · keluar " + str(int(meta["escapes"])) + " · akhir " + str(meta["endings"].size()) + "/12 · pencapaian " + str((meta.get("achievements", []) as Array).size()) + "/" + str(ACHIEVEMENTS.size()) + " · " + str(DIFFS[str(meta.get("difficulty", "tudor"))]["label"]), Vector2(0, vp.y * 0.925), 17, Color(0.38, 0.36, 0.32), HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+		_txt("mati " + str(int(meta["deaths"])) + " · keluar " + str(int(meta["escapes"])) + " · akhir " + str(meta["endings"].size()) + "/13 · pencapaian " + str((meta.get("achievements", []) as Array).size()) + "/" + str(ACHIEVEMENTS.size()) + " · " + str(DIFFS[str(meta.get("difficulty", "tudor"))]["label"]), Vector2(0, vp.y * 0.925), 17, Color(0.38, 0.36, 0.32), HORIZONTAL_ALIGNMENT_CENTER, vp.x)
 
 func _draw_prolog(vp: Vector2) -> void:
 	draw_rect(Rect2(Vector2.ZERO, vp), Color(0.012, 0.011, 0.014))
@@ -6416,6 +6707,7 @@ func _dialog_data() -> Dictionary:
 					["provoke|Provoke · Seq.8", "dlg:bram_provoke", sequence > 8 or not beyonder or _pathway_eff112() != "red_priest"],
 					["incite|Hasut Bram · Seq.6", "dlg:bram_incite", sequence > 6 or not beyonder or _pathway_eff112() != "red_priest"],
 					["book|Simpulan · Reader Seq.9", "dlg:bram_simpulan", not _is_reader()],
+					["coin|Pertunjukan · Seer Seq.9", "dlg:bram_pertunjukan", not _is_seer()],
 					["footprints|Pergi", "dlg:leave", false]]}
 		"pemuja":
 			return {"name": "Pemuja api sekarat", "sprite": "pemuja", "icon": "candle",
@@ -6429,6 +6721,7 @@ func _dialog_data() -> Dictionary:
 				"options": [["silver|Suap " + str(_petugas_cost()) + " perak (punya " + str(items["perak"]) + ")", "dlg:petugas_bribe", items["perak"] < _petugas_cost()],
 					["provoke|Provoke · Seq.8", "dlg:petugas_provoke", sequence > 8 or not beyonder or _pathway_eff112() != "red_priest"],
 					["book|Simpulan · Reader Seq.9", "dlg:petugas_simpulan", not _is_reader()],
+					["coin|Pertunjukan · Seer Seq.9", "dlg:petugas_pertunjukan", not _is_seer()],
 					["footprints|Pergi", "dlg:leave", false]]}
 		"tahanan2":
 			return {"name": "Tahanan sel baru", "sprite": "tahanan2", "icon": "speech",
@@ -6513,6 +6806,8 @@ func _dialog_data() -> Dictionary:
 				plines.append("Kau membaca polanya: panji ini umpan Alista.")
 			if _is_reader():
 				plines.append("Kau membaca daftar di balik panji: nama-nama yang ia makan. Membakarnya bukan jalanmu.")
+			if _is_seer():
+				plines.append("Koin kanal berputar di sakumu menghadap panji. Membakarnya bukan pertunjukanmu.")
 			return {"name": "Panji Hangus", "sprite": "", "icon": "banner",
 				"lines": plines,
 				"options": [["banner|ANGKAT PANJI", "dlg:panji_take", false],
@@ -7973,7 +8268,7 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 				if tex.has("hero_explore_sheet"):
 					var hrc := _walk_row_col(hero_dir, walk_phase, moving)
 					_draw_frame("hero_explore_sheet", int(hrc[0]), int(hrc[1]), _actor_rect(hp, 112, 150), Color(0.98, 0.95, 0.90), bool(hrc[2]))
-					_draw_reader112(hp, 150.0)  # v112
+					_draw_reader112(hp, 150.0); _draw_seer113(hp, 150.0)  # v112/v113
 					_draw_lantern_rim60(hp, 150.0)  # v60
 					if not moving: _draw_breath75(hp, face, time * 1.7)  # v75
 				else:
@@ -8185,7 +8480,8 @@ func _draw_explore(vp: Vector2, frozen := false) -> void:
 			"prop_papan": act_label = "circle:garam|TULIS NAMA|papan nama" if str(choices.get("papan", "")) == "baca" and items["garam"] >= 1 else ("circle:garam|TULIS SELA|papan nama" if str(choices.get("papan", "")) == "tulis" and companion and not sela_dead and items["garam"] >= 1 else ("circle:papan|LIHAT|papan nama" if str(choices.get("papan", "")) != "" else "circle:papan|BACA|papan nama"))  # v79/v81/v85/v88
 			"prop_bak": act_label = "circle:bak|CUCI LUKA|bak cuci"  # v61
 			"prop_meja_arsip": act_label = "circle:book|BACA|meja arsip"
-			"prop_timbang": act_label = "circle:garam|LUNASI|utang nama" if str(choices.get("timbang", "")) == "utang" else "circle:scale|TIMBANG|timbangan nasib"  # v70/v64
+			"prop_timbang": act_label = "circle:coin|PERTUNJUKAN|timbangan nasib" if _is_seer() else ("circle:garam|LUNASI|utang nama" if str(choices.get("timbang", "")) == "utang" else "circle:scale|TIMBANG|timbangan nasib")  # v113/v70/v64
+			"prop_jejak_jalur": act_label = "circle:coin|AMBIL KOIN|jejak kanal" if str(choices.get("jalur_lain", "")) == "jejak" and str(choices.get("koin_kanal", "")) == "" else "circle:eye|LIHAT|jejak kanal"  # v113
 			_: act_label = "circle:eye|LIHAT|ketuk"
 	elif pos.distance_to(_marker("X")) < 110.0:
 		act_label = "circle:key|KELUAR|gerbang"
@@ -8846,7 +9142,7 @@ func _draw_battle(vp: Vector2) -> void:
 			# v40 afterimage jurus/serangan di titik asal terjang
 			_draw_frame("hero_battle_sheet", int(hrc2[0]), int(hrc2[1]), Rect2(hero_home - Vector2(hero_h * 0.375, hero_h), Vector2(hero_h * 0.75, hero_h)), Color(0.95, 0.72, 0.40, 0.28))
 		_draw_frame("hero_battle_sheet", int(hrc2[0]), int(hrc2[1]), Rect2(hero_c - Vector2(hero_h * 0.375, hero_h), Vector2(hero_h * 0.75, hero_h)), htint)
-		_draw_reader112(hero_c, hero_h)  # v112
+		_draw_reader112(hero_c, hero_h); _draw_seer113(hero_c, hero_h)  # v112/v113
 		if anim_hero in ["attack", "skill"] and hp2 > 0.42 and hp2 < 0.78:
 			# v35 busur tebasan hanya di jendela kontak pose (F3-F4)
 			var ct := (hp2 - 0.42) / 0.36
@@ -8955,6 +9251,25 @@ func _draw_battle(vp: Vector2) -> void:
 			"tanda_bukti", "bukti_kuat", "nama_utuh", "bantahan", "ingatan_arsip":
 				draw_arc(hero_c + Vector2(0, -hero_h * 0.55), 46.0 + sf * 54.0, 0, TAU, 32, Color(0.72, 0.88, 0.94, 0.75 * sa), 3.0)
 				_icon_chip("book", hero_c + Vector2(0, -hero_h - 28), 24, Color(0.80, 0.92, 0.98))
+			"ramalan", "lempar_koin":  # v113 koin berputar hero->musuh, tanpa api
+				var coinp113 := hero_c.lerp(foe_c + Vector2(0, -foe_h * 0.55), sf) + Vector2(0, -sin(sf * PI) * 90.0)
+				for i113 in 6:
+					var tp113 := hero_c.lerp(coinp113, float(i113) / 5.0)
+					draw_circle(tp113, 5.0, Color(0.92, 0.76, 0.40, 0.55 * sa))
+				_draw_coin_face(coinp113, 30.0 * absf(cos(sf * PI * 3.0)) + 4.0, 34.0, "lentera" if koin_menang113 or skill_fx == "ramalan" else "padam")
+				_icon_chip("coin", foe_c + Vector2(0, -foe_h - 30), 24, Color(0.98, 0.84, 0.52))
+			"pengalihan", "tukar_tempat", "langkah_licin":  # v113 bayangan penonton
+				_draw_frame("hero_battle_sheet", 0, _idle_col(), Rect2(hero_c + Vector2(hero_h * 0.42, -hero_h), Vector2(hero_h * 0.75, hero_h)), Color(0.42, 0.38, 0.52, 0.55 * sa))
+				for i113b in 4:
+					draw_circle(hero_c + Vector2(-60 + i113b * 40, 14), 4.0, Color(0.85, 0.80, 0.62, sa * (0.4 + 0.15 * float(i113b))))
+				_icon_chip("conspiracy", hero_c + Vector2(0, -hero_h - 28), 24, Color(0.85, 0.80, 0.95))
+			"kertas_pengganti", "senyum_badut", "intuisi":  # v113 kertas melayang
+				for i113c in 5:
+					var kp113 := hero_c + Vector2(sin(float(i113c) * 1.9 + sf * 5.0) * 70.0, -hero_h * (0.25 + 0.13 * float(i113c)))
+					draw_rect(Rect2(kp113 - Vector2(14, 18), Vector2(28, 36)), Color(0.90, 0.85, 0.70, 0.85 * sa))
+					draw_line(kp113 + Vector2(-8, -8), kp113 + Vector2(8, -8), Color(0.45, 0.38, 0.28, sa), 2.0)
+					draw_line(kp113 + Vector2(-8, 0), kp113 + Vector2(5, 0), Color(0.45, 0.38, 0.28, sa), 2.0)
+				_icon_chip("coin", hero_c + Vector2(0, -hero_h - 28), 24, Color(0.98, 0.84, 0.52))
 			"sumbu", "rantai_lempar", "abu_lempar":
 				# v48 proyektil musuh melengkung foe->hero, jejak partikel khas
 				var proj := foe_c.lerp(hero_c + Vector2(0, -hero_h * 0.55), sf) + Vector2(0, -sin(sf * PI) * 70.0)
@@ -9197,7 +9512,9 @@ func _draw_party_busts107(vp: Vector2, r: Rect2, x: float, y: float, bw: float) 
 		_ensure_tex(pk107)
 		if tex.has(pk107):
 			draw_texture_rect(tex[pk107], Rect2(fr107.position + Vector2(3, 3), fr107.size - Vector2(6, 22)), false)
-		if members107[i107][0] == "hero": _draw_reader112(fr107.position + Vector2(bw * 0.5, bh107 - 22.0), bh107 - 22.0)  # v112 bust Reader
+		if members107[i107][0] == "hero":
+			_draw_reader112(fr107.position + Vector2(bw * 0.5, bh107 - 22.0), bh107 - 22.0)  # v112 bust Reader
+			_draw_seer113(fr107.position + Vector2(bw * 0.5, bh107 - 22.0), bh107 - 22.0)  # v113 bust Seer
 		draw_rect(Rect2(fr107.position + Vector2(3, bh107 - 21.0), Vector2(bw - 6, 18)), Color(0, 0, 0, 0.55))  # v111 plat nama
 		_txt(members107[i107][1], fr107.position + Vector2(0, bh107 - 5.0), 15, CREAM, HORIZONTAL_ALIGNMENT_CENTER, bw)
 
@@ -9288,10 +9605,10 @@ func _draw_menu(vp: Vector2) -> void:
 		# v107 LOADOUT sendiri: equip senjata + armor, tanpa crafting.
 		lines = [
 			["equip:pisau", ("Pisau Sita Tajam" if weapon == "pisau_tajam" else "Pisau Sita") if weapon != "" else "Senjata tangan — kosong", ("Terpasang · damage +" + ("5" if weapon == "pisau_tajam" else "3") + ". Ketuk untuk lepas.") if weapon != "" and weapon_equipped else (("Tersimpan. Ketuk untuk pasang." ) if weapon != "" else "Belum ditemukan — ruang sita menyimpan sitaan."), "pisau", "item_pisau"],
-			["", ("Buku rantai Reader" if _is_reader() else ("Senapan Hunter" if beyonder else "Senapan sitaan")), "Peluru otomatis hanya kepala/torso." if not _is_reader() else "Daftar nama utuh, terikat rantai.", "book" if _is_reader() else "sword", "item_dokumen" if _is_reader() else "item_senapan"],
+			["", ("Buku rantai Reader" if _is_reader() else ("Koin kanal Seer" if _is_seer() else ("Senapan Hunter" if beyonder else "Senapan sitaan"))), ("Daftar nama utuh, terikat rantai." if _is_reader() else ("Kepala lentera, ekor gerhana padam." if _is_seer() else "Peluru otomatis hanya kepala/torso.")), ("book" if _is_reader() else ("coin" if _is_seer() else "sword")), ("item_dokumen" if _is_reader() else ("item_perak" if _is_seer() else "item_senapan"))],
 			["equip:mantel", "Mantel Tambalan", "Terpasang · luka -8%. Ketuk untuk lepas." if armor_equipped == "mantel" else "Armor awal. Ketuk untuk pakai.", "armor", "item_kain"],
 			["equip:rompi", "Rompi Garam", ("Terpasang · luka -18%. Ketuk untuk lepas." if armor_equipped == "rompi" else "Ketuk untuk pakai.") if "rompi" in armor_owned else "Belum punya — rakit di menu Rakit.", "armor", "item_garam"],
-			["", ("Kacamata rantai" if _is_reader() else ("Perangkap Hunter" if beyonder else "Perangkap besi")), "Membaca jejak lebih jernih." if _is_reader() else "Menahan lengan musuh satu giliran.", "eye" if _is_reader() else "trap", "item_dokumen" if _is_reader() else "item_perangkap"],
+			["", ("Kacamata rantai" if _is_reader() else ("Topi tinggi robek" if _is_seer() else ("Perangkap Hunter" if beyonder else "Perangkap besi"))), ("Membaca jejak lebih jernih." if _is_reader() else ("Identitas pertunjukan, tanpa api." if _is_seer() else "Menahan lengan musuh satu giliran.")), ("eye" if _is_reader() else ("coin" if _is_seer() else "trap")), ("item_dokumen" if _is_reader() else ("item_perak" if _is_seer() else "item_perangkap"))],
 			["", "Artefak tersegel", "Panji Hangus dipakai." if has_banner else ("Sudah dipakai." if has_artifact else "Belum ditemukan."), "banner" if has_banner else "diamond", "item_panji" if has_banner else "item_artefak"],
 			["", "Kunci gerbang", "Ada." if has_key else "Belum ada.", "key", "item_kunci"],
 		]
@@ -9307,13 +9624,13 @@ func _draw_menu(vp: Vector2) -> void:
 		]
 	else:
 		lines = [
-			["", "Catatan Tudor", ("Reader: simpulan bukti, tanpa api. Saksi nama utuh." if _is_reader() else ("Api Seq.7 · Hasutan/Konspirasi Seq.6." if beyonder else "Belum terbaca. Penjara menyimpan catatannya sendiri.")), "scroll"],
+			["", "Catatan Tudor", ("Reader: simpulan bukti, tanpa api. Saksi nama utuh." if _is_reader() else ("Seer: tebakan koin, tanpa api. Pertunjukan terakhir." if _is_seer() else ("Api Seq.7 · Hasutan/Konspirasi Seq.6." if beyonder else "Belum terbaca. Penjara menyimpan catatannya sendiri."))), "scroll"],
 			["", "Resep penenang", "Diketahui." if meta["recipes"].has("penenang") else "Belum diketahui.", "sedative"],
 			["", ("Characteristic" if beyonder else "Jantung kedua"), (str(characteristic) + " terkumpul. Ritual naik Seq. memakai 1.") if beyonder else (str(characteristic) + " berdenyut di tasmu. Kau belum tahu namanya."), "diamond"],
 			["", "Dokumen Tudor", str(docs_read) + "/" + str(DOCS.size()) + " terbaca di run ini.", "dokumen"],
 			["", "Jejak pilihan", _choices_summary(), "janji"],
-			["", "Akhir ditemukan", str(meta["endings"].size()) + "/12 · tidur tersisa " + str(sleep_left), "objective"],  # v56 maks tidur beda kesulitan,
-			["", "Akhir tangga", ("Detective Seq.7: saksi nama utuh. Tangga lanjut di luar penjara." if _is_reader() else ("Keilahian Seq.0: Uniqueness + 3 characteristic Seq.1 + ritual." if beyonder and sequence <= 6 else "Kau belum tahu seberapa dalam penjara ini.")), "seq"],
+			["", "Akhir ditemukan", str(meta["endings"].size()) + "/13 · tidur tersisa " + str(sleep_left), "objective"],  # v56 maks tidur beda kesulitan,
+			["", "Akhir tangga", ("Detective Seq.7: saksi nama utuh. Tangga lanjut di luar penjara." if _is_reader() else ("Magician Seq.7: pertunjukan terakhir. Tangga lanjut di luar penjara." if _is_seer() else ("Keilahian Seq.0: Uniqueness + 3 characteristic Seq.1 + ritual." if beyonder and sequence <= 6 else "Kau belum tahu seberapa dalam penjara ini."))), "seq"],
 		]
 	# v25: 10 baris senjata (peluru perak baru) — sisakan ruang msg di
 	# bawah daftar agar tidak menimpa deskripsi baris terakhir.
@@ -9442,14 +9759,14 @@ func _txt_wrap(text: String, p: Vector2, size: int, col: Color, max_w: float, li
 func _skill_short(id: String, name: String, col_w: float) -> String:
 	if col_w >= 100.0:
 		return name
-	return {"ejek": "Ejek", "fire": "Gagak", "padat": "Padat", "tombak": "Tombak", "ular": "Akar", "flame_jump": "Trans. Api", "baca_jejak": "Baca", "tanda_bukti": "Tanda", "ingatan_arsip": "Ingatan", "bukti_kuat": "Bukti", "rekonstruksi": "Rekon.", "nama_utuh": "Nama"}.get(id, name)
+	return {"ejek": "Ejek", "fire": "Gagak", "padat": "Padat", "tombak": "Tombak", "ular": "Akar", "flame_jump": "Trans. Api", "baca_jejak": "Baca", "tanda_bukti": "Tanda", "ingatan_arsip": "Ingatan", "lempar_koin": "Koin", "langkah_licin": "Licin", "senyum_badut": "Senyum", "tukar_tempat": "Tukar", "kertas_pengganti": "Kertas", "bukti_kuat": "Bukti", "rekonstruksi": "Rekon.", "nama_utuh": "Nama"}.get(id, name)
 
 func _skill_tree_layout(vp: Vector2, r: Rect2, rx: float) -> Dictionary:
 	# v38 geometri pohon: sel kolom/baris tetap; label selalu di dalam selnya
 	# (dulu label 124px di kolom ~90px + menimpa berlian baris bawah).
 	var cw := r.position.x + r.size.x - rx - 24.0
 	var tree_w := cw * 0.60
-	var cols112 := 3 if _is_reader() else 4  # v112 Reader 3 kolom tangga
+	var cols112 := 3 if (_is_reader() or _is_seer()) else 4  # v112/v113 Reader/Seer 3 kolom tangga
 	var col_w := tree_w / float(cols112)
 	var grid_top := r.position.y + (118.0 if vp.y < 620.0 else clampf(vp.y * 0.21, 92.0, 154.0))  # v42 header HP bebas tabrakan
 	var grid_bot := r.end.y - 88.0
@@ -9489,7 +9806,7 @@ func _draw_skill_tree(vp: Vector2, r: Rect2, rx: float) -> void:
 		_txt("Pohon Skill " + _pathway_label112() if beyonder else "Skill", Vector2(rx, r.position.y + 96.0), 26, CREAM)
 		_txt(("Poin " + str(_skill_points_left()) + " · bukti/digestion/Sequence") if beyonder else "Belum ada yang kupelajari.", Vector2(rx, r.position.y + 122.0), 17, AMBER)
 
-	var col_names := ["Reader · 9", "Student · 8", "Detective · 7"] if _is_reader() else ["Hunter · 9", "Provoker · 8", "Pyromaniac · 7", "Conspirer · 6"]
+	var col_names := ["Reader · 9", "Student · 8", "Detective · 7"] if _is_reader() else (["Seer · 9", "Clown · 8", "Magician · 7"] if _is_seer() else ["Hunter · 9", "Provoker · 8", "Pyromaniac · 7", "Conspirer · 6"])
 	for c in col_names.size():
 		var col_has107 := false
 		for d0 in _active_skill_tree112():
@@ -9568,7 +9885,7 @@ func _draw_buku(vp: Vector2, r: Rect2, rx: float) -> void:
 	var known_n := (meta.get("known_evidence", []) as Array).size()
 	var ach_n := (meta.get("achievements", []) as Array).size()
 	var hfs := 14 if small else 19
-	_txt("Akhir " + str((meta["endings"] as Array).size()) + "/12 · bukti diingat " + str(known_n) + "/6 · dokumen " + str(int(meta.get("docs_known", 0))) + "/" + str(DOCS.size()) + " · resep " + ("penenang" if (meta.get("recipes", []) as Array).has("penenang") else "—"), Vector2(cx, ty + (20.0 if small else 26.0)), hfs, CREAM_DIM)
+	_txt("Akhir " + str((meta["endings"] as Array).size()) + "/13 · bukti diingat " + str(known_n) + "/6 · dokumen " + str(int(meta.get("docs_known", 0))) + "/" + str(DOCS.size()) + " · resep " + ("penenang" if (meta.get("recipes", []) as Array).has("penenang") else "—"), Vector2(cx, ty + (20.0 if small else 26.0)), hfs, CREAM_DIM)
 	_txt("Run ini: " + _diff_label() + " · tidur tersisa " + str(sleep_left) + " · mati " + str(int(meta["deaths"])) + " · keluar " + str(int(meta["escapes"])) + " · koin menang " + str(int(meta.get("coin_wins", 0))), Vector2(cx, ty + (38.0 if small else 50.0)), hfs, CREAM_DIM)
 	_txt("Pencapaian " + str(ach_n) + "/" + str(ACHIEVEMENTS.size()), Vector2(cx, ty + (60.0 if small else 84.0)), 17 if small else 23, AMBER)
 	var got: Array = meta.get("achievements", [])
@@ -9627,6 +9944,10 @@ func _pathway_name() -> String:
 		if sequence <= 7: return "Detective"
 		if sequence == 8: return "Student of Ratiocination"
 		return "Reader"
+	if pathway == "seer":  # v113
+		if sequence <= 7: return "Magician"
+		if sequence == 8: return "Clown"
+		return "Seer"
 	if sequence <= 6: return "Conspirer"
 	if sequence == 7: return "Pyromaniac"
 	if sequence == 8: return "Provoker"
@@ -9648,6 +9969,33 @@ func _draw_reader112(c: Vector2, h: float) -> void:
 	draw_line(book112.get_center() + Vector2(0, -book112.size.y * 0.5), book112.get_center() + Vector2(0, book112.size.y * 0.5), Color(0.42, 0.32, 0.20), 2.0)
 	draw_arc(book112.get_center(), h * 0.045, 0, TAU, 16, Color(0.85, 0.62, 0.30), 2.0)
 
+func _draw_seer113(c: Vector2, h: float) -> void:
+	# v113 identitas Seer terbaca: topi tinggi robek + koin rantai di dada.
+	if not _is_seer(): return
+	var top113 := c.y - h * 0.895
+	var brim113 := h * 0.17
+	draw_rect(Rect2(c + Vector2(-brim113, top113 - c.y), Vector2(brim113 * 2.0, h * 0.028)), Color(0.13, 0.11, 0.16, 0.97))
+	var crown113 := PackedVector2Array([
+		c + Vector2(-h * 0.105, top113 - c.y),
+		c + Vector2(-h * 0.085, top113 - c.y - h * 0.145),
+		c + Vector2(-h * 0.01, top113 - c.y - h * 0.12),
+		c + Vector2(h * 0.045, top113 - c.y - h * 0.155),
+		c + Vector2(h * 0.10, top113 - c.y - h * 0.14),
+		c + Vector2(h * 0.105, top113 - c.y)])
+	draw_colored_polygon(crown113, Color(0.16, 0.13, 0.20, 0.97))
+	draw_rect(Rect2(c + Vector2(-h * 0.105, top113 - c.y - h * 0.045), Vector2(h * 0.21, h * 0.032)), Color(0.55, 0.16, 0.20, 0.95))
+	# rantai koin: titik rantai melengkung + koin emas di dada
+	for i113 in 7:
+		var t113 := float(i113) / 6.0
+		var px113 := lerpf(-h * 0.11, h * 0.11, t113)
+		var py113 := -h * 0.66 + sin(t113 * PI) * h * 0.055
+		draw_circle(c + Vector2(px113, py113), maxf(1.6, h * 0.010), Color(0.85, 0.80, 0.62, 0.92))
+	var coin113 := c + Vector2(0, -h * 0.575)
+	draw_circle(coin113, h * 0.052, Color(0.86, 0.68, 0.34, 0.98))
+	draw_arc(coin113, h * 0.052, 0, TAU, 24, Color(0.45, 0.34, 0.14, 0.98), maxf(2.0, h * 0.012))
+	draw_arc(coin113, h * 0.034, 0, TAU, 20, Color(0.45, 0.34, 0.14, 0.9), maxf(1.5, h * 0.009))
+	draw_circle(coin113, h * 0.013, Color(0.98, 0.84, 0.52, 0.98))
+
 func _portrait_conditions() -> Array:
 	var out: Array = []
 	for st21 in _status_texts(): out.append(st21)
@@ -9666,7 +10014,7 @@ func _profile_data() -> Dictionary:
 		"title": _pathway_name(), "body": body, "hunger": hunger, "mind": mind,
 		"madness": madness, "spirituality": spirituality, "digestion": digestion,
 		"limbs": limbs.duplicate(), "conditions": _portrait_conditions(),
-		"equipment": [("Buku rantai Reader" if _is_reader() else ("Senapan Hunter" if beyonder else "Senapan sitaan")), ("Kacamata rantai" if _is_reader() else ("Perangkap Hunter" if beyonder else "Perangkap besi")),
+		"equipment": [("Buku rantai Reader" if _is_reader() else ("Koin kanal Seer" if _is_seer() else ("Senapan Hunter" if beyonder else "Senapan sitaan"))), ("Kacamata rantai" if _is_reader() else ("Topi tinggi robek" if _is_seer() else ("Perangkap Hunter" if beyonder else "Perangkap besi"))),
 			"Panji Hangus" if has_banner else ("Sealed artifact" if has_artifact else "Artefak: belum"),
 			"Sela (party)" if companion else ("Kunci gerbang" if has_key else "Kunci: belum")]}
 
@@ -9686,6 +10034,7 @@ func _draw_profile(vp: Vector2, r: Rect2) -> void:
 	if tex.has("hero_portrait"):
 		draw_texture_rect(tex["hero_portrait"], Rect2(frame.position + Vector2(6, 10), frame.size - Vector2(12, 34)), false, tint)
 		_draw_reader112(frame.position + Vector2(frame.size.x * 0.5, frame.size.y - 24.0), frame.size.y - 34.0)  # v112
+		_draw_seer113(frame.position + Vector2(frame.size.x * 0.5, frame.size.y - 24.0), frame.size.y - 34.0)  # v113
 	else:
 		draw_rect(Rect2(frame.position + Vector2(60, 60), Vector2(180, 280)), Color(0.14, 0.12, 0.11))
 	# overlay kondisi pada potret
@@ -9750,7 +10099,7 @@ func _draw_profile(vp: Vector2, r: Rect2) -> void:
 		_ensure_tex(eq_models[i])
 		if tex.has(eq_models[i]):
 			draw_texture_rect(tex[eq_models[i]], Rect2(eqx, r.position.y + 488 * k, eq_icon, eq_icon), false, Color(1, 1, 1, 0.45 if str(eq[i]).contains("belum") else 1.0))
-		var eq_short: String = [("Buku" if _is_reader() else "Senapan"), ("Kacamata" if _is_reader() else "Perangkap"), "Panji" if has_banner else "Artefak", "Sela" if companion else "Kunci"][i]
+		var eq_short: String = [("Buku" if _is_reader() else ("Koin" if _is_seer() else "Senapan")), ("Kacamata" if _is_reader() else ("Topi" if _is_seer() else "Perangkap")), "Panji" if has_banner else "Artefak", "Sela" if companion else "Kunci"][i]
 		_txt(eq_short, Vector2(eqx + eq_icon + 5.0, r.position.y + 488 * k + eq_icon * 0.72), eq_fs, CREAM_DIM)
 		eqx += eq_icon + 5.0 + font.get_string_size(eq_short, HORIZONTAL_ALIGNMENT_LEFT, -1, int(round(float(eq_fs) * _text_scale()))).x + 16.0
 	if companion:
@@ -9831,15 +10180,19 @@ func _draw_ritual(vp: Vector2) -> void:
 	_panel_rect(r, 0.95)
 	_draw_fx("magic_circle", Vector2(vp.x * 0.5, vp.y * 0.96), vp.y * 0.9, 0.34, 0.0, true)
 	var rp112 := pathway if ritual_mode == "advance" else ritual_pathway
-	_txt(("RITUAL POTION " + ("READER" if rp112 == "reader" else "HUNTER")) if ritual_mode == "potion" else "RITUAL NAIK SEQUENCE " + str(sequence - 1), r.position + Vector2(0, 54), 36, CREAM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
-	_txt("Manusia → Reader 9 → Student 8 → Detective 7 · tanpa api · saksi nama utuh" if rp112 == "reader" else "Manusia → Hunter 9 → Provoker 8 → Pyromaniac 7 (api) → Conspirer 6", r.position + Vector2(0, 88), 18, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
-	if ritual_mode == "potion" and _reader_eligible112():
-		# v112 pilihan jalur jelas: dua kartu, satu jalur per run.
-		var card_w112 := (r.size.x - 140.0) * 0.5
-		_btn(Rect2(r.position.x + 56, r.position.y + 94, card_w112, 40), ("primary:" if rp112 == "red_priest" else "menu:") + "fire|ALTAR — Hunter · berburu, api nanti", "ritual_pathway:red_priest")
-		_btn(Rect2(r.position.x + 84 + card_w112, r.position.y + 94, card_w112, 40), ("primary:" if rp112 == "reader" else "menu:") + "book|MEJA ARSIP — Reader · baca jejak, tanpa api", "ritual_pathway:reader")
+	_txt(("RITUAL POTION " + ("READER" if rp112 == "reader" else ("SEER" if rp112 == "seer" else "HUNTER"))) if ritual_mode == "potion" else "RITUAL NAIK SEQUENCE " + str(sequence - 1), r.position + Vector2(0, 54), 36, CREAM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+	_txt("Manusia → Reader 9 → Student 8 → Detective 7 · tanpa api · saksi nama utuh" if rp112 == "reader" else ("Manusia → Seer 9 → Clown 8 → Magician 7 · tanpa api · pertunjukan terakhir" if rp112 == "seer" else "Manusia → Hunter 9 → Provoker 8 → Pyromaniac 7 (api) → Conspirer 6"), r.position + Vector2(0, 88), 18, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+	if ritual_mode == "potion" and (_reader_eligible112() or _seer_eligible113()):
+		# v113 pilihan jalur jelas: kartu per jalur yang syaratnya terpenuhi,
+		# satu jalur per run, tidak membingungkan.
+		var cards113: Array = [["red_priest", "fire|ALTAR Hunter · api nanti"]]
+		if _reader_eligible112(): cards113.append(["reader", "book|ARSIP Reader · tanpa api"])
+		if _seer_eligible113(): cards113.append(["seer", "coin|TIMBANG Seer · koin nasib"])
+		var card_w113 := (r.size.x - 112.0 - float(cards113.size() - 1) * 14.0) / float(cards113.size())
+		for ci113 in cards113.size():
+			_btn(Rect2(r.position.x + 56 + float(ci113) * (card_w113 + 14.0), r.position.y + 94, card_w113, 40), ("primary:" if rp112 == str(cards113[ci113][0]) else "menu:") + str(cards113[ci113][1]), "ritual_pathway:" + str(cards113[ci113][0]))
 	elif ritual_mode == "potion":
-		_txt("Jejak lain belum kau ikuti: buku yang tidak hancur di air kanal + daftar arsip sitaan.", r.position + Vector2(0, 124), 16, Color(0.62, 0.58, 0.50), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+		_txt("Jejak lain belum kau ikuti: buku yang tidak hancur + koin perak di air kanal.", r.position + Vector2(0, 124), 16, Color(0.62, 0.58, 0.50), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
 	var reqs := [["evidence", "Bukti " + str(mini(evidence_stage, 6)) + "/6", evidence_stage >= 6],
 		["leaf", "Bahan potion", has_bahan or beyonder],
 		["diamond", "Characteristic x" + str(characteristic), characteristic > 0],
@@ -9862,8 +10215,13 @@ func _draw_ritual(vp: Vector2) -> void:
 			["2 · CAMPUR", "Bahan dilarutkan di meja arsip, formula di margin."],
 			["3 · DUDUK", "Simpulkan nama-nama itu; madness memalsukan simpulan."],
 			["4 · MINUM", "Minum habis. Segel Nasib menentukan cernaannya."]]
+	if rp112 == "seer":
+		steps = [["1 · PERIKSA", "Timbang koin kanal di piring nasib."],
+			["2 · CAMPUR", "Bahan dilarutkan, koin kanal di tengah timbangan."],
+			["3 · DUDUK", "Tebak sisinya; madness memalsukan tebakan."],
+			["4 · MINUM", "Minum habis. Segel Nasib menentukan cernaannya."]]
 	if ritual_mode == "advance":
-		steps[1][1] = "Characteristic disiapkan di meja arsip. Ia dikonsumsi." if rp112 == "reader" else "Characteristic disiapkan di lingkaran. Ia dikonsumsi."
+		steps[1][1] = "Characteristic disiapkan di meja arsip. Ia dikonsumsi." if rp112 == "reader" else ("Characteristic ditimbang di timbangan nasib. Ia dikonsumsi." if rp112 == "seer" else "Characteristic disiapkan di lingkaran. Ia dikonsumsi.")
 		steps[3][1] = "Telan characteristic. Segel Nasib menentukan madness."
 	var rk := clampf(vp.y / 720.0, 0.72, 1.0)
 	for i in steps.size():
@@ -9878,7 +10236,7 @@ func _draw_ritual(vp: Vector2) -> void:
 			_icon("check", Vector2(r.position.x + 92, sy), 20, Color(0.08, 0.10, 0.06))
 		_txt(steps[i][0], Vector2(r.position.x + 122, sy + 2), 24, CREAM if (now or done) else CREAM_DIM)
 		_txt(steps[i][1], Vector2(r.position.x + 282, sy + 2), 18, CREAM_DIM if not now else CREAM)
-	_txt("Tidak ada jalan kembali jadi manusia biasa. " + ("Reader tidak memakai api; buktimu yang berbicara." if rp112 == "reader" else "Api baru menjawab di Pyromaniac Seq.7."), r.position + Vector2(0, r.size.y - 148), 20, Color(0.72, 0.62, 0.50), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+	_txt("Tidak ada jalan kembali jadi manusia biasa. " + ("Reader tidak memakai api; buktimu yang berbicara." if rp112 == "reader" else ("Seer tidak memakai api; koinmu yang berbicara." if rp112 == "seer" else "Api baru menjawab di Pyromaniac Seq.7.")), r.position + Vector2(0, r.size.y - 148), 20, Color(0.72, 0.62, 0.50), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
 	if ritual_step < 3:
 		_btn(Rect2(r.position.x + 130, r.position.y + r.size.y - 128, 600, 60), "primary:ritual|" + ["PERIKSA SYARAT", "CAMPUR BAHAN", "DUDUK DI LINGKARAN"][ritual_step], "ritual_next")
 	else:
@@ -9914,7 +10272,7 @@ func _draw_end(vp: Vector2) -> void:
 		_txt(elines[i], Vector2(0, vp.y * 0.40 + 54 + i * estep), 25 if estep >= 30.0 else 20, CREAM_DIM, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
 	var mins := int(run_time) / 60
 	var secs := int(run_time) % 60
-	_txt(("Seq." + str(sequence) + " " + _pathway_name() if beyonder else "Manusia biasa") + " · bukti " + str(evidence_stage) + "/6 · dokumen " + str(docs_read) + "/" + str(DOCS.size()) + " · bunuh " + str(kills) + " · madness " + str(int(madness)) + " · " + str(mins) + ":" + ("%02d" % secs) + " · " + _diff_label() + (" · akhir " + str(meta["endings"].size()) + "/12 · Run Baru+ terbuka" if state == "win" else ""), Vector2(0, vp.y * 0.40 + 54 + elines.size() * estep + 10), 21, AMBER, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
+	_txt(("Seq." + str(sequence) + " " + _pathway_name() if beyonder else "Manusia biasa") + " · bukti " + str(evidence_stage) + "/6 · dokumen " + str(docs_read) + "/" + str(DOCS.size()) + " · bunuh " + str(kills) + " · madness " + str(int(madness)) + " · " + str(mins) + ":" + ("%02d" % secs) + " · " + _diff_label() + (" · akhir " + str(meta["endings"].size()) + "/13 · Run Baru+ terbuka" if state == "win" else ""), Vector2(0, vp.y * 0.40 + 54 + elines.size() * estep + 10), 21, AMBER, HORIZONTAL_ALIGNMENT_CENTER, vp.x)
 	_btn(Rect2(vp.x * 0.5 - 170, vp.y * 0.80, 340, 52), "menu:lantern|Kembali", "to_title")
 
 func _setup_shot(mode: String) -> void:
@@ -10254,6 +10612,33 @@ func _setup_shot(mode: String) -> void:
 		"saksi112":
 			_reset_run(); state = "explore"; companion = false
 			beyonder = true; pathway = "reader"; sequence = 7; docs_read = 9; choices["papan"] = "tulis"; has_key = true
+			state = "explore"; _win(); shot_hold = true
+		"ritual113":
+			_reset_run(); state = "ritual"; ritual_mode = "potion"; ritual_step = 0; ritual_pathway = "seer"
+			evidence_stage = 6; has_bahan = true; characteristic = 1
+			choices["jalur_lain"] = "jejak"; choices["arsip"] = "daftar"; choices["koin_kanal"] = "diambil"; shot_hold = true
+		"skill113":
+			_reset_run(); state = "menu"; menu_tab = "skill"; companion = true
+			beyonder = true; pathway = "seer"; sequence = 8; digestion = 55.0; spirituality = 36.0
+			learned_skills = ["ramalan", "lempar_koin", "pengalihan", "langkah_licin"]
+			skill_slots = ["ramalan", "lempar_koin", "pengalihan", "langkah_licin", "", ""]
+			tree_sel = "pengalihan"; shot_hold = true
+		"battle113":
+			_reset_run(); state = "explore"; companion = true; sela_in_battle = true
+			beyonder = true; pathway = "seer"; sequence = 7; spirituality = 46.0
+			learned_skills = ["ramalan", "lempar_koin", "pengalihan", "langkah_licin", "tukar_tempat", "kertas_pengganti"]
+			skill_slots = ["ramalan", "lempar_koin", "pengalihan", "tukar_tempat", "kertas_pengganti", "langkah_licin"]
+			for e113 in enemies:
+				if str(e113["kind"]) == "guard": _start_battle(e113); break
+			koin_menang113 = true; skill_fx = "lempar_koin"; skill_fx_t = 0.62
+			battle_sub = "skill"; battle_msg = "Magician Seq.7: koin kepala lentera. Tanpa api."
+			shot_hold = true
+		"loadout113":
+			_reset_run(); state = "menu"; menu_tab = "loadout"; companion = true; weapon = "pisau"
+			beyonder = true; pathway = "seer"; sequence = 7; spirituality = 46.0; digestion = 100.0; items["perak"] = 2; shot_hold = true
+		"pertunjukan113":
+			_reset_run(); state = "explore"; companion = true
+			beyonder = true; pathway = "seer"; sequence = 7; choices["pertunjukan"] = "bram"; has_key = true
 			state = "explore"; _win(); shot_hold = true
 		"title": state = "title"
 		"explore":
@@ -11569,7 +11954,7 @@ func _run_autotest() -> void:
 	_reset_run(); state = "explore"; beyonder = true; sequence = 6; digestion = 55.0; banner_burned = true
 	enemies[0]["incited"] = 2
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 112, "checkpoint versi 39")
+	_check(int(meta["checkpoint"].get("v", 0)) == 113, "checkpoint versi 39")
 	_reset_run()
 	_check(_load_checkpoint() and sequence == 6 and banner_burned and int(enemies[0].get("incited", 0)) == 2, "checkpoint v10 muat utuh")
 	meta["checkpoint"] = {"v": 9, "x": pos.x, "y": pos.y, "evidence": 6, "sequence": 7, "beyonder": true, "items": {"roti": 2}, "dead": [], "taken": [], "foes": [{"kind": "guard", "name": "Penjaga Tudor", "x": pos.x, "y": pos.y, "alive": true, "limbs": {"torso": 20.0}}]}
@@ -12478,7 +12863,7 @@ func _run_autotest() -> void:
 	# pencapaian: sekali saja + syarat terbaca di Buku
 	meta["achievements"] = []
 	_check(_achieve("bukti1") and not _achieve("bukti1") and (meta["achievements"] as Array).size() == 1, "pencapaian terbuka sekali saja")
-	_check(ACHIEVEMENTS.size() == 29, "v67 21 pencapaian terdaftar")
+	_check(ACHIEVEMENTS.size() == 31, "v67 21 pencapaian terdaftar")
 	_reset_run(); state = "explore"; beyonder = true; sequence = 6; companion = true; boss_dead = true
 	secret_found = true; secret2_found = true; docs_read = DOCS.size()  # v46
 	meta["miniboss_kills"] = ["Sipir Sumur", "Penakar Rantai"]
@@ -12584,7 +12969,7 @@ func _run_autotest() -> void:
 	prop_used["lilin"] = true
 	var dmg_cp := float(enemies[0]["dmg"])
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 112, "checkpoint versi 34")
+	_check(int(meta["checkpoint"].get("v", 0)) == 113, "checkpoint versi 34")
 	difficulty = "santai"; run_ng = 0
 	_check(_load_checkpoint() and difficulty == "hangus" and run_ng == 2 and bool(prop_used.get("lilin", false)), "checkpoint pulihkan kesulitan+NG+props")
 	_check(absf(float(enemies[0]["dmg"]) - dmg_cp) < 0.01, "checkpoint musuh tidak diskala ganda kesulitan/NG")
@@ -12893,7 +13278,7 @@ func _run_autotest() -> void:
 	# checkpoint v25: quest/elite kind utuh; migrasi elite lama + quest tidak softlock
 	_reset_run(); state = "explore"; quest_garam = 3; elite_kills_run = 1
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 112, "checkpoint versi 27 quest")
+	_check(int(meta["checkpoint"].get("v", 0)) == 113, "checkpoint versi 27 quest")
 	quest_garam = 0; elite_kills_run = 0
 	_check(_load_checkpoint() and quest_garam == 3 and elite_kills_run == 1, "checkpoint pulihkan quest garam")
 	var kinds25 := {}
@@ -13024,7 +13409,7 @@ func _run_autotest() -> void:
 	_check(sequence == 7, "v26 jadi Pyromaniac Seq.7, api terbuka")
 	# tidur checkpoint (koin menang) sebelum boss
 	_coin_flip("save"); _pick_coin("lentera"); coin_phase = "result"; coin_won = true; _resolve_coin()
-	_check(int(meta["checkpoint"].get("v", 0)) == 112, "v34 checkpoint tidur versi 34")
+	_check(int(meta["checkpoint"].get("v", 0)) == 113, "v34 checkpoint tidur versi 34")
 	# boss -> kunci; api dipakai di battle boss
 	var boss26: Dictionary = {}
 	for e26 in enemies:
@@ -13225,7 +13610,7 @@ func _run_autotest() -> void:
 					var foe_count27 := enemies.size()
 					var dmg27 := float(enemies[0].get("dmg", 0.0))
 					_save_checkpoint()
-					_check(int(meta["checkpoint"].get("v", 0)) == 112, "v33 checkpoint versi 34 " + diff27)
+					_check(int(meta["checkpoint"].get("v", 0)) == 113, "v33 checkpoint versi 34 " + diff27)
 					difficulty = "santai" if diff27 != "santai" else "hangus"; run_ng = 0
 					_check(_load_checkpoint() and difficulty == diff27 and run_ng == ng27 and sequence == seqs27[ri27 % 4], "v27 round-trip diff/NG/Seq " + diff27 + " NG" + str(ng27) + " seed" + str(seed27))
 					_check(enemies.size() == foe_count27 and absf(float(enemies[0].get("dmg", 0.0)) - dmg27) < 0.01, "v27 round-trip musuh tanpa skala ganda " + diff27 + " NG" + str(ng27))
@@ -13303,7 +13688,7 @@ func _run_autotest() -> void:
 	# checkpoint deterred round-trip + fuzz tipe
 	_reset_run(); state = "explore"; enemies[0]["deterred"] = 2
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint() and int(enemies[0].get("deterred", 0)) == 2, "v28 checkpoint 28 deterred round-trip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint() and int(enemies[0].get("deterred", 0)) == 2, "v28 checkpoint 28 deterred round-trip")
 	meta["checkpoint"] = {"v": 28, "foes": [{"kind": "guard", "name": "Penjaga Tudor", "deterred": "gentar", "provoked": "x"}]}
 	_check(_load_checkpoint() and int(enemies[0].get("deterred", -1)) == 0, "v28 fuzz deterred string disanitasi")
 	# v29: checkpoint v28 lama tetap termigrasi (fixture di atas v28).
@@ -13538,7 +13923,7 @@ func _run_autotest() -> void:
 			pick35 += 1
 	_check(pick35 >= 3, "v35 persediaan jalan buntu terdaftar")
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 112, "v36 checkpoint versi 36")
+	_check(int(meta["checkpoint"].get("v", 0)) == 113, "v36 checkpoint versi 36")
 	meta["checkpoint"] = {"v": 35, "x": pos.x, "y": pos.y}
 	_check(_load_checkpoint(), "v36 checkpoint v35 termigrasi")
 	# ===== v36 perluasan+balance: sayap barat-daya, garam, ending 10 =====
@@ -13609,7 +13994,7 @@ func _run_autotest() -> void:
 	# checkpoint v36 roundtrip garam/isolasi + migrasi v35 spawn roster baru
 	_reset_run(); state = "explore"; items["garam"] = 3; isolasi_done = true; pos = Vector2(28.5 * TILE, 40.5 * TILE)
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint() and items["garam"] == 3 and isolasi_done, "v37 checkpoint roundtrip garam/isolasi")
+	_check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint() and items["garam"] == 3 and isolasi_done, "v37 checkpoint roundtrip garam/isolasi")
 	meta["checkpoint"] = {"v": 35, "x": _marker("S").x, "y": _marker("S").y, "foes": []}
 	_check(_load_checkpoint(), "v36 checkpoint v35 kosong termigrasi")
 	var names36 := {}
@@ -13691,7 +14076,7 @@ func _run_autotest() -> void:
 	items["daun"] = 1; _interact(); _dialog_action("dlg:isolasi_daun")
 	_check(items["daun"] == 1 and int(items["minyak"]) == minyak38 + 1, "v38 quest daun hadiah tidak dobel")
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint() and str(choices.get("isolasi2", "")) == "daun", "v38 checkpoint quest isolasi2 roundtrip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint() and str(choices.get("isolasi2", "")) == "daun", "v38 checkpoint quest isolasi2 roundtrip")
 	meta["checkpoint"] = {"v": 37, "x": _marker("S").x, "y": _marker("S").y, "foes": [{"kind": "sipir_isolasi", "name": "Sipir Isolasi", "dmg": 10.85, "x": 24.5 * TILE, "y": 40.5 * TILE, "alive": true, "limbs": {"torso": 40.0}}], "choices": {"isolasi": "roti"}}
 	_check(_load_checkpoint() and str(choices.get("isolasi", "")) == "roti", "v38 checkpoint v37 termigrasi")
 	# ===== v39 bust gambar-ulang + Sel Dengar =====
@@ -13738,7 +14123,7 @@ func _run_autotest() -> void:
 	_check(_epilogue().contains("Pendengar") and _epilogue().contains("ketukan"), "v39 epilog ritme+ketuk tercatat")
 	# checkpoint v39 roundtrip choices baru + migrasi v38
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint() and str(choices.get("ritme", "")) == "kain" and str(choices.get("dengar", "")) == "ketuk", "v39 checkpoint quest Sel Dengar roundtrip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint() and str(choices.get("ritme", "")) == "kain" and str(choices.get("dengar", "")) == "ketuk", "v39 checkpoint quest Sel Dengar roundtrip")
 	meta["checkpoint"] = {"v": 38, "x": _marker("S").x, "y": _marker("S").y, "foes": [], "choices": {"isolasi": "roti"}}
 	_check(_load_checkpoint() and str(choices.get("isolasi", "")) == "roti", "v39 checkpoint v38 termigrasi")
 	# ===== v40 visual+animasi telegraf/serangan =====
@@ -13756,7 +14141,7 @@ func _run_autotest() -> void:
 	_do_guard()
 	_check(state == "battle", "v40 JAGA saat telegraf tetap battle")
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v40 checkpoint roundtrip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v40 checkpoint roundtrip")
 	meta["checkpoint"] = {"v": 39, "x": _marker("S").x, "y": _marker("S").y, "foes": [], "choices": {"ritme": "kain"}}
 	_check(_load_checkpoint() and str(choices.get("ritme", "")) == "kain", "v40 checkpoint v39 termigrasi")
 	# ===== v41 riset/balance/bug hunt semua rute =====
@@ -13801,7 +14186,7 @@ func _run_autotest() -> void:
 	_save_checkpoint()
 	meta["checkpoint"] = {"v": 40, "x": _marker("S").x, "y": _marker("S").y, "foes": [], "choices": {"dengar": "diam"}}
 	_check(_load_checkpoint() and str(choices.get("dengar", "")) == "diam", "v41 checkpoint v40 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112, "v41 checkpoint v41")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113, "v41 checkpoint v41")
 	# ===== v42 pendengar khusus + tab/skill tree HP rapi =====
 	_reset_run(); state = "explore"
 	for k42 in ["pendengar_explore_sheet", "pendengar_portrait", "pendengar_portrait_waspada", "pendengar_portrait_lelah"]:
@@ -13829,7 +14214,7 @@ func _run_autotest() -> void:
 	_save_checkpoint()
 	meta["checkpoint"] = {"v": 41, "x": _marker("S").x, "y": _marker("S").y, "foes": [], "choices": {"ritme": "kain"}}
 	_check(_load_checkpoint() and str(choices.get("ritme", "")) == "kain", "v42 checkpoint v41 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112, "v42 checkpoint v42")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113, "v42 checkpoint v42")
 	# ===== v43 poles visual + animasi halus =====
 	_check(_lunge_curve(0.10) < 0.0, "v43 terjang antisipasi mundur dulu")
 	_check(_lunge_curve(0.50) > 0.95, "v43 terjang puncak di jendela kontak")
@@ -13848,7 +14233,7 @@ func _run_autotest() -> void:
 	_save_checkpoint()
 	meta["checkpoint"] = {"v": 42, "x": _marker("S").x, "y": _marker("S").y, "foes": [], "choices": {"ritme": "kain"}}
 	_check(_load_checkpoint() and str(choices.get("ritme", "")) == "kain", "v43 checkpoint v42 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112, "v43 checkpoint v43")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113, "v43 checkpoint v43")
 	# ===== v44 Ruang Jamur + item/quest/dokumen/musuh + bug hunt =====
 	_reset_run(); state = "explore"
 	_check(_tile(38, 37) == "+" and _tile(36, 37) == "." and _tile(41, 37) == "." and _tile(36, 38) == "." and _tile(35, 38) == "#" and _tile(41, 38) == "#", "v44 denah Ruang Jamur pintu+lantai+dinding")
@@ -13913,10 +14298,10 @@ func _run_autotest() -> void:
 	if state == "battle": _end_battle()
 	# checkpoint v44 roundtrip + migrasi v43 tanpa item jamur
 	items["jamur"] = 2; choices["jamur"] = "pendengar"; _save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint() and int(items["jamur"]) == 2 and str(choices.get("jamur", "")) == "pendengar", "v44 checkpoint jamur roundtrip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint() and int(items["jamur"]) == 2 and str(choices.get("jamur", "")) == "pendengar", "v44 checkpoint jamur roundtrip")
 	meta["checkpoint"] = {"v": 43, "x": _marker("S").x, "y": _marker("S").y, "foes": [], "items": {"roti": 1}, "choices": {"ritme": "kain"}}
 	_check(_load_checkpoint() and int(items.get("jamur", 0)) == 0, "v44 checkpoint v43 tanpa jamur termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112, "v44 checkpoint v44")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113, "v44 checkpoint v44")
 	# ===== v45 poles visual/UI: label fade murni gambar, save/api utuh =====
 	_reset_run(); state = "explore"; companion = true
 	_check(_label_fade(100.0, false) == 1.0 and _label_fade(400.0, false) == 0.0 and _label_fade(400.0, true) > 0.0 and _label_fade(500.0, true) == 0.0, "v45 label fade jarak konsumabel vs penting")
@@ -13924,7 +14309,7 @@ func _run_autotest() -> void:
 	_float_dmg("-9", Vector2(500, 240), CREAM)
 	_check(state == "battle" and dmg_floats.size() > 0, "v45 battle damage float terdaftar")
 	_end_battle(); body = body_max; hero_flash = 0.0; dmg_floats.clear()
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v45 checkpoint v45 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v45 checkpoint v45 roundtrip")
 	# ===== v46 Ruang Arang + abu/quest/dokumen/musuh + bug hunt =====
 	_reset_run(); state = "explore"
 	_check(_tile(43, 35) == "+" and _tile(47, 35) == "+" and _tile(45, 34) == "." and _tile(43, 34) == "#" and _tile(47, 36) == "#", "v46 denah Ruang Arang pintu+lantai+dinding")
@@ -13986,10 +14371,10 @@ func _run_autotest() -> void:
 	# checkpoint v46 roundtrip blinded+abu + migrasi v45 tanpa abu
 	_reset_run(); state = "explore"; items["abu"] = 2; choices["arang"] = "pendengar"; enemies[0]["blinded"] = 2
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint() and int(items["abu"]) == 2 and int(enemies[0].get("blinded", 0)) == 2, "v46 checkpoint abu+blinded roundtrip")
+	_check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint() and int(items["abu"]) == 2 and int(enemies[0].get("blinded", 0)) == 2, "v46 checkpoint abu+blinded roundtrip")
 	meta["checkpoint"] = {"v": 45, "items": {"roti": 1}}
 	_check(_load_checkpoint() and int(items.get("abu", 0)) == 0, "v46 checkpoint v45 tanpa abu termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112, "v46 checkpoint v46")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113, "v46 checkpoint v46")
 	# ===== v47 balance + bug hunt semua rute/ending/musuh/skill + perf =====
 	# balance: poin skill + biaya sinkron def/act + lantai akurasi
 	_reset_run(); state = "explore"; beyonder = true; sequence = 6; digestion = 100.0; _set_evidence(6)
@@ -14081,7 +14466,7 @@ func _run_autotest() -> void:
 	_reset_run(); state = "explore"; pos = Vector2(45.5 * TILE, 35.5 * TILE)
 	_nearest_cache = _nearest_pickup()
 	_check(not _nearest_cache.is_empty() and str(_nearest_cache["kind"]) in ["abu", "dokumen"], "v47 cache pickup terdekat Ruang Arang")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v47 checkpoint v47 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v47 checkpoint v47 roundtrip")
 	# ===== v48 ranged/area =====
 	_reset_run(); state = "explore"; companion = false
 	var spec_ok48 := true
@@ -14133,7 +14518,7 @@ func _run_autotest() -> void:
 	_foe_turn_real()
 	_check(skill_fx != "sumbu" and battle_msg.contains("terikat"), "v48 terikat rantai membatalkan ranged")
 	_end_battle(); state = "explore"
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v48 checkpoint v48 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v48 checkpoint v48 roundtrip")
 	meta["checkpoint"] = {"v": 47, "items": {"abu": 1}}
 	_check(_load_checkpoint() and int(items["abu"]) == 1, "v48 checkpoint v47 termigrasi")
 	# ===== v49 quest tahap 4 + portrait dialog =====
@@ -14186,7 +14571,7 @@ func _run_autotest() -> void:
 	var dmg49b := body49b - body
 	_check(dmg49b <= 0.0 or dmg49 < dmg49b, "v49 Telinga Tudor mengurangi damage ranged (" + str(dmg49) + " < " + str(dmg49b) + ")")
 	_end_battle(); state = "explore"
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v49 checkpoint v49 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v49 checkpoint v49 roundtrip")
 	meta["checkpoint"] = {"v": 48, "items": {"jamur": 1}, "choices": {"ritme": "kain", "jamur": "pendengar", "arang": "pendengar", "dengar4": "selesai"}}
 	_check(_load_checkpoint() and _telinga_tudor(), "v49 checkpoint v48 termigrasi, Telinga Tudor terbaca")
 	# ===== v50 poles+balance+bug hunt+performa =====
@@ -14210,7 +14595,7 @@ func _run_autotest() -> void:
 	_check(_load_checkpoint() and not _telinga_tudor(), "v50 fuzz choices dengar4 angka ditolak")
 	meta["checkpoint"] = {"v": 49, "items": {"abu": 2}}
 	_check(_load_checkpoint() and int(items["abu"]) == 2, "v50 checkpoint v49 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v50 checkpoint v50 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v50 checkpoint v50 roundtrip")
 	# ===== v51 visual/animasi/UI =====
 	_check("telinga" in ICON_KINDS, "v51 ikon telinga terdaftar")
 	_check(_shadow_away51(Vector2(100, 100), Vector2(100, 100)) == Vector2.ZERO, "v51 bayangan di lentera tidak bergeser")
@@ -14224,7 +14609,7 @@ func _run_autotest() -> void:
 	_check(_hud_alerts51().is_empty(), "v51 tanpa buff/status chip kosong (tengah bersih)")
 	meta["checkpoint"] = {"v": 50, "choices": {"ritme": "kain", "jamur": "pendengar", "arang": "pendengar", "dengar4": "selesai"}}
 	_check(_load_checkpoint() and _telinga_tudor() and _hud_alerts51().size() == 1, "v51 checkpoint v50 termigrasi, chip terbaca")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v51 checkpoint v51 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v51 checkpoint v51 roundtrip")
 	# ===== v52 perluasan quest tahap 5 + dokumen ke-15 =====
 	_check(DOCS.size() == 21 and str(DOCS[14]["icon"]) == "telinga", "v52 dokumen ke-15 Nama yang tidak dicoret")
 	_reset_run(); state = "explore"; companion = false
@@ -14249,7 +14634,7 @@ func _run_autotest() -> void:
 	_check(_load_checkpoint() and not _nama_terakhir52(), "v52 fuzz choices dengar5 angka ditolak")
 	meta["checkpoint"] = {"v": 51, "choices": {"ritme": "kain", "jamur": "pendengar", "arang": "pendengar", "dengar4": "selesai", "dengar5": "selesai"}, "items": {"garam": 2}}
 	_check(_load_checkpoint() and _nama_terakhir52() and int(items["garam"]) == 2, "v52 checkpoint v51 termigrasi, Nama Terakhir terbaca")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v52 checkpoint v52 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v52 checkpoint v52 roundtrip")
 	# ===== v53 balance+bug hunt+performa =====
 	# save kontradiktif: satu keadaan menang, tanpa party hantu
 	meta["checkpoint"] = {"v": 52, "companion": true, "companion_hp": 34.0, "sela_dead": true, "sela_wraith": true, "banner": true, "banner_burned": true, "boss": true, "wraith": true}
@@ -14288,7 +14673,7 @@ func _run_autotest() -> void:
 	_check(_hud_alerts51().size() == 1, "v53 memo chip HUD berubah saat status berubah")
 	meta["checkpoint"] = {"v": 52, "choices": {"ritme": "kain", "jamur": "pendengar", "arang": "pendengar", "dengar4": "selesai", "dengar5": "selesai"}}
 	_check(_load_checkpoint() and _nama_terakhir52(), "v53 checkpoint v52 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v53 checkpoint v53 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v53 checkpoint v53 roundtrip")
 	# ===== v54 visual/animasi/UI/ikon/props =====
 	_check("rantai" in ICON_KINDS, "v54 ikon rantai terdaftar")
 	var cr54 := _chip_rect54(40.0, 10.0, 320.0, 844.0)
@@ -14308,7 +14693,7 @@ func _run_autotest() -> void:
 	_check(footprints54.size() == 24, "v54 cap jejak langkah 24")
 	meta["checkpoint"] = {"v": 53, "choices": {"ritme": "kain", "jamur": "pendengar", "arang": "pendengar", "dengar4": "selesai", "dengar5": "selesai"}}
 	_check(_load_checkpoint() and _nama_terakhir52(), "v54 checkpoint v53 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v54 checkpoint v54 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v54 checkpoint v54 roundtrip")
 	# ===== v55 perluasan Ruang Lilin + quest tahap 6 =====
 	_check(DOCS.size() == 21 and str(DOCS[15]["icon"]) == "candle", "v55 dokumen ke-16 catatan gudang lilin")
 	_reset_run()
@@ -14349,7 +14734,7 @@ func _run_autotest() -> void:
 	var nama55 := {}
 	for e55d in enemies: nama55[str(e55d["name"])] = true
 	_check(nama55.has("Penjaga Lilin") and int(items["lilin"]) == 0, "v55 roster lama men-spawn Penjaga Lilin, lilin default 0")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v57 checkpoint roundtrip (cek lama)")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v57 checkpoint roundtrip (cek lama)")
 	# ===== v56 balance+bug hunt+performa+audit HP =====
 	# ekonomi lilin: 3 bundel dunia, 1 untuk quest tahap 6, sisa 2
 	_reset_run()
@@ -14393,7 +14778,7 @@ func _run_autotest() -> void:
 	_check(str(_chain_cache56["key"]) == "30,55,30,42" and ct56c.size() > 0, "v56 cache rantai berubah saat kamera pindah")
 	meta["checkpoint"] = {"v": 55, "choices": {"ritme": "kain", "jamur": "pendengar", "arang": "pendengar", "dengar4": "selesai", "dengar5": "selesai", "dengar6": "selesai"}, "items": {"lilin": 2}}
 	_check(_load_checkpoint() and str(choices.get("dengar6", "")) == "selesai" and int(items["lilin"]) == 2, "v56 checkpoint v55 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v57 checkpoint roundtrip (cek v56)")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v57 checkpoint roundtrip (cek v56)")
 	# ===== v57 visual/animasi/UI/ikon/props =====
 	var vp57 := Vector2(844, 390)
 	_check(_sign_alpha57(Rect2(352, 20, 140, 34), vp57) == 0.0, "v57 papan di bawah objective hilang")
@@ -14407,7 +14792,7 @@ func _run_autotest() -> void:
 	moving = false
 	meta["checkpoint"] = {"v": 56, "choices": {"ritme": "kain", "jamur": "pendengar", "arang": "pendengar", "dengar4": "selesai", "dengar5": "selesai", "dengar6": "selesai"}, "items": {"lilin": 2}}
 	_check(_load_checkpoint() and str(choices.get("dengar6", "")) == "selesai" and int(items["lilin"]) == 2, "v57 checkpoint v56 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v57 checkpoint v57 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v57 checkpoint v57 roundtrip")
 	# ===== v58 perluasan Lonceng Terakhir + dokumen 17 =====
 	_reset_run()
 	_check(DOCS.size() == 21 and str(DOCS[16]["icon"]) == "lonceng", "v58 dokumen ke-17 catatan lonceng lilin")
@@ -14435,7 +14820,7 @@ func _run_autotest() -> void:
 	_check(_load_checkpoint() and str(choices.get("dengar7", "")) == "selesai", "v58 checkpoint v57 termigrasi, dengar7 utuh")
 	meta["checkpoint"] = {"v": 57, "choices": {"dengar7": 123}}
 	_check(_load_checkpoint() and str(choices.get("dengar7", "")) != "selesai", "v58 fuzz dengar7 angka ditolak")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v58 checkpoint v58 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v58 checkpoint v58 roundtrip")
 	# ===== v59 balance+bug hunt+performa+audit HP =====
 	# rantai quest kontradiktif gugur berjenjang
 	meta["checkpoint"] = {"v": 58, "choices": {"dengar7": "selesai"}}
@@ -14451,14 +14836,14 @@ func _run_autotest() -> void:
 	_check(_sign_alpha57(Rect2(352, 190, 140, 34), Vector2(844, 390)) > 0.9, "v59 papan tengah tetap terbaca sesudah optimasi")
 	meta["checkpoint"] = {"v": 58, "choices": {"ritme": "kain", "jamur": "pendengar", "arang": "pendengar", "dengar4": "selesai", "dengar5": "selesai", "dengar6": "selesai", "dengar7": "selesai"}, "docs": 19}
 	_check(_load_checkpoint() and docs_read == 19, "v59 checkpoint v58 termigrasi dokumen 17")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v59 checkpoint v59 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v59 checkpoint v59 roundtrip")
 	# ===== v60 visual/animasi/UI =====
 	_check(_rim_alpha60(0.0) > 0.55 and _rim_alpha60(215.0) > 0.25 and _rim_alpha60(430.0) == 0.0 and _rim_alpha60(900.0) == 0.0, "v60 rim lentera meluruh menurut jarak, hilang di gelap")
 	_check(_pickup_ring60("evidence") and _pickup_ring60("prop_lonceng") and not _pickup_ring60("roti"), "v60 cincin denyut hanya pickup penting")
 	_check("sumbu" in ICON_KINDS, "v60 ikon sumbu terdaftar satu keluarga")
 	meta["checkpoint"] = {"v": 59, "items": {"lilin": 2}}
 	_check(_load_checkpoint() and int(items["lilin"]) == 2, "v60 checkpoint v59 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v60 checkpoint v60 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v60 checkpoint v60 roundtrip")
 	# ===== v61 perluasan Ruang Cuci Bawah =====
 	_reset_run()
 	_check(DOCS.size() == 21 and str(DOCS[17]["title"]) == "Catatan bak cuci", "v61 dokumen ke-18 catatan bak cuci append-akhir")
@@ -14473,7 +14858,7 @@ func _run_autotest() -> void:
 	_interact(); _check(bleed_stage == 1 and mind == 56.0, "v61 bak cuci tidak dobel sebelum tidur")
 	meta["checkpoint"] = {"v": 60, "choices": {"cuci": "luka"}, "docs": 19}
 	_check(_load_checkpoint() and str(choices.get("cuci", "")) == "luka" and docs_read == 19, "v61 checkpoint v60 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v61 checkpoint v61 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v61 checkpoint v61 roundtrip")
 	# ===== v62 balance+bug hunt+performa+audit HP =====
 	# balance bak: maks 1x per tidur (3 tidur TUDOR + awal = 4x):
 	# perdarahan -1 tahap/0, infeksi tidak turun tahap, pikiran
@@ -14486,14 +14871,14 @@ func _run_autotest() -> void:
 	var w62a := _zone_weather("Ruang Cuci Bawah")
 	_check(str(w62a["label"]) == "air bak cuci" and _zone_weather("Ruang Cuci Bawah") == w62a and _weather_memo62.has("Ruang Cuci Bawah"), "v62 memo cuaca zona Ruang Cuci")
 	_check(str(_zone_weather("Zona Ngawur62")["kind"]) == "debu", "v62 cuaca zona tak dikenal jatuh ke debu koridor")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v62 checkpoint v62 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v62 checkpoint v62 roundtrip")
 	# ===== v63 visual/animasi/UI =====
 	_check(absf(_portrait_breath63()) <= 2.0, "v63 napas portrait dialog maks 2px")
 	_check("bak" in ICON_KINDS and str(DOCS[17]["icon"]) == "bak", "v63 ikon bak terdaftar + dokumen 18 memakainya")
 	_check(_rim_alpha60(120.0) > _rim_alpha60(300.0), "v63 rim lentera tetap meluruh sesudah dikecilkan")
 	meta["checkpoint"] = {"v": 62, "docs": 19}
 	_check(_load_checkpoint() and docs_read == 19, "v63 checkpoint v62 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v63 checkpoint v63 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v63 checkpoint v63 roundtrip")
 	# ===== v64 perluasan timbangan nasib =====
 	_reset_run()
 	_check(DOCS.size() == 21 and str(DOCS[18]["title"]) == "Catatan timbangan bawah", "v64 dokumen ke-19 catatan timbangan append-akhir")
@@ -14512,7 +14897,7 @@ func _run_autotest() -> void:
 	_check(mind == 54.0 and madness == 25.0 and str(choices.get("timbang", "")) == "utang", "v64 timbang tanpa perak: utang nama pikiran+4 madness+5")
 	meta["checkpoint"] = {"v": 63, "choices": {"timbang": "utang"}, "docs": 19}
 	_check(_load_checkpoint() and str(choices.get("timbang", "")) == "utang" and docs_read == 19, "v64 checkpoint v63 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v64 checkpoint v64 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v64 checkpoint v64 roundtrip")
 	# ===== v65 balance+bug hunt+performa+audit HP =====
 	# ekonomi perak: sumber dunia/quest/loot banyak, timbangan
 	# hanya 1 perak sekali per run untuk madness-8 — murah tapi
@@ -14524,7 +14909,7 @@ func _run_autotest() -> void:
 	_check(_load_checkpoint() and str(choices.get("timbang", "")) == "perak" and docs_read == 19, "v65 choices sah dipertahankan, migrasi v64")
 	var sw65 := _sign_w65("RUANG CUCI")
 	_check(sw65 > 60.0 and _sign_w65("RUANG CUCI") == sw65 and _sign_w_memo65.has("RUANG CUCI"), "v65 memo lebar papan nama")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v65 checkpoint v65 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v65 checkpoint v65 roundtrip")
 	# ===== v66 visual/animasi/UI =====
 	_reset_run(); choices["timbang"] = "utang"
 	var alerts66 := _hud_alerts51()
@@ -14540,7 +14925,7 @@ func _run_autotest() -> void:
 	_check(_zone_at(Vector2(4.5 * TILE, 40.5 * TILE)) == "Ruang Cuci Bawah", "v66 lantai cuci di zona yang benar")
 	meta["checkpoint"] = {"v": 65, "choices": {"timbang": "utang"}}
 	_check(_load_checkpoint() and str(choices.get("timbang", "")) == "utang", "v66 checkpoint v65 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v66 checkpoint v66 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v66 checkpoint v66 roundtrip")
 	# ===== v67 perluasan Sipir Cuci + pencapaian =====
 	_reset_run()
 	var sipir67: Dictionary = {}
@@ -14548,7 +14933,7 @@ func _run_autotest() -> void:
 		if str(e67["name"]) == "Sipir Cuci": sipir67 = e67
 	_check(not sipir67.is_empty() and str(sipir67["kind"]) == "sipir" and _can_stand(sipir67["pos"]), "v67 Sipir Cuci ada di Ruang Cuci, tile lantai")
 	_check(_zone_at(sipir67["pos"]) == "Ruang Cuci Bawah", "v67 Sipir Cuci di zona Ruang Cuci")
-	_check(ACHIEVEMENTS.size() == 29, "v67 21 pencapaian + v70 Nama Lunas")
+	_check(ACHIEVEMENTS.size() == 31, "v67 21 pencapaian + v70 Nama Lunas")
 	meta["achievements"] = []
 	choices = {"dengar7": "selesai", "cuci": "luka"}; _check_achievements()
 	_check("pendengar_tuntas" in meta["achievements"] and "bak_garam" in meta["achievements"], "v67 pencapaian Pendengar Tuntas + Bak Garam terbuka")
@@ -14558,7 +14943,7 @@ func _run_autotest() -> void:
 	for e67b in enemies:
 		if str(e67b["name"]) == "Sipir Cuci": ada67 = true
 	_check(ada67, "v67 roster checkpoint lama men-spawn Sipir Cuci")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v67 checkpoint v67 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v67 checkpoint v67 roundtrip")
 	# ===== v68 balance+bug hunt+performa+audit HP penutup =====
 	# skala Sipir Cuci 1,35: di atas Penjaga Arang 1,22 (jaga
 	# sumber daya) di bawah Sipir Isolasi 1,55 (jaga ending).
@@ -14579,7 +14964,7 @@ func _run_autotest() -> void:
 	_check(_weather_memo62.size() <= 40 and _sign_w_memo65.size() <= 40, "v68 memo cuaca/papan terbatas")
 	meta["checkpoint"] = {"v": 67, "docs": 19, "choices": {"timbang": "perak"}}
 	_check(_load_checkpoint() and docs_read == 19, "v68 checkpoint v67 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v68 checkpoint v68 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v68 checkpoint v68 roundtrip")
 	# ===== v69 visual/animasi/UI panah waspada =====
 	_check(_alert_arrow69(Vector2(400, 200), Vector2(844, 390)) == Vector2.INF, "v69 musuh terlihat tidak ditunjuk panah")
 	var ap69 := _alert_arrow69(Vector2(1400, -200), Vector2(844, 390))
@@ -14588,7 +14973,7 @@ func _run_autotest() -> void:
 	_check(ap69b.x >= 34.0 and ap69b.y <= 356.0, "v69 panah waspada sudut berlawanan aman")
 	meta["checkpoint"] = {"v": 68, "docs": 19}
 	_check(_load_checkpoint() and docs_read == 19, "v69 checkpoint v68 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v69 checkpoint v69 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v69 checkpoint v69 roundtrip")
 	# ===== v70 perluasan utang lunas + pencapaian =====
 	_reset_run(); choices["timbang"] = "utang"; items["garam"] = 1; mind = 50.0; madness = 20.0
 	for p70 in pickups:
@@ -14609,7 +14994,7 @@ func _run_autotest() -> void:
 	_check(str(choices.get("timbang", "")) == "utang" and mind == 50.0, "v70 utang tanpa garam tidak lunas, tidak dihukum dobel")
 	meta["checkpoint"] = {"v": 69, "choices": {"timbang": "lunas"}}
 	_check(_load_checkpoint() and str(choices.get("timbang", "")) == "lunas", "v70 checkpoint v69 + lunas dipertahankan")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v70 checkpoint v70 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v70 checkpoint v70 roundtrip")
 	# ===== v71 balance+bug hunt+performa+audit HP =====
 	# jalur perak: -1 perak, pikiran+10, madness-8 sekali.
 	# jalur utang->lunas: pikiran+4+6=10, madness+5-6=-1, -1 garam.
@@ -14625,7 +15010,7 @@ func _run_autotest() -> void:
 	meta["checkpoint"] = {"v": 70, "choices": {"timbang": "lunas"}, "docs": 19}
 	_check(_load_checkpoint() and str(choices.get("timbang", "")) == "lunas" and docs_read == 19, "v71 migrasi v70 lunas sah dipertahankan")
 	_check(_weather_memo62.size() <= 40 and _sign_w_memo65.size() <= 40, "v71 memo performa tetap terbatas")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v71 checkpoint v71 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v71 checkpoint v71 roundtrip")
 	# ===== v72 visual props/ikon/lingkungan =====
 	_check("lunas" in ICON_KINDS, "v72 ikon lunas terdaftar satu keluarga")
 	var ik72 := ""
@@ -14634,7 +15019,7 @@ func _run_autotest() -> void:
 	_check(ik72 == "lunas", "v72 pencapaian Nama Lunas memakai ikon lunas")
 	meta["checkpoint"] = {"v": 71, "choices": {"timbang": "lunas"}}
 	_check(_load_checkpoint() and str(choices.get("timbang", "")) == "lunas", "v72 checkpoint v71 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v72 checkpoint v72 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v72 checkpoint v72 roundtrip")
 	# ===== v73 perluasan prop bisik sumur =====
 	_reset_run()
 	var bisik73: Dictionary = {}
@@ -14652,7 +15037,7 @@ func _run_autotest() -> void:
 	_check("bisik" in ICON_KINDS and _epilogue().contains("Bisikan Sumur Bawah"), "v73 ikon bisik + epilog terbaca")
 	meta["checkpoint"] = {"v": 72, "choices": {"bisik": "dengar"}}
 	_check(_load_checkpoint() and str(choices.get("bisik", "")) == "dengar", "v73 checkpoint v72 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v73 checkpoint v73 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v73 checkpoint v73 roundtrip")
 	# ===== v74 balance+bug hunt+performa+audit HP =====
 	# bisik maks 4x seumur run TUDOR (awal + 3 tidur): biasa
 	# pikiran +32/madness +12; Telinga +40/-16 sesudah quest
@@ -14663,15 +15048,15 @@ func _run_autotest() -> void:
 	meta["checkpoint"] = {"v": 73, "prop_used": {"bisik": true}, "choices": {"bisik": "dengar"}}
 	_check(_load_checkpoint() and bool(prop_used.get("bisik", false)) and str(choices.get("bisik", "")) == "dengar", "v74 bisik sah dipertahankan checkpoint")
 	_check(_weather_memo62.size() <= 40 and _sign_w_memo65.size() <= 40, "v74 memo performa terbatas")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v74 checkpoint v74 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v74 checkpoint v74 roundtrip")
 	# ===== v75 visual/animasi/UI =====
 	_check(_pickup_ring60("prop_bak") and _pickup_ring60("prop_timbang") and _pickup_ring60("prop_bisik") and not _pickup_ring60("roti"), "v75 cincin denyut prop berisiko, bukan konsumabel")
 	_check(_breath_alpha75(PI * 0.5) > 0.15 and _breath_alpha75(-PI * 0.5) == 0.0, "v75 napas dingin berdenyut alpha kecil")
 	meta["checkpoint"] = {"v": 74, "docs": 19}
 	_check(_load_checkpoint() and docs_read == 19, "v75 checkpoint v74 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v75 checkpoint v75 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v75 checkpoint v75 roundtrip")
 	# ===== v76 perluasan pencapaian Nama Utuh =====
-	_check(ACHIEVEMENTS.size() == 29, "v76 23 pencapaian")
+	_check(ACHIEVEMENTS.size() == 31, "v76 23 pencapaian")
 	meta["achievements"] = []
 	choices = {"dengar7": "selesai", "cuci": "luka", "timbang": "utang"}; _check_achievements()
 	_check(not ("nama_utuh" in meta["achievements"]), "v76 utang belum beres: Nama Utuh terkunci")
@@ -14682,7 +15067,7 @@ func _run_autotest() -> void:
 	_check("nama_utuh" in meta["achievements"], "v76 jalur perak juga Nama Utuh")
 	meta["checkpoint"] = {"v": 75, "choices": {"timbang": "perak", "cuci": "luka", "dengar7": "selesai"}}
 	_check(_load_checkpoint() and str(choices.get("timbang", "")) == "perak", "v76 checkpoint v75 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v76 checkpoint v76 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v76 checkpoint v76 roundtrip")
 	# ===== v77 balance+bug hunt+performa+audit HP penutup =====
 	meta["checkpoint"] = {"v": 76, "choices": {"timbang": 77, "cuci": true, "bisik": ["dengar"], "dengar7": "ngawur"}, "docs": 999}
 	_check(_load_checkpoint() and docs_read == DOCS.size(), "v77 fuzz final dokumen diklamp")
@@ -14693,13 +15078,13 @@ func _run_autotest() -> void:
 	_check(_weather_memo62.size() <= 40 and _sign_w_memo65.size() <= 40, "v77 memo performa terbatas final")
 	meta["checkpoint"] = {"v": 76, "choices": {"timbang": "lunas", "cuci": "luka", "bisik": "dengar", "dengar7": "selesai"}, "docs": 19}
 	_check(_load_checkpoint() and str(choices.get("timbang", "")) == "lunas" and docs_read == 19, "v77 checkpoint v76 termigrasi, jejak nama utuh dipertahankan")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v77 checkpoint v77 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v77 checkpoint v77 roundtrip")
 	# ===== v78 visual lingkungan/karakter =====
 	_check(_ukiran_alpha78(0.0, true) > _ukiran_alpha78(0.0, false) + 0.25, "v78 ukiran kapur menyala sesudah bisik didengar")
 	_check(_ukiran_alpha78(PI * 0.5, false) <= 0.35 and _ukiran_alpha78(-PI * 0.5, true) >= 0.40, "v78 ukiran denyut terbatas, tidak menyilaukan HP")
 	meta["checkpoint"] = {"v": 77, "choices": {"bisik": "dengar"}, "docs": 19}
 	_check(_load_checkpoint() and str(choices.get("bisik", "")) == "dengar", "v78 checkpoint v77 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v78 checkpoint v78 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v78 checkpoint v78 roundtrip")
 	# ===== v79 papan nama + dokumen 20 =====
 	_check(DOCS.size() == 21 and str(DOCS[19]["title"]) == "Catatan papan nama" and "papan" in ICON_KINDS, "v79 dokumen ke-20 + ikon papan")
 	var papan79 := false
@@ -14714,7 +15099,7 @@ func _run_autotest() -> void:
 	_check(_epilogue().contains("Papan nama ruang cuci"), "v79 epilog papan nama")
 	meta["checkpoint"] = {"v": 78, "choices": {"papan": "ngawur"}, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "" and docs_read == 21, "v79 fuzz choices papan gugur, dokumen 20 utuh")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v79 checkpoint v79 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v79 checkpoint v79 roundtrip")
 	# ===== v80 balance+bug hunt+performa+audit HP =====
 	_check(6 < 8 * 4 and 2 > 0, "v80 audit papan sekali +6/+2 di bawah bisik berulang, bukan farm")
 	meta["checkpoint"] = {"v": 79, "choices": {"papan": 80, "bisik": true, "timbang": ["lunas"]}, "docs": 999}
@@ -14723,16 +15108,16 @@ func _run_autotest() -> void:
 	meta["checkpoint"] = {"v": 79, "choices": {"papan": "baca"}, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "baca", "v80 papan sah dipertahankan migrasi v79")
 	_check(_weather_memo62.size() <= 40 and _sign_w_memo65.size() <= 40, "v80 memo performa terbatas")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v80 checkpoint v80 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v80 checkpoint v80 roundtrip")
 	# ===== v81 visual props/ikon/UI =====
 	_check(_pickup_ring60("prop_papan") and not _pickup_ring60("kain"), "v81 cincin denyut prop papan, bukan konsumabel")
 	_check(_papan_alpha81(true, 0.0) < _papan_alpha81(false, 0.0) - 0.3, "v81 coretan papan memudar sesudah dibaca")
 	_check(_papan_alpha81(true, PI * 0.5) <= 0.60 and _papan_alpha81(false, -PI * 0.5) >= 0.80, "v81 alpha papan terbatas terbaca HP")
 	meta["checkpoint"] = {"v": 80, "choices": {"papan": "baca"}, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "baca", "v81 checkpoint v80 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v81 checkpoint v81 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v81 checkpoint v81 roundtrip")
 	# ===== v82 pencapaian Nama Terbaca =====
-	_check(ACHIEVEMENTS.size() == 29, "v82 24 pencapaian")
+	_check(ACHIEVEMENTS.size() == 31, "v82 24 pencapaian")
 	meta["achievements"] = []
 	choices = {"papan": "baca"}; _check_achievements()
 	_check(not ("nama_terbaca" in meta["achievements"]), "v82 papan saja belum Nama Terbaca")
@@ -14740,7 +15125,7 @@ func _run_autotest() -> void:
 	_check("nama_terbaca" in meta["achievements"], "v82 papan + bisik membuka Nama Terbaca")
 	meta["checkpoint"] = {"v": 81, "choices": {"papan": "baca", "bisik": "dengar"}, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "baca", "v82 checkpoint v81 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v82 checkpoint v82 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v82 checkpoint v82 roundtrip")
 	# ===== v83 balance+bug hunt+performa+audit HP =====
 	_check(2 + 3 == 5 and 2 - 4 == -2, "v83 audit biaya papan+bisik madness +5 biasa, -2 Telinga Tudor")
 	meta["checkpoint"] = {"v": 82, "choices": {"papan": 83, "bisik": ["dengar"]}, "docs": 999}
@@ -14751,13 +15136,13 @@ func _run_autotest() -> void:
 	_check(_weather_memo62.size() <= 40 and _sign_w_memo65.size() <= 40, "v83 memo performa terbatas")
 	meta["checkpoint"] = {"v": 82, "choices": {"papan": "baca", "bisik": "dengar"}, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("bisik", "")) == "dengar", "v83 checkpoint v82 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v83 checkpoint v83 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v83 checkpoint v83 roundtrip")
 	# ===== v84 visual animasi papan =====
 	_check(absf(_papan_sway84(PI * 0.5)) <= 3.0 and _papan_sway84(0.0) == 0.0, "v84 ayunan papan maks 3px label terbaca")
 	_check(_papan_sway84(PI * 0.5) > 2.9 and _papan_sway84(-PI * 0.5) < -2.9, "v84 ayunan papan dua arah rantai")
 	meta["checkpoint"] = {"v": 83, "choices": {"papan": "baca"}, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "baca", "v84 checkpoint v83 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v84 checkpoint v84 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v84 checkpoint v84 roundtrip")
 	# ===== v85 tulis nama di papan =====
 	_reset_run(); state = "explore"; pos = Vector2(4.5 * TILE, 41.5 * TILE); choices = {"papan": "baca"}; items["garam"] = 0; mind = 50.0; madness = 20.0
 	_interact()
@@ -14769,7 +15154,7 @@ func _run_autotest() -> void:
 	_check(_epilogue().contains("tertulis dengan garam"), "v85 epilog nama tertulis")
 	meta["checkpoint"] = {"v": 84, "choices": {"papan": "tulis"}, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "tulis", "v85 checkpoint v84 termigrasi, tulis sah")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v85 checkpoint v85 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v85 checkpoint v85 roundtrip")
 	# ===== v86 penutup siklus 45-53 =====
 	meta["checkpoint"] = {"v": 85, "choices": {"papan": 86, "bisik": true, "timbang": ["lunas"], "cuci": 1.5, "dengar7": "ngawur"}, "docs": 999}
 	_check(_load_checkpoint() and docs_read == 21, "v86 fuzz final dokumen diklamp 20")
@@ -14780,14 +15165,14 @@ func _run_autotest() -> void:
 	_check(not _achieve("nama_ngawur86") and _weather_memo62.size() <= 40 and _sign_w_memo65.size() <= 40, "v86 pencapaian tak dikenal ditolak, memo terbatas")
 	meta["checkpoint"] = {"v": 85, "choices": {"papan": "tulis", "bisik": "dengar", "cuci": "luka", "timbang": "lunas", "dengar7": "selesai"}, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "tulis" and docs_read == 21, "v86 checkpoint v85 termigrasi, jejak nama dipertahankan")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v86 checkpoint v86 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v86 checkpoint v86 roundtrip")
 	# ===== v87 visual baris kedua papan =====
 	choices = {}; _check(_papan_baris87() == 0, "v87 papan belum dibaca nol baris utuh")
 	choices = {"papan": "baca"}; _check(_papan_baris87() == 0, "v87 papan dibaca belum ada baris utuh")
 	choices = {"papan": "tulis"}; _check(_papan_baris87() == 1, "v87 namamu tertulis satu baris utuh, baris kedua kosong")
 	meta["checkpoint"] = {"v": 86, "choices": {"papan": "tulis"}, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "tulis" and _papan_baris87() == 1, "v87 checkpoint v86 termigrasi, baris kedua menunggu")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v87 checkpoint v87 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v87 checkpoint v87 roundtrip")
 	# ===== v88 tulis nama Sela =====
 	_reset_run(); state = "explore"; pos = Vector2(4.5 * TILE, 41.5 * TILE); choices = {"papan": "tulis"}; companion = true; sela_dead = false; items["garam"] = 0; sela_mind = 50.0; mind = 50.0; madness = 20.0
 	_interact()
@@ -14802,7 +15187,7 @@ func _run_autotest() -> void:
 	_check(str(choices.get("papan", "")) == "tulis" and items["garam"] == 1, "v88 sendiri tidak bisa menulis nama kedua")
 	meta["checkpoint"] = {"v": 87, "choices": {"papan": "berdua"}, "companion": true, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "berdua", "v88 checkpoint v87 termigrasi, berdua sah")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v88 checkpoint v88 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v88 checkpoint v88 roundtrip")
 	# ===== v89 balance+bug hunt nama berdua =====
 	_reset_run(); state = "explore"; pos = Vector2(4.5 * TILE, 41.5 * TILE); choices = {"papan": "tulis"}; companion = false; sela_dead = true; items["garam"] = 1; sela_mind = 50.0
 	_interact()
@@ -14817,13 +15202,13 @@ func _run_autotest() -> void:
 	_check(sela_mind == 100.0, "v89 pikiran Sela diklamp 100 saat tulis nama")
 	meta["checkpoint"] = {"v": 88, "choices": {"papan": "berdua", "bisik": "dengar"}, "companion": true, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "berdua", "v89 checkpoint v88 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v89 checkpoint v89 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v89 checkpoint v89 roundtrip")
 	# ===== v90 ikon + papan berdua =====
 	_check("berdua" in ICON_KINDS and "papan" in ICON_KINDS, "v90 ikon berdua satu keluarga papan")
 	choices = {"papan": "berdua"}; _check(_papan_baris87() == 2, "v90 papan berdua dua baris utuh")
 	meta["checkpoint"] = {"v": 89, "choices": {"papan": "berdua"}, "companion": true, "docs": 21}
 	_check(_load_checkpoint() and _papan_baris87() == 2, "v90 checkpoint v89 termigrasi, dua baris utuh")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v90 checkpoint v90 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v90 checkpoint v90 roundtrip")
 	# ===== v91 pencapaian Nama Berdua =====
 	meta["achievements"] = []; choices = {"papan": "tulis"}; _check_achievements()
 	_check(not ("nama_berdua" in meta["achievements"]), "v91 tulis sendiri belum membuka Nama Berdua")
@@ -14831,7 +15216,7 @@ func _run_autotest() -> void:
 	_check("nama_berdua" in meta["achievements"], "v91 dua nama tertulis membuka Nama Berdua")
 	meta["checkpoint"] = {"v": 90, "choices": {"papan": "berdua"}, "companion": true, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "berdua", "v91 checkpoint v90 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v91 checkpoint v91 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v91 checkpoint v91 roundtrip")
 	# ===== v92 animasi dua nama =====
 	_check(_papan_denyut92(PI * 0.5, 0) > 0.99 and _papan_denyut92(PI * 0.5, 1) < 0.66, "v92 denyut dua nama fase berlawanan")
 	_check(_papan_denyut92(0.0, 0) == _papan_denyut92(0.0, 1), "v92 denyut bertemu di tengah napas")
@@ -14842,7 +15227,7 @@ func _run_autotest() -> void:
 	_check(d92_ok, "v92 alpha denyut selalu 0,65..1,0 nama tidak pernah hilang")
 	meta["checkpoint"] = {"v": 91, "choices": {"papan": "berdua"}, "companion": true, "docs": 21}
 	_check(_load_checkpoint() and _papan_baris87() == 2, "v92 checkpoint v91 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v92 checkpoint v92 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v92 checkpoint v92 roundtrip")
 	# ===== v93 balance+bug hunt+performa+audit HP =====
 	meta["checkpoint"] = {"v": 92, "choices": {"papan": "berdua"}, "companion": false, "sela_dead": false, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "tulis", "v93 berdua tanpa Sela turun ke tulis")
@@ -14852,14 +15237,14 @@ func _run_autotest() -> void:
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "berdua", "v93 berdua dengan Sela menemani tetap sah")
 	_check(2 - 8 - 4 == -10 and 6 + 8 + 4 == 18, "v93 audit jalur papan penuh madness bersih -10 pikiran +18 berbiaya 2 garam")
 	_check(not _achieve("nama_berdua_ngawur93") and _weather_memo62.size() <= 40 and _sign_w_memo65.size() <= 40, "v93 pencapaian tak dikenal ditolak, memo terbatas")
-	_check(ACHIEVEMENTS.size() == 29, "v93 25 pencapaian audit HP Buku")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v93 checkpoint v93 roundtrip")
+	_check(ACHIEVEMENTS.size() == 31, "v93 25 pencapaian audit HP Buku")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v93 checkpoint v93 roundtrip")
 	# ===== v94 visual bak + jejak berdua =====
 	choices = {"papan": "berdua"}; _check(_papan_baris87() == 2, "v94 keadaan berdua untuk kain kedua + dua jalur garam")
 	choices = {"papan": "tulis"}; _check(_papan_baris87() == 1, "v94 tulis saja satu kain satu jalur")
 	meta["checkpoint"] = {"v": 93, "choices": {"papan": "berdua"}, "companion": true, "docs": 21}
 	_check(_load_checkpoint() and _papan_baris87() == 2, "v94 checkpoint v93 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v94 checkpoint v94 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v94 checkpoint v94 roundtrip")
 	# ===== v95 penutup siklus 54-62 =====
 	meta["checkpoint"] = {"v": 94, "choices": {"papan": 95, "bisik": true, "timbang": ["lunas"], "cuci": 1.5, "dengar7": "ngawur"}, "docs": 999}
 	_check(_load_checkpoint() and docs_read == 21, "v95 fuzz final dokumen diklamp 20")
@@ -14870,7 +15255,7 @@ func _run_autotest() -> void:
 	_check(not _achieve("nama_ngawur95") and _weather_memo62.size() <= 40 and _sign_w_memo65.size() <= 40, "v95 pencapaian tak dikenal ditolak, memo terbatas")
 	meta["checkpoint"] = {"v": 94, "choices": {"papan": "berdua", "bisik": "dengar", "cuci": "luka", "timbang": "lunas", "dengar7": "selesai"}, "companion": true, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("papan", "")) == "berdua" and _papan_baris87() == 2 and docs_read == 21, "v95 checkpoint v94 termigrasi, jejak dua nama dipertahankan")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v95 checkpoint v95 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v95 checkpoint v95 roundtrip")
 	# ===== v96 siklus 63 visual jangkar nama =====
 	_reset_run(); choices = {"papan": "berdua"}
 	_check(_jangkar96() and _dekat_papan96(_papan_pos96()) and _dekat_papan96(_papan_pos96() + Vector2(170, 0)) and not _dekat_papan96(_papan_pos96() + Vector2(171, 0)), "v96 jangkar aktif berdua, radius dekat papan 170")
@@ -14880,16 +15265,16 @@ func _run_autotest() -> void:
 	_check(not _jangkar96() and _papan_pos96() == Vector2(4.5 * TILE, 41.5 * TILE), "v96 tanpa nama tidak ada jangkar, posisi papan tetap")
 	meta["checkpoint"] = {"v": 95, "choices": {"papan": "berdua"}, "companion": true}
 	_check(_load_checkpoint() and _jangkar96(), "v96 checkpoint v95 termigrasi, jangkar terbaca")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v96 checkpoint v96 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v96 checkpoint v96 roundtrip")
 	# ===== v97 siklus 64 ikon jangkar =====
 	_check("jangkar" in ICON_KINDS and "berdua" in ICON_KINDS and "papan" in ICON_KINDS, "v97 ikon jangkar satu keluarga papan terdaftar")
 	_reset_run(); choices = {"papan": "berdua"}
 	_check(_jangkar96(), "v97 chip/label jangkar hanya saat berdua")
 	meta["checkpoint"] = {"v": 96, "choices": {"papan": "berdua"}, "companion": true}
 	_check(_load_checkpoint() and _jangkar96(), "v97 checkpoint v96 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v97 checkpoint v97 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v97 checkpoint v97 roundtrip")
 	# ===== v98 siklus 65 Jangkar Nama =====
-	_check(ACHIEVEMENTS.size() == 29, "v98 26 pencapaian + Jangkar Nama")
+	_check(ACHIEVEMENTS.size() == 31, "v98 26 pencapaian + Jangkar Nama")
 	_reset_run(); state = "explore"; companion = true; choices = {"papan": "berdua"}
 	pos = _papan_pos96(); companion_pos = pos + Vector2(110, 20); madness = 40.0; mind = 50.0; battle_grace = 99.0
 	for i98 in 60: _update_explore(1.0 / 60.0)
@@ -14906,7 +15291,7 @@ func _run_autotest() -> void:
 	_check(_load_checkpoint() and str(choices.get("jangkar", "")) == "nama", "v98 checkpoint v97 termigrasi, jangkar dipertahankan")
 	meta["checkpoint"] = {"v": 97, "choices": {"papan": "tulis", "jangkar": "nama"}}
 	_check(_load_checkpoint() and str(choices.get("jangkar", "")) == "", "v98 jangkar tanpa berdua gugur di sanitasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v98 checkpoint v98 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v98 checkpoint v98 roundtrip")
 	# ===== v99 siklus 66 animasi jangkar =====
 	_check(absf(_jangkar_napas99(0.0) - 1.0) < 0.001 and _jangkar_napas99(PI * 0.5) > 1.03 and _jangkar_napas99(-PI * 0.5) < 0.97, "v99 napas lingkaran 0,96..1,04")
 	var butir_ok99 := true
@@ -14916,7 +15301,7 @@ func _run_autotest() -> void:
 	_check(butir_ok99 and _jangkar_butir99(0, 0.0) != _jangkar_butir99(1, 0.0), "v99 butir garam fase 0..1 berbeda per butir")
 	meta["checkpoint"] = {"v": 98, "choices": {"papan": "berdua", "jangkar": "nama"}, "companion": true}
 	_check(_load_checkpoint() and _jangkar96(), "v99 checkpoint v98 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v99 checkpoint v99 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v99 checkpoint v99 roundtrip")
 	# ===== v100 siklus 67 balance+bug jangkar =====
 	_reset_run(); state = "explore"; companion = true; choices = {"papan": "berdua"}
 	pos = _papan_pos96(); companion_pos = pos + Vector2(110, 20); moving = false
@@ -14930,7 +15315,7 @@ func _run_autotest() -> void:
 	_check(_load_checkpoint() and str(choices.get("jangkar", "")) == "", "v100 fuzz jangkar tipe salah gugur")
 	meta["checkpoint"] = {"v": 99, "choices": {"papan": "berdua", "jangkar": "nama"}, "companion": true}
 	_check(_load_checkpoint() and str(choices.get("jangkar", "")) == "nama", "v100 checkpoint v99 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v100 checkpoint v100 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v100 checkpoint v100 roundtrip")
 	# ===== v101 siklus 68 chip HUD jangkar =====
 	_reset_run(); state = "explore"; companion = true; choices = {"papan": "berdua", "jangkar": "nama"}
 	pos = _papan_pos96(); companion_pos = pos + Vector2(110, 20); moving = false; bleed_stage = 0; infect_stage = 0; madness = 40.0
@@ -14945,7 +15330,7 @@ func _run_autotest() -> void:
 	_check(not chip101b, "v101 chip jangkar hilang saat menjauh")
 	meta["checkpoint"] = {"v": 100, "choices": {"papan": "berdua", "jangkar": "nama"}, "companion": true}
 	_check(_load_checkpoint() and _jangkar96(), "v101 checkpoint v100 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v101 checkpoint v101 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v101 checkpoint v101 roundtrip")
 	# ===== v102 siklus 69 Sela berlabuh =====
 	_reset_run(); state = "explore"; companion = true; choices = {"papan": "berdua", "jangkar": "nama"}
 	pos = _papan_pos96(); companion_pos = pos + Vector2(80, 24); madness = 40.0; sela_mind = 50.0; sela_hunger = 80.0; battle_grace = 99.0
@@ -14957,7 +15342,7 @@ func _run_autotest() -> void:
 	_check(sela_mind <= 50.0 and str(choices.get("jangkar", "")) == "nama", "v102 Sela jauh: tidak ikut berlabuh"); sela_order = "ikut"
 	meta["checkpoint"] = {"v": 101, "choices": {"papan": "berdua", "jangkar": "berdua"}, "companion": true}
 	_check(_load_checkpoint() and str(choices.get("jangkar", "")) == "berdua", "v102 checkpoint v101 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v102 checkpoint v102 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v102 checkpoint v102 roundtrip")
 	# ===== v103 siklus 70 garis cahaya jangkar + perbaikan tes =====
 	_reset_run(); state = "explore"; companion = true; choices = {"papan": "berdua", "jangkar": "nama"}
 	pos = _papan_pos96(); companion_pos = pos + Vector2(80, 24); madness = 40.0; sela_mind = 50.0; battle_grace = 99.0
@@ -14965,18 +15350,18 @@ func _run_autotest() -> void:
 	_check(str(choices.get("jangkar", "")) == "berdua" and sela_mind > 50.2, "v103 jangkar berdua utuh sesudah perbaikan tes v98/v102")
 	meta["checkpoint"] = {"v": 102, "choices": {"papan": "berdua", "jangkar": "berdua"}, "companion": true}
 	_check(_load_checkpoint() and str(choices.get("jangkar", "")) == "berdua", "v103 checkpoint v102 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v103 checkpoint v103 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v103 checkpoint v103 roundtrip")
 	# ===== v104 penutup siklus 63-71 =====
 	meta["checkpoint"] = {"v": 103, "choices": {"papan": 104, "jangkar": true, "bisik": ["dengar"], "timbang": 1.5, "cuci": "ngawur"}, "docs": 999}
 	_check(_load_checkpoint() and docs_read == 21, "v104 fuzz final dokumen diklamp 20")
 	_check(str(choices.get("papan", "")) == "" and str(choices.get("jangkar", "")) == "" and str(choices.get("bisik", "")) == "", "v104 fuzz final choices jangkar/papan tipe salah gugur")
 	meta["achievements"] = []; _check_achievements()
 	_check(not ("jangkar_nama" in meta["achievements"]) and not ("nama_berdua" in meta["achievements"]), "v104 Jangkar Nama/Nama Berdua tidak terbuka dari fuzz")
-	_check(ACHIEVEMENTS.size() == 29 and "jangkar" in ICON_KINDS, "v104 audit HP Buku 26 pencapaian + ikon jangkar")
+	_check(ACHIEVEMENTS.size() == 31 and "jangkar" in ICON_KINDS, "v104 audit HP Buku 26 pencapaian + ikon jangkar")
 	_check(not _achieve("jangkar_ngawur104") and _weather_memo62.size() <= 40 and _sign_w_memo65.size() <= 40, "v104 pencapaian tak dikenal ditolak, memo terbatas")
 	meta["checkpoint"] = {"v": 103, "choices": {"papan": "berdua", "jangkar": "berdua", "bisik": "dengar", "timbang": "lunas", "cuci": "luka", "dengar7": "selesai"}, "companion": true, "docs": 21}
 	_check(_load_checkpoint() and str(choices.get("jangkar", "")) == "berdua" and _jangkar96() and docs_read == 21, "v104 checkpoint v103 termigrasi, jangkar berdua dipertahankan")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v104 checkpoint v104 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v104 checkpoint v104 roundtrip")
 	# ===== v105 visual karakter siklus 72 =====
 	for nm105 in ["hero", "sela", "guard"]:
 		_ensure_tex(nm105 + "_explore_sheet"); _ensure_tex(nm105 + "_battle_sheet")
@@ -14997,7 +15382,7 @@ func _run_autotest() -> void:
 	_check(diff105 > 80, "v105 frame jalan hero F0 vs F3 beda nyata (kaki melangkah)")
 	meta["checkpoint"] = {"v": 104, "choices": {"papan": "berdua", "jangkar": "berdua"}, "companion": true}
 	_check(_load_checkpoint() and str(choices.get("jangkar", "")) == "berdua", "v105 checkpoint v104 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v105 checkpoint v105 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v105 checkpoint v105 roundtrip")
 	# ===== v106 cahaya anti-pusing + environment siklus 73 =====
 	lantern = 100.0; time = 0.0
 	var rad106a := _lantern_radius(Vector2(1168, 540))
@@ -15015,7 +15400,7 @@ func _run_autotest() -> void:
 	_check(tex["floor_stone"].get_width() == 256 and tex["wall_stone"].get_width() == 256, "v106 tekstur lantai/tembok 256 termuat")
 	meta["checkpoint"] = {"v": 105, "choices": {"papan": "berdua", "jangkar": "berdua"}, "companion": true}
 	_check(_load_checkpoint() and str(choices.get("jangkar", "")) == "berdua", "v106 checkpoint v105 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v106 checkpoint v106 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v106 checkpoint v106 roundtrip")
 	# ===== v107 menu terpisah + narasi misteri siklus 74 =====
 	_reset_run(); companion = true
 	_check(not _skill_visible107("fire") and not _skill_visible107("provoke") and _skill_visible107("trap"), "v107 skill belum didapat kosong (manusia: hanya jebak fisik tampil)")
@@ -15038,7 +15423,7 @@ func _run_autotest() -> void:
 	_check(not _can_craft("rompi"), "v107 rompi tidak bisa dirakit dua kali")
 	meta["checkpoint"] = {"v": 106, "choices": {"papan": "berdua", "jangkar": "berdua"}, "companion": true}
 	_check(_load_checkpoint() and armor_equipped == "mantel" and weapon_equipped, "v107 checkpoint v106 migrasi armor/equip default")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v107 checkpoint v107 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v107 checkpoint v107 roundtrip")
 	# ===== v108 visual musuh + portrait bust + mask siklus 75 =====
 	_reset_run()
 	for kind108 in ["boss", "cultist", "cultist_elite", "sipir", "sipir_sumur", "sipir_isolasi", "dog", "dog_elite", "wraith", "sela_wraith", "guard_elite"]:
@@ -15059,7 +15444,7 @@ func _run_autotest() -> void:
 				_check(px108.a > 0.5 and int(round(px108.r * 255.0 / 24.0)) - 1 == i108, "v108 anchor mask " + kind108 + " " + str(defs108[i108]["id"]))
 	meta["checkpoint"] = {"v": 107, "choices": {"papan": "berdua"}, "companion": true}
 	_check(_load_checkpoint(), "v108 checkpoint v107 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v108 checkpoint v108 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v108 checkpoint v108 roundtrip")
 	# ===== v109 Kanal Bawah siklus 76 =====
 	_reset_run()
 	_check(MAP.size() == 50, "v109 map 50 baris kanal")
@@ -15082,7 +15467,7 @@ func _run_autotest() -> void:
 	_check(ending_id == "kanal" and state == "win", "v109 ending cabang Jalan Kanal")
 	meta["checkpoint"] = {"v": 108, "choices": {"kanal": "buka"}, "companion": true}
 	_check(_load_checkpoint() and str(choices.get("kanal", "")) == "buka", "v109 checkpoint v108 termigrasi kanal")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v109 checkpoint v109 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v109 checkpoint v109 roundtrip")
 	# ===== v110 playthrough penuh kanal + balance + performa siklus 77 =====
 	_reset_run(); state = "explore"; guide_on = false
 	_check(not beyonder and sequence == 0, "v110 playthrough mulai manusia biasa")
@@ -15109,7 +15494,7 @@ func _run_autotest() -> void:
 	_check(Time.get_ticks_msec() - t110 < 3000, "v110 performa BFS map 56x50 ringan")
 	meta["checkpoint"] = {"v": 109, "choices": {"kanal": "buka"}, "companion": true}
 	_check(_load_checkpoint() and str(choices.get("kanal", "")) == "buka", "v110 checkpoint v109 termigrasi")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v110 checkpoint v110 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v110 checkpoint v110 roundtrip")
 	# ===== v111 lighting gradien + party battle + bust + fondasi pathway =====
 	_check(_darkness_alpha106(0.0) == 0.0 and _darkness_alpha106(0.4) == 0.0, "v111 inti lentera tetap terang terbaca")
 	_check(_darkness_alpha106(1.0) > 0.98 and _darkness_alpha106(0.7) > _darkness_alpha106(0.55), "v111 tepi lentera gelap terbatas monoton")
@@ -15141,9 +15526,9 @@ func _run_autotest() -> void:
 	_interact(); _check(str(choices.get("jalur_lain", "")) == "jejak", "v111 jejak jalur sekali catat, tidak dobel")
 	meta["checkpoint"] = {"v": 110, "choices": {"kanal": "buka", "jalur_lain": "jejak"}, "companion": true}
 	_check(_load_checkpoint() and str(choices.get("jalur_lain", "")) == "jejak", "v111 checkpoint v110 termigrasi jejak")
-	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 112 and _load_checkpoint(), "v111 checkpoint v111 roundtrip")
+	_save_checkpoint(); _check(int(meta["checkpoint"].get("v", 0)) == 113 and _load_checkpoint(), "v111 checkpoint v111 roundtrip")
 	# ===== v112 Reader playable Seq9-7 =====
-	_check(str(PATHWAYS111["reader"]["status"]) == "playable" and str(PATHWAYS111["seer"]["status"]) == "jejak", "v112 Reader playable, Seer tetap jejak v113")
+	_check(str(PATHWAYS111["reader"]["status"]) == "playable" and str(PATHWAYS111["seer"]["status"]) == "playable", "v113 Reader+Seer playable")
 	_reset_run(); state = "explore"
 	_check(not beyonder and pathway == "" and not _reader_eligible112(), "v112 mulai manusia, Reader belum eligible")
 	choices["jalur_lain"] = "jejak"
@@ -15223,9 +15608,9 @@ func _run_autotest() -> void:
 	_reset_run(); beyonder = true; pathway = "reader"; sequence = 8; learned_skills = ["baca_jejak", "simpulan"]; skill_slots = ["baca_jejak", "simpulan", "", "", "", ""]
 	choices["jalur_lain"] = "jejak"; choices["arsip"] = "daftar"
 	_save_checkpoint()
-	_check(int(meta["checkpoint"].get("v", 0)) == 112 and str(meta["checkpoint"].get("pathway", "")) == "reader" and _load_checkpoint() and pathway == "reader" and sequence == 8 and "simpulan" in learned_skills, "v112 checkpoint Reader roundtrip")
-	meta["checkpoint"] = {"v": 112, "beyonder": true, "pathway": "seer", "sequence": 6, "learned_skills": ["baca_jejak", "fire"], "choices": {"jalur_lain": "ngawur", "arsip": "ngawur"}}
-	_check(_load_checkpoint() and _pathway_eff112() == "red_priest" and sequence == 6 and "baca_jejak" not in learned_skills and str(choices.get("jalur_lain", "")) == "", "v112 save rusak Seer/garbage disanitasi, Seer tidak playable")
+	_check(int(meta["checkpoint"].get("v", 0)) == 113 and str(meta["checkpoint"].get("pathway", "")) == "reader" and _load_checkpoint() and pathway == "reader" and sequence == 8 and "simpulan" in learned_skills, "v112 checkpoint Reader roundtrip")
+	meta["checkpoint"] = {"v": 112, "beyonder": true, "pathway": "seer", "sequence": 6, "learned_skills": ["baca_jejak", "fire"], "choices": {"jalur_lain": "ngawur", "arsip": "ngawur", "koin_kanal": "ngawur"}}
+	_check(_load_checkpoint() and pathway == "seer" and sequence == 7 and "baca_jejak" not in learned_skills and "fire" not in learned_skills and str(choices.get("jalur_lain", "")) == "" and str(choices.get("koin_kanal", "")) == "", "v113 save Seer Seq6 editan diklamp Magician, skill campuran+choices ngawur disanitasi")
 	meta["checkpoint"] = {"v": 112, "beyonder": true, "pathway": "reader", "sequence": 6, "learned_skills": ["baca_jejak", "fire"]}
 	_check(_load_checkpoint() and pathway == "reader" and sequence == 7 and "fire" not in learned_skills, "v112 Reader Seq6 save editan diklamp Detective tanpa api")
 	# Red Priest lama tidak regresi
@@ -15236,6 +15621,104 @@ func _run_autotest() -> void:
 	for tab112 in ["loadout", "skill", "rakit"]:
 		menu_tab = tab112
 		_check(menu_tab == tab112 and companion, "v112 menu " + tab112 + " terpisah, bust party Reader tampil")
+	# ===== v113 Seer playable Seq9-7 + integrasi tiga pathway =====
+	_reset_run(); state = "explore"
+	_check(not beyonder and pathway == "" and not _seer_eligible113(), "v113 mulai manusia, Seer belum eligible")
+	choices["jalur_lain"] = "jejak"
+	_check(not _seer_eligible113(), "v113 jejak saja belum cukup tanpa koin kanal")
+	var jejak113: Dictionary = {}
+	for p113 in pickups:
+		if str(p113["kind"]) == "prop_jejak_jalur": jejak113 = p113
+	pos = jejak113["pos"]; var perak113 := int(items["perak"])
+	_interact()
+	_check(str(choices.get("koin_kanal", "")) == "diambil" and int(items["perak"]) == perak113 + 1 and _seer_eligible113(), "v113 ambil koin kanal dari jejak = Seer eligible")
+	evidence_stage = 6; has_bahan = true; characteristic = 1; ritual_mode = "potion"; ritual_pathway = "seer"; coin_context = "ritual"; coin_won = true; state = "coin"; coin_phase = "result"
+	_resolve_coin()
+	_check(beyonder and pathway == "seer" and sequence == 9 and _pathway_name() == "Seer", "v113 ritual timbangan jadi Seer Seq9")
+	_check(learned_skills == ["ramalan"] and skill_slots[0] == "ramalan" and "fire" not in learned_skills, "v113 slot awal Seer tanpa api")
+	_check(_sp_max() == 28.0 and _active_skill_tree112().size() == 8, "v113 SP Seer Seq9 + pohon 8 node")
+	var only_seer113 := true
+	for d113 in _active_skill_tree112():
+		if str(d113.get("path", "")) != "seer": only_seer113 = false
+	_check(only_seer113 and _skill_state("fire") == "locked" and _skill_state("baca_jejak") == "locked" and _skill_state("tukar_tempat") == "locked", "v113 pohon aktif Seer saja, api/Reader/node belum didapat terkunci kosong")
+	sequence = 7; spirituality = 46.0; state = "battle"; _start_battle(enemies[0]); battle_sub = "skill"; pending_skill = ""
+	var sp113 := spirituality
+	_act_skill("fire")
+	_check(spirituality == sp113 and pending_skill == "", "v113 Seer ditolak skill api")
+	_act_skill("baca_jejak")
+	_check(spirituality == sp113 and pending_skill == "", "v113 Seer ditolak skill Reader")
+	_act_skill("ramalan")
+	_check(pending_skill == "ramalan" and int(foe.get("ramalan113", 0)) > 0, "v113 Ramalan menandai anggota + ramalan siap")
+	pending_skill = ""; spirituality = 46.0; digestion = 0.0
+	_act_skill("lempar_koin")
+	_check(pending_skill == "lempar_koin" and ("KEPALA" in battle_msg or "EKOR" in battle_msg), "v113 Lempar Koin hasil terbaca sebelum sasaran")
+	for try113 in 12:
+		foe["limbs"]["torso"]["hp"] = foe["limbs"]["torso"]["max"]; pending_skill = "lempar_koin"; state = "battle"
+		_attack_limb("torso", 1.0, true)
+		if digestion > 0.0: break
+	_check(digestion > 0.0, "v113 Lempar Koin kena: digestion tebakan")
+	var dig113 := digestion
+	_acting(20.0, 9, "", "jejak_hunter")
+	_check(digestion == dig113, "v113 acting Hunter tidak mencerna Seer")
+	# Pengalihan umpan + Langkah Licin menghindar
+	sequence = 8; spirituality = 36.0; state = "battle"; digestion = 0.0
+	_act_skill("pengalihan")
+	_check(int(foe.get("deceived", 0)) > 0, "v113 Pengalihan menanam bayangan")
+	sela_in_battle = false; sela_acted = true; state = "battle"; _foe_turn_real()
+	_check(digestion > 0.0, "v113 pengalihan terbukti mencerna Clown")
+	spirituality = 36.0; state = "battle"; telegraph = true; telegraph_part = "torso"; telegraph_name = "Uji113"
+	_act_skill("langkah_licin")
+	_check(flame_dodge == 0 and not telegraph, "v113 Langkah Licin menghindari serangan nasib tanpa api")
+	# Kertas Pengganti tahan telegraf + pukulan mematikan
+	sequence = 7; spirituality = 46.0; state = "battle"; kertas_ready = true
+	telegraph = true; telegraph_part = "torso"; telegraph_name = "UjiKertas"; sela_acted = true
+	_foe_turn_real()
+	_check(not kertas_ready and not telegraph, "v113 Kertas Pengganti menahan serangan nasib sekali")
+	body = 5.0; limbs["kepala"] = 3.0; kertas_ready = true; guarding = false
+	_hurt_player("kepala", 40.0)
+	_check(not kertas_ready and body >= 1.0 and float(limbs["kepala"]) >= 1.0, "v113 Kertas Pengganti menahan pukulan mematikan")
+	# Tukar Tempat lewati boss bila pertunjukan siap + ending
+	_reset_run(); state = "explore"; beyonder = true; pathway = "seer"; sequence = 7; spirituality = 46.0
+	choices["timbang"] = "perak"
+	_check(_pertunjukan_ready113(), "v113 pertunjukan siap: Magician + timbangan beres")
+	var boss113: Dictionary = {}
+	for e113b in enemies:
+		if str(e113b["kind"]) == "boss": boss113 = e113b
+	_start_battle(boss113)
+	_act_skill("tukar_tempat")
+	_check(has_key and not boss_dead and state == "explore" and str(choices.get("pertunjukan", "")) == "boss", "v113 Tukar Tempat lewati boss, kunci jatuh, boss hidup")
+	madness = 10.0; has_banner = false; companion = false; state = "explore"; ending_id = ""
+	_win()
+	_check(ending_id == "pertunjukan" and state == "win", "v113 ending PERTUNJUKAN TERAKHIR tercapai")
+	# advance Seer 9->8->7 berhenti
+	_reset_run(); state = "explore"; beyonder = true; pathway = "seer"; sequence = 9; digestion = 100.0; characteristic = 1
+	_check(_can_advance112(), "v113 Seer Seq9 tercerna bisa advance")
+	coin_context = "advance"; coin_won = true; state = "coin"; coin_phase = "result"; _resolve_coin()
+	_check(sequence == 8 and _pathway_name() == "Clown", "v113 advance Clown Seq8")
+	digestion = 100.0; characteristic = 1; coin_context = "advance"; coin_won = false; state = "coin"; coin_phase = "result"; _resolve_coin()
+	_check(sequence == 7 and _pathway_name() == "Magician" and not _can_advance112(), "v113 Magician Seq7, tidak advance ke Seq6")
+	# digestion timbangan pertunjukan
+	_reset_run(); state = "explore"; beyonder = true; pathway = "seer"; sequence = 9; digestion = 0.0
+	var timbang113: Dictionary = {}
+	for p113b in pickups:
+		if str(p113b["kind"]) == "prop_timbang": timbang113 = p113b
+	pos = timbang113["pos"]; _interact()
+	_check(digestion > 0.0, "v113 pertunjukan timbangan mencerna Seer (benar/salah tetap dicerna)")
+	# checkpoint Seer roundtrip + migrasi v112 Reader/Red Priest utuh
+	_reset_run(); beyonder = true; pathway = "seer"; sequence = 8; learned_skills = ["ramalan", "pengalihan"]; skill_slots = ["ramalan", "pengalihan", "", "", "", ""]
+	choices["jalur_lain"] = "jejak"; choices["koin_kanal"] = "diambil"
+	_save_checkpoint()
+	_check(int(meta["checkpoint"].get("v", 0)) == 113 and str(meta["checkpoint"].get("pathway", "")) == "seer" and _load_checkpoint() and pathway == "seer" and sequence == 8 and "pengalihan" in learned_skills, "v113 checkpoint Seer roundtrip")
+	meta["checkpoint"] = {"v": 112, "beyonder": true, "pathway": "reader", "sequence": 7, "learned_skills": ["baca_jejak", "rekonstruksi"]}
+	_check(_load_checkpoint() and pathway == "reader" and sequence == 7 and "rekonstruksi" in learned_skills, "v113 save v112 Reader termigrasi utuh")
+	meta["checkpoint"] = {"v": 112, "beyonder": true, "pathway": "red_priest", "sequence": 7, "learned_skills": ["trap", "senses", "fire"]}
+	_check(_load_checkpoint() and pathway == "red_priest" and "fire" in learned_skills, "v113 save v112 Red Priest api utuh")
+	# integrasi: tiga pathway menu terpisah + bust, ending count
+	_reset_run(); state = "menu"; companion = true; beyonder = true; pathway = "seer"; sequence = 7
+	for tab113 in ["loadout", "skill", "rakit"]:
+		menu_tab = tab113
+		_check(menu_tab == tab113 and companion, "v113 menu " + tab113 + " terpisah, bust party Seer tampil")
+	_check(ACHIEVEMENTS.size() == 31, "v113 31 pencapaian (Seer + Pertunjukan Terakhir)")
 	# performa headless: 90 frame explore
 	state = "explore"; pos = _marker("S")
 	var perf_t0 := Time.get_ticks_msec()
