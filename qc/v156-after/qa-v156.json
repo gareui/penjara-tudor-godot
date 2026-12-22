@@ -1,0 +1,654 @@
+{
+ "sheets": {
+  "guard": {
+   "diff28_vs_v155": 2005,
+   "diff29_vs_v155": 2064,
+   "arm28_hash": "a759825552fb",
+   "arm29_hash": "982359a0c5c6",
+   "body28_hash": "20fffad9d175",
+   "body29_hash": "d780125a61d1",
+   "battle_hashes12": [
+    "9c0df6713c49",
+    "ceaf82581787",
+    "c33ad29e64a4",
+    "24f403577e22",
+    "3ac968ad2fc9",
+    "7c9b69b3359d",
+    "d8b69518cda2",
+    "32fffb24652d",
+    "dd5ecd4cd055",
+    "dbcec576e534",
+    "c22d44dd5e99",
+    "aafbb8b29e10"
+   ]
+  },
+  "cultist": {
+   "diff28_vs_v155": 1569,
+   "diff29_vs_v155": 1528,
+   "arm28_hash": "837af9d2151b",
+   "arm29_hash": "1e62c38ed182",
+   "body28_hash": "2619e3eb4a5b",
+   "body29_hash": "f6c4ae503047",
+   "battle_hashes12": [
+    "a179724eff69",
+    "849b41d4eefa",
+    "859d93d2e0df",
+    "be4094469422",
+    "dc6d1ef20638",
+    "c8662e8124ea",
+    "9e3b510b1b4c",
+    "0aca7a703e62",
+    "236c39683006",
+    "f73c63fee270",
+    "0e2c46006adb",
+    "344e192f8016"
+   ]
+  },
+  "boss": {
+   "diff28_vs_v155": 2095,
+   "diff29_vs_v155": 2029,
+   "arm28_hash": "59704ec54dc5",
+   "arm29_hash": "67844791a8df",
+   "body28_hash": "215a964b992e",
+   "body29_hash": "37e55d9a421c",
+   "battle_hashes12": [
+    "17194fa00f7c",
+    "238feba27f3f",
+    "2e6f7a06bcbe",
+    "a2deabc8eb83",
+    "468000f20729",
+    "45f7a76c2327",
+    "4cdad1b122a1",
+    "97bc985ee616",
+    "98131fbba91f",
+    "ff56c0506e82",
+    "a6f8a5c952ea",
+    "0a173ec5fa40"
+   ]
+  },
+  "wraith": {
+   "diff28_vs_v155": 1937,
+   "diff29_vs_v155": 1750,
+   "arm28_hash": "d9c2b27bf19e",
+   "arm29_hash": "84ac101c253b",
+   "body28_hash": "7b06d68dd176",
+   "body29_hash": "af89135ffeac",
+   "battle_hashes12": [
+    "620b9b9c6d7c",
+    "78ae22ef388f",
+    "c0b7f7cb191d",
+    "4b105f2a1d67",
+    "dbad924590e6",
+    "fa740bb6ca55",
+    "62b98a53c27c",
+    "ad60956a1335",
+    "56bab4751f46",
+    "e0aef898f5cb",
+    "c418bdc602a1",
+    "0d5d7485e031"
+   ]
+  },
+  "sela_wraith": {
+   "diff28_vs_v155": 1392,
+   "diff29_vs_v155": 1178,
+   "arm28_hash": "5f6b9adbec25",
+   "arm29_hash": "735f654eb0cb",
+   "body28_hash": "ba715d1a5211",
+   "body29_hash": "d9a64241013d",
+   "battle_hashes12": [
+    "a1d7c375d7c6",
+    "8a558eb20cf1",
+    "26ec7473717d",
+    "d4c162c0add1",
+    "ff66bb180917",
+    "d000f5423fa1",
+    "5e939ace3b4f",
+    "8822a9ebff15",
+    "aab0f79101e1",
+    "bfbd79c4ca3c",
+    "4e906fd3670a",
+    "b216e113eaf7"
+   ]
+  },
+  "sipir": {
+   "diff28_vs_v155": 2119,
+   "diff29_vs_v155": 1912,
+   "arm28_hash": "a7425ab7669b",
+   "arm29_hash": "191220541d01",
+   "body28_hash": "1d8dffa41338",
+   "body29_hash": "384fe0d9a3fa",
+   "battle_hashes12": [
+    "ed4f37c66eba",
+    "c0c56e0ad821",
+    "0b3bc101f3fe",
+    "5768b321bdd0",
+    "6eaec25bccc8",
+    "30ff70fb81b6",
+    "e0a3a9beab80",
+    "1dcd21154fb9",
+    "58c7bb7b048c",
+    "e69ea2389520",
+    "de2bc21a2364",
+    "666bc44e1422"
+   ]
+  },
+  "sipir_isolasi": {
+   "diff28_vs_v155": 1924,
+   "diff29_vs_v155": 2070,
+   "arm28_hash": "d3f931b597f3",
+   "arm29_hash": "cc6077599bae",
+   "body28_hash": "6f5214bd4026",
+   "body29_hash": "8c10df3c4f7d",
+   "battle_hashes12": [
+    "a30b606afdea",
+    "c0bf11b36544",
+    "ad498e3faf3d",
+    "5a76f8058551",
+    "b851150b384b",
+    "be14c28bc395",
+    "59c1a31ed265",
+    "4b8367d54ab7",
+    "87fdac79e4d2",
+    "4a4f40e31159",
+    "24dc47090c2a",
+    "f25ecba7cfc6"
+   ]
+  },
+  "sipir_sumur": {
+   "diff28_vs_v155": 1699,
+   "diff29_vs_v155": 1499,
+   "arm28_hash": "0ce49a7dbc83",
+   "arm29_hash": "a3171fe58137",
+   "body28_hash": "3e52be948f24",
+   "body29_hash": "8f18ccdda613",
+   "battle_hashes12": [
+    "9f39e810a312",
+    "10e63edc8ec0",
+    "dc7104340b7a",
+    "413316671839",
+    "e38656e22e85",
+    "a0206453a4c1",
+    "29c58f0f1fd2",
+    "7ba36a82a56b",
+    "a448c7960f53",
+    "d529144abf94",
+    "8aa3db4afbba",
+    "8acd5f12a94f"
+   ]
+  },
+  "penakar": {
+   "diff28_vs_v155": 1512,
+   "diff29_vs_v155": 1609,
+   "arm28_hash": "7ba657c7f9ad",
+   "arm29_hash": "24c634dfafde",
+   "body28_hash": "167046360a68",
+   "body29_hash": "1250d4f7a42c",
+   "battle_hashes12": [
+    "15731e8e6d17",
+    "1e29c0dbb8f7",
+    "fee05ebac0f9",
+    "a2247898520d",
+    "4df6840a7ad0",
+    "5d1cc3c36338",
+    "e58c5a1ca58f",
+    "d855db91511a",
+    "5574344cbcf8",
+    "ac62af3c626c",
+    "c48745d85d57",
+    "aa1dc2b40759"
+   ]
+  },
+  "prisoner": {
+   "diff28_vs_v155": 1441,
+   "diff29_vs_v155": 1563,
+   "arm28_hash": "1c7abc0fe14c",
+   "arm29_hash": "6cc59c4fff39",
+   "body28_hash": "f82515cc7d41",
+   "body29_hash": "e102dc00d04f",
+   "battle_hashes12": [
+    "20a8a210e0fc",
+    "69d910174677",
+    "0cca8e782524",
+    "3200fb12efc5",
+    "2b1ba94fd268",
+    "a01ede12cae5",
+    "f45093df3d4a",
+    "e12b1a49862e",
+    "4dc84255449b",
+    "c259895d7c0f",
+    "29ca6e352d19",
+    "07e64990942c"
+   ]
+  },
+  "petugas": {
+   "diff28_vs_v155": 1974,
+   "diff29_vs_v155": 1897,
+   "arm28_hash": "cfc7ba35a175",
+   "arm29_hash": "d84351e2cc43",
+   "body28_hash": "5dcefb5b57d9",
+   "body29_hash": "da9bead67b17",
+   "battle_hashes12": [
+    "d9bd56dbf4f8",
+    "cb226e0626a9",
+    "99558321fd33",
+    "459fd196b0cb",
+    "7eb3817997db",
+    "0677a7f25af3",
+    "c8e19f2f9cc9",
+    "472dbb1ad955",
+    "1f6ab88df51a",
+    "b0a4eb744eed",
+    "5f1113eac6bc",
+    "83aafa9b9c40"
+   ]
+  },
+  "pemuja": {
+   "diff28_vs_v155": 1781,
+   "diff29_vs_v155": 1991,
+   "arm28_hash": "c5b8583e34e0",
+   "arm29_hash": "96381870c927",
+   "body28_hash": "fb1a8a8d81c1",
+   "body29_hash": "a501e456bd61",
+   "battle_hashes12": [
+    "7e4cd184bb43",
+    "b3ebf900e6e1",
+    "195623b50bb3",
+    "98e309995537",
+    "9d736a8e4185",
+    "ecb8da3badca",
+    "606fd54adaaa",
+    "b2965fbc7fa0",
+    "8c71c1f655db",
+    "2cd4bc25a3b1",
+    "a4c4ee2e86b8",
+    "c7c3fc7d766b"
+   ]
+  },
+  "tahanan2": {
+   "diff28_vs_v155": 1604,
+   "diff29_vs_v155": 1584,
+   "arm28_hash": "db38f461b9ae",
+   "arm29_hash": "994addb2433d",
+   "body28_hash": "c590633a874a",
+   "body29_hash": "6233ffdb46cf",
+   "battle_hashes12": [
+    "b329c538b715",
+    "0b6bb2166e2f",
+    "1c490d3e1562",
+    "ccaeb6875d22",
+    "5e9892e4f2ac",
+    "ca2b84295c9b",
+    "45d2f82c837c",
+    "1bf3fcbaa365",
+    "15af15cd2008",
+    "21c0c0d4805a",
+    "a5810d5b6eef",
+    "d41a8ef32e27"
+   ]
+  },
+  "pendengar": {
+   "diff28_vs_v155": 1609,
+   "diff29_vs_v155": 1659,
+   "arm28_hash": "14283a1887ed",
+   "arm29_hash": "0470cd77bcb6",
+   "body28_hash": "0b55fe2eafba",
+   "body29_hash": "e1c59710ae2a",
+   "battle_hashes12": [
+    "1cbdce6ec6f6",
+    "c48c35a6b8ef",
+    "b3a9c1591eb9",
+    "ac23de1e1749",
+    "d5ae91414433",
+    "db7a39a2bf7b",
+    "f6c07275421b",
+    "3db7d85d999b",
+    "936ffc38fed9",
+    "262e7255858a",
+    "3d0c0cb7fe8a",
+    "11aa28327b5c"
+   ]
+  },
+  "dog": {
+   "diff28_vs_v155": 952,
+   "diff29_vs_v155": 1221,
+   "arm28_hash": "e04dbd0e2edb",
+   "arm29_hash": "980aa4cbc96a",
+   "body28_hash": "2cfdf616a055",
+   "body29_hash": "a67921210b05",
+   "battle_hashes12": [
+    "c2f693fdb3cd",
+    "ed4fd71ff662",
+    "034da9cbcf33",
+    "e883faf3365c",
+    "7147ca24cbac",
+    "3fb56130bf44",
+    "8f2ab1e924e1",
+    "722598426fba",
+    "0c03d441358b",
+    "b605dd1b80c2",
+    "10cd96e635ac",
+    "7fa1a6ec8d11"
+   ]
+  }
+ },
+ "mask": {
+  "guard": {
+   "frame28": {
+    "covered": 5908,
+    "total": 5908,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "arm_px": 714,
+    "body_px": 1929,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 5019,
+    "total": 5019,
+    "cover_pct": 100.0,
+    "special_px": 240,
+    "arm_px": 721,
+    "body_px": 1789,
+    "special_id": "gelang_kunci"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "cultist": {
+   "frame28": {
+    "covered": 6284,
+    "total": 6284,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "arm_px": 509,
+    "body_px": 1635,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 5133,
+    "total": 5133,
+    "cover_pct": 100.0,
+    "special_px": 459,
+    "arm_px": 507,
+    "body_px": 1511,
+    "special_id": "lentera_lilin"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "boss": {
+   "frame28": {
+    "covered": 7958,
+    "total": 7958,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "arm_px": 1010,
+    "body_px": 2131,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 6754,
+    "total": 6754,
+    "cover_pct": 100.0,
+    "special_px": 462,
+    "arm_px": 735,
+    "body_px": 1984,
+    "special_id": "topeng"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "sipir": {
+   "frame28": {
+    "covered": 6470,
+    "total": 6470,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "arm_px": 587,
+    "body_px": 2112,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 5401,
+    "total": 5401,
+    "cover_pct": 100.0,
+    "special_px": 731,
+    "arm_px": 627,
+    "body_px": 1995,
+    "special_id": "perisai"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "sipir_isolasi": {
+   "frame28": {
+    "covered": 6409,
+    "total": 6409,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "arm_px": 648,
+    "body_px": 1985,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 5434,
+    "total": 5434,
+    "cover_pct": 100.0,
+    "special_px": 764,
+    "arm_px": 669,
+    "body_px": 1887,
+    "special_id": "perisai"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "wraith": {
+   "frame28": {
+    "covered": 6313,
+    "total": 6313,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "arm_px": 656,
+    "body_px": 1863,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 4924,
+    "total": 4924,
+    "cover_pct": 100.0,
+    "special_px": 537,
+    "arm_px": 557,
+    "body_px": 1732,
+    "special_id": "panji"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "sela_wraith": {
+   "frame28": {
+    "covered": 6210,
+    "total": 6210,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "arm_px": 504,
+    "body_px": 1448,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 4820,
+    "total": 4820,
+    "cover_pct": 100.0,
+    "special_px": 261,
+    "arm_px": 533,
+    "body_px": 1332,
+    "special_id": "rantai"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "sipir_sumur": {
+   "frame28": {
+    "covered": 6331,
+    "total": 6331,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "arm_px": 592,
+    "body_px": 1737,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 5284,
+    "total": 5284,
+    "cover_pct": 100.0,
+    "special_px": 474,
+    "arm_px": 563,
+    "body_px": 1616,
+    "special_id": "ember_sumur"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "penakar": {
+   "frame28": {
+    "covered": 5600,
+    "total": 5600,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "arm_px": 466,
+    "body_px": 1546,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 5170,
+    "total": 5170,
+    "cover_pct": 100.0,
+    "special_px": 277,
+    "arm_px": 516,
+    "body_px": 1421,
+    "special_id": "rahang_ukur"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "dog": {
+   "frame28": {
+    "covered": 4885,
+    "total": 4885,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "arm_px": 426,
+    "body_px": 883,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 4406,
+    "total": 4406,
+    "cover_pct": 100.0,
+    "special_px": 167,
+    "arm_px": 414,
+    "body_px": 897,
+    "special_id": "rahang"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "guard_elite": {
+   "frame28": {
+    "covered": 5908,
+    "total": 5908,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "arm_px": 714,
+    "body_px": 1929,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 5019,
+    "total": 5019,
+    "cover_pct": 100.0,
+    "special_px": 240,
+    "arm_px": 721,
+    "body_px": 1789,
+    "special_id": "gelang_kunci"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "cultist_elite": {
+   "frame28": {
+    "covered": 6284,
+    "total": 6284,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "arm_px": 509,
+    "body_px": 1635,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 5133,
+    "total": 5133,
+    "cover_pct": 100.0,
+    "special_px": 459,
+    "arm_px": 507,
+    "body_px": 1511,
+    "special_id": "lentera_lilin"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  },
+  "dog_elite": {
+   "frame28": {
+    "covered": 4885,
+    "total": 4885,
+    "cover_pct": 100.0,
+    "special_px": 0,
+    "arm_px": 426,
+    "body_px": 883,
+    "special_id": ""
+   },
+   "frame29": {
+    "covered": 4406,
+    "total": 4406,
+    "cover_pct": 100.0,
+    "special_px": 167,
+    "arm_px": 414,
+    "body_px": 897,
+    "special_id": "rahang"
+   },
+   "size": [
+    2880,
+    128
+   ]
+  }
+ },
+ "unik_per_kind": {
+  "arm28_hash": 15,
+  "arm29_hash": 15,
+  "body28_hash": 15,
+  "body29_hash": 15
+ }
+}
