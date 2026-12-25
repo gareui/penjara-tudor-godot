@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, viewport-fit=cover">
@@ -53,8 +53,8 @@ body { color: #d8cfb8; background: #070607; overflow: hidden; touch-action: none
 		$GODOT_HEAD_INCLUDE
 	</head>
 	<body>
-		<canvas id="canvas">Browser ini tidak mendukung canvas.</canvas>
-		<noscript>Browser ini tidak mendukung JavaScript.</noscript>
+		<canvas id="canvas">This browser does not support canvas.</canvas>
+		<noscript>This browser does not support JavaScript.</noscript>
 		<div id="status" role="status" aria-live="polite">
 			<img id="status-splash" class="$GODOT_SPLASH_CLASSES" src="$GODOT_SPLASH" alt="">
 			<svg class="emblem" viewBox="0 0 160 190" aria-hidden="true">
@@ -68,15 +68,15 @@ body { color: #d8cfb8; background: #070607; overflow: hidden; touch-action: none
 				<rect x="50" y="124" width="60" height="10" fill="#cbbd97"/>
 				<rect x="72" y="140" width="16" height="16" transform="rotate(45 80 148)" fill="#7a1d1d"/>
 			</svg>
-			<div class="logo">PENJARA<b>TUDOR</b></div>
+			<div class="logo">TUDOR<b>PRISON</b></div>
 			<div class="rule"><i></i></div>
-			<div class="sub">MANUSIA BIASA · IKUTI BUKTI · JANGAN PERCAYA DINDING</div>
+			<div class="sub">AN ORDINARY HUMAN · FOLLOW THE EVIDENCE · DO NOT TRUST THE WALLS</div>
 			<div class="frame" id="load-frame">
-				<div id="load-stage">Menyalakan lentera…</div>
+				<div id="load-stage">Lighting the lantern…</div>
 				<div class="bar indeterminate" id="load-bar"><div id="load-fill"></div></div>
-				<div id="load-meta"><span id="load-bytes">Menyiapkan unduhan</span><span id="load-pct"></span></div>
+				<div id="load-meta"><span id="load-bytes">Preparing the download</span><span id="load-pct"></span></div>
 			</div>
-			<div class="tip">Landscape · analog kiri gerak · tombol kanan aksi</div>
+			<div class="tip">Landscape · left analog moves · right buttons act</div>
 			<progress id="status-progress"></progress>
 			<div id="status-notice"></div>
 		</div>
@@ -122,13 +122,13 @@ const engine = new Engine(GODOT_CONFIG);
 
 	function displayFailureNotice(err) {
 		console.error(err);
-		loadStage.textContent = 'Lentera padam';
-		setStatusNotice(err instanceof Error ? err.message : (typeof err === 'string' ? err : 'Kesalahan tidak dikenal. Muat ulang halaman.'));
+		loadStage.textContent = 'The lantern went out';
+		setStatusNotice(err instanceof Error ? err.message : (typeof err === 'string' ? err : 'Unknown error. Reload the page.'));
 		setStatusMode('notice');
 		initializing = false;
 	}
 
-	const mb = (n) => (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
+	const mb = (n) => (n / 1048576).toFixed(1)+ ' MB';
 	const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
 
 	if (missing.length !== 0) {
@@ -148,29 +148,29 @@ const engine = new Engine(GODOT_CONFIG);
 			]).then(() => window.location.reload())
 			.catch((err) => console.error('Error while registering service worker:', err));
 		} else {
-			displayFailureNotice('Fitur browser yang dibutuhkan belum tersedia:\n' + missing.join('\n'));
+			displayFailureNotice('Required browser features are not available:\n' + missing.join('\n'));
 		}
 	} else {
 		setStatusMode('progress');
 		engine.startGame({
 			'onProgress': function (current, total) {
 				if (current > 0 && total > 0) {
-					// Progres jujur: byte mesin + data game yang benar-benar terunduh.
+					// Honest progress: engine + game data bytes actually downloaded.
 					const pct = Math.min(100, Math.floor(current / total * 100));
 					loadBar.classList.remove('indeterminate');
 					loadFill.style.width = pct + '%';
 					loadPct.textContent = pct + '%';
 					loadBytes.textContent = mb(current) + ' / ' + mb(total);
-					loadStage.textContent = pct < 92 ? 'Mengunduh penjara…' : 'Menyiapkan sel…';
+					loadStage.textContent = pct < 92 ? 'Downloading the prison…' : 'Preparing the cell…';
 					statusProgress.value = current;
 					statusProgress.max = total;
 				} else {
-					loadStage.textContent = 'Menyalakan lentera…';
-					loadBytes.textContent = 'Menyiapkan unduhan';
+					loadStage.textContent = 'Lighting the lantern…';
+					loadBytes.textContent = 'Preparing the download';
 				}
 			},
 		}).then(() => {
-			loadStage.textContent = 'Gerbang terbuka';
+			loadStage.textContent = 'The gate opens';
 			loadFill.style.width = '100%';
 			loadPct.textContent = '100%';
 			setStatusMode('hidden');
